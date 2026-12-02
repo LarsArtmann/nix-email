@@ -29,7 +29,7 @@
       stalwart_1 = pkgs.callPackage ../pkgs/stalwart_1/package.nix {};
       # Re-exported for `nix run .#stalwart-migrate` (the 0.16 -> 1
       # store migration, README "Stalwart 1.x"): the pin's OSS build.
-      stalwart-migrate = pkgs.stalwart-migrate;
+      inherit (pkgs) stalwart-migrate;
     };
   };
 }

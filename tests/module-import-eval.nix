@@ -131,10 +131,18 @@
     }
   ];
   oldCliTrips = trips cliFloorNeedle evalOldCli.config.assertions;
-  # The DEFAULT eval must pass every single wrapper assertion, the CLI
+  # The DEFAULT eval must pass every single WRAPPER assertion, the CLI
   # floor included (the pin ships stalwart-cli 2.0.1 against the 1.2.2
-  # server).
-  defaultAssertsClear = lib.all (a: a.assertion) cfg.assertions;
+  # server). Scoped to the wrapper's own assertion surface (messages name
+  # services.mail-server.* / services.stalwart.*): the base NixOS
+  # assertions (fileSystems, bootloader) legitimately fire in a partial
+  # eval without a VM base - same scoping as provision-plan-eval.
+  wrapperFailing =
+    lib.filter (
+      a: !a.assertion && (lib.hasInfix "services.mail-server" a.message || lib.hasInfix "services.stalwart" a.message)
+    )
+    cfg.assertions;
+  defaultAssertsClear = wrapperFailing == [];
   defaultCliClear =
     !lib.any (a: !a.assertion && lib.hasInfix cliFloorNeedle a.message) cfg.assertions;
 
@@ -206,7 +214,7 @@ in
   assert renderedAttrs.emptyZoneTrips || throw "module-import-eval: an empty dnsbl zone did not trip the zone assertion.";
   assert renderedAttrs.oldCliTrips || throw "module-import-eval: a planted stalwart-cli 1.0.13 did not trip the provision-CLI version-floor assertion for a 1.x server.";
   assert renderedAttrs.defaultCliClear || throw "module-import-eval: the default eval trips the provision-CLI version-floor assertion - the pin's stalwart-cli cannot parse the 1.x schema.";
-  assert renderedAttrs.defaultAssertsClear || throw "module-import-eval: the default eval carries a FAILING wrapper assertion (first: ${builtins.head (lib.filter (a: !a.assertion) cfg.assertions).message}).";
+  assert renderedAttrs.defaultAssertsClear || throw "module-import-eval: the default eval carries a FAILING wrapper assertion (first: ${builtins.head (map (a: a.message) wrapperFailing)}).";
     builtins.derivation {
       name = "module-import-eval-${system}";
       inherit system;
