@@ -18,6 +18,7 @@
     "**/helm/**/templates/**",
     "**/charts/**/templates/**",
     "docs/status/archived/**",
-    "docs/planning/archived/**"
+    "docs/planning/archived/**",
+    ".config/metadata.yaml"
   ]
 }
