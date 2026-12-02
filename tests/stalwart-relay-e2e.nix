@@ -71,7 +71,7 @@
   nullRelayRoute = nullRelayConfig.services.stalwart.provision.objects.MtaRoute.objects."smarthost";
   # 1.x renames the MtaRouteRelay plan key `address` -> `host`
   # (SCHEMA_CHANGES 3.1; the wrapper renders both version-aware) - assert
-  # the dialect the DEFAULT package speaks (1.0.3 since the 2026-11-15
+  # the dialect the DEFAULT package speaks (the vendored 1.x line since the 2026-11-15
   # flip), never a hard-coded 0.16 key.
   routeAddressKey =
     if pkgs.lib.versionAtLeast nullRelayConfig.services.stalwart.package.version "1.0"

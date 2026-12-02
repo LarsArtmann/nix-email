@@ -1,6 +1,6 @@
 # Thin opinionated wrapper around the nixpkgs parsedmarc module
-# (services.parsedmarc; the nixpkgs pin ships 11.0.2, but the PARSER
-# this stack deploys is the vendored-ahead-of-nixpkgs 11.2.1 closure
+# (services.parsedmarc; the nixpkgs pin ships 11.0.4, but the PARSER
+# this stack deploys is the vendored-ahead-of-nixpkgs 11.3.0 closure
 # via the `package` option below - see pkgs/parsedmarc/default.nix).
 #
 # PURPOSE: close the domains-repo findings H1/H2 ("no rua anywhere - the
@@ -11,7 +11,8 @@
 # their provision flags stay off.
 #
 # VERIFIED FACTS this module is built on (parsedmarc 11.0.1 source;
-# the pin ships 11.0.2 - same ini contract, fixture-verified via
+# the pin ships 11.0.4 and the deployed closure is 11.3.0 - same ini
+# contract, fixture-verified via
 # scripts/host-parse-fixture.py):
 #   - [general] `output` is the ini key for the report output directory
 #     (cli.py reads general_config["output"]).
@@ -71,9 +72,9 @@ in {
     # The parsedmarc PACKAGE this stack runs. The pin's nixpkgs module
     # hardcodes `ExecStart = ${lib.getExe pkgs.parsedmarc}` (no package
     # option), so the wrapper renders the unit line itself. Default is
-    # the vendored ahead-of-nixpkgs closure (11.2.1 + mailsuite 2.3.4,
-    # SECURITY fix GHSA-3588-2mr7-vrcm - parsedmarc is a stateless
-    # parser/poller, no store-migration boundary, so unlike stalwart_1_0
+    # the vendored ahead-of-nixpkgs closure (11.3.0 on the pin's mailsuite
+    # 2.3.7, SECURITY fix GHSA-3588-2mr7-vrcm - parsedmarc is a stateless
+    # parser/poller, no store-migration boundary, so unlike stalwart_1
     # the wrapper DEFAULT is the ahead line; owner decision 2026-11-05).
     # The ini-contract facts in the header comment still hold for 11.2.x
     # (VM-proven by parsedmarc-e2e).
@@ -83,7 +84,7 @@ in {
       description = ''
         parsedmarc package the dmarc-monitor unit runs. Defaults to the
         vendored ahead-of-nixpkgs closure (pkgs/parsedmarc/); when the
-        nixpkgs pin advance ships parsedmarc >= 11.2.1, this default
+        nixpkgs pin advance ships parsedmarc >= 11.3.0, this default
         returns to `pkgs.parsedmarc` and the vendor tree is deleted.
       '';
     };

@@ -99,14 +99,12 @@
     then "enable"
     else "enabled";
 
-  # Runtime-apply CLI: the pin's stalwart-cli 1.0.13 cannot parse a 1.x
-  # server's schema (`unknown variant \`sieve\``), so the catch-all
-  # subtest's in-VM apply rides the same vendored 1.0.14 CLI the wrapper
-  # wires into services.stalwart.provision.package for 1.x binaries.
-  cli =
-    if pkgs.lib.versionAtLeast package.version "1.0"
-    then pkgs.callPackage ../pkgs/stalwart-cli-1_0/package.nix {}
-    else pkgs.stalwart-cli;
+  # Runtime-apply CLI: the pin's stalwart-cli (2.0.1 since the
+  # 2026-12-02 pin advance) parses BOTH the 0.16 and the 1.x schema - the
+  # same binary services.stalwart.provision.package defaults to. Until
+  # 1.0.14 the pin's CLI could not read a 1.x server (`unknown variant
+  # \`sieve\``), so 1.x rode a vendored CLI here (retired 2026-12-02).
+  cli = pkgs.stalwart-cli;
 
   # JMAP EventSource listener (W6.6): raw-socket long-poll of the
   # eventSourceUrl path on the loopback listener; exits 0 as soon as a
@@ -352,7 +350,7 @@ in
         # Stalwart 1.x variant runs THIS SAME battery against the
         # vendored ahead-of-nixpkgs package (checks.nix stalwart-e2e-v1;
         # default stays the pin's 0.16 line - a 1.x flip is a
-        # store-migration event, see pkgs/stalwart_1_0/package.nix).
+        # store-migration event, see pkgs/stalwart_1/package.nix).
         stalwart.package = package;
         # DNS-less-VM reload-validation patches (DnsResolver Cloudflare
         # + pyzor off) ride the imports above (tests/common.nix holds

@@ -7,14 +7,16 @@
 # The boundary under test is HARDER than 0.15 -> 0.16: Stalwart 1.0.0
 # redesigned the database layout and renumbered every numeric id space
 # (stalwartlabs/stalwart-migrate SCHEMA_CHANGES.md), so RAW store copies
-# are unsafe - only the official stalwart-migrate tool (vendored at
-# pkgs/stalwart-migrate, v1.0.6) may produce a v1 store. Verified facts
+# are unsafe - only the official stalwart-migrate tool (the pin's
+# pkgs.stalwart-migrate, v1.0.9 since the 2026-12-02 pin advance; a
+# vendor copy rode v1.0.6 until then) may produce a v1 store. Verified facts
 # this test is built on:
 #   - the tool's exact-match schema gate (source-v016/adapter/mod.rs)
 #     reads the store's DATABASE_SCHEMA_VERSION; 0.16.26 and 0.16.27 BOTH
 #     ship schema 6 (stalwart crates/common/src/lib.rs at both tags), so
-#     the pin's pkgs.stalwart_0_16 0.16.26 seeds a store the v1.0.6 tool
-#     accepts despite the README's "v0.16.27" prose (VM-proven HERE).
+#     the pin's pkgs.stalwart_0_16 (0.16.26 at fe132422, 0.16.27 at
+#     c555305) seeds a store the tool accepts despite the README's
+#     "v0.16.27" prose (VM-proven HERE).
 #   - `prepare` is interactive by design; `prepare --non-interactive`
 #     only VALIDATES an existing answers.toml. The rehearsal drives the
 #     interactive prompt through a pty (util-linux `script`) feeding
@@ -25,15 +27,15 @@
 #     (modules/stalwart-module/default.nix settings default).
 #
 # Subtests:
-#   1. mig016 (0.16.26, PINNED - the wrapper default is the vendored 1.x
+#   1. mig016 (the 0.16 line, PINNED - the wrapper default is the vendored 1.x
 #      line since the 2026-11-15 flip): provision applies, a needle
 #      mail is delivered to user1 and visible over IMAP (pre-state proof)
 #   2. handoff: stop, tar the store to /tmp/shared
-#   3. mig1x (vendored 1.0.3) baseline: virgin store + plan apply green
+#   3. mig1x (vendored 1.x) baseline: virgin store + plan apply green
 #      (the store-swap baseline, stalwart-e2e-v1 proves the battery)
 #   4. migration: extract the 0.16 store locally, prepare (pty,
 #      all-recommended), run --final --yes --owner <stalwart uid:gid>
-#   5. cutover: 1.0.3 boots on the migrated store; user1's 0.16 password
+#   5. cutover: the 1.x binary boots on the migrated store; user1's 0.16 password
 #      authenticates over IMAP and the needle mail survived
 #   6. orphan purge + plan apply: the migrated Tracer row rides a NEW
 #      opaque id (id spaces renumbered) and 1.x allows exactly ONE
@@ -41,8 +43,8 @@
 #      CLI, then the declarative plan applies clean
 {
   pkgs,
-  package ? (pkgs.callPackage ../pkgs/stalwart_1_0/package.nix {}),
-  migrate ? (pkgs.callPackage ../pkgs/stalwart-migrate/package.nix {}),
+  package ? (pkgs.callPackage ../pkgs/stalwart_1/package.nix {}),
+  migrate ? pkgs.stalwart-migrate,
 }: let
   common = import ./common.nix;
   testPass = "testpass-x7Kk-9mQw";
@@ -99,11 +101,11 @@
     sys.exit(1)
   '';
 
-  # The 1.x-capable CLI - ABSOLUTE path in the purge script, never bare
-  # `stalwart-cli`: the vendored module puts the pin's 1.0.13 on PATH
-  # even for 1.x, and 1.0.13 cannot parse a 1.x schema (unknown variant
-  # `sieve` - the vendor-train transcript, 2026-11-05).
-  cli = pkgs.callPackage ../pkgs/stalwart-cli-1_0/package.nix {};
+  # The provision CLI - ABSOLUTE store path in the purge script, never
+  # a bare `stalwart-cli` PATH lookup. Historically load-bearing: the
+  # pin's 1.0.13 could not parse a 1.x schema (unknown variant `sieve`,
+  # 2026-11-05); the pin ships 2.0.1 since 2026-12-02.
+  cli = pkgs.stalwart-cli;
 
   # Minimal account plan shared by both nodes (same domain via hostname).
   nodeConfig = {...}: {
@@ -138,7 +140,7 @@ in
     name = "stalwart-migrate-1x-e2e";
 
     # Test-level v2 cpu for EVERY node (structurally unforgottable,
-    # tests/common.nix v2CpuPatches): the 1.0.3 binary needs x86-64-v2.
+    # tests/common.nix v2CpuPatches): the 1.x binary needs x86-64-v2.
     defaults = common.v2CpuPatches;
 
     nodes = {
@@ -166,7 +168,7 @@ in
     testScript = ''
       start_all()
 
-      with subtest("mig016: the 0.16.26 wrapper stack provisions and serves"):
+      with subtest("mig016: the 0.16 wrapper stack provisions and serves"):
           mig016.wait_for_unit("stalwart.service", timeout=180)
           mig016.wait_for_open_port(25, timeout=120)
           mig016.wait_for_open_port(8080, timeout=120)
@@ -211,7 +213,7 @@ in
           )
           mig016.succeed("test -s /tmp/shared/store016.tar")
 
-      with subtest("mig1x baseline: vendored 1.0.3 provisions a virgin store"):
+      with subtest("mig1x baseline: the vendored 1.x package provisions a virgin store"):
           mig1x.wait_for_unit("stalwart.service", timeout=180)
           mig1x.wait_for_open_port(25, timeout=120)
           mig1x.wait_for_open_port(8080, timeout=120)
@@ -277,7 +279,7 @@ in
           mig1x.succeed("test -f /var/lib/migrate-state/final-report.txt")
           mig1x.succeed("test -d /var/lib/stalwart/db")
 
-      with subtest("cutover: 1.0.3 serves the migrated store"):
+      with subtest("cutover: the 1.x binary serves the migrated store"):
           # The 0.16 store guard (modules/stalwart-module/default.nix) is
           # a shell heuristic: non-empty db dir + no marker = pre-0.16
           # store, refuse. The rehearsal wiped the dataDir (the tool

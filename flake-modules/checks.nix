@@ -22,8 +22,8 @@
     # instead of retyping `pkgs.stalwart_0_16` here: a pin that renames the
     # package attr must not leave the README check comparing a stale one.
     # `parsedmarc` needed no such hop until 2026-11-06: the dmarc module
-    # now vendors 11.2.1 ahead of nixpkgs (services.dmarc-monitor.package
-    # default; pkgs.parsedmarc at the pin is still 11.0.2), so the README
+    # now vendors 11.3.0 ahead of nixpkgs (services.dmarc-monitor.package
+    # default; pkgs.parsedmarc at the pin is still 11.0.4), so the README
     # check must follow the WRAPPER's default, same doctrine as Stalwart.
     deployedStalwart =
       (inputs.nixpkgs.lib.nixosSystem {
@@ -297,7 +297,7 @@
         };
         stalwart-e2e = import ../tests/stalwart-e2e.nix {inherit pkgs;};
         # The SAME battery against the vendored Stalwart 1.x package
-        # (pkgs/stalwart_1_0/, ahead of nixpkgs by owner decision
+        # (pkgs/stalwart_1/, ahead of nixpkgs by owner decision
         # 2026-11-05): ran ahead of the 2026-11-15 flip and now pins the
         # 1.x line EXPLICITLY - since the flip it is REDUNDANT with the
         # default stalwart-e2e (same package twice; kept so the 1.x
@@ -311,7 +311,7 @@
         # version-gate in the test, never the module defaults.
         stalwart-e2e-v1 = import ../tests/stalwart-e2e.nix {
           inherit pkgs;
-          package = pkgs.callPackage ../pkgs/stalwart_1_0/package.nix {};
+          package = pkgs.callPackage ../pkgs/stalwart_1/package.nix {};
         };
         # Dedicated non-default httpBind bootstrap (nix-email#4): the
         # virgin-store fallback class stalwart-e2e cannot cover (its bind
@@ -326,12 +326,13 @@
         # switch-to-configuration ever runs (the 2026-10-17 single-node
         # switch stopped backdoor.service and wedged the driver).
         stalwart-migrate-e2e = import ../tests/stalwart-migrate-e2e.nix {inherit pkgs;};
-        # 0.16 -> 1.0 migration REHEARSAL (the gold-standard gate before
-        # any live 1.x flip): a REAL 0.16.26 store (schema 6 - accepted by
-        # the tool's exact-match gate, which 0.16.27 also ships) with a
-        # delivered needle mail is migrated OFFLINE by the vendored
-        # stalwart-migrate v1.0.6 into a fresh v1 store, and the vendored
-        # 1.0.3 package then serves it: the 0.16 password and the mail
+        # 0.16 -> 1.x migration REHEARSAL (the gold-standard gate before
+        # any live 1.x flip): a REAL 0.16 store (0.16.27 at the c555305
+        # pin; schema 6, the tool's exact-match gate) with a delivered
+        # needle mail is migrated OFFLINE by the pin's stalwart-migrate
+        # (v1.0.9, OSS build; a vendor copy rode v1.0.6 until the
+        # 2026-12-02 pin advance) into a fresh v1 store, and the vendored
+        # 1.2.2 package then serves it: the 0.16 password and the mail
         # both survive the id-space renumbering. prepare runs through a
         # pty answering every question with the recommended default.
         stalwart-migrate-1x-e2e = import ../tests/stalwart-migrate-1x-e2e.nix {inherit pkgs;};

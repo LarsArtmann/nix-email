@@ -148,7 +148,7 @@
   # Floor 11.2 = the security-fix line (GHSA-3588-2mr7-vrcm, STARTTLS
   # credential leak - fixed in parsedmarc 11.2.1 via mailsuite 2.3.4's
   # plain-text auth refusal). A seam regression back to the pin's
-  # pkgs.parsedmarc (11.0.2) fails HERE, not in production.
+  # pkgs.parsedmarc (11.0.4 at c555305) fails HERE, not in production.
   versionOk = lib.versionAtLeast parsedmarcVersion "11.2";
   syscallDrops = builtins.filter (f: !builtins.elem f unit.SystemCallFilter) [
     "@system-service"

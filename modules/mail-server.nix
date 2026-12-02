@@ -865,6 +865,18 @@ in {
             assertion = cfg.admin.secretFile != null;
             message = "services.mail-server.admin.secretFile is REQUIRED - the 0.16 fallback admin is the provisioning CLI's only credential path (systemd-creds), and without it stalwart-provision cannot authenticate.";
           }
+          {
+            # 1.x binaries need a provision CLI that parses the 1.x schema:
+            # CLI 1.0.13 dies with `unknown variant sieve` (stalwart-e2e-v1
+            # round 2, 2026-11-05). The compat pin ships 2.0.1, so this only
+            # fires for a consumer evaluating the wrapper against an OLDER
+            # nixpkgs than the pin - loudly, at eval, instead of at the
+            # first provision run. module-import-eval plants the old CLI.
+            assertion =
+              !since1_0
+              || lib.versionAtLeast config.services.stalwart.provision.package.version "1.0.14";
+            message = "services.stalwart.provision.package must be stalwart-cli >= 1.0.14 for a Stalwart 1.x server (got ${config.services.stalwart.provision.package.version}): older CLIs cannot parse the 1.x schema (`unknown variant sieve`). The nix-email nixpkgs pin ships a new enough CLI - align the consumer's nixpkgs with it (compat doctrine) or override services.stalwart.provision.package.";
+          }
         ]
         ++ lib.optionals (cfg.relay != null) [
           {
@@ -1055,25 +1067,24 @@ in {
 
       services.stalwart = {
         enable = true;
-        # The vendored Stalwart 1.0.3 line (pkgs/stalwart_1_0/, ahead of
-        # the pin's stalwart_1_0 1.0.0) - the DEFAULT since the owner
-        # flip of 2026-11-15 ("update to latest stalwart"), VM-proven as
-        # the stalwart-e2e-v1 battery and rehearsal-proven across the
-        # 0.16 -> 1.0 store migration (stalwart-migrate-1x-e2e). mkDefault
+        # The vendored Stalwart 1.2.2 line (pkgs/stalwart_1/, ahead of
+        # the pin's stalwart_1 1.2.0) - the DEFAULT since the owner flip
+        # of 2026-11-15 ("update to latest stalwart"), VM-proven as the
+        # stalwart-e2e-v1 battery and rehearsal-proven across the
+        # 0.16 -> 1.x store migration (stalwart-migrate-1x-e2e). mkDefault
         # so a consumer can pin the 0.16 line - REQUIRED for any host
         # whose store is still pre-1.0: a 1.x binary on a 0.16 store is
         # the poison class; run the migration runbook FIRST, then switch.
         # Bulwark pairing holds (Stalwart 1.0 needs Bulwark >= 1.18.0;
         # the fleet ships 1.20.0).
-        package = lib.mkDefault (pkgs.callPackage ../pkgs/stalwart_1_0/package.nix {});
-        # 1.x dialect: the pin's stalwart-cli 1.0.13 cannot parse a 1.x
-        # server's schema (unknown variant `sieve` - the v1 schema's new
-        # field type; proven by stalwart-e2e-v1 round 2, 2026-11-05), so
-        # provisioning rides the vendored 1.0.14 CLI for 1.x binaries.
-        # The 0.16 path contributes nothing here (module default stands).
-        provision.package =
-          lib.mkIf since1_0
-          (lib.mkDefault (pkgs.callPackage ../pkgs/stalwart-cli-1_0/package.nix {}));
+        package = lib.mkDefault (pkgs.callPackage ../pkgs/stalwart_1/package.nix {});
+        # provision.package carries NO wrapper override since the
+        # 2026-12-02 pin advance: the vendored module's default is the
+        # pin's stalwart-cli (2.0.1 at c555305), which parses BOTH the
+        # 0.16 and the 1.x schema. Until then the pin's 1.0.13 could not
+        # read a 1.x server (unknown variant `sieve`; stalwart-e2e-v1
+        # round 2, 2026-11-05) and 1.x binaries rode a vendored 1.0.14
+        # CLI here; the assertions block now guards the version floor.
         # 0.16 fact (binary-proven 2026-10-17): the config file carries ONLY
         # the store backend — server.listener/tracer/hostname keys are
         # SILENTLY IGNORED, and listeners live exclusively in the datastore

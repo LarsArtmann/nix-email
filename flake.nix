@@ -4,7 +4,7 @@
   inputs = {
     # Pinned to the same nixpkgs rev as SystemNix (compat doctrine):
     # services.stalwart runs Stalwart 1.x via the VENDORED 1.x package
-    # (pkgs/stalwart_1_0/, ahead of the pin) on the VENDORED 0.16 module
+    # (pkgs/stalwart_1/, ahead of the pin) on the VENDORED 0.16 module
     # (modules/stalwart-module/, from nixpkgs PR #552103 - nixpkgs' own
     # stalwart.nix is still the 0.15 module at this rev (pkgs.stalwart =
     # 0.15.5 alias; still a single file in module-list, checked
@@ -24,7 +24,7 @@
     # the vendored 11.3.0 closure (pkgs/parsedmarc/; delete wholesale
     # when the pin ships >= 11.3.0) on the pin's mailsuite 2.3.7. Stalwart
     # 1.2.2 (+ webui 2.1.2 + spam-filter 3.0.5) is vendored in
-    # pkgs/stalwart_1_0/ - the module DEFAULT is that 1.x line since the
+    # pkgs/stalwart_1/ - the module DEFAULT is that 1.x line since the
     # owner flip of 2026-11-15 (1.x is a hard store boundary: a pre-1.0
     # store migrates via stalwart-migrate BEFORE switching, or pins
     # stalwart_0_16; stalwart-e2e + the migration rehearsal keep the flip

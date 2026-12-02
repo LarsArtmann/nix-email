@@ -109,6 +109,23 @@
   ];
   emptyZoneTrips = lib.any (a: lib.hasInfix "non-empty DNSBL zone" a.message) evalEmptyZone.config.assertions;
 
+  # The provision CLI must parse the deployed server's schema: CLI 1.0.13
+  # dies on a 1.x server with `unknown variant sieve` (stalwart-e2e-v1
+  # round 2, 2026-11-05). The pin's CLI (2.0.1) clears the floor, so the
+  # DEFAULT eval must carry NO such failure, while a planted pre-1.0.14
+  # CLI must trip it - both directions, or the guard could be never-firing.
+  cliFloorNeedle = "must be stalwart-cli >= 1.0.14";
+  evalOldCli = mkEval [
+    {
+      services.stalwart.provision.package = pkgs.runCommand "stalwart-cli-1.0.13-plant" {
+        version = "1.0.13";
+      } "touch $out";
+    }
+  ];
+  oldCliTrips = lib.any (a: lib.hasInfix cliFloorNeedle a.message) evalOldCli.config.assertions;
+  defaultCliClear =
+    !lib.any (a: lib.hasInfix cliFloorNeedle a.message) cfg.assertions;
+
   # The option surface itself: a consumer evaluating `services.mail-server.*`
   # or `services.dmarc-monitor.*` must find real options - and the vendored
   # 0.16 module must be the one defining services.stalwart (the provision
@@ -133,6 +150,7 @@
       !cfg.services.mail-server.deliverabilityChecks.enable;
     inherit hasMailServer hasDmarcMonitor vendoredModuleActive;
     inherit badKeyTrips emptyZoneTrips;
+    inherit oldCliTrips defaultCliClear;
     # config.json shape: datastore descriptor only.
     settingsType = stalwart.settings."@type" or "MISSING";
     settingsHasPath = stalwart.settings ? path;
@@ -174,6 +192,8 @@ in
   assert renderedAttrs.dnsblTag == "'spamhaus-hit'" || throw "module-import-eval: dnsbl tag must render as a quoted expression constant.";
   assert renderedAttrs.badKeyTrips || throw "module-import-eval: an invalid rateLimits key (auth_as) did not trip the throttle-key assertion.";
   assert renderedAttrs.emptyZoneTrips || throw "module-import-eval: an empty dnsbl zone did not trip the zone assertion.";
+  assert renderedAttrs.oldCliTrips || throw "module-import-eval: a planted stalwart-cli 1.0.13 did not trip the provision-CLI version-floor assertion for a 1.x server.";
+  assert renderedAttrs.defaultCliClear || throw "module-import-eval: the default eval trips the provision-CLI version-floor assertion - the pin's stalwart-cli cannot parse the 1.x schema.";
     builtins.derivation {
       name = "module-import-eval-${system}";
       inherit system;

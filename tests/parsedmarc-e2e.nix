@@ -1,5 +1,7 @@
 # End-to-end VM test for modules/dmarc-monitor.nix against the REAL
-# parsedmarc 11.0.2 binary from nixpkgs (no mocks).
+# vendored parsedmarc closure (11.3.0 on the pin's mailsuite 2.3.7;
+# the wrapper default - the pin's own pkgs.parsedmarc 11.0.4 is a pin fact
+# only), no mocks.
 #
 # WHY: tests/dmarc-eval.nix only proves the rendered configuration; this
 # test proves the service actually COLLECTS: real DMARC reports (RFC 7489
