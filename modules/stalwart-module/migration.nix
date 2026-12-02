@@ -374,7 +374,19 @@ in {
 
     # Only meaningful (and only safe to assert) on 0.16 consumers - the raw
     # module still serves 0.15.x packages, and nothing below runs for them.
-    assertions = lib.optionals (lib.versionAtLeast cfg.package.version "0.16") [
+    # LOCAL DELTA vs upstream PR #552103 (2026-12-02): also gated on
+    # services.stalwart.enable. Every toplevel eval merges
+    # config.assertions (nixos top-level.nix, checkAssertWarn), so this
+    # list is forced in EVERY eval that imports the module - including a
+    # consumer that merely imports the wrapper with the stack disabled
+    # (SystemNix evo-x2). There the guard read `cfg.package.version`,
+    # forcing the module's `mkPackageOption pkgs "stalwart"` default = the
+    # DEPRECATED 0.15.5 alias, whose warnAlias printed on each such eval
+    # (24x per SystemNix flake check - their root-cause report
+    # 2026-11-20). `&&` is lazy, so a disabled stack never forces the
+    # package. Regression-pinned by module-import-eval (disabledStackLazy:
+    # the alias overlaid with a throw, toplevel drvPath forced).
+    assertions = lib.optionals (cfg.enable && lib.versionAtLeast cfg.package.version "0.16") [
       {
         assertion = lib.versionAtLeast mig.package.version "0.15" && lib.versionOlder mig.package.version "0.16";
         message = "services.stalwart.migrateFrom015.package must be a 0.15.x stalwart (got ${mig.package.version})";
