@@ -87,7 +87,15 @@
 
   # Invalid inputs must trip the module's eval-time assertions. NixOS
   # assertions are enforced in toplevel (not built here), so the contract is
-  # the ASSERTION LIST contents.
+  # the ASSERTION LIST contents. TRUTH, not presence: `config.assertions`
+  # is the RAW list - every assertion sits in it whether it passes or
+  # fails (toplevel filters with lib.asserts.checkAssertWarn), so a
+  # hasInfix-on-message match alone is satisfied by a passing assertion
+  # and can never fire. Every *Trips check below therefore also requires
+  # `!a.assertion` (fixed 2026-12-02: the two original checks were
+  # presence-only and would have stayed green with a broken assertion).
+  trips = needle: assertions:
+    lib.any (a: !a.assertion && lib.hasInfix needle a.message) assertions;
   evalBadKey = mkEval [
     {
       services.mail-server.rateLimits = {
@@ -97,7 +105,7 @@
       };
     }
   ];
-  badKeyTrips = lib.any (a: lib.hasInfix "invalid throttle key" a.message) evalBadKey.config.assertions;
+  badKeyTrips = trips "invalid throttle key" evalBadKey.config.assertions;
 
   evalEmptyZone = mkEval [
     {
@@ -107,7 +115,7 @@
       };
     }
   ];
-  emptyZoneTrips = lib.any (a: lib.hasInfix "non-empty DNSBL zone" a.message) evalEmptyZone.config.assertions;
+  emptyZoneTrips = trips "non-empty DNSBL zone" evalEmptyZone.config.assertions;
 
   # The provision CLI must parse the deployed server's schema: CLI 1.0.13
   # dies on a 1.x server with `unknown variant sieve` (stalwart-e2e-v1
@@ -122,9 +130,13 @@
       } "touch $out";
     }
   ];
-  oldCliTrips = lib.any (a: lib.hasInfix cliFloorNeedle a.message) evalOldCli.config.assertions;
+  oldCliTrips = trips cliFloorNeedle evalOldCli.config.assertions;
+  # The DEFAULT eval must pass every single wrapper assertion, the CLI
+  # floor included (the pin ships stalwart-cli 2.0.1 against the 1.2.2
+  # server).
+  defaultAssertsClear = lib.all (a: a.assertion) cfg.assertions;
   defaultCliClear =
-    !lib.any (a: lib.hasInfix cliFloorNeedle a.message) cfg.assertions;
+    !lib.any (a: !a.assertion && lib.hasInfix cliFloorNeedle a.message) cfg.assertions;
 
   # The option surface itself: a consumer evaluating `services.mail-server.*`
   # or `services.dmarc-monitor.*` must find real options - and the vendored
@@ -150,7 +162,7 @@
       !cfg.services.mail-server.deliverabilityChecks.enable;
     inherit hasMailServer hasDmarcMonitor vendoredModuleActive;
     inherit badKeyTrips emptyZoneTrips;
-    inherit oldCliTrips defaultCliClear;
+    inherit oldCliTrips defaultCliClear defaultAssertsClear;
     # config.json shape: datastore descriptor only.
     settingsType = stalwart.settings."@type" or "MISSING";
     settingsHasPath = stalwart.settings ? path;
@@ -194,6 +206,7 @@ in
   assert renderedAttrs.emptyZoneTrips || throw "module-import-eval: an empty dnsbl zone did not trip the zone assertion.";
   assert renderedAttrs.oldCliTrips || throw "module-import-eval: a planted stalwart-cli 1.0.13 did not trip the provision-CLI version-floor assertion for a 1.x server.";
   assert renderedAttrs.defaultCliClear || throw "module-import-eval: the default eval trips the provision-CLI version-floor assertion - the pin's stalwart-cli cannot parse the 1.x schema.";
+  assert renderedAttrs.defaultAssertsClear || throw "module-import-eval: the default eval carries a FAILING wrapper assertion (first: ${builtins.head (lib.filter (a: !a.assertion) cfg.assertions).message}).";
     builtins.derivation {
       name = "module-import-eval-${system}";
       inherit system;
@@ -227,6 +240,9 @@ in
           grep -q '"dnsblTag":"'"'"'spamhaus-hit'"'"'"' "$renderedPath"
           grep -q '"badKeyTrips":true' "$renderedPath"
           grep -q '"emptyZoneTrips":true' "$renderedPath"
+          grep -q '"oldCliTrips":true' "$renderedPath"
+          grep -q '"defaultCliClear":true' "$renderedPath"
+          grep -q '"defaultAssertsClear":true' "$renderedPath"
           touch "$out"
         ''
       ];

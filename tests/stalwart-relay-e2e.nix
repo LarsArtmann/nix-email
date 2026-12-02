@@ -47,7 +47,7 @@
   # this is the only legal no-credential shape. NOTE: eval-config.nix, NOT
   # nixos/default.nix - the latter only accepts {configuration, system,
   # specialArgs} in the pinned nixpkgs and rejects a modules argument.
-  nullRelayConfig =
+  evalRelay = relay:
     (import "${pkgs.path}/nixos/lib/eval-config.nix" {
       system = pkgs.stdenv.hostPlatform.system;
       modules = [
@@ -57,18 +57,49 @@
             enable = true;
             hostname = "mail.example.test";
             admin.secretFile = "/run/relay-eval-admin-secret";
-            relay = {
-              address = "relay.example.test";
-              port = 587;
-              tlsImplicit = true;
-            };
+            inherit relay;
           };
           system.stateVersion = "26.05";
         }
       ];
     }).config;
 
+  nullRelayConfig = evalRelay {
+    address = "relay.example.test";
+    port = 587;
+    tlsImplicit = true;
+  };
+
+  # The SASL shape, version-aware (source-diffed v1.2.1 -> v1.2.2,
+  # crates/registry/src/schema/structs.rs MtaRouteRelay): before 1.2.2 the
+  # flat `authUsername` + `authSecret` {File, filePath} pair, from 1.2.2
+  # the tagged `auth` object (MtaRelayAuth::Basic). The credential path
+  # is the systemd LoadCredential the wrapper registers under the same
+  # key (mail-server-relay).
+  credRelayConfig = evalRelay {
+    address = "relay.example.test";
+    port = 587;
+    tlsImplicit = true;
+    username = "relayuser";
+    secretFile = "/run/relay-eval-relay-secret";
+  };
+  credRelayRoute = credRelayConfig.services.stalwart.provision.objects.MtaRoute.objects."smarthost";
+  relayAuthObject = pkgs.lib.versionAtLeast credRelayConfig.services.stalwart.package.version "1.2.2";
+  credRelayAsserts =
+    if relayAuthObject
+    then
+      assert credRelayRoute.auth."@type" == "Basic";
+      assert credRelayRoute.auth.username == "relayuser";
+      assert credRelayRoute.auth.secret."@type" == "File";
+      assert credRelayRoute.auth.secret.filePath == "/run/credentials/stalwart.service/mail-server-relay";
+      assert !(credRelayRoute ? authUsername) && !(credRelayRoute ? authSecret); "auth=Basic username=${credRelayRoute.auth.username} secret=${credRelayRoute.auth.secret.filePath}"
+    else
+      assert credRelayRoute.authUsername == "relayuser";
+      assert credRelayRoute.authSecret."@type" == "File";
+      assert credRelayRoute.authSecret.filePath == "/run/credentials/stalwart.service/mail-server-relay"; "authUsername=${credRelayRoute.authUsername} authSecret=${credRelayRoute.authSecret.filePath}";
+
   nullRelayRoute = nullRelayConfig.services.stalwart.provision.objects.MtaRoute.objects."smarthost";
+  nullRelayAuthObject = pkgs.lib.versionAtLeast nullRelayConfig.services.stalwart.package.version "1.2.2";
   # 1.x renames the MtaRouteRelay plan key `address` -> `host`
   # (SCHEMA_CHANGES 3.1; the wrapper renders both version-aware) - assert
   # the dialect the DEFAULT package speaks (the vendored 1.x line since
@@ -90,6 +121,9 @@
   assert nullRelayRoute."@type" == "Relay";
   assert !(nullRelayRoute ? authUsername);
   assert !(nullRelayRoute ? authSecret);
+  # No credentials, no `auth` key in the 1.2.2 dialect either (the server
+  # defaults the field to its None variant).
+  assert !nullRelayAuthObject || !(nullRelayRoute ? auth);
   assert !(nullRelayConfig.services.stalwart.credentials ? mail-server-relay);
   assert nullRelayConfig.services.stalwart.provision.singletons.MtaOutboundStrategy.route."else" == "'smarthost'";
     nullRelayRoute.${routeAddressKey};
@@ -250,8 +284,10 @@ in
       start_all()
 
       # Force the username==null emission eval asserts from the let block
-      # (referencing the result guarantees evaluation).
+      # (referencing the result guarantees evaluation), and the SASL-shape
+      # asserts the same way.
       smtp.log("null-relay route address: ${nullRelayAsserts}")
+      smtp.log("relay credential dialect: ${credRelayAsserts}")
 
       smtp.wait_for_unit("stalwart.service", timeout=180)
       # 587 is a PROVISIONED listener (unlike stalwart-e2e's built-in

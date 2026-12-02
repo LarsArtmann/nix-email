@@ -853,6 +853,14 @@ in {
     # stalwart-e2e-v1 run). The wrapper OPTIONS stay version-stable;
     # only the rendered plan key branches.
     since1_0 = lib.versionAtLeast config.services.stalwart.package.version "1.0";
+    # Stalwart 1.2.2 moved relay credentials into the tagged `auth`
+    # object (crates/registry/src/schema/structs.rs MtaRouteRelay +
+    # MtaRelayAuth; source-diffed v1.2.1 -> v1.2.2: 1.2.1 still carries
+    # the flat `authSecret`/`authUsername` pair, 1.2.2 drops it - "the
+    # old fields are not carried over", v1.2.2 release notes). A relay
+    # without credentials emits no `auth` key at all: the server defaults
+    # it to the None variant (same precedent as the omitted tlsSettings).
+    relayAuthObject = lib.versionAtLeast config.services.stalwart.package.version "1.2.2";
   in
     lib.mkIf cfg.enable {
       assertions =
@@ -1438,11 +1446,26 @@ in {
                     protocol = "smtp";
                     implicitTls = cfg.relay.tlsImplicit;
                   }
-                  // lib.optionalAttrs (cfg.relay.username != null) {
-                    authUsername = cfg.relay.username;
-                    authSecret."@type" = "File";
-                    authSecret.filePath = credentialPath "mail-server-relay";
-                  };
+                  // (
+                    if relayAuthObject
+                    then
+                      lib.optionalAttrs (cfg.relay.username != null)
+                      {
+                        auth = {
+                          "@type" = "Basic";
+                          username = cfg.relay.username;
+                          secret."@type" = "File";
+                          secret.filePath = credentialPath "mail-server-relay";
+                        };
+                      }
+                    else
+                      lib.optionalAttrs (cfg.relay.username != null)
+                      {
+                        authUsername = cfg.relay.username;
+                        authSecret."@type" = "File";
+                        authSecret.filePath = credentialPath "mail-server-relay";
+                      }
+                  );
               }
             ]
             ++ lib.optionals (cfg.certificate.mode == "acme") [
