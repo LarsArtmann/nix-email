@@ -146,6 +146,42 @@
   defaultCliClear =
     !lib.any (a: !a.assertion && lib.hasInfix cliFloorNeedle a.message) cfg.assertions;
 
+  # A DISABLED stack must stay lazy about the server package (2026-12-02;
+  # SystemNix root-cause report 2026-11-20): the vendored module's
+  # migration assertions used to read `cfg.package.version` even with
+  # services.stalwart disabled, and every toplevel eval merges
+  # config.assertions - forcing the module's `mkPackageOption pkgs
+  # "stalwart"` default, i.e. the DEPRECATED 0.15.5 alias, whose warnAlias
+  # printed on every consumer eval that merely imports the wrapper (24x
+  # per SystemNix flake check). The probe overlays the alias with a throw
+  # and forces the toplevel drvPath: the pre-fix tree threw
+  # "PROBE: deprecated alias pkgs.stalwart FORCED in a disabled stack"
+  # (transcript 2026-12-02), the fixed one evaluates.
+  evalDisabledStack = nixpkgs.lib.nixosSystem {
+    inherit system;
+    modules = [
+      ../modules/mail-server.nix
+      ../modules/dmarc-monitor.nix
+      {
+        # Minimal valid base: the toplevel throws on failed base
+        # assertions (fileSystems, bootloader) before any wrapper laziness
+        # could be observed.
+        boot.loader.grub.enable = false;
+        fileSystems."/".device = "/dev/null";
+        fileSystems."/".fsType = "auto";
+        services.mail-server.enable = false;
+        services.dmarc-monitor.enable = false;
+        system.stateVersion = "26.05";
+        nixpkgs.overlays = [
+          (_final: prev: {
+            stalwart = builtins.throw "PROBE: deprecated alias pkgs.stalwart FORCED in a disabled stack";
+          })
+        ];
+      }
+    ];
+  };
+  disabledStackLazy = builtins.isString evalDisabledStack.config.system.build.toplevel.drvPath;
+
   # The option surface itself: a consumer evaluating `services.mail-server.*`
   # or `services.dmarc-monitor.*` must find real options - and the vendored
   # 0.16 module must be the one defining services.stalwart (the provision
@@ -171,6 +207,7 @@
     inherit hasMailServer hasDmarcMonitor vendoredModuleActive;
     inherit badKeyTrips emptyZoneTrips;
     inherit oldCliTrips defaultCliClear defaultAssertsClear;
+    inherit disabledStackLazy;
     # config.json shape: datastore descriptor only.
     settingsType = stalwart.settings."@type" or "MISSING";
     settingsHasPath = stalwart.settings ? path;
@@ -215,6 +252,7 @@ in
   assert renderedAttrs.oldCliTrips || throw "module-import-eval: a planted stalwart-cli 1.0.13 did not trip the provision-CLI version-floor assertion for a 1.x server.";
   assert renderedAttrs.defaultCliClear || throw "module-import-eval: the default eval trips the provision-CLI version-floor assertion - the pin's stalwart-cli cannot parse the 1.x schema.";
   assert renderedAttrs.defaultAssertsClear || throw "module-import-eval: the default eval carries a FAILING wrapper assertion (first: ${builtins.head (map (a: a.message) wrapperFailing)}).";
+  assert renderedAttrs.disabledStackLazy || throw "module-import-eval: a DISABLED stack forced the deprecated pkgs.stalwart alias (an assertion or default reads services.stalwart.package without gating on enable) - the warnAlias noise class from SystemNix's 2026-11-20 root-cause report.";
     builtins.derivation {
       name = "module-import-eval-${system}";
       inherit system;
@@ -251,6 +289,7 @@ in
           grep -q '"oldCliTrips":true' "$renderedPath"
           grep -q '"defaultCliClear":true' "$renderedPath"
           grep -q '"defaultAssertsClear":true' "$renderedPath"
+          grep -q '"disabledStackLazy":true' "$renderedPath"
           touch "$out"
         ''
       ];
