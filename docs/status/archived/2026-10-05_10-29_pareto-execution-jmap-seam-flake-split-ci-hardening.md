@@ -287,7 +287,7 @@ next nixpkgs bump.
 pushes (e/2 alt).
 ~~19. Update the plan doc's statuses or mark it superseded (b/5).~~ done at `537b832` (SUPERSEDED banner; archived 2026-10-16)
 ~~20. Make `host-parse-fixture.py` a flake app (`nix run .#host-parse --~~ routed — TODO_LIST flake-app row
-    <fixture>`).
+<fixture>`).
 ~~21. Wire the T4 push-quirk (`{closeafter}`/`{ping}` rejected) into~~ done (NOT ours - InboxClean's adapter owns the wiring; the rule is documented in docs/INBOXCLEAN.md)
 InboxClean's adapter as a documented client rule (their row).
 ~~22. Extend pipe-lint to indented fences (b/4) if list-embedded tables~~ routed — TODO_LIST pipe-lint row

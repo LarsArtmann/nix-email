@@ -177,7 +177,7 @@ run ~5-7 min, diagnosis from transcripts):
   then the post-migration NORMAL boot PANICS exit-101 "Migration
   aborted: Upgrading to version 0.16 is a multi-step process"**.
   The script's recovery-mode apply ran clean (`Done: 0 destroyed, 4
-     updated, 2 created (0 failed)`) but did NOT complete the binary's
+  updated, 2 created (0 failed)`) but did NOT complete the binary's
   store migration on the LIVE store. Upstream `UPGRADING/v0_16.md`
   fetched in full: recovery mode itself is supposed to detect old
   data, wipe incompatible subspaces, and come up on 8080. Prime
@@ -303,7 +303,7 @@ the 0.16 no-gauge verdict if still absent) + provision-failure alert
 - 60 s verify-budget note (V12).
   ~~8. TELEMETRY.md key spot-check vs 0.16.22 binary (V12.5).~~ done — W7 0.16.22 spot-check banner
   ~~9. Dry-run `nix run .#host-parse-fixture <fixture> --check~~ done — W10 end-to-end dry-run (-- separator nuance recorded)
-   parsedmarc-e2e` (V25.3 verification).
+  parsedmarc-e2e` (V25.3 verification).
   ~~10. `nix run .#vm` smoke after the disk-wrapper change (boot + one probe~~ done — W10.5 re-smoke 2026-10-19 (HTTP 200)
   - confirm ~/.cache disk).
 

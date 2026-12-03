@@ -213,7 +213,7 @@ noticed in passing. Impact-sorted within groups.
 
 12. `[T]` Pin advance past `22579286` (when nixpkgs moves): MANDATORY port **→ TODO_LIST SystemNix pin row + README runbook step 2**
     - rename `provision.elasticsearch` to `provision.opensearch = mkDefault
-    false`, re-point the strip guard, verify the shipped section name,
+      false`, re-point the strip guard, verify the shipped section name,
       re-verify imapclient >= 4.1.0 and revert the py3.13 pin (ExecStart
       mkForce + dmarc-eval pin assertion), rerun dmarc-eval + parsedmarc-e2e.
 13. `[T]` Same bump: re-check the dovecot2.protocols rename warning **→ rides the bump; triaged upstream-not-actionable (2026-10-19 07-18 session)**
