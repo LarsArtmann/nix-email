@@ -117,6 +117,8 @@
     stateDirectory = unit.StateDirectory;
     execStart = unit.ExecStart;
     dynamicUser = unit.DynamicUser;
+    cacheDirectory = unit.CacheDirectory;
+    cacheHomeEnvironment = lib.toList unit.Environment;
     inherit (unit) SystemCallFilter RestrictAddressFamilies;
     inherit parsedmarcVersion;
   };
@@ -178,7 +180,12 @@
         builtins.any (rule: lib.hasPrefix "d ${moduleMaildirPath}${dir} " rule) localMailTmpfilesRules
     )
     ["" "/new" "/cur" "/tmp"];
+  cacheHomeOk =
+    builtins.any (env: env == "XDG_CACHE_HOME=%C/${unit.CacheDirectory}")
+    (lib.toList unit.Environment);
 in
+  assert cacheHomeOk || throw "dmarc-eval: the parsedmarc unit must set XDG_CACHE_HOME=%C/<CacheDirectory> (got Environment ${builtins.toJSON (lib.toList unit.Environment)}, CacheDirectory ${toString unit.CacheDirectory}) - without it a DynamicUser parsedmarc falls back to /.cache/parsedmarc, which is read-only under ProtectSystem=strict, and re-downloads the IP database on every start (host reproduction 2026-12-03).";
+  assert unit.CacheDirectory == "parsedmarc" || throw "dmarc-eval: the parsedmarc unit must own CacheDirectory=parsedmarc (got ${toString unit.CacheDirectory}) - the XDG_CACHE_HOME pin above resolves %C/${toString unit.CacheDirectory}, which must be writable by the dynamic user.";
   assert versionOk || throw "dmarc-monitor contract is verified against parsedmarc >= 11.2 (got ${parsedmarcVersion}) - re-verify the [imap]/_secret/output semantics AND the security floor before touching it.";
   assert lib.isList execStartPre || throw "dmarc-eval: parsedmarc ExecStartPre is not a list - lib.last would return a character, not the strip script; re-verify the unit shape.";
   assert execStartPreCount >= 2 || throw "dmarc-eval: ExecStartPre must hold the module's ini step plus the wrapper's strip script (>= 2 entries, strip last) - got ${toString execStartPreCount}, which makes lib.last an invalid ordering proof.";

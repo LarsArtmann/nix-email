@@ -629,6 +629,31 @@ in
               "! grep -qi 'Permission denied' /tmp/journal-parsedmarc.log"
           )
 
+      with subtest("IP database cache dir is owned by the dynamic user"):
+          # This VM runs offline (no download, so parsedmarc never
+          # warns), but the unit must still hand the process a writable
+          # cache: without XDG_CACHE_HOME a DynamicUser parsedmarc picks
+          # /.cache/parsedmarc, read-only under ProtectSystem=strict,
+          # and re-downloads the IP database on every start (host
+          # reproduction 2026-12-03). Shape-only proof here; dmarc-eval
+          # pins the Environment line.
+          machine.succeed(
+              "systemctl show parsedmarc -p CacheDirectory --value > /tmp/cache-dir.txt"
+          )
+          machine.succeed("grep -qx parsedmarc /tmp/cache-dir.txt")
+          machine.succeed(
+              "systemctl show parsedmarc -p Environment --value > /tmp/env.txt"
+          )
+          machine.succeed("grep -q 'XDG_CACHE_HOME=%C/parsedmarc' /tmp/env.txt")
+          machine.succeed(
+              "stat -c '%a %u' /var/cache/parsedmarc > /tmp/cache-stat.txt"
+          )
+          # Fails unless the dir is non-root-owned and carries no
+          # group/other write bit (parsedmarc refuses such a cache dir).
+          machine.succeed(
+              "! awk '{bad = (substr($1, 2, 1) ~ /[2367]/) || (substr($1, 3, 1) ~ /[2367]/) || ($2 == 0); exit !bad}' /tmp/cache-stat.txt"
+          )
+
       # --- TLS node: the production-shaped IMAPS collection path ----------
       tls.wait_for_unit("postfix.service")
       tls.wait_for_unit("dovecot.service")

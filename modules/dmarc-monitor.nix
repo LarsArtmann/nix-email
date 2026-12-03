@@ -156,6 +156,19 @@ in {
     # stricter consumer policy wins.
     systemd.services.parsedmarc.serviceConfig = {
       StateDirectory = lib.mkDefault "parsedmarc";
+      # parsedmarc (11.3.0, utils.py _ip_db_cache_dir) caches its downloaded
+      # IP database under $XDG_CACHE_HOME/parsedmarc, else ~/.cache/
+      # parsedmarc. A DynamicUser unit gets NEITHER variable (probed with
+      # systemd-run 2026-12-03) and its synthesized passwd home is /, so
+      # the candidate is /.cache/parsedmarc - read-only under
+      # ProtectSystem=strict. parsedmarc then warns "Not using ... for
+      # the IP database cache" and downloads the database again on every
+      # start. CacheDirectory gives the dynamic user an owned, writable
+      # /var/cache/parsedmarc; XDG_CACHE_HOME points parsedmarc at it
+      # (CacheDirectory= alone does not export the variable). Consumers
+      # that set general.offline never download and are unaffected.
+      CacheDirectory = lib.mkDefault "parsedmarc";
+      Environment = lib.mkDefault ["XDG_CACHE_HOME=%C/parsedmarc"];
       ReadWritePaths =
         # "-" prefix: the output directory may not exist until
         # parsedmarc's first makedirs() - and its parent

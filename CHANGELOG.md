@@ -442,6 +442,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- parsedmarc re-downloaded its IP database on every start (2026-12-03,
+  host-reproduced under the unit's exact sandbox): a DynamicUser unit has
+  no `HOME`/`XDG_CACHE_HOME`, so parsedmarc 11.3.0 picked
+  `/.cache/parsedmarc`, which is read-only under `ProtectSystem=strict`,
+  and fell back to a per-run temp dir with a warning. The wrapper now
+  sets `CacheDirectory = parsedmarc` and
+  `Environment = XDG_CACHE_HOME=%C/parsedmarc`; `dmarc-eval` pins both,
+  `parsedmarc-e2e` gains a cache-dir shape subtest. Units running
+  `general.offline = true` never downloaded and are unaffected.
 - `stalwart-e2e` / `stalwart-e2e-v1` "wrapper rate limiter trips at
   runtime" was a wall-clock flake (root-caused 2026-12-03 from CI run
   47112189601): Stalwart's rate window is CLOCK-ALIGNED
