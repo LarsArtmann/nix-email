@@ -32,11 +32,18 @@ for the pattern).
 
 ### Known fixture traps (before you write a VM test)
 
-Two live-observed generator traps are recorded in `AGENTS.md` ("VM-test
-fixture traps"): dovecot settings values must not use dovecot's own
-`<path` include prefix (the NixOS generator renders them literally), and
-the ini generator renders booleans Python-style (`True`/`False`, not
-`true`/`false`) — one failed VM run each, 2026-09-15.
+Moved here from `AGENTS.md` (2026-12-03) so the fixture doctrine has one
+home:
+
+- Dovecot settings values must NOT use the `<path` prefix: dovecot's
+  read-from-file syntax inlines the file CONTENTS into dovecot.conf (the
+  NixOS generator renders them literally).
+- The parsedmarc ini generator renders booleans Python-style (`ssl=True`,
+  not `ssl=true`).
+- `arrival_date_utc` assertions are timezone-normalization proofs: keep
+  fixtures in >=1 non-UTC offset.
+
+The first two cost one failed VM run each (2026-09-15).
 
 ## Editing the README: it is a front door, not a note pile
 
@@ -84,6 +91,25 @@ test comments) is load-bearing. Discoverability instead rests on the
   (`tests/stalwart-e2e.nix`), eval contract for wiring
   (`tests/dmarc-eval.nix`). Never weaken module defaults to make a test
   deterministic - fix the test.
+- DynamicUser/XDG trap (host-proven 2026-12-03 with `sudo systemd-run
+  --pipe -p DynamicUser=yes`): a DynamicUser unit has NO `HOME` and NO
+  `XDG_CACHE_HOME`, even with `CacheDirectory=` set - its synthesized
+  passwd home is `/`, so a program that caches under `~/.cache` or
+  `$XDG_CACHE_HOME` silently falls back to a temp dir (read-only under
+  `ProtectSystem=strict`). The fix shape is `CacheDirectory = <name>`
+  PLUS an `Environment` line pointing `XDG_CACHE_HOME` at `%C/<name>`
+  (`modules/dmarc-monitor.nix` carries both). Assert on the RUNNING
+  process's `/proc/<MainPID>/environ`, never `systemctl show -p
+  Environment` (it expands the `%C` specifier); the assertion lives in
+  the "IP database cache dir" subtest of `tests/parsedmarc-e2e.nix`.
+- Consumer-contract rule: a change to what the wrapper RENDERS (e.g. the
+  >= 1.2.2 relay `auth` object) is checked against the consumers FIRST,
+  read-only, about a minute:
+  `nix build .#checks.x86_64-linux.<name> --override-input nix-email
+  /home/lars/projects/nix-email --no-write-lock-file` in SystemNix
+  (`nix-email-contract`) and pbx-artmann (`nix-email-contract`, `-flip`,
+  `-cut`, `-retire`). A break there is a TODO_LIST row tagged
+  `(repo: <name>)`, not an edit in their tree.
 
 ## The gate
 
@@ -101,6 +127,13 @@ code into the log instead, then read the log:
 nix flake check > /tmp/gate.log 2>&1; echo "EXIT:$?" >> /tmp/gate.log
 ```
 
+Never run `buildflow` and `nix flake check` CONCURRENTLY. An EMPTY `nix
+build` log means CACHE HIT - force with `--rebuild` when execution is
+the claim. `--rebuild` trap (hit twice, 2026-10-30): on a derivation
+that was NEVER built it errors with "some outputs are not valid, so
+checking is not possible" (it implies --check against a prior build) -
+drop it for first builds, they execute anyway.
+
 Reading a CI log: `gh run view <id> --log-failed` stamps every line with
 its FLUSH time and output arrives in batches, so a batch that did not
 stream in real time cannot be mapped onto the wall clock - anchor on a
@@ -108,7 +141,13 @@ line whose stamp is trustworthy (a VM's `[0.01s] ... starting vm`) and
 check that the batch's stamp delta matches its driver-time delta before
 quoting a clock time. `vm-test-run-stalwart-e2e>` prefixes BOTH
 `stalwart-e2e` and `stalwart-e2e-v1`; the two interleave under one prefix
-(`docs/probes/2026-12-03/README.md`).
+(`docs/probes/2026-12-03/README.md`). Known infra noise: GitHub cache-API
+`ResourceExhausted ... rate limit exceeded` kills `nix flake check` mid
+store-path copy ("substituter ... is disabled"; every lint/eval step
+green) - the remedy is `gh run rerun --failed`, but grep the WHOLE failed
+log for non-infra errors BEFORE rerunning: a real parsedmarc-e2e timeout
+hid under two throttle reds once (2026-11-01; cache signatures mask test
+failures).
 
 Test assertions are transcribed from observed transcripts, not from expected
 output: grep the line you want to assert out of an existing test log or a
@@ -198,6 +237,11 @@ and `sh scripts/selftest-docs-gates.sh` proves all five text gates at once
 four days on the runner's shell) - the `text-gates` flake check replays
 the FULL matrix hermetically, so the fixtures live in that ONE file.
 
+The markdown lints and the drift alarm read the git INDEX, not the
+working tree (`git ls-files` supplies the file list), so an uncommitted
+add/delete makes them scan a different set than the tree you are looking
+at - stage first, or pass the paths explicitly.
+
 Convention for new repo python: `#!/usr/bin/env python3`, `from __future__
 import annotations`, typed signatures on the helpers, `check=False` where
 the return code is inspected rather than raised, and a `--self-test` that
@@ -221,6 +265,11 @@ post-bump smoke against the forwarded ports ships as
 `docs/probes/2026-11-01_demo-smoke-tooling/`). Probe LAYERED: guest
 service -> guest loopback -> HOST port; "connects but never answers"
 behind a port forward is a FIREWALL signature (ledger (k)).
+
+Host-side loops are fine for client-side forensics only - a host binary
+spike is a DEAD END for Stalwart (listeners never bind on the host):
+swaks + a python SMTP sink works, and swaks attachments take `@path`,
+not `<path>` (that sends the path STRING).
 
 VM-test debug loop rules (the driver dance itself is MECHANIZED below):
 driver python runs on the HOST - VM-port work must be packaged scripts or
@@ -265,7 +314,9 @@ burned ~7 runs before a 1-minute fingerprint named the rcgen fallback.
 captures cmd's failure (the compound aborts at cmd; the failure surfaces
 as the compound's own exit code - the A4 v1/v2 lesson, 2026-10-31):
 capture via `> file 2>&1` + cat, or `|| true` wrappers around the
-command whose code you want.
+command whose code you want. (g) never awk `$1`/`$2` inside a driver
+command string (the fields arrive empty, 2026-12-03); use
+`find -user`/`-perm` or grep file dumps.
 
 0.16-upgrade loop: (a) PROBE BEFORE RERUN - boot the FIFO console before
 rerunning a failed VM test; (b) NEVER trust a sibling report's "green" - read
@@ -285,6 +336,23 @@ validation resolving via the system resolver - the demo pins
 DnsResolver = Cloudflare); (g)
 serialize heavy VM builds ACROSS repos (concurrent builds OOM-killed a run
 once).
+
+Host sandbox probe: a unit's systemd sandbox can be reproduced on the
+HOST in seconds, without a VM, by running the binary under the same
+restrictions:
+
+```sh
+sudo systemd-run --quiet --pipe --wait --collect \
+  -p DynamicUser=yes -p StateDirectory=<x> -p ProtectHome=yes \
+  -p ProtectSystem=strict -p PrivateTmp=yes \
+  [-p CacheDirectory=<name> -E XDG_CACHE_HOME=/var/cache/<name>] \
+  <binary> -c '...'
+```
+
+The rule: this proves the SANDBOX SHAPE (env, writable paths, namespace
+refusals - the DynamicUser/XDG trap above was pinned this way) and
+nothing else. It never exercises the VM listener/network path, so a
+green probe never retires a VM run.
 
 ## Release procedure
 
@@ -337,6 +405,19 @@ pushes WITHOUT running git hooks, and branch protection does not block it
 (decision C18). A green `pre-push` therefore says nothing about what the
 daemon already shipped - `ci.yml` is the only guarantee, and a red run is
 never dismissed as "the known one" without reading the failing step name.
+
+Markdown writing rules (dprint-formatted; plugin pinned 0.28.2 after
+<=0.22.1 silently DROPPED overflow table cells): escape a literal `|` in
+a table cell as `\|` (GFM splits on raw pipes anyway - the pipe lint
+catches it), and never let a mid-sentence `-`/`+` start a line - run
+`git diff` after every dprint pass over prose. Two excludes are
+deliberate, do NOT remove: `docs/{status,planning}/archived/**` (frozen
+snapshots; the pipe lint still covers them) and `.config/metadata.yaml`
+(the fleet's project-meta tool rewrites it with 4-space sequence
+indents, so formatting it re-breaks at the next `meta touch`; that was
+the red "Enforce formatting" CI step 2026-11-19 to 2026-12-02). When
+touching hook config, `core.hooksPath` can dangle silently: `git config
+core.hooksPath && ls "$(git config core.hooksPath)"`.
 
 ## Probe scripts (docs/probes)
 
