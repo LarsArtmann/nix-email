@@ -39,11 +39,11 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   (app pins NIX_DISK_IMAGE).
 - The text gates (markdown pipes/list/anchors/drift + the VM-test lints)
   run HERMETICALLY as the `text-gates`/`vm-test-lint` flake checks; raw
-  scripts for the nix-free dev loop; CONTRIBUTING "Text gates" owns the
+  scripts for the dev loop; CONTRIBUTING "Text gates" owns the
   failure-class map, the git-INDEX trap, and repo-tool traps (`rg -rln`,
   bare `nix fmt`). The VM pipe ban lives in
-  `scripts/check-vm-pipe-assertions.sh` (per-line `# vm-pipe-ok:`
-  exemption), NOT inline in ci.yml.
+  `scripts/check-vm-pipe-assertions.sh` (`# vm-pipe-ok:` exemptions),
+  NOT inline in ci.yml.
 - Markdown is dprint-formatted: escape a literal `|` in a cell as `\|`;
   never let a mid-sentence `-`/`+` start a line; `git diff` after every
   dprint pass over prose (CONTRIBUTING "Formatting gate").
@@ -188,17 +188,17 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   twin is a no-push downstream mirror); build.yml fires on master push
   and publishes dist/ to the SEPARATE repo `lars/eventcatalog-hub-dist`
   (branch `dist`), served at catalog.home.lan by SystemNix's
-  architecture-catalog-sync unit. Watch from a session: `git ls-remote
+  architecture-catalog-sync unit. Watch: `git ls-remote
   forgejo@evo-x2.home.lan:lars/eventcatalog-hub-dist.git` +
   `https://catalog.home.lan/build-stamp.json` (builtAt); the Forgejo
   UI/API is closed to anonymous. Content reaches the site only via the
-  Forgejo mirror of the GitHub repo (<=6 h pull) -> next build; a source
-  push is NOT live until that whole chain lands.
+  Forgejo mirror of the GitHub repo (<=6 h pull) -> next build; a push
+  is NOT live until that chain lands.
 - `scripts/export-catalog.py` is the ONLY content source; edit its data
   dicts, never a generated tree. Adoption lives in the HUB's
-  `sources.manual.json` (depgraph discovers Go modules only - a
+  `sources.manual.json` (depgraph discovers Go modules only; a
   `.eventcatalog-hub.json` convention file here would be dead weight).
-  After hub-side edits: `scripts/generate-sources.sh` regenerates
+  After hub-side edits, `scripts/generate-sources.sh` regenerates
   `sources.json` (never hand-edit), commit both together.
 - Hard contract pins (selftest-enforced): service `version` LOCKSTEP
   `1.0.0` with the hub's `render-inventory.py`; NO `badges`; NO
@@ -208,8 +208,7 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   source IN ISOLATION.
 - Export invocation is ALWAYS `python3 scripts/export-catalog.py -o ...`
   (CI clone dirs are NOEXEC); re-export must stay idempotent (the hub
-  RETRIES export jobs; the outdir guard only refuses dirs that are not a
-  previous export of ours).
+  RETRIES export jobs).
 - ADR statuses are honest: `parsedmarc-keep-or-retire` (C42) and
   `stalwart-pin-vs-overlay` (C45) ship `proposed`; flip them in the
   exporter data when the owner decides.
@@ -227,8 +226,7 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   dump); `docs/THREAT_MODEL.md`; `SECURITY.md`; `CONTRIBUTING.md`
   (ledger rules, wrapper-change rules, the gate + text gates, VM debug
   loops, release procedure, formatting gate, docs map).
-- `docs/INBOXCLEAN.md` - InboxClean JMAP contract; transcripts under
-  `docs/probes/<date>/` (docs-health sweep targets). `docs/MONITORING.md`
-  - wrapper sources here, routing/Gatus/scrape on the CONSUMER host;
-  alerts never ride the stack they watch; every checker is
-  dead-man-monitored.
+- `docs/INBOXCLEAN.md` - InboxClean JMAP contract (transcripts under
+  `docs/probes/<date>/`); `docs/MONITORING.md` - wrapper sources here,
+  routing/Gatus/scrape on the CONSUMER host; alerts never ride the stack
+  they watch; every checker is dead-man-monitored.
