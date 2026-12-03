@@ -270,7 +270,27 @@ transcript-pinned dialect).
   `226/NAMESPACE` before its command runs. Pre-create such paths via
   systemd.tmpfiles (boot time) and whitelist UNPREFIXED so regressions
   fail the unit loudly; the dmarc localMail contract is eval-pinned in
-  dmarc-eval's localMail-shape eval.
+  dmarc-eval's localMail-shape eval. Related trap (2026-12-03): a
+  DynamicUser unit gets NO `HOME` and NO `XDG_CACHE_HOME` and its
+  synthesized passwd home is `/` (host-proven with `sudo systemd-run
+  --pipe -p DynamicUser=yes ...`), and `CacheDirectory=` alone does NOT
+  export the XDG variable - any daemon that caches under `~/.cache` or
+  `$XDG_CACHE_HOME` silently falls back to a temp dir. Pin the env in
+  the unit (`Environment = "XDG_CACHE_HOME=%C/<dir>"`, dmarc-monitor.nix)
+  and assert on the RUNNING process's `/proc/<MainPID>/environ`, never
+  `systemctl show -p Environment` (it expands the `%C` specifier) - and
+  never awk `$1`/`$2` inside a driver command string (2026-12-03: the
+  fields arrive empty); use `find -user`/`-perm` or grep file dumps.
+- Rate limiter windows in Stalwart are CLOCK-ALIGNED (`RateWindow::new`,
+  `index = now / period` is in the bucket key): a `3/1m` bucket refills
+  at every wall-clock :00. Any limiter probe must park its burst in the
+  first half of a minute (the `s=$(date +%S)` park in
+  `tests/stalwart-e2e.nix`) or stay well inside one window; never
+  blind-rerun a red limiter subtest. Reading CI logs for clock evidence:
+  GitHub stamps lines with FLUSH time and batches output - map driver
+  time to the wall clock only through a batch that provably streamed
+  (`docs/probes/2026-12-03/README.md`); `stalwart-e2e` and `-v1` share
+  the `vm-test-run-stalwart-e2e>` prefix.
 
 - RESUME RITUAL ADDITION (2026-11-06, nearly lost a session): `git town
   sync` can STASH uncommitted work ("Git Town WIP") and reset the tree -

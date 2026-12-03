@@ -5,8 +5,17 @@ fit together, and a recommended baseline that avoids the known footguns.
 
 > **Provenance.** Written 2026-09-15 from the official docs at
 > https://stalw.art/docs/telemetry/ (all subpages) against the then-pinned
-> Stalwart 0.15.5; the repo has run 0.16.x since 2026-10-17 and the pin
-> (fe132422) ships **0.16.26**.
+> Stalwart 0.15.5; the repo has run 0.16.x since 2026-10-17 and the
+> pin of that day (fe132422) shipped **0.16.26**.
+>
+> **VERSION NOTE 2026-12-03:** the tree default is the VENDORED Stalwart
+> 1.x line since 2026-11-15 (server 1.2.2 on the pin `c555305`), with
+> 0.16.27 available as `stalwart_0_16`. Everything below was transcribed
+> on the 0.16 binaries; the 1.x deltas known today are flagged inline
+> (the tracer `level()` table, README ledger "Stalwart 1.x"). The
+> `/metrics/prometheus` endpoint answers on 1.2.2 (`stalwart-e2e-v1`
+> subtest "metrics", 2026-12-03); the series inventory has NOT been
+> re-transcribed on 1.x.
 >
 > **OPERATIVE TRUTH - VERDICT 2026-10-31 (0.16.26 binary + live dump,
 > plan task D8; supersedes every earlier caveat in this doc):**

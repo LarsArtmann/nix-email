@@ -342,7 +342,10 @@ are batched in `docs/planning/decision-batch.md` (2026-09-22) - answer there.
    Agent-execution adoptions, Q6). 0.16 UPDATE 2026-10-17: 0.16.22 landed
    in-tree; its Junk-filing behavior is UNVERIFIED (the GTUBE subtest rides
    the quota re-pin) - this question re-opens only if 0.16 changed the
-   hard-coded move.
+   hard-coded move. 1.x UPDATE 2026-12-03: the e2e GTUBE subtest runs on
+   BOTH lines (`stalwart-e2e` on 0.16.27, `stalwart-e2e-v1` on 1.2.2,
+   green): a GTUBE message gets `X-Spam-Status` and is NOT auto-filed to
+   Junk on either.
 7. ~~**Demo VM boundary (2026-09-17 flake-parts session):** a runnable
    throwaway mail VM in THIS repo (`nix run .#vm`, telephony's `apps.vm`
    pattern), or does "boot the stack" belong to the consumer layer

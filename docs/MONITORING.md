@@ -17,6 +17,14 @@
 > line said "running 7 flake checks" while 9 are defined - known CLI
 > display noise (first seen 2026-10-17, reproduced on the first full
 > nine-check gate 2026-10-19); the `attrNames` eval is the truth.
+>
+> **VERSION NOTE 2026-12-03:** the tree default is the vendored Stalwart
+> 1.x line (server 1.2.2 on pin `c555305`) since 2026-11-15. §5.5 stays
+> the 0.16.22 transcription; on 1.2.2 the `/metrics/prometheus` endpoint
+> answers with Prometheus HELP/TYPE series (the `stalwart-e2e-v1`
+> metrics subtest, green 2026-12-03, e.g.
+> `stalwart_smtp_rate_limit_exceeded_total`). Re-transcribe §5.5 before
+> writing 1.x-specific alert expressions (TODO_LIST).
 
 ## 1. Severity taxonomy
 

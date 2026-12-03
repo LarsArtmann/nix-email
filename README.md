@@ -49,7 +49,9 @@ host: [SystemNix integration](#systemnix-integration).
 > `docs/probes/` path this README cites is present. The VM battery is
 > green 8/8 on that train (`stalwart-bind-e2e` after its assertion fix);
 > pbx-artmann's four `nix-email-contract*` checks are green against this
-> tree (override input, 2026-12-03). The option-name sweep was re-done
+> tree (override input, 2026-12-03); `packages.aarch64-linux.stalwart_1`
+> evaluates to 1.2.2 and its output path is in cache.nixos.org. The
+> option-name sweep was re-done
 > (13/13 option paths this README cites exist on the demo eval). NOT
 > re-verified: the migration-path sweep of 2026-11-02, the demo VM smoke
 > (last ran on

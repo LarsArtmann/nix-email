@@ -60,7 +60,13 @@ def yaml_str(value):
 
 MAIL_SERVER_BODY = """
 NixOS wrapper module (`services.mail-server`) around the vendored Stalwart
-0.16 module (`modules/stalwart-module/`, from nixpkgs PR #552103). The
+module (`modules/stalwart-module/`, from nixpkgs PR #552103). The wrapper
+default is the vendored Stalwart **1.x** line since 2026-11-15 (server
+1.2.2 on the 2026-12-03 train, nixpkgs pin `c555305`); the pin's own
+`stalwart_0_16` (0.16.27) stays selectable, and a pre-1.0 store must run
+`stalwart-migrate` before switching. Sections below that name 0.16
+describe that line; the 1.x deltas live in the README ledger "Stalwart
+1.x". The
 wrapper owns NixOS wiring only - systemd credentials, firewall, provision
 plan rendering - everything else passes through to Stalwart untouched
 (thin-wrapper doctrine, see the ADRs below).
@@ -119,7 +125,11 @@ the full detail.
 
 DMARC_MONITOR_BODY = """
 NixOS wrapper module (`services.dmarc-monitor`) enabling nixpkgs
-`services.parsedmarc` (11.0.1) with the heavy sinks OFF: parsedmarc polls
+`services.parsedmarc` (vendored 11.3.0 on mailsuite 2.3.7, 2026-12-03;
+the pin's own 11.0.4 line is retired here) with the heavy sinks OFF. The
+unit owns `StateDirectory=parsedmarc` and, since 2026-12-03,
+`CacheDirectory=parsedmarc` + `XDG_CACHE_HOME` so the IP-database
+download is cached across restarts: parsedmarc polls
 the `rua` mailboxes over IMAP and writes JSON+CSV reports to
 `outputDirectory` (default `/var/lib/parsedmarc/reports`). Closes the
 domains-repo findings that aggregate reports go nowhere today.
@@ -152,11 +162,11 @@ README "Module: services.dmarc-monitor" owns the full detail.
 SERVICES = [
     {
         "id": "mail-server",
-        "name": "Mail Server (Stalwart 0.16)",
+        "name": "Mail Server (Stalwart 1.x / 0.16)",
         "summary": (
-            "NixOS wrapper around Stalwart 0.16 (SMTP, IMAP, JMAP, CardDAV)"
-            " - thin wrapper, declarative provision plans, guarded 0.15 to"
-            " 0.16 store boundary"
+            "NixOS wrapper around Stalwart 1.x (default) and 0.16 (SMTP,"
+            " IMAP, JMAP, CardDAV) - thin wrapper, declarative provision"
+            " plans, guarded store boundaries"
         ),
         "body": MAIL_SERVER_BODY,
     },
@@ -164,7 +174,7 @@ SERVICES = [
         "id": "dmarc-monitor",
         "name": "DMARC Monitor (parsedmarc)",
         "summary": (
-            "NixOS wrapper around parsedmarc 11.0.1 - polls rua mailboxes"
+            "NixOS wrapper around parsedmarc 11.3.0 - polls rua mailboxes"
             " over IMAP, writes JSON+CSV aggregate reports (keep-or-retire"
             " decision C42 pending)"
         ),

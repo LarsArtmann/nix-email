@@ -629,7 +629,7 @@ in
               "! grep -qi 'Permission denied' /tmp/journal-parsedmarc.log"
           )
 
-      with subtest("IP database cache dir is owned by the dynamic user"):
+      with subtest("IP database cache dir is writable by the service user"):
           # This VM runs offline (no download, so parsedmarc never
           # warns), but the unit must still hand the process a writable
           # cache: without XDG_CACHE_HOME a DynamicUser parsedmarc picks
@@ -659,11 +659,18 @@ in
               "stat -c '%a %u' /var/cache/parsedmarc > /tmp/cache-stat.txt"
           )
           machine.succeed("cat /tmp/cache-stat.txt >&2")
-          # Fails unless the dir is non-root-owned and carries no
-          # group/other write bit (parsedmarc refuses such a cache dir).
+          # parsedmarc refuses a cache dir that is root-owned or carries
+          # a group/other write bit; find prints the path only in those
+          # cases. Transcripts: "755 <uid>" for a static user (this VM
+          # pins User=dmarc), "700"/"755 <dynamic uid>" for a DynamicUser.
           machine.succeed(
-              "! awk '$1 ~ /[2367][2367]$/ || $2 == 0 {exit 1}' /tmp/cache-stat.txt"
+              "find /var/cache/parsedmarc -maxdepth 0 -user root > /tmp/cache-bad.txt"
           )
+          machine.succeed(
+              "find /var/cache/parsedmarc -maxdepth 0 -perm /022 >> /tmp/cache-bad.txt"
+          )
+          machine.succeed("cat /tmp/cache-bad.txt >&2")
+          machine.succeed("! grep -q . /tmp/cache-bad.txt")
 
       # --- TLS node: the production-shaped IMAPS collection path ----------
       tls.wait_for_unit("postfix.service")

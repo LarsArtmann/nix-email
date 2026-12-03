@@ -87,9 +87,9 @@ test comments) is load-bearing. Discoverability instead rests on the
 
 ## The gate
 
-`nix flake check` is the full gate: eval contracts + three NixOS VM tests
-(`stalwart-e2e`, `stalwart-relay-e2e`, `parsedmarc-e2e`; ~2-4 min each; the
-SMTP subtests intentionally wait out ~60 s of resolver
+`nix flake check` is the full gate: eval contracts + eight NixOS VM tests
+(`tests/check-expected.json` owns the list: the `*-e2e` entries; ~2-8 min
+each; the SMTP subtests intentionally wait out ~60 s of resolver
 timeouts in the DNS-less VM). Failed check results are CACHED - a rerun
 without an input change replays the old verdict.
 
@@ -100,6 +100,15 @@ code into the log instead, then read the log:
 ```sh
 nix flake check > /tmp/gate.log 2>&1; echo "EXIT:$?" >> /tmp/gate.log
 ```
+
+Reading a CI log: `gh run view <id> --log-failed` stamps every line with
+its FLUSH time and output arrives in batches, so a batch that did not
+stream in real time cannot be mapped onto the wall clock - anchor on a
+line whose stamp is trustworthy (a VM's `[0.01s] ... starting vm`) and
+check that the batch's stamp delta matches its driver-time delta before
+quoting a clock time. `vm-test-run-stalwart-e2e>` prefixes BOTH
+`stalwart-e2e` and `stalwart-e2e-v1`; the two interleave under one prefix
+(`docs/probes/2026-12-03/README.md`).
 
 Test assertions are transcribed from observed transcripts, not from expected
 output: grep the line you want to assert out of an existing test log or a
@@ -176,8 +185,13 @@ raw scripts remain the nix-free dev loop.
 | `scripts/check-vm-pipe-assertions.sh` | test assertions | a piped `grep`/`tail`/`head` assertion in `tests/*.nix` (exit-23 class); per-line `# vm-pipe-ok: <reason>` exempts in-VM plumbing |
 | `scripts/check-deprecated-aliases.py` | eval noise      | a `warnAlias` nixpkgs attribute named in a default or fixture (a per-switch warning for every consumer)                           |
 
-Every one of them carries `--self-test` and every self-test is re-run in
-the session that mutates the tool (see "The gate"). The anchor lint is the
+Not every script carries a `--self-test` flag: `check-md-anchors.py`,
+`check-readme-versions.py`, `check-testscript-shell.py`,
+`check-vm-pipe-assertions.sh` and `check-deprecated-aliases.py` do; the
+two markdown scripts and the drift check are proven by
+`scripts/selftest-docs-gates.sh` (both directions: planted defect must
+fail, clean input must pass). Run the matching proof in the session that
+mutates a tool (see "The gate"). The anchor lint is the
 one to reach for first when a heading edit "looks fine" but CI disagrees,
 and `sh scripts/selftest-docs-gates.sh` proves all five text gates at once
 (0.7 s; POSIX-octal fixtures - bash-only printf escapes once red CI for
