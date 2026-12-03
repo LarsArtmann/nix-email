@@ -117,8 +117,16 @@ smarthost path cannot be pointed at localhost services.
 parsedmarc runs as a DynamicUser with the full nixpkgs hardening set
 (CapabilityBoundingSet empty, ProtectHome/Kernel*, SystemCallFilter
 @system-service). The wrapper adds `StateDirectory` so the report output
-directory is writable. Its only credentials are the rua IMAP password (sops
-template path string - see the ledger for the `_secret` string contract).
+directory is writable, and since 2026-12-03 also `CacheDirectory =
+parsedmarc` with `XDG_CACHE_HOME=%C/parsedmarc`, which holds parsedmarc's
+downloaded IP database cache (a DynamicUser unit has neither `HOME` nor
+`XDG_CACHE_HOME`, so without the variable the cache falls back to a
+read-only path under `ProtectSystem=strict` and the database re-downloads
+on every start). The cache path is safe to expose: parsedmarc refuses to
+use it unless it is owned by the service user and neither group- nor
+world-writable, and `ProtectSystem=strict` keeps everything else
+read-only. Its only credentials are the rua IMAP password (sops template
+path string - see the ledger for the `_secret` string contract).
 
 ## Attacker scenarios considered
 
