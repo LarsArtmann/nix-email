@@ -61,8 +61,8 @@ times. The cause is not known to me (no crash in my transcript).
    - cache hits (built by someone else before 07:43, EXIT 0 in under
      10 s each): `stalwart-e2e`, `parsedmarc-e2e`, `deliverability-e2e`;
    - RED: `stalwart-bind-e2e` EXIT 1 (91 s) - see a) 5.
-   Together with `stalwart-relay-e2e` (green 2026-12-02) that is 7 of
-   8 VM checks green on the 1.2.2 / 11.3.0 train.
+     Together with `stalwart-relay-e2e` (green 2026-12-02) that is 7 of
+     8 VM checks green on the 1.2.2 / 11.3.0 train.
 5. **Root cause of the one red, identified and confirmed on CI.** The
    transcript prints the provision log line `✓ Upserted Certificate (1
    object)` - `stalwart-cli` 2.0.1 capitalises the verb and adds the
@@ -96,9 +96,9 @@ times. The cause is not known to me (no crash in my transcript).
    unit sandbox. A grep of the `parsedmarc-e2e` transcript for
    `xdg`, `ip.?db`, `maxmind`, `cache`, `temp` finds only kernel lines
    - no parsedmarc warning. The VM has no egress, so the cache path may
-   simply never be exercised there. Item c/5 of the 06:51 report is
-   therefore a hypothesis without a transcript, and no VM assertion
-   can be written for it yet.
+     simply never be exercised there. Item c/5 of the 06:51 report is
+     therefore a hypothesis without a transcript, and no VM assertion
+     can be written for it yet.
 
 ## b) PARTIALLY DONE
 
@@ -132,7 +132,7 @@ times. The cause is not known to me (no crash in my transcript).
    paragraph, the "Stalwart 1.x" and parsedmarc ledger sections, the
    runbook's executed entries, the two rule-F spacing findings.
 4. CHANGELOG `[Unreleased]`, AGENTS.md, `docs/DOMAIN_LANGUAGE.md`.
-5. TODO_LIST audit (the 0651 report's LANDED / STALE claims are still
+5. TODO_LIST audit (the 06:51 report's LANDED / STALE claims are still
    unverified) and the harvest of both reports' next-lists.
 6. `buildflow` and the full `nix flake check` (only the per-check
    battery ran).
