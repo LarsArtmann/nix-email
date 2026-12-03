@@ -173,7 +173,7 @@
         services.dmarc-monitor.enable = false;
         system.stateVersion = "26.05";
         nixpkgs.overlays = [
-          (_final: prev: {
+          (_final: _prev: {
             stalwart = builtins.throw "PROBE: deprecated alias pkgs.stalwart FORCED in a disabled stack";
           })
         ];
