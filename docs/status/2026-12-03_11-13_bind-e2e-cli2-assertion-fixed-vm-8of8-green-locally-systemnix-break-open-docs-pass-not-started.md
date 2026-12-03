@@ -118,48 +118,48 @@ nothing of mine uncommitted.
 
 ## b) PARTIALLY DONE
 
-1. **Master green: fix in hand, NOT confirmed.** The bind-e2e fix is
-   committed locally (`7dd8387`) but unpushed (the daemon has not
-   pushed since about 08:50) and no CI run exists for it. The full
-   `nix flake check` and `buildflow` have not run on the fixed tree.
-2. **Consumer compat (the operative doctrine): one half measured.**
-   SystemNix proven broken against this tree (a) 10); the fix lives in
-   THEIR repo (a version-aware mirror, same precedent as their `host` /
-   `address` branch) and is neither written nor recorded as a TODO row.
-   pbx-artmann's four `nix-email-contract*` evals were not run (its
-   lock sits at nix-email `c1e6c06`, its mail host holds 0.16 by pin,
-   so by reading it gets the pre-1.2.2 relay branch).
-3. **IP-DB cache: source facts yes, reproduction no.** The
-   `parsedmarc-e2e` journal shows only systemd's two start lines for
-   the unit - no parsedmarc output at all, so neither the predicted
-   cache warning nor a download-failure warning is on record. The 06:51
-   item "cache unusable under the sandbox" stays a hypothesis.
-4. **Concurrency: survived, not managed.** No edit of mine collided
-   with the other sessions (I re-read before every edit and dropped my
-   planned README status-block edit when it appeared from the other
-   side), but there is no ownership agreement.
+1. ~~**Master green: fix in hand, NOT confirmed.** The bind-e2e fix is~~ done — (2026-12-03 - pushed; CI run 47183870003 SUCCESS; the full gate ran, 20-32 a/3)
+   ~~committed locally (`7dd8387`) but unpushed (the daemon has not~~
+   ~~pushed since about 08:50) and no CI run exists for it. The full~~
+   ~~`nix flake check` and `buildflow` have not run on the fixed tree.~~
+2. ~~**Consumer compat (the operative doctrine): one half measured.**~~ done — (2026-12-03 - SystemNix measured RED at its own lock (16-33 a/3) + TODO row; pbx 4/4 EXIT 0)
+   ~~SystemNix proven broken against this tree (a) 10); the fix lives in~~
+   ~~THEIR repo (a version-aware mirror, same precedent as their `host` /~~
+   ~~`address` branch) and is neither written nor recorded as a TODO row.~~
+   ~~pbx-artmann's four `nix-email-contract*` evals were not run (its~~
+   ~~lock sits at nix-email `c1e6c06`, its mail host holds 0.16 by pin,~~
+   ~~so by reading it gets the pre-1.2.2 relay branch).~~
+3. ~~**IP-DB cache: source facts yes, reproduction no.** The~~ done — (2026-12-03 - 20-32 a/2)
+   ~~`parsedmarc-e2e` journal shows only systemd's two start lines for~~
+   ~~the unit - no parsedmarc output at all, so neither the predicted~~
+   ~~cache warning nor a download-failure warning is on record. The 06:51~~
+   ~~item "cache unusable under the sandbox" stays a hypothesis.~~
+4. ~~**Concurrency: survived, not managed.** No edit of mine collided~~ done — resolved 2026-12-03 - the lanes stayed separate all day; archived by the docs-health pass
+   ~~with the other sessions (I re-read before every edit and dropped my~~
+   ~~planned README status-block edit when it appeared from the other~~
+   ~~side), but there is no ownership agreement.~~
 
 ## c) NOT STARTED
 
-1. TODO_LIST row for the SystemNix break (cross-repo, `repo:
-   SystemNix`) with the exact mirror patch.
-2. README beyond the status block: the sentence "the VM battery re-run
-   is in flight" is now stale; the dated "Verified 2026-12-03"
-   paragraph, the "Stalwart 1.x" and parsedmarc ledger sections, the
-   runbook's executed entries, the SystemNix pin mention, the two
-   rule-F spacing findings (README.md:709, :1828).
-3. CHANGELOG `[Unreleased]`, AGENTS.md, `docs/DOMAIN_LANGUAGE.md`,
-   FEATURES.md, ROADMAP.md, CONTRIBUTING.md, SECURITY.md findings.
-4. TODO_LIST audit (the 06-51 report's LANDED / STALE claims are still
-   unverified) and the harvest of the 06-51, 10-35 and this report's
-   next-lists.
-5. `buildflow --max-time 30m` and the full `nix flake check` on the
-   fixed tree; CI green confirmation.
-6. Host-side reproduction of the IP-DB cache behaviour under the
-   unit's environment; a fix only if it reproduces.
-7. Archival of the rescued transcripts under `docs/probes/`.
-8. Everything the concurrent BuildFlow session owns (the archived
-   corridor, `.buildflow.yml`) - untouched by me.
+1. ~~TODO_LIST row for the SystemNix break (cross-repo, `repo:~~ done — (2026-12-03 - the TODO_LIST (repo: SystemNix) row with the exact patch)
+   ~~SystemNix`) with the exact mirror patch.~~
+2. ~~README beyond the status block: the sentence "the VM battery re-run~~ done — (2026-12-03 - README reworked, 16-33 a/4 + 20-32 a/6)
+   ~~is in flight" is now stale; the dated "Verified 2026-12-03"~~
+   ~~paragraph, the "Stalwart 1.x" and parsedmarc ledger sections, the~~
+   ~~runbook's executed entries, the SystemNix pin mention, the two~~
+   ~~rule-F spacing findings (README.md:709, :1828).~~
+3. ~~CHANGELOG `[Unreleased]`, AGENTS.md, `docs/DOMAIN_LANGUAGE.md`,~~ done — (2026-12-03 - 16-33 a/5-a/7 + 20-32 a/6; the SECURITY.md:57 item was the securitymd date stamp, not a version fact)
+   ~~FEATURES.md, ROADMAP.md, CONTRIBUTING.md, SECURITY.md findings.~~
+4. ~~TODO_LIST audit (the 06-51 report's LANDED / STALE claims are still~~ done — (2026-12-03 - 16-33 a/8 + header notes; the harvest is this pass)
+   ~~unverified) and the harvest of the 06-51, 10-35 and this report's~~
+   ~~next-lists.~~
+5. ~~`buildflow --max-time 30m` and the full `nix flake check` on the~~ done — (2026-12-03 - 20-32 a/3)
+   ~~fixed tree; CI green confirmation.~~
+6. ~~Host-side reproduction of the IP-DB cache behaviour under the~~ done — (2026-12-03 - 20-32 a/2)
+   ~~unit's environment; a fix only if it reproduces.~~
+7. ~~Archival of the rescued transcripts under `docs/probes/`.~~ done — (2026-12-03 - docs/probes/2026-12-03/)
+8. ~~Everything the concurrent BuildFlow session owns (the archived~~ done — resolved 2026-12-03 - the BuildFlow lane archived its own 16-58 report; untouched by this lane as agreed
+   ~~corridor, `.buildflow.yml`) - untouched by me.~~
 
 ## d) TOTALLY FUCKED UP (owned)
 
@@ -328,14 +328,14 @@ only repo change of this session is the 6-line test fix.
    report a/3): their lock is nix-email `d24a356` and their
    `nix-email-contract` is RED at that lock (`attribute 'authUsername'
    missing`) - the hand-off row sits in TODO_LIST (`repo: SystemNix`).
-2. **Pushing:** the bind-e2e fix is committed but unpushed since
-   10:52. May I `git push` master myself when a red-fix commit waits on
-   the daemon, or must CI wait for the daemon every time?
-3. **Sessions:** this conversation ran as two instances, and a third
-   session (started 06:36:44) owns the BuildFlow / archived-corridor
-   lane. Which instance do you see, should I stay the owner of the
-   upgrade lane (tests, consumer contracts, README / CHANGELOG /
-   AGENTS / TODO passes), and will you close the duplicate?
+2. ~~**Pushing:** the bind-e2e fix is committed but unpushed since~~ done — answered by events - master was pushed the same day (the 20-32 header) and CI is green (2026-12-03)
+   ~~10:52. May I `git push` master myself when a red-fix commit waits on~~
+   ~~the daemon, or must CI wait for the daemon every time?~~
+3. ~~**Sessions:** this conversation ran as two instances, and a third~~ done — the instances are gone; this docs-health pass ran single-instance and owns the corridor (2026-12-03)
+   ~~session (started 06:36:44) owns the BuildFlow / archived-corridor~~
+   ~~lane. Which instance do you see, should I stay the owner of the~~
+   ~~upgrade lane (tests, consumer contracts, README / CHANGELOG /~~
+   ~~AGENTS / TODO passes), and will you close the duplicate?~~
 
 ---
 

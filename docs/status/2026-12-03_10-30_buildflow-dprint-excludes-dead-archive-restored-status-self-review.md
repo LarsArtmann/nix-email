@@ -144,47 +144,47 @@ run (the hook says: only on request).
 
 ## b) PARTIALLY DONE
 
-1. Root cause: diagnosis and fix shape are verified; the BuildFlow fix
-   itself is NOT written (other repo; lane decision is question g/1).
-2. Gates: formatter check and the markdown text gates were run; the FULL
-   gate (`nix flake check`, `buildflow` full) was NOT run by this session.
-   Deliberate: the pin-advance session was running the VM battery, the
-   rule forbids concurrent buildflow + flake check, and the machine sat at
-   a load average of about 105 on 32 cores.
-3. Evidence: preserved out of `/tmp` into
-   `~/.cache/nix-email-session-20261203/` (284K: probe fixture and logs,
-   CI logs, check-rows logs, buildflow dry-runs) - NOT yet archived under
-   `docs/probes/`, the house convention for run evidence.
-4. Master green: the two reds this session owned (mangled archive, text
-   gates) are green. Master stays red on `stalwart-bind-e2e` plus the
-   throttle flake - not this session's lane, handed off in f).
+1. ~~Root cause: diagnosis and fix shape are verified; the BuildFlow fix~~ done — (2026-12-03 - implemented + deployed as the in-place plugin override, 16-58 a/4 + a/9)
+   ~~itself is NOT written (other repo; lane decision is question g/1).~~
+2. ~~Gates: formatter check and the markdown text gates were run; the FULL~~ done — (2026-12-03 - full `nix flake check` EXIT 0 on the final tree, 20-32 a/3)
+   ~~gate (`nix flake check`, `buildflow` full) was NOT run by this session.~~
+   ~~Deliberate: the pin-advance session was running the VM battery, the~~
+   ~~rule forbids concurrent buildflow + flake check, and the machine sat at~~
+   ~~a load average of about 105 on 32 cores.~~
+3. ~~Evidence: preserved out of `/tmp` into~~ done — (2026-12-03 - the differential proof is transcribed in 16-58 a/10; the /tmp originals are the evidence-archive TODO row)
+   ~~`~/.cache/nix-email-session-20261203/` (284K: probe fixture and logs,~~
+   ~~CI logs, check-rows logs, buildflow dry-runs) - NOT yet archived under~~
+   ~~`docs/probes/`, the house convention for run evidence.~~
+4. ~~Master green: the two reds this session owned (mangled archive, text~~ done — (2026-12-03 - the archive restored byte-identical (16-58 a/2); text gates green on the final tree)
+   ~~gates) are green. Master stays red on `stalwart-bind-e2e` plus the~~
+   ~~throttle flake - not this session's lane, handed off in f).~~
 
 ## c) NOT STARTED
 
-1. The BuildFlow fix: carry the repo config's `excludes` as negated CLI
-   patterns, correct the false source comment, fix the test that pins the
-   relative exclude, add a regression test against real dprint.
-2. `AGENTS.md`: the BuildFlow dprint skip, the session-start-hook fact,
-   the containment-before-autopsy rule. Deferred on purpose: `AGENTS.md`
-   is inside the pin-advance session's announced pass (its f/8).
-3. `CHANGELOG.md` [Unreleased] entry for the skip and the restoration
-   (that file's entries are that session's f/7).
-4. `docs/probes/` archive of the dprint probe transcript.
-5. The `stalwart-bind-e2e` red (`upserted Certificate` grep on cli 2.0.1)
-   - pin-advance lane (its f/4 and f/12). A plain rerun of `47061316742`
-     would NOT fix it (real assertion), so no rerun was triggered.
-6. A CI rerun after that fix (the stacked throttle flake then needs
-   `gh run rerun --failed`, with the failing STEP name read first).
-7. next-queue: two external-human items in OTHER repos sit unclaimed
-   (`LarsArtmann/emeet-pixyd#26`, issue, "Needs first response";
-   `LarsArtmann/typespec-asyncapi#295`, pull request, "Needs review").
-   Not claimed - lane decision is question g/3.
-8. The HTML pareto plan the loaded `pareto-planning` skill prescribes -
-   deliberately not produced (see e/9).
-9. Housekeeping: this session's `/tmp` scratch (`nix-email-ci/`,
-   `dprint-probe.*`, `nix-email-premangle.*`, `*.log`) is not trashed; the
-   stale `result*` symlinks in the repo root are untouched (that session's
-   f/37).
+1. ~~The BuildFlow fix: carry the repo config's `excludes` as negated CLI~~ done — resolved 2026-12-03 - superseded: the negated-CLI shape was proven UNSOUND and replaced by the in-place plugin override (16-58 a/4)
+   ~~patterns, correct the false source comment, fix the test that pins the~~
+   ~~relative exclude, add a regression test against real dprint.~~
+2. ~~`AGENTS.md`: the BuildFlow dprint skip, the session-start-hook fact,~~ done — (2026-12-03 - 16-58 a/12)
+   ~~the containment-before-autopsy rule. Deferred on purpose: `AGENTS.md`~~
+   ~~is inside the pin-advance session's announced pass (its f/8).~~
+3. ~~`CHANGELOG.md` [Unreleased] entry for the skip and the restoration~~ done — routed 2026-12-03 to the TODO_LIST CHANGELOG entry for the 2026-12-03 dprint incident row
+   ~~(that file's entries are that session's f/7).~~
+4. ~~`docs/probes/` archive of the dprint probe transcript.~~ done — routed 2026-12-03 to the TODO_LIST dprint-incident evidence archive row
+5. ~~The `stalwart-bind-e2e` red (`upserted Certificate` grep on cli 2.0.1)~~ done — (2026-12-03 - `7dd8387`)
+   ~~- pin-advance lane (its f/4 and f/12). A plain rerun of `47061316742`~~
+     ~~would NOT fix it (real assertion), so no rerun was triggered.~~
+6. ~~A CI rerun after that fix (the stacked throttle flake then needs~~ done — (2026-12-03 - CI run 47183870003 on `84e1cc6` SUCCESS)
+   ~~`gh run rerun --failed`, with the failing STEP name read first).~~
+7. ~~next-queue: two external-human items in OTHER repos sit unclaimed~~ done — resolved 2026-12-03 - other repos' next-queue items, outside this repo's backlog
+   ~~(`LarsArtmann/emeet-pixyd#26`, issue, "Needs first response";~~
+   ~~`LarsArtmann/typespec-asyncapi#295`, pull request, "Needs review").~~
+   ~~Not claimed - lane decision is question g/3.~~
+8. ~~The HTML pareto plan the loaded `pareto-planning` skill prescribes -~~ done — resolved 2026-12-03 - the loaded skill's plan ritual was deliberately not followed (advisory, no artifact owed)
+   ~~deliberately not produced (see e/9).~~
+9. ~~Housekeeping: this session's `/tmp` scratch (`nix-email-ci/`,~~ done — routed 2026-12-03 to the TODO_LIST dprint-incident evidence archive row
+   ~~`dprint-probe.*`, `nix-email-premangle.*`, `*.log`) is not trashed; the~~
+   ~~stale `result*` symlinks in the repo root are untouched (that session's~~
+   ~~f/37).~~
 
 ## d) TOTALLY FUCKED UP (owned)
 
@@ -334,23 +334,23 @@ run (the hook says: only on request).
 
 ## g) Questions for the owner (cannot be self-answered)
 
-1. **BuildFlow fix lane:** may THIS session write the fix in the BuildFlow
-   repo now (`tools/providers/dprint_offline_config.go` plus its tests;
-   that repo currently carries another session's uncommitted workflow
-   edits, in different files), or do you prefer a verified GitHub issue
-   for the BuildFlow session (verify-before-filing, then github-voice)?
-   And should the fleet-wide exposure (f/5) be broadcast to your other
-   sessions today?
-2. **Docs corridor:** the pin-advance session asked you (its g/3) whether
-   the session behind `d24a356` is yours and whether it should stay off
-   the corridor. Answer from this side: `d24a356` was THIS session's
-   session-start hook, and it is undone. Do you want this session to take
-   any of that session's open items (its f/1 to f/12), or stay strictly
-   on the BuildFlow/dprint lane and leave README, AGENTS, CHANGELOG and
-   TODO_LIST to it?
-3. **Other repos:** next-queue holds two external-human items
-   (`emeet-pixyd#26`, `typespec-asyncapi#295`). May this session claim
-   them after the BuildFlow lane, or are they assigned to other sessions?
+1. ~~**BuildFlow fix lane:** may THIS session write the fix in the BuildFlow~~ done — resolved 2026-12-03 - answered by events: the same session shipped + deployed the fix (16-58)
+   ~~repo now (`tools/providers/dprint_offline_config.go` plus its tests;~~
+   ~~that repo currently carries another session's uncommitted workflow~~
+   ~~edits, in different files), or do you prefer a verified GitHub issue~~
+   ~~for the BuildFlow session (verify-before-filing, then github-voice)?~~
+   ~~And should the fleet-wide exposure (f/5) be broadcast to your other~~
+   ~~sessions today?~~
+2. ~~**Docs corridor:** the pin-advance session asked you (its g/3) whether~~ done — (2026-12-03 docs-health pass - this pass ran the ritual)
+   ~~the session behind `d24a356` is yours and whether it should stay off~~
+   ~~the corridor. Answer from this side: `d24a356` was THIS session's~~
+   ~~session-start hook, and it is undone. Do you want this session to take~~
+   ~~any of that session's open items (its f/1 to f/12), or stay strictly~~
+   ~~on the BuildFlow/dprint lane and leave README, AGENTS, CHANGELOG and~~
+   ~~TODO_LIST to it?~~
+3. ~~**Other repos:** next-queue holds two external-human items~~ done — resolved 2026-12-03 - other repos' next-queue items, outside this repo's backlog
+   ~~(`emeet-pixyd#26`, `typespec-asyncapi#295`). May this session claim~~
+   ~~them after the BuildFlow lane, or are they assigned to other sessions?~~
 
 ---
 

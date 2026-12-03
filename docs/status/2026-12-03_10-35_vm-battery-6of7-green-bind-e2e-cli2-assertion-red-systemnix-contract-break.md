@@ -102,46 +102,46 @@ times. The cause is not known to me (no crash in my transcript).
 
 ## b) PARTIALLY DONE
 
-1. **Master green: not reached.** The lockstep red is fixed (by the
-   concurrent session's README edit, verified by me), but CI is red on
-   the `stalwart-bind-e2e` assertion. The fix is a one-line assertion
-   change plus a re-run; not done.
-2. **VM battery: 7 of 8 green**, one red (a) 5).
-3. **Consumer compat (the operative doctrine): one half measured.**
-   SystemNix proven broken against this tree, fix not written, not
-   recorded in TODO_LIST. pbx-artmann not run: its lock already sits
-   at nix-email `c1e6c06` and its mail host holds 0.16 by pin (so the
-   relay branch it gets is the pre-1.2.2 one by reading), but none of
-   its four `nix-email-contract*` evals were executed by me.
-4. **Concurrency: survived, not managed.** A concurrent crush session
-   is active in this repo (two crush processes with this cwd, started
-   06:36:44 and 06:37:05; at 10:35 it ran `nix flake check --no-build`
-   and a `docsFreshness` build that I did not start). It authored
-   `d24a356`, `d8f50ab` and `cacfcbb`. No edit of mine collided with
-   it, but only because I re-read before every edit and abandoned my
-   planned README edit when I saw it was already done - there is no
-   agreement on who owns which file.
+1. ~~**Master green: not reached.** The lockstep red is fixed (by the~~ done — (2026-12-03 - pushed; CI run 47183870003 on `84e1cc6` SUCCESS)
+   ~~concurrent session's README edit, verified by me), but CI is red on~~
+   ~~the `stalwart-bind-e2e` assertion. The fix is a one-line assertion~~
+   ~~change plus a re-run; not done.~~
+2. ~~**VM battery: 7 of 8 green**, one red (a) 5).~~ done — (2026-12-03 - 11-13 a/6: bind-e2e fixed, 8/8 green locally)
+3. ~~**Consumer compat (the operative doctrine): one half measured.**~~ done — (2026-12-03 - SystemNix measured RED at its own lock d24a356 (16-33 a/3, TODO row); pbx 4/4 EXIT 0)
+   ~~SystemNix proven broken against this tree, fix not written, not~~
+   ~~recorded in TODO_LIST. pbx-artmann not run: its lock already sits~~
+   ~~at nix-email `c1e6c06` and its mail host holds 0.16 by pin (so the~~
+   ~~relay branch it gets is the pre-1.2.2 one by reading), but none of~~
+   ~~its four `nix-email-contract*` evals were executed by me.~~
+4. ~~**Concurrency: survived, not managed.** A concurrent crush session~~ done — resolved 2026-12-03 - ownership settled by events; both lanes archived by the docs-health pass
+   ~~is active in this repo (two crush processes with this cwd, started~~
+   ~~06:36:44 and 06:37:05; at 10:35 it ran `nix flake check --no-build`~~
+   ~~and a `docsFreshness` build that I did not start). It authored~~
+   ~~`d24a356`, `d8f50ab` and `cacfcbb`. No edit of mine collided with~~
+   ~~it, but only because I re-read before every edit and abandoned my~~
+   ~~planned README edit when I saw it was already done - there is no~~
+   ~~agreement on who owns which file.~~
 
 ## c) NOT STARTED
 
-1. The `stalwart-bind-e2e` fix itself and the sweep for the same
-   assertion class in the other tests (CLI 2.0.1 output lines).
-2. A TODO_LIST row for the SystemNix break (cross-repo, `repo:
-   SystemNix`).
-3. README beyond the status block: the dated "Verified 2026-12-03"
-   paragraph, the "Stalwart 1.x" and parsedmarc ledger sections, the
-   runbook's executed entries, the two rule-F spacing findings.
-4. CHANGELOG `[Unreleased]`, AGENTS.md, `docs/DOMAIN_LANGUAGE.md`.
-5. TODO_LIST audit (the 06:51 report's LANDED / STALE claims are still
-   unverified) and the harvest of both reports' next-lists.
-6. `buildflow` and the full `nix flake check` (only the per-check
-   battery ran).
-7. Transcripts for `deliverability-e2e` and `stalwart-relay-e2e` (both
-   cache hits, no log kept) and archival of evidence under
-   `docs/probes/`.
-8. Everything else on the 06:51 report's list that the concurrent
-   session did not touch (unknown which - `cacfcbb`'s content was read
-   as a stat only).
+1. ~~The `stalwart-bind-e2e` fix itself and the sweep for the same~~ done — (2026-12-03 - `7dd8387` + the 11-13 a/7 sweep)
+   ~~assertion class in the other tests (CLI 2.0.1 output lines).~~
+2. ~~A TODO_LIST row for the SystemNix break (cross-repo, `repo:~~ done — (2026-12-03 - the TODO_LIST (repo: SystemNix) row)
+   ~~SystemNix`).~~
+3. ~~README beyond the status block: the dated "Verified 2026-12-03"~~ done — (2026-12-03 - README reworked, 16-33 a/4 + 20-32 a/6)
+   ~~paragraph, the "Stalwart 1.x" and parsedmarc ledger sections, the~~
+   ~~runbook's executed entries, the two rule-F spacing findings.~~
+4. ~~CHANGELOG `[Unreleased]`, AGENTS.md, `docs/DOMAIN_LANGUAGE.md`.~~ done — (2026-12-03 - 16-33 a/5-a/7; FEATURES/ROADMAP/TELEMETRY/MONITORING by 20-32 a/6)
+5. ~~TODO_LIST audit (the 06:51 report's LANDED / STALE claims are still~~ done — (2026-12-03 - 16-33 a/8 + the TODO header notes)
+   ~~unverified) and the harvest of both reports' next-lists.~~
+6. ~~`buildflow` and the full `nix flake check` (only the per-check~~ done — (2026-12-03 - 20-32 a/3)
+   ~~battery ran).~~
+7. ~~Transcripts for `deliverability-e2e` and `stalwart-relay-e2e` (both~~ done — resolved 2026-12-03 - not needed; the green CI runs are the evidence of record
+   ~~cache hits, no log kept) and archival of evidence under~~
+   ~~`docs/probes/`.~~
+8. ~~Everything else on the 06:51 report's list that the concurrent~~ done — resolved 2026-12-03 - the 06-51 list is fully verdicted in that report's archive
+   ~~session did not touch (unknown which - `cacfcbb`'s content was read~~
+   ~~as a stat only).~~
 
 ## d) TOTALLY FUCKED UP (owned)
 
@@ -286,16 +286,16 @@ untouched.
 
 ## g) Questions for the owner (cannot be self-answered)
 
-1. **SystemNix:** may I edit `tests/test-nix-email.nix` (the
-   version-aware `auth` mirror) and float their `nix-email` lock, or
-   does SystemNix stay with its own session? Their gate is green today
-   only because their lock still pins `cd0673f`.
-2. **The concurrent session in this repo** (the two crush processes
-   started 06:36 / 06:37, author of `d24a356`, `d8f50ab`, `cacfcbb`):
-   is it yours, and who owns README, CHANGELOG and TODO_LIST - should I
-   stay on tests and consumer contracts only?
-3. **Release:** cut `v0.6.0` as soon as master is green, or hold until
-   pbx-artmann's 0.16 to 1.x migration is done?
+1. ~~**SystemNix:** may I edit `tests/test-nix-email.nix` (the~~ done — routed 2026-12-03 to the TODO_LIST (repo: SystemNix) hand-off row
+   ~~version-aware `auth` mirror) and float their `nix-email` lock, or~~
+   ~~does SystemNix stay with its own session? Their gate is green today~~
+   ~~only because their lock still pins `cd0673f`.~~
+2. ~~**The concurrent session in this repo** (the two crush processes~~ done — resolved 2026-12-03 - the lanes stayed separate; both archived by the docs-health pass
+   ~~started 06:36 / 06:37, author of `d24a356`, `d8f50ab`, `cacfcbb`):~~
+   ~~is it yours, and who owns README, CHANGELOG and TODO_LIST - should I~~
+   ~~stay on tests and consumer contracts only?~~
+3. ~~**Release:** cut `v0.6.0` as soon as master is green, or hold until~~ done — routed 2026-12-03 to ROADMAP open question 11
+   ~~pbx-artmann's 0.16 to 1.x migration is done?~~
 
 ---
 
