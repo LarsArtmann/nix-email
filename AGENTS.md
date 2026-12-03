@@ -110,20 +110,17 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
 - README top = FRONT DOOR, not a diary: CONTRIBUTING "Editing the
   README" (heading change = `## Contents` row in the same commit).
 - systemd namespace traps (`-`-prefixed ReadWritePaths is evaluated once
-  at namespace setup and silently skipped if missing; every ExecStartPre
-  is namespaced, `+` exempts only identity): CONTRIBUTING "Changes to
-  the wrapper modules".
+  at namespace setup, silently skipped if missing; ExecStartPre is
+  namespaced, `+` exempts only identity): CONTRIBUTING wrapper rules.
 - DynamicUser/XDG_CACHE_HOME trap + /proc environ-assertion rule:
-  CONTRIBUTING "Changes to the wrapper modules"; mechanized in
-  tests/parsedmarc-e2e.nix.
+  CONTRIBUTING wrapper rules; mechanized in tests/parsedmarc-e2e.nix.
 - Stalwart limiter windows are CLOCK-ALIGNED (refill at every wall-clock
   :00): park bursts in the first half of a minute, never blind-rerun a
   red limiter subtest (mechanized in the tests/stalwart-e2e.nix header;
   clock-vs-log mapping: CONTRIBUTING "Reading a CI log").
-- RESUME RITUAL (2026-11-06, nearly lost a session): `git town sync` can
-  STASH uncommitted work and reset the tree - the daemon then commits
-  the RESET state. On any resume where expected work is missing, check
-  `git stash list` FIRST and `git stash apply` (never pop until green).
+- RESUME RITUAL (2026-11-06): `git town sync` can STASH uncommitted work
+  and reset the tree (the daemon then commits the RESET state) - check
+  `git stash list` FIRST, `git stash apply` (never pop until green).
 - The 0.15 -> 0.16 store boundary is a POISON class (pbx outage
   2026-10-17): the 0.16 binary PANICS (exit 101) on a pre-0.16 store AND
   poisons the settings subspace for 0.15.5 BEFORE panicking. The unit
@@ -172,10 +169,9 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   per-cell canonical strikes, `annotate.go check-rows` after each
   formatter pass.
 - Source-assessment discipline: ground "pinned version" claims in
-  flake.lock (`nix eval github:NixOS/nixpkgs/<rev>#<pkg>.version`) -
-  bare `nix eval nixpkgs#...` answers the REGISTRY, not this deployment;
-  wire-claims stay source-level until a demo-VM transcript exists under
-  docs/probes/.
+  flake.lock (`nix eval github:NixOS/nixpkgs/<rev>#<pkg>.version`, not
+  bare `nix eval nixpkgs#...` = the REGISTRY); wire-claims stay
+  source-level until a demo-VM transcript exists under docs/probes/.
 - Reload-action egress: an Oidc Directory in a provision plan turns the
   trailing reload into a NETWORK fetch - no Oidc objects in nix-sandbox
   VM tests (stub pattern: CONTRIBUTING "VM debug loops").
@@ -225,6 +221,7 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   (ledger rules, wrapper rules, the gate + text gates, VM debug loops,
   release procedure, formatting gate).
 - `docs/INBOXCLEAN.md` - InboxClean JMAP contract (transcripts under
-  `docs/probes/<date>/`); `docs/MONITORING.md` - wrapper sources here,
-  routing/Gatus/scrape on the CONSUMER host; alerts never ride the stack
-  they watch; every checker is dead-man-monitored.
+  `docs/probes/<date>/`, docs-health sweep targets); `docs/MONITORING.md`
+  - wrapper sources here, routing/Gatus/scrape on the CONSUMER host;
+  alerts never ride the stack they watch; every checker is
+  dead-man-monitored.

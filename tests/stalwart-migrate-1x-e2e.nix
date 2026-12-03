@@ -298,6 +298,26 @@ in
           # id-space renumbering: login + needle fetch over IMAP.
           mig1x.succeed("imap-wait user1@migrate1x.test '${testPass}' ${needle}")
 
+      with subtest("transcript dump: Role and SpamFilterMaintenance state"):
+          # 1.2.x post-upgrade VM-check (TODO_LIST "MIGRATED stores" row):
+          # whether a store written by stalwart-migrate gets 1.2.x-complete
+          # default roles and the SpamFilterMaintenance update task on
+          # first start. TRANSCRIPT-FIRST (AGENTS: no assertion without a
+          # transcript): this dump IS the transcript - assertions on these
+          # queries ride the strings a run of this test actually printed.
+          mig1x.succeed(
+              "sh -c 'PW=$(cat /etc/test-admin-secret); "
+              "run() { ${cli}/bin/stalwart-cli --url http://127.0.0.1:8080 "
+              "--user admin --password \"$PW\" \"$@\"; }; "
+              "run query Role > /tmp/roles.dump 2>&1 || true; "
+              "run query SpamFilterMaintenance "
+              "> /tmp/sfm.dump 2>&1 || true; "
+              "echo \"=== query Role ===\" >&2; "
+              "cat /tmp/roles.dump >&2; "
+              "echo \"=== query SpamFilterMaintenance ===\" >&2; "
+              "cat /tmp/sfm.dump >&2'"
+          )
+
       with subtest("orphan purge: journal tracers the migration brought over"):
           # stalwart-migrate carries the 0.16-era Tracer row into the v1
           # store under a NEW opaque id (every id space is renumbered).
