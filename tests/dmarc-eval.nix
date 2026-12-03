@@ -117,8 +117,13 @@
     stateDirectory = unit.StateDirectory;
     execStart = unit.ExecStart;
     dynamicUser = unit.DynamicUser;
-    cacheDirectory = unit.CacheDirectory;
-    cacheHomeEnvironment = lib.toList unit.Environment;
+    # `or` defaults here and in cacheHomeOk/throw texts: when the wrapper
+    # line under test is deleted, the ASSERTION must own the failure with
+    # its designed message - a bare unit.<Attr> read would abort eval
+    # earlier with "attribute missing" and the drop detector would never
+    # explain itself (negative-proof transcripts 2026-12-03).
+    cacheDirectory = unit.CacheDirectory or null;
+    cacheHomeEnvironment = lib.toList (unit.Environment or []);
     inherit (unit) SystemCallFilter RestrictAddressFamilies;
     inherit parsedmarcVersion;
   };
@@ -181,11 +186,12 @@
     )
     ["" "/new" "/cur" "/tmp"];
   cacheHomeOk =
-    builtins.any (env: env == "XDG_CACHE_HOME=%C/${unit.CacheDirectory}")
-    (lib.toList unit.Environment);
+    builtins.any
+    (env: env == "XDG_CACHE_HOME=%C/${toString (unit.CacheDirectory or "")}")
+    (lib.toList (unit.Environment or []));
 in
-  assert cacheHomeOk || throw "dmarc-eval: the parsedmarc unit must set XDG_CACHE_HOME=%C/<CacheDirectory> (got Environment ${builtins.toJSON (lib.toList unit.Environment)}, CacheDirectory ${toString unit.CacheDirectory}) - without it a DynamicUser parsedmarc falls back to /.cache/parsedmarc, which is read-only under ProtectSystem=strict, and re-downloads the IP database on every start (host reproduction 2026-12-03).";
-  assert unit.CacheDirectory == "parsedmarc" || throw "dmarc-eval: the parsedmarc unit must own CacheDirectory=parsedmarc (got ${toString unit.CacheDirectory}) - the XDG_CACHE_HOME pin above resolves %C/${toString unit.CacheDirectory}, which must be writable by the dynamic user.";
+  assert cacheHomeOk || throw "dmarc-eval: the parsedmarc unit must set XDG_CACHE_HOME=%C/<CacheDirectory> (got Environment ${builtins.toJSON (lib.toList (unit.Environment or []))}, CacheDirectory ${toString (unit.CacheDirectory or "")}) - without it a DynamicUser parsedmarc falls back to /.cache/parsedmarc, which is read-only under ProtectSystem=strict, and re-downloads the IP database on every start (host reproduction 2026-12-03).";
+  assert unit.CacheDirectory == "parsedmarc" || throw "dmarc-eval: the parsedmarc unit must own CacheDirectory=parsedmarc (got ${toString (unit.CacheDirectory or "")}) - the XDG_CACHE_HOME pin above resolves %C/${toString (unit.CacheDirectory or "")}, which must be writable by the dynamic user.";
   assert versionOk || throw "dmarc-monitor contract is verified against parsedmarc >= 11.2 (got ${parsedmarcVersion}) - re-verify the [imap]/_secret/output semantics AND the security floor before touching it.";
   assert lib.isList execStartPre || throw "dmarc-eval: parsedmarc ExecStartPre is not a list - lib.last would return a character, not the strip script; re-verify the unit shape.";
   assert execStartPreCount >= 2 || throw "dmarc-eval: ExecStartPre must hold the module's ini step plus the wrapper's strip script (>= 2 entries, strip last) - got ${toString execStartPreCount}, which makes lib.last an invalid ordering proof.";
