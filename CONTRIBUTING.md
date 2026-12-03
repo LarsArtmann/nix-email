@@ -103,7 +103,7 @@ test comments) is load-bearing. Discoverability instead rests on the
   Environment` (it expands the `%C` specifier); the assertion lives in
   the "IP database cache dir" subtest of `tests/parsedmarc-e2e.nix`.
 - Consumer-contract rule: a change to what the wrapper RENDERS (e.g. the
-  >= 1.2.2 relay `auth` object) is checked against the consumers FIRST,
+  1.2.2+ relay `auth` object) is checked against the consumers FIRST,
   read-only, about a minute:
   `nix build .#checks.x86_64-linux.<name> --override-input nix-email
   /home/lars/projects/nix-email --no-write-lock-file` in SystemNix
