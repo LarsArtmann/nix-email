@@ -11,12 +11,12 @@ README quickstart, credentials `demo@mail.demo.test` /
 
 ## Results
 
-| Probe                                             | Result on 1.2.2                                                                                                                                        | Baseline                                                        |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
-| `demo-smoke.py` (5 legs)                          | all PASS, exit 0 (log: `demo-smoke-1.2.2.log`)                                                                                                         | 0.16.26 5/5 (2026-10-31)                                        |
-| CardDAV suite (18 verdicts)                       | 17 PASS-tally, same single FAIL (T04.4); T04.5 reads SEE-TRANSCRIPT, proven a timing artifact below                                                    | 17/18, FAIL = T04.4 (2026-10-19/28, 0.16.x)                     |
-| `/metrics/prometheus` series                      | 41 HELP series; diff vs the section 5.5 transcription below                                                                                            | 37 HELP series (0.16.22/0.16.26)                                |
-| InboxClean JMAP session shape                     | UNCHANGED (307 redirect, accountId `c`, core limits, anonymous empty); additive only: new `mdn`/`metadata`/`webpush-vapid` capability URNs              | 0.16.22 transcript (`docs/INBOXCLEAN.md`)                       |
+| Probe                         | Result on 1.2.2                                                                                                                            | Baseline                                    |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------- |
+| `demo-smoke.py` (5 legs)      | all PASS, exit 0 (log: `demo-smoke-1.2.2.log`)                                                                                             | 0.16.26 5/5 (2026-10-31)                    |
+| CardDAV suite (18 verdicts)   | 17 PASS-tally, same single FAIL (T04.4); T04.5 reads SEE-TRANSCRIPT, proven a timing artifact below                                        | 17/18, FAIL = T04.4 (2026-10-19/28, 0.16.x) |
+| `/metrics/prometheus` series  | 41 HELP series; diff vs the section 5.5 transcription below                                                                                | 37 HELP series (0.16.22/0.16.26)            |
+| InboxClean JMAP session shape | UNCHANGED (307 redirect, accountId `c`, core limits, anonymous empty); additive only: new `mdn`/`metadata`/`webpush-vapid` capability URNs | 0.16.22 transcript (`docs/INBOXCLEAN.md`)   |
 
 ## CardDAV dialect verdict
 
