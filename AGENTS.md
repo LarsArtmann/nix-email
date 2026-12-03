@@ -20,8 +20,8 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   CONTRIBUTING "Formatting gate").
 - `nix flake check` - the full gate: eval contract checks + x86_64-only
   VM E2E. The check set is SINGLE-SOURCED = `tests/check-expected.json`
-  (lockstep-checked against ci.yml and `scripts/check-inventory.sh`);
-  README owns the prose list - never restate it; live truth:
+  (lockstep-checked by ci.yml + `scripts/check-inventory.sh`); README
+  owns the prose list - never restate it; live truth:
   `nix eval .#checks.x86_64-linux --apply builtins.attrNames`; failed
   results are CACHED (`--no-build` = eval-noise triage). After editing
   ONE check, build THAT first
@@ -33,7 +33,7 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
 - Host binary spike = DEAD END for Stalwart; host loops are fine for
   client-side forensics only. Every VM/demo debug loop (FIFO console,
   driver dance, host sandbox probe, fixture traps) lives in CONTRIBUTING
-  "VM debug loops": consult BEFORE rerunning a failed VM test.
+  "VM debug loops" - consult BEFORE rerunning a failed VM test.
 - `nix run .#vm` (x86_64) - throwaway demo VM; ports/credentials live in
   the README (single source); demo disk at ~/.cache/nix-email-demo/
   (app pins NIX_DISK_IMAGE).
@@ -65,10 +65,10 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   so a trailing lock here breaks THEIR gate, not just ours.
 - Wrapper doctrine (moved to CONTRIBUTING "Changes to the wrapper
   modules", 2026-12-03): the STALWART SURFACE (vendored 0.16 module,
-  `stalwart_0_16`, tests/common.nix `v2CpuPatches`), the ALL-LATEST
-  VENDOR TRAIN (vendored parsedmarc + Stalwart 1.x, 1.0.0 store
-  boundary), version truth (split-brain: README + ledger only - eval,
-  never memorize), and the consumer-contract rule.
+  `stalwart_0_16`, `v2CpuPatches`), the ALL-LATEST VENDOR TRAIN
+  (vendored parsedmarc + Stalwart 1.x, 1.0.0 store boundary), version
+  truth (split-brain: README + ledger only - eval, never memorize), and
+  the consumer-contract rule.
 - flake-parts: FLOATING input (lock-pinned only); `nixpkgs-lib.follows =
   "nixpkgs"` is NOT optional (a dropped follow smuggles a second nixpkgs
   into every consumer lock). Rejected without new evidence: treefmt-nix
@@ -87,8 +87,8 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
 - STALWART 0.16 DOCTRINE: the wrapper renders `services.stalwart.provision`
   plans; `services.stalwart.settings` is ONLY the config.json datastore
   descriptor; the admin is a REQUIRED systemd credential. The FULL
-  dialect lives in the README ledger (do NOT restate - split-brain);
-  `provision-plan-eval` + the e2e checks pin the load-bearing ones.
+  dialect lives in the README ledger (split-brain; `provision-plan-eval`
+  + the e2e checks pin the load-bearing ones).
 - Tests: VM E2E for behavior, eval contract for wiring; never weaken
   defaults for determinism - CONTRIBUTING "Changes to the wrapper
   modules".
@@ -107,9 +107,8 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   pointer web is load-bearing; the 2026-11-02 move attempt was reverted
   byte-identically. Sweep decision records BEFORE structural README
   edits; mitigate the size with the `## Contents` table, never a split.
-- README top = FRONT DOOR, not a diary (heading change = `## Contents`
-  row in the same commit; anchor lint): CONTRIBUTING "Editing the
-  README".
+- README top = FRONT DOOR, not a diary: CONTRIBUTING "Editing the
+  README" (heading change = `## Contents` row in the same commit).
 - systemd namespace traps (`-`-prefixed ReadWritePaths is evaluated once
   at namespace setup and silently skipped if missing; every ExecStartPre
   is namespaced, `+` exempts only identity): CONTRIBUTING "Changes to
@@ -119,8 +118,8 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   tests/parsedmarc-e2e.nix.
 - Stalwart limiter windows are CLOCK-ALIGNED (refill at every wall-clock
   :00): park bursts in the first half of a minute, never blind-rerun a
-  red limiter subtest - mechanized in the tests/stalwart-e2e.nix header;
-  clock-vs-log mapping: CONTRIBUTING "Reading a CI log".
+  red limiter subtest (mechanized in the tests/stalwart-e2e.nix header;
+  clock-vs-log mapping: CONTRIBUTING "Reading a CI log").
 - RESUME RITUAL (2026-11-06, nearly lost a session): `git town sync` can
   STASH uncommitted work and reset the tree - the daemon then commits
   the RESET state. On any resume where expected work is missing, check
@@ -159,8 +158,8 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   mechanized by `deprecated-alias-lint`.
 - Never assert on human-readable CLI prose case-sensitively
   (stalwart-cli 2.0.1 vs 1.x wording changed): on a CLI major bump,
-  grep every test for CLI-output assertions BEFORE the VM battery
-  (stalwart-bind-e2e, 2026-12-03).
+  grep CLI-output assertions BEFORE the VM battery (bind-e2e,
+  2026-12-03).
 - The auto-commit daemon COMMITS within minutes but does NOT push on a
   schedule: a red-fix commit is "unpushed, no CI evidence" until
   `git rev-list --left-right --count origin/master...HEAD` reads `0 0`;
@@ -174,8 +173,8 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   formatter pass.
 - Source-assessment discipline: ground "pinned version" claims in
   flake.lock (`nix eval github:NixOS/nixpkgs/<rev>#<pkg>.version`) -
-  bare `nix eval nixpkgs#...` answers the REGISTRY, not this deployment.
-  Wire-claims stay source-level until a demo-VM transcript exists under
+  bare `nix eval nixpkgs#...` answers the REGISTRY, not this deployment;
+  wire-claims stay source-level until a demo-VM transcript exists under
   docs/probes/.
 - Reload-action egress: an Oidc Directory in a provision plan turns the
   trailing reload into a NETWORK fetch - no Oidc objects in nix-sandbox
@@ -204,8 +203,7 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   `1.0.0` with the hub's `render-inventory.py`; NO `badges`; NO
   `catalog.index.json` manifest; all `appliesTo` pointers and the
   `owners` reference (`users/lars.mdx`, shipped in-tree) must resolve
-  inside the exported tree - the hub's per-source linter checks each
-  source IN ISOLATION.
+  inside the exported tree - each source is linted IN ISOLATION.
 - Export invocation is ALWAYS `python3 scripts/export-catalog.py -o ...`
   (CI clone dirs are NOEXEC); re-export must stay idempotent (the hub
   RETRIES export jobs).
@@ -220,12 +218,12 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
 - `FEATURES.md` - feature inventory by status; `TODO_LIST.md` - open
   bounded work; `ROADMAP.md` - themes + gating decisions; `CHANGELOG.md`.
 - `docs/{status,planning,reviews}/` - snapshots; `archived/` holds
-  resolved ones (archive policy + strike form:
-  `docs/status/archived/README.md`; dprint BEFORE the `git mv`).
+  resolved ones (archive policy + strike form: docs/status/archived/
+  README.md; dprint BEFORE the `git mv`).
 - `docs/TELEMETRY.md` (series names only from MONITORING §5.5 or a live
   dump); `docs/THREAT_MODEL.md`; `SECURITY.md`; `CONTRIBUTING.md`
-  (ledger rules, wrapper-change rules, the gate + text gates, VM debug
-  loops, release procedure, formatting gate, docs map).
+  (ledger rules, wrapper rules, the gate + text gates, VM debug loops,
+  release procedure, formatting gate).
 - `docs/INBOXCLEAN.md` - InboxClean JMAP contract (transcripts under
   `docs/probes/<date>/`); `docs/MONITORING.md` - wrapper sources here,
   routing/Gatus/scrape on the CONSUMER host; alerts never ride the stack
