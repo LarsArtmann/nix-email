@@ -113,51 +113,51 @@ edited nothing there.
 
 ## b) PARTIALLY DONE
 
-1. **The root-cause fix: design 100 percent, implementation 0 percent.**
-   The design, its argv, its exactness limits (`extends` stays a bail-out;
-   a truthy `lockfile` plus an uncovered remote pass-through is a new
-   bail-out because the override may bypass the lockfile; JSONC comments
-   stay unparseable, as before) and its test plan are settled. No line of
-   BuildFlow code, test or doc is written yet.
-2. **The hand-off to the owner is written but already partly stale.** The
-   10:30 report asks the owner whether to file or fix; this report answers
-   the technical half (fix, in-place override) and leaves only the
-   deployment and scope questions (section g).
-3. **The todo list reflects reality** (12 items: 6 done, the BuildFlow fix
-   and everything after it open).
-4. **Process loading is done for the next step:** the `buildflow` and
-   `how-to-golang` skills are loaded, BuildFlow's `AGENTS.md` (the
-   authority for developing BuildFlow) is read through line 216: max 350
-   lines per Go file, no `errors.New`/`fmt.Errorf`/`panic`, gomega only,
-   every regression test mutation-verified, `git add` before `nix build`.
+1. ~~**The root-cause fix: design 100 percent, implementation 0 percent.**~~ done — (2026-12-03 - implemented + deployed, the 16-58 report)
+   ~~The design, its argv, its exactness limits (`extends` stays a bail-out;~~
+   ~~a truthy `lockfile` plus an uncovered remote pass-through is a new~~
+   ~~bail-out because the override may bypass the lockfile; JSONC comments~~
+   ~~stay unparseable, as before) and its test plan are settled. No line of~~
+   ~~BuildFlow code, test or doc is written yet.~~
+2. ~~**The hand-off to the owner is written but already partly stale.** The~~ done — resolved 2026-12-03 - superseded by the 16-58 report
+   ~~10:30 report asks the owner whether to file or fix; this report answers~~
+   ~~the technical half (fix, in-place override) and leaves only the~~
+   ~~deployment and scope questions (section g).~~
+3. ~~**The todo list reflects reality** (12 items: 6 done, the BuildFlow fix~~ done — (2026-12-03 docs-health pass - the TODO rows exist)
+   ~~and everything after it open).~~
+4. ~~**Process loading is done for the next step:** the `buildflow` and~~ done — (2026-12-03 - 16-58 a/7)
+   ~~`how-to-golang` skills are loaded, BuildFlow's `AGENTS.md` (the~~
+   ~~authority for developing BuildFlow) is read through line 216: max 350~~
+   ~~lines per Go file, no `errors.New`/`fmt.Errorf`/`panic`, gomega only,~~
+   ~~every regression test mutation-verified, `git add` before `nix build`.~~
 
 ## c) NOT STARTED
 
-1. BuildFlow code: replace `dprint_offline_config.go` with an in-place
-   override (`dprintOfflinePluginArgs`: parse the repo config, swap
-   covered remote URLs for bundle files, pass the rest through, emit
-   `--plugins ... --config <repo config>`); delete the cache writer.
-2. BuildFlow tests: rewrite `dprint_offline_config_test.go`; add a
-   real-dprint regression test with a built-in control (a relocated config
-   MUST report the excluded file, the provider args MUST NOT).
-3. Remove the stale dry-run audit allowlist entry.
-4. BuildFlow docs: `AGENTS.md:161`, `CHANGELOG.md` entry, gotcha 320 with
-   its topic-index rows, a note on `TODO_LIST.md` row DS2.
-5. BuildFlow gates on the change: package tests, golangci-lint,
-   `go test ./audit/` ratchets.
-6. `nix build .` and reinstall of the system binary.
-7. Proof in a scratch clone of nix-email: old binary reformats the 22
-   files (control), new binary leaves them byte-identical.
-8. nix-email `.buildflow.yml`: update the skip's rationale to the new fix
-   shape and its drop condition.
-9. Evidence archive under `docs/probes/` (probe logs are still only in
-   `~/.cache/nix-email-session-20261203/` and `/tmp/dpx.lO1Rak`).
-10. The nix-email `AGENTS.md` lesson (blocked on the lane question, g/3).
-11. CI confirmation: 5 unpushed commits, no run since `cacfcbb`.
-12. Scratch clean-up with `trash` (`/tmp/dpx.lO1Rak`, six `/tmp/ne-*.log`
-    files; the 81 stale derived configs under
-    `~/.cache/buildflow/dprint-config/` are harmless garbage after the
-    fix).
+1. ~~BuildFlow code: replace `dprint_offline_config.go` with an in-place~~ done — (2026-12-03 - the 16-58 report a/4)
+   ~~override (`dprintOfflinePluginArgs`: parse the repo config, swap~~
+   ~~covered remote URLs for bundle files, pass the rest through, emit~~
+   ~~`--plugins ... --config <repo config>`); delete the cache writer.~~
+2. ~~BuildFlow tests: rewrite `dprint_offline_config_test.go`; add a~~ done — (2026-12-03 - the 16-58 report a/5)
+   ~~real-dprint regression test with a built-in control (a relocated config~~
+   ~~MUST report the excluded file, the provider args MUST NOT).~~
+3. ~~Remove the stale dry-run audit allowlist entry.~~ done — (2026-12-03 - the 16-58 report a/6)
+4. ~~BuildFlow docs: `AGENTS.md:161`, `CHANGELOG.md` entry, gotcha 320 with~~ done — (2026-12-03 - the 16-58 report a/8)
+   ~~its topic-index rows, a note on `TODO_LIST.md` row DS2.~~
+5. ~~BuildFlow gates on the change: package tests, golangci-lint,~~ done — (2026-12-03 - the 16-58 report a/7)
+   ~~`go test ./audit/` ratchets.~~
+6. ~~`nix build .` and reinstall of the system binary.~~ done — (2026-12-03 - the 16-58 report a/9)
+7. ~~Proof in a scratch clone of nix-email: old binary reformats the 22~~ done — (2026-12-03 - the 16-58 report a/10)
+   ~~files (control), new binary leaves them byte-identical.~~
+8. ~~nix-email `.buildflow.yml`: update the skip's rationale to the new fix~~ done — (2026-12-03 - the 16-58 report a/11)
+   ~~shape and its drop condition.~~
+9. ~~Evidence archive under `docs/probes/` (probe logs are still only in~~ done — routed 2026-12-03 to the TODO_LIST dprint-incident evidence archive row
+   ~~`~/.cache/nix-email-session-20261203/` and `/tmp/dpx.lO1Rak`).~~
+10. ~~The nix-email `AGENTS.md` lesson (blocked on the lane question, g/3).~~ done — (2026-12-03 - 16-58 a/12)
+11. ~~CI confirmation: 5 unpushed commits, no run since `cacfcbb`.~~ done — (2026-12-03 - CI run 47183870003 SUCCESS)
+12. ~~Scratch clean-up with `trash` (`/tmp/dpx.lO1Rak`, six `/tmp/ne-*.log`~~ done — routed 2026-12-03 to the TODO_LIST dprint-incident evidence archive row
+    ~~files; the 81 stale derived configs under~~
+    ~~`~/.cache/buildflow/dprint-config/` are harmless garbage after the~~
+    ~~fix).~~
 
 ## d) TOTALLY FUCKED UP
 
@@ -216,100 +216,100 @@ edited nothing there.
 
 ## f) Up to 50 next things (ranked; owner in brackets)
 
-1. Implement the in-place `--plugins` override in BuildFlow, replacing
+~~1. Implement the in-place `--plugins` override in BuildFlow, replacing~~ done (2026-12-03 - implemented + deployed, the 16-58 report a/4 + a/9)
    `dprint_offline_config.go` and its cache writer (this session).
-2. Rewrite the unit tests: swap list, pass-through entries, `extends`
+~~2. Rewrite the unit tests: swap list, pass-through entries, `extends`~~ done (2026-12-03 - the 16-58 report a/5)
    bail-out, `lockfile` guard, explicit bundle wins, args returned under
    dry-run (this session).
-3. Add the real-dprint regression test with its built-in relocated-config
+~~3. Add the real-dprint regression test with its built-in relocated-config~~ done (2026-12-03 - the 16-58 report a/5)
    control; mutation-verify it per BuildFlow's rule (this session).
-4. Remove the stale dry-run audit allowlist entry (this session).
-5. Run the BuildFlow gate ladder on the change: package tests,
+~~4. Remove the stale dry-run audit allowlist entry (this session).~~ done (2026-12-03 - the 16-58 report a/6)
+~~5. Run the BuildFlow gate ladder on the change: package tests,~~ done (2026-12-03 - the 16-58 report a/7)
    golangci-lint, `go test ./audit/` (this session).
-6. Update BuildFlow `AGENTS.md:161`, add gotcha 320 plus its topic-index
+~~6. Update BuildFlow `AGENTS.md:161`, add gotcha 320 plus its topic-index~~ done (2026-12-03 - the 16-58 report a/8)
    rows, add the `CHANGELOG.md` entry, note `TODO_LIST.md` row DS2 (this
    session).
-7. `nix build .` in BuildFlow, then reinstall the binary (needs g/1).
-8. Prove it in a scratch clone of nix-email: old binary versus new binary
+~~7. `nix build .` in BuildFlow, then reinstall the binary (needs g/1).~~ done (2026-12-03 - the 16-58 report a/9)
+~~8. Prove it in a scratch clone of nix-email: old binary versus new binary~~ done (2026-12-03 - the 16-58 report a/10)
    on the real `dprint.json`, archive byte-identical after (this session).
-9. Update the nix-email `.buildflow.yml` skip rationale: name the fix and
+~~9. Update the nix-email `.buildflow.yml` skip rationale: name the fix and~~ done (2026-12-03 - 16-58 a/11: rationale rewritten, step re-enabled)
    the drop condition (this session).
-10. Archive the probe evidence under `docs/probes/2026-12-03-buildflow-dprint-offline-config/`
+~~10. Archive the probe evidence under `docs/probes/2026-12-03-buildflow-dprint-offline-config/`~~ routed 2026-12-03 to the TODO_LIST dprint-incident evidence archive row
     (this session).
-11. Write the nix-email `AGENTS.md` lesson: a session-start hook is part of
+~~11. Write the nix-email `AGENTS.md` lesson: a session-start hook is part of~~ done (2026-12-03 - 16-58 a/12)
     the session; contain first; relocated dprint configs drop excludes
     (needs g/3).
-12. Add the archive freeze gate of e/3: manifest plus CI text gate, and
+~~12. Add the archive freeze gate of e/3: manifest plus CI text gate, and~~ routed 2026-12-03 to the TODO_LIST Archive-freeze mechanical guard row
     its row in `tests/check-expected.json` plus the README check list
     (two sites, AGENTS.md rule).
-13. Push or wait for the daemon, then read the CI run on the 5 local
+~~13. Push or wait for the daemon, then read the CI run on the 5 local~~ done (2026-12-03 - pushed; CI run 47183870003 SUCCESS)
     commits STEP BY STEP (`gh run view --log-failed`), never "the known
     one".
-14. Re-run `47061316742` only if the stack shows the throttle flake alone
+~~14. Re-run `47061316742` only if the stack shows the throttle flake alone~~ resolved 2026-12-03 - superseded: the real red was the flood subtest (20-32 a/1); the blind rerun is moot
     after the bind-e2e fix landed.
-15. Add an addendum to the 10:30 report pointing at this one (one line).
-16. Ask BuildFlow's owner lane for a fleet exposure count: which repos'
+~~15. Add an addendum to the 10:30 report pointing at this one (one line).~~ done (2026-12-03 - the 16-58 a/12 addenda; both reports archived by this pass)
+~~16. Ask BuildFlow's owner lane for a fleet exposure count: which repos'~~ routed 2026-12-03 to the TODO_LIST Fleet dprint-regression audit row
     `dprint.json` carry `excludes` AND remote plugin URLs (this session
     can grep `~/projects/*` in one command, needs g/2).
-17. For each exposed repo, check `git log --since=2026-12-01` for commits
+~~17. For each exposed repo, check `git log --since=2026-12-01` for commits~~ routed 2026-12-03 to the TODO_LIST Fleet dprint-regression audit row
     that touch excluded paths, and restore from the parent commit (needs
     g/2).
-18. File or fix the hook's `--fix` at session start (e/4) in the
+~~18. File or fix the hook's `--fix` at session start (e/4) in the~~ routed 2026-12-03 to ROADMAP open question 12
     crush-config repo (owner decision).
-19. Trash the scratch: `/tmp/dpx.lO1Rak`, six `/tmp/ne-*.log` files.
-20. Leave the 81 stale derived configs in place until the fixed binary is
+~~19. Trash the scratch: `/tmp/dpx.lO1Rak`, six `/tmp/ne-*.log` files.~~ routed 2026-12-03 to the TODO_LIST dprint-incident evidence archive row (trash rides with it)
+~~20. Leave the 81 stale derived configs in place until the fixed binary is~~ resolved 2026-12-03 - the fixed binary is deployed (16-58 a/9); the cache purge is host-side housekeeping
     deployed, then trash `~/.cache/buildflow/dprint-config/`.
-21. BuildFlow: decide whether the `dprint-remote-plugins` doctor check
+~~21. BuildFlow: decide whether the `dprint-remote-plugins` doctor check~~ resolved 2026-12-03 - `buildflow doctor` EXIT 0 on this repo 2026-12-03 (dprint-remote-plugins OK); the BuildFlow-side posture is their lane
     should mention the in-place override in its OK text (cosmetic).
-22. BuildFlow: JSONC `dprint.jsonc` with comments is still unparsable by
+~~22. BuildFlow: JSONC `dprint.jsonc` with comments is still unparsable by~~ resolved 2026-12-03 - BuildFlow repo lane, outside this repo's backlog
     the lane (falls back to the network); a comment stripper would close
     it (small, optional).
-23. BuildFlow: document the unexplained dprint negation subtlety (a
+~~23. BuildFlow: document the unexplained dprint negation subtlety (a~~ resolved 2026-12-03 - BuildFlow repo lane, outside this repo's backlog
     negated exclude re-included a file in probes N1 and B7 but not behind
     an anchored directory glob in X1 and W4b) before anyone relies on it.
-24. nix-email: keep the markdown plugin at 0.28.2 (pinned 2026-10-26, the
+~~24. nix-email: keep the markdown plugin at 0.28.2 (pinned 2026-10-26, the~~ done (2026-12-03 - the pin stands; the offline story is the TODO_LIST markdown plugin offline story row)
     overflow-cell lesson) and note that the BuildFlow bundle serves only
     0.22.1, so markdown stays a remote plugin in this repo.
-25. nix-email: confirm the 11-13 report's "8/8 green locally" once CI
+~~25. nix-email: confirm the 11-13 report's "8/8 green locally" once CI~~ done (2026-12-03 - CI run 47183870003 on `84e1cc6` SUCCESS)
     runs on the pushed head.
-26. nix-email: watch for the cache throttle flake on the next run; remedy
+~~26. nix-email: watch for the cache throttle flake on the next run; remedy~~ routed 2026-12-03 to the TODO_LIST CI cache-throttle policy row
     is `gh run rerun --failed` after grepping the whole failed log.
-27. Keep hands off the pin-advance session's lanes (README, CHANGELOG,
+~~27. Keep hands off the pin-advance session's lanes (README, CHANGELOG,~~ done (2026-12-03 - honored; those lanes landed and are archived)
     AGENTS, TODO_LIST, tests/modules) until it closes (g/3).
-28. Keep hands off the BuildFlow workflows lane (five uncommitted
+~~28. Keep hands off the BuildFlow workflows lane (five uncommitted~~ resolved 2026-12-03 - BuildFlow repo lane
     `.github/workflows/*.yml` files belong to another session).
-29. Re-run `annotate.go check-rows` after any formatter pass over the
+~~29. Re-run `annotate.go check-rows` after any formatter pass over the~~ done (2026-12-03 docs-health pass - the ritual ran on both sides of the format pass)
     archived corpus (68 lines is the baseline).
-30. next-queue: two external-human items in OTHER repos sit unclaimed
+~~30. next-queue: two external-human items in OTHER repos sit unclaimed~~ resolved 2026-12-03 - other repos' items, outside this repo's backlog
     (`emeet-pixyd#26`, `typespec-asyncapi#295`); claim only on the
     owner's word.
-31. Run `nix fmt -- . --check` once more before yielding (the daemon
+~~31. Run `nix fmt -- . --check` once more before yielding (the daemon~~ done (2026-12-03 docs-health pass)
     commits mid-session).
-32. Re-read this report and the 11-13 report before the next edit; the
+~~32. Re-read this report and the 11-13 report before the next edit; the~~ done (2026-12-03 docs-health pass - this pass re-read the corridor)
     corridor moved three times during this continuation.
-33. After the fix lands: drop `dprint-format` from nix-email's
+~~33. After the fix lands: drop `dprint-format` from nix-email's~~ done (2026-12-03 - 16-58 a/11)
     `skip_steps` ONLY once every binary that runs against this repo carries
     the fix, then verify with a real `buildflow -s dprint-format --fix`
     on a clean tree.
-34. Record the "relocated config" lesson in the BuildFlow `AGENTS.md`
+~~34. Record the "relocated config" lesson in the BuildFlow `AGENTS.md`~~ resolved 2026-12-03 - BuildFlow repo lane (their AGENTS Critical Rules bullet, 16-58 a/8)
     Critical Rules (not only the gotcha register), so a future lane
     author reads it before writing a config derivation.
 
 ## g) Questions I can NOT answer myself
 
-1. **Deploy the fixed binary myself?** The fix only protects this machine
-   once `nix run .#reinstall` replaces the binary in your global nix
-   profile, which every repo's hooks and sessions use. May this session do
-   the reinstall once the BuildFlow gates are green, or should it stop at
-   the committed fix and leave the reinstall to you?
-2. **Fleet-wide exposure: audit and restore, or hand off?** Since
-   2026-12-01 every `buildflow --fix` in any repo whose `dprint.json`
-   carries `excludes` plus remote plugin URLs reformats the excluded paths,
-   and the daemon commits it. I can grep `~/projects/*` and their git logs
-   for such commits in one pass. Is that this session's job, a separate
-   lane, or not wanted?
-3. **The docs lanes in nix-email.** The pin-advance session (PID 3819636,
-   live since 2026-12-02 19:47) announced passes over README, AGENTS,
-   CHANGELOG and TODO_LIST and is still writing reports (newest 11:13).
-   Should this session keep handing lessons over by status report only, or
-   may it write `AGENTS.md` and `TODO_LIST.md` rows directly now?
+1. ~~**Deploy the fixed binary myself?** The fix only protects this machine~~ done — resolved 2026-12-03 - answered: deployed (16-58 a/9)
+   ~~once `nix run .#reinstall` replaces the binary in your global nix~~
+   ~~profile, which every repo's hooks and sessions use. May this session do~~
+   ~~the reinstall once the BuildFlow gates are green, or should it stop at~~
+   ~~the committed fix and leave the reinstall to you?~~
+2. ~~**Fleet-wide exposure: audit and restore, or hand off?** Since~~ done — routed 2026-12-03 to the TODO_LIST Fleet dprint-regression audit row
+   ~~2026-12-01 every `buildflow --fix` in any repo whose `dprint.json`~~
+   ~~carries `excludes` plus remote plugin URLs reformats the excluded paths,~~
+   ~~and the daemon commits it. I can grep `~/projects/*` and their git logs~~
+   ~~for such commits in one pass. Is that this session's job, a separate~~
+   ~~lane, or not wanted?~~
+3. ~~**The docs lanes in nix-email.** The pin-advance session (PID 3819636,~~ done — resolved 2026-12-03 - the lanes landed and are archived by this pass
+   ~~live since 2026-12-02 19:47) announced passes over README, AGENTS,~~
+   ~~CHANGELOG and TODO_LIST and is still writing reports (newest 11:13).~~
+   ~~Should this session keep handing lessons over by status report only, or~~
+   ~~may it write `AGENTS.md` and `TODO_LIST.md` rows directly now?~~

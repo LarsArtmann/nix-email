@@ -136,54 +136,54 @@ failure (details in b).
 
 ## b) PARTIALLY DONE
 
-1. **Master is red on origin, for a new reason.** Subtest "wrapper
-   rate limiter trips at runtime (M14 evidence)" of `stalwart-e2e`:
-   `grep -q HANGUP /tmp/flood2.log` failed (exit 1) at test clock
-   411.97 s. The capture-first dump (built into the test since
-   2026-10-19) shows: 3 banners + 7 hangups (the burst counts are
-   exact), the loop itself took 0.06 s, then `sleep 2`, and the fresh
-   connection got a `220` banner within 0.02 s. Metrics:
-   `stalwart_smtp_connection_start_total 12`,
-   `stalwart_smtp_rate_limit_exceeded_total 7`. The flood node's
-   journal holds systemd lines and the recovery-admin warning only.
-   This is the "single-observation refill flake" the test comment
-   describes: second observation, first on CI, first WITH the dump.
-   Nothing changed in the repo for it yet.
-2. **A CI-log reading trap found, not documented yet:** the log
-   interleaves two runs under the SAME prefix `vm-test-run-stalwart-e2e>`
-   (test clocks 365 s and 409 s, overlapping wall clock). In this run
-   one of them passed the subtest in 2.29 s and the other failed it.
-   `stalwart-e2e` and `stalwart-e2e-v1` run the same test file, so the
-   build-log name is evidently shared; "which run failed" is readable
-   only from the clock, never from the prefix.
-3. **Local gate on the final tree:** only the nix-free lints were run
-   this session (README, AGENTS). `buildflow --max-time 30m` and a local
-   full `nix flake check` were not run; CI on the identical tree stands
-   in for 19 of 20 checks.
+1. ~~**Master is red on origin, for a new reason.** Subtest "wrapper~~ done — (2026-12-03 - root-caused + fixed + CI green: 20-32 a/1, run 47183870003)
+   ~~rate limiter trips at runtime (M14 evidence)" of `stalwart-e2e`:~~
+   ~~`grep -q HANGUP /tmp/flood2.log` failed (exit 1) at test clock~~
+   ~~411.97 s. The capture-first dump (built into the test since~~
+   ~~2026-10-19) shows: 3 banners + 7 hangups (the burst counts are~~
+   ~~exact), the loop itself took 0.06 s, then `sleep 2`, and the fresh~~
+   ~~connection got a `220` banner within 0.02 s. Metrics:~~
+   ~~`stalwart_smtp_connection_start_total 12`,~~
+   ~~`stalwart_smtp_rate_limit_exceeded_total 7`. The flood node's~~
+   ~~journal holds systemd lines and the recovery-admin warning only.~~
+   ~~This is the "single-observation refill flake" the test comment~~
+   ~~describes: second observation, first on CI, first WITH the dump.~~
+   ~~Nothing changed in the repo for it yet.~~
+2. ~~**A CI-log reading trap found, not documented yet:** the log~~ done — (2026-12-03 - documented in AGENTS.md + docs/probes/2026-12-03/, 20-32 a/1 + a/6)
+   ~~interleaves two runs under the SAME prefix `vm-test-run-stalwart-e2e>`~~
+   ~~(test clocks 365 s and 409 s, overlapping wall clock). In this run~~
+   ~~one of them passed the subtest in 2.29 s and the other failed it.~~
+   ~~`stalwart-e2e` and `stalwart-e2e-v1` run the same test file, so the~~
+   ~~build-log name is evidently shared; "which run failed" is readable~~
+   ~~only from the clock, never from the prefix.~~
+3. ~~**Local gate on the final tree:** only the nix-free lints were run~~ done — (2026-12-03 - 20-32 a/3)
+   ~~this session (README, AGENTS). `buildflow --max-time 30m` and a local~~
+   ~~full `nix flake check` were not run; CI on the identical tree stands~~
+   ~~in for 19 of 20 checks.~~
 
 ## c) NOT STARTED (carried from the 11-13 report, unchanged)
 
-1. `CHANGELOG.md` `[Unreleased]` for everything since `v0.5.0`.
-2. `docs/DOMAIN_LANGUAGE.md` (stale spots located: line 22 "0.16 mail
-   stack", line 36 `fe132422`, line 39 the `stalwart_0_16` eval hint,
-   lines 110 to 112 the MtaRoute wording).
-3. `TODO_LIST.md`: the `(repo: SystemNix)` hand-off row, the audit of
-   the claimed LANDED / STALE rows, the harvest of the 06-51, 10-35,
-   11-13 and 11-55 reports.
-4. Living docs: `CONTRIBUTING.md` (line 90 "three VM tests", line 179
-   the `--self-test` claim), `SECURITY.md` line 57, `FEATURES.md`
-   lines 28, 29, 79, `ROADMAP.md` lines 92, 141, 198, 342 to 345,
-   `docs/TELEMETRY.md` and `docs/MONITORING.md` version lines.
-5. parsedmarc 11.3.0 IP-DB cache: the host-side reproduction under the
-   unit's environment (the read-only subagent failed before its first
-   tool call). Still source-read only, never reproduced.
-6. Flood-limiter refill flake: analysis of the saved dump, a decision
-   on the test, possibly an upstream issue.
-7. The two README corrections listed in d) 5.
-8. Cache clean-up and transcript archive under `docs/probes/`.
-9. Demo VM smoke on 1.2.2, aarch64 build proof,
-   `scripts/export-catalog.py` refresh + selftest,
-   `scripts/check-deprecated-aliases.py` re-measure at `c555305`.
+1. ~~`CHANGELOG.md` `[Unreleased]` for everything since `v0.5.0`.~~ done — (2026-12-03 - 16-33 a/7)
+2. ~~`docs/DOMAIN_LANGUAGE.md` (stale spots located: line 22 "0.16 mail~~ done — (2026-12-03 - 16-33 a/6)
+   ~~stack", line 36 `fe132422`, line 39 the `stalwart_0_16` eval hint,~~
+   ~~lines 110 to 112 the MtaRoute wording).~~
+3. ~~`TODO_LIST.md`: the `(repo: SystemNix)` hand-off row, the audit of~~ done — (2026-12-03 - 16-33 a/8 + header notes)
+   ~~the claimed LANDED / STALE rows, the harvest of the 06-51, 10-35,~~
+   ~~11-13 and 11-55 reports.~~
+4. ~~Living docs: `CONTRIBUTING.md` (line 90 "three VM tests", line 179~~ done — (2026-12-03 - 20-32 a/6)
+   ~~the `--self-test` claim), `SECURITY.md` line 57, `FEATURES.md`~~
+   ~~lines 28, 29, 79, `ROADMAP.md` lines 92, 141, 198, 342 to 345,~~
+   ~~`docs/TELEMETRY.md` and `docs/MONITORING.md` version lines.~~
+5. ~~parsedmarc 11.3.0 IP-DB cache: the host-side reproduction under the~~ done — (2026-12-03 - 20-32 a/2)
+   ~~unit's environment (the read-only subagent failed before its first~~
+   ~~tool call). Still source-read only, never reproduced.~~
+6. ~~Flood-limiter refill flake: analysis of the saved dump, a decision~~ done — (2026-12-03 - 20-32 a/1)
+   ~~on the test, possibly an upstream issue.~~
+7. ~~The two README corrections listed in d) 5.~~ done — (2026-12-03 - the sibling pass + 20-32 a/6)
+8. ~~Cache clean-up and transcript archive under `docs/probes/`.~~ done — (2026-12-03 - docs/probes/2026-12-03/ + the trash verified)
+9. ~~Demo VM smoke on 1.2.2, aarch64 build proof,~~ done — (2026-12-03 - docs/probes/2026-12-03-demo-smoke-1.2.2/ + 20-32 a/4)
+   ~~`scripts/export-catalog.py` refresh + selftest,~~
+   ~~`scripts/check-deprecated-aliases.py` re-measure at `c555305`.~~
 
 ## d) TOTALLY FUCKED UP (owned)
 
@@ -261,10 +261,10 @@ failure (details in b).
 
 ## f) Next (ranked, bounded)
 
-1. Fix the three README statements from d) 5 (SystemNix own-lock red,
+~~1. Fix the three README statements from d) 5 (SystemNix own-lock red,~~ done (2026-12-03 - the sibling pass + 20-32 a/6)
    CLI syntax verified, option sweep re-done); re-run
    `check-readme-versions.py` + the three md lints.
-2. TODO_LIST `(repo: SystemNix)` row with the exact patch: in
+~~2. TODO_LIST `(repo: SystemNix)` row with the exact patch: in~~ done (2026-12-03 - the TODO_LIST (repo: SystemNix) row)
    `tests/test-nix-email.nix:164-182`, branch on
    `lib.versionAtLeast relayCfg.services.stalwart.package.version
    "1.2.2"`: new arm asserts `relay.auth."@type" == "Basic"`,
@@ -272,78 +272,78 @@ failure (details in b).
    `relay.auth.secret."@type" == "File"`, `relay.auth.secret.filePath == "/run/credentials/stalwart.service/mail-server-relay"`; old arm
    keeps `authUsername` / `authSecret`. Forward-compatible with their
    current lock because the branch reads the package version.
-3. Flood-limiter flake: root-cause from the saved dump (bucket
+~~3. Flood-limiter flake: root-cause from the saved dump (bucket~~ done (2026-12-03 - 20-32 a/1)
    semantics of `MtaInboundThrottle` 3/1m in the 1.2.2 source), then
    decide the test shape with the owner (g) 3).
-4. Rerun CI for the infra part only AFTER 3 is decided; a blind rerun
+~~4. Rerun CI for the infra part only AFTER 3 is decided; a blind rerun~~ done (2026-12-03 - CI run 47183870003 on `84e1cc6` SUCCESS)
    proves nothing about the flake.
-5. Document the shared CI-log prefix in CONTRIBUTING's CI triage
+~~5. Document the shared CI-log prefix in CONTRIBUTING's CI triage~~ done (2026-12-03 - 20-32 a/6 new CI-log reading rule)
    section.
-6. `buildflow --max-time 30m` (report mode, no `--fix`) and a local
+~~6. `buildflow --max-time 30m` (report mode, no `--fix`) and a local~~ done (2026-12-03 - 20-32 a/3)
    full `nix flake check` on the final tree, sequential, logs
    redirected.
-7. `CHANGELOG.md` `[Unreleased]`: pin advance `c555305`, vendor train
+~~7. `CHANGELOG.md` `[Unreleased]`: pin advance `c555305`, vendor train~~ done (2026-12-03 - 16-33 a/7)
    to 1.2.2 / webui 2.1.2 / spam-filter 3.0.5 / parsedmarc 11.3.0,
    retired `stalwart_1_0` + `stalwart-cli-1_0` + migrate vendor copy,
    relay `auth` dialect, CLI floor assertion, warnAlias fix, eval
    truth fix, metadata.yaml dprint exclude, bind-e2e assertion fix,
    README / AGENTS refresh, the flood flake (open).
-8. `docs/DOMAIN_LANGUAGE.md`: pin rev, "0.16 mail stack" wording,
+~~8. `docs/DOMAIN_LANGUAGE.md`: pin rev, "0.16 mail stack" wording,~~ done (2026-12-03 - 16-33 a/6)
    eval hint, MtaRoute `auth` wording; add "Consumer contract" and
    "Vendor train".
-9. Migrated-store upgrade steps for the 1.2.x line (role permissions
+~~9. Migrated-store upgrade steps for the 1.2.x line (role permissions~~ routed 2026-12-03 to the TODO_LIST 1.2.x post-upgrade steps row
    via the one-shot env var, spam-filter rules via a
    `SpamFilterMaintenance` task): decide whether the wrapper provisions
    them or documents them; today neither exists. Owner decision, and
    it rides pbx-artmann's open 1.x migration row.
-10. TODO_LIST audit: verify the claimed LANDED rows (pbx host-wiring
+~~10. TODO_LIST audit: verify the claimed LANDED rows (pbx host-wiring~~ done (2026-12-03 - 16-33 a/8)
     stub, EventCatalog pipeline, the DONE row) and STALE rows against
     code and the consumer repos before touching them.
-11. Harvest the 06-51, 10-35, 11-13 and 11-55 reports into TODO_LIST.
-12. Living-docs findings (c) 4), each checked against the tree first.
-13. IP-DB cache reproduction in the main session: run the deployed
+~~11. Harvest the 06-51, 10-35, 11-13 and 11-55 reports into TODO_LIST.~~ done (2026-12-03 docs-health pass)
+~~12. Living-docs findings (c) 4), each checked against the tree first.~~ done (2026-12-03 - 20-32 a/6)
+~~13. IP-DB cache reproduction in the main session: run the deployed~~ done (2026-12-03 - 20-32 a/2)
     parsedmarc 11.3.0 under `env -i` with the deployed python env and
     log the chosen cache dir + any warning; fix (`CacheDirectory` +
     `XDG_CACHE_HOME`, eval pin, VM assertion) only if reproduced.
-14. Archive the flood dump and the bind-e2e fix transcript (trimmed)
+~~14. Archive the flood dump and the bind-e2e fix transcript (trimmed)~~ done (2026-12-03 - docs/probes/2026-12-03/)
     under `docs/probes/2026-12-03/`.
-15. Trash `~/cache/nix-email-snap-2026-12-03` and the dead
+~~15. Trash `~/cache/nix-email-snap-2026-12-03` and the dead~~ done (verified 2026-12-03 - both gone; the log-dir merge is host-side housekeeping)
     `host-parse-all.sh`; merge the two log directories.
-16. Demo VM smoke on 1.2.2 (`scripts/demo-console.sh` +
+~~16. Demo VM smoke on 1.2.2 (`scripts/demo-console.sh` +~~ done (2026-12-03 - docs/probes/2026-12-03-demo-smoke-1.2.2/)
     `scripts/demo-smoke.py`); re-check `docs/INBOXCLEAN.md` only if it
     shows changes.
-17. aarch64 proof for `packages.aarch64-linux.stalwart_1` (eval the
+~~17. aarch64 proof for `packages.aarch64-linux.stalwart_1` (eval the~~ done (2026-12-03 - 20-32 a/4)
     output path, query cache.nixos.org; build only if absent).
-18. `scripts/export-catalog.py`: version refresh, selftest, re-export.
-19. `scripts/check-deprecated-aliases.py`: re-measure the warnAlias
+~~18. `scripts/export-catalog.py`: version refresh, selftest, re-export.~~ done (2026-12-03 - 20-32 a/6)
+~~19. `scripts/check-deprecated-aliases.py`: re-measure the warnAlias~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
     count at `c555305`.
-20. `docs/TELEMETRY.md` and `docs/MONITORING.md`: version-line refresh
+~~20. `docs/TELEMETRY.md` and `docs/MONITORING.md`: version-line refresh~~ done (2026-12-03 - 20-32 a/6 dated version notes; the series diff is the TODO_LIST residue row)
     only (series names stay).
-21. CardDAV contacts probe re-run on 1.2.2 (baseline 17/18).
-22. Release decision `v0.6.0` (owner).
-23. Owner-parked decisions unchanged (C39, C42, C44, C54, C18, C19,
+~~21. CardDAV contacts probe re-run on 1.2.2 (baseline 17/18).~~ done (2026-12-03 - docs/probes/2026-12-03-demo-smoke-1.2.2/: 17/18)
+~~22. Release decision `v0.6.0` (owner).~~ routed 2026-12-03 to ROADMAP open question 11
+~~23. Owner-parked decisions unchanged (C39, C42, C44, C54, C18, C19,~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row
     C22, history purge, ratification).
-24. Bulwark row re-check (PR #574920 still OPEN, pin's bulwark 1.14.2).
-25. Upstream nixpkgs PR #552103: the migration-assertion gating patch
+~~24. Bulwark row re-check (PR #574920 still OPEN, pin's bulwark 1.14.2).~~ routed 2026-12-03 to the TODO_LIST Webmail release-train watch (Bulwark) row
+~~25. Upstream nixpkgs PR #552103: the migration-assertion gating patch~~ routed 2026-12-03 to the TODO_LIST Upstream PR #552103 migration-assertion patch row
     (owner review).
-26. pbx-artmann: tell them the 1.x rehearsal target is 1.2.2 and that
+~~26. pbx-artmann: tell them the 1.x rehearsal target is 1.2.2 and that~~ routed 2026-12-03 to the TODO_LIST 1.2.x post-upgrade steps row (pbx-artmann hand-off)
     CLI 2.0 output changed (their row, their repo).
 
 ## g) Questions for the owner (cannot be self-answered)
 
-1. **Pushing:** may this session `git push` master itself when a
-   red-fix commit waits (today the bind-e2e fix sat unpushed from
-   10:52 to about 14:03 and the push was someone else's), or must CI
-   always wait for another session's push?
-2. **SystemNix:** their gate is red at their own lock right now
-   (`authUsername` missing). May I apply the 9-line version-aware
-   mirror in their `tests/test-nix-email.nix` myself (their session
-   is active in other files), or do they own it?
-3. **The flood-limiter subtest:** the final still-gated probe hit the
-   refill race a second time. Should the test stay a hard failure
-   until the race is root-caused upstream, or may it assert the
-   contract differently (for example on
-   `stalwart_smtp_rate_limit_exceeded_total` plus one retried probe)?
+1. ~~**Pushing:** may this session `git push` master itself when a~~ done — resolved 2026-12-03 - answered by events: pushed the same day, CI green
+   ~~red-fix commit waits (today the bind-e2e fix sat unpushed from~~
+   ~~10:52 to about 14:03 and the push was someone else's), or must CI~~
+   ~~always wait for another session's push?~~
+2. ~~**SystemNix:** their gate is red at their own lock right now~~ done — routed 2026-12-03 to the TODO_LIST (repo: SystemNix) row
+   ~~(`authUsername` missing). May I apply the 9-line version-aware~~
+   ~~mirror in their `tests/test-nix-email.nix` myself (their session~~
+   ~~is active in other files), or do they own it?~~
+3. ~~**The flood-limiter subtest:** the final still-gated probe hit the~~ done — (2026-12-03 - 20-32 a/1: the clock-window root cause answers it; the park fix landed)
+   ~~refill race a second time. Should the test stay a hard failure~~
+   ~~until the race is root-caused upstream, or may it assert the~~
+   ~~contract differently (for example on~~
+   ~~`stalwart_smtp_rate_limit_exceeded_total` plus one retried probe)?~~
 
 ---
 

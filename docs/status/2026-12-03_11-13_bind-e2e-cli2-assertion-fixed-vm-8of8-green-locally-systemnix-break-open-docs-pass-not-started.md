@@ -328,6 +328,8 @@ only repo change of this session is the 6-line test fix.
    report a/3): their lock is nix-email `d24a356` and their
    `nix-email-contract` is RED at that lock (`attribute 'authUsername'
    missing`) - the hand-off row sits in TODO_LIST (`repo: SystemNix`).
+   done (2026-12-03 - routed to the TODO_LIST (repo: SystemNix) hand-off
+   row; the green-at-cd0673f claim is the inline correction above).
 2. ~~**Pushing:** the bind-e2e fix is committed but unpushed since~~ done — answered by events - master was pushed the same day (the 20-32 header) and CI is green (2026-12-03)
    ~~10:52. May I `git push` master myself when a red-fix commit waits on~~
    ~~the daemon, or must CI wait for the daemon every time?~~
