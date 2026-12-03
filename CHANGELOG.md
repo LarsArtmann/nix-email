@@ -311,6 +311,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- CI workflow token is read-only (`permissions: contents: read` in
+  ci.yml, 2026-12-03): the workflow never publishes; satisfies the fleet
+  CI policy schema (BuildFlow `cue-vet`).
 - Relay credentials follow the server version (2026-12-02): Stalwart
   1.2.2 replaced the flat `authUsername`/`authSecret` pair of
   `MtaRouteRelay` with a tagged `auth` object (`None`, `Basic`,
