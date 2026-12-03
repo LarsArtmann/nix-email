@@ -10,29 +10,26 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
 
 - `buildflow` - the quality gate wrapper (skips with rationale in
   `.buildflow.yml`; tools run inside the flake devShell - must stay
-  resolvable). Warning-level findings do NOT fail the gate (threshold:
-  error); "N tools unavailable" = expected noise for a Nix-only repo.
-  Budget `--max-time` >= 30m - the per-step deadline kills VM-e2e builds.
-  Its `nix-fmt` step runs `nix fmt` in a TEMP DIR, so the wrapper must
-  tolerate a CWD without `dprint.json`; never pin the config inside the
-  wrapper, and the archive freeze is convention-only (a RELOCATED config
-  drops the excludes; BuildFlow gotcha, fixed 6f8356a6+; containment:
-  CONTRIBUTING "Formatting gate").
+  resolvable). Warning-level findings do NOT fail the gate; "N tools
+  unavailable" = expected noise. Budget `--max-time` >= 30m - the
+  per-step deadline kills VM-e2e builds. Its `nix-fmt` step runs
+  `nix fmt` in a TEMP DIR, so the wrapper must tolerate a CWD without
+  `dprint.json`; never pin the config inside the wrapper; the archive
+  freeze is convention-only (RELOCATED configs drop excludes; fixed
+  6f8356a6+; CONTRIBUTING "Formatting gate").
 - `nix flake check` - the full gate: eval contract checks + x86_64-only
   VM E2E. The check set is SINGLE-SOURCED = `tests/check-expected.json`
   (lockstep-checked by ci.yml + `scripts/check-inventory.sh`); README
-  owns the prose list - never restate it; live truth:
-  `nix eval .#checks.x86_64-linux --apply builtins.attrNames`; failed
-  results are CACHED (`--no-build` = eval-noise triage). After editing
-  ONE check, build THAT first
+  owns the prose list; live truth: `nix eval .#checks.x86_64-linux
+  --apply builtins.attrNames`; failed results are CACHED (`--no-build`
+  = eval-noise triage). After editing ONE check, build THAT first
   (`nix build .#checks.x86_64-linux.<name> -L`). Adding/removing a check
   = TWO sites (`tests/check-expected.json` AND the README list;
   pre-flight: `grep -rn '<name>' .github scripts tests README.md`).
   Gate-running doctrine (redirect never pipe, --rebuild traps, CI-log
   reading): CONTRIBUTING "The gate".
 - Host binary spike = DEAD END for Stalwart; host loops are fine for
-  client-side forensics only. Every VM/demo debug loop (FIFO console,
-  driver dance, host sandbox probe, fixture traps) lives in CONTRIBUTING
+  client-side forensics only. All VM/demo debug loops: CONTRIBUTING
   "VM debug loops" - consult BEFORE rerunning a failed VM test.
 - `nix run .#vm` (x86_64) - throwaway demo VM; ports/credentials live in
   the README (single source); demo disk at ~/.cache/nix-email-demo/
@@ -63,12 +60,10 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   together - README "Pin-advance runbook"). SystemNix's lock floats
   nixos-unstable and their flake floats this repo (`nixpkgs.follows`),
   so a trailing lock here breaks THEIR gate, not just ours.
-- Wrapper doctrine (moved to CONTRIBUTING "Changes to the wrapper
-  modules", 2026-12-03): the STALWART SURFACE (vendored 0.16 module,
-  `stalwart_0_16`, `v2CpuPatches`), the ALL-LATEST VENDOR TRAIN
-  (vendored parsedmarc + Stalwart 1.x, 1.0.0 store boundary), version
-  truth (split-brain: README + ledger only - eval, never memorize), and
-  the consumer-contract rule.
+- Wrapper doctrine moved to CONTRIBUTING wrapper rules (2026-12-03):
+  STALWART SURFACE, ALL-LATEST VENDOR TRAIN, version truth (split-brain:
+  README + ledger only - eval, never memorize), and the
+  consumer-contract rule.
 - flake-parts: FLOATING input (lock-pinned only); `nixpkgs-lib.follows =
   "nixpkgs"` is NOT optional (a dropped follow smuggles a second nixpkgs
   into every consumer lock). Rejected without new evidence: treefmt-nix
@@ -78,12 +73,11 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   (NOT `services.stalwart-mail` - rename-alias collision). Defaults are
   `mkDefault`; consumers override via `services.stalwart.settings` /
   `services.parsedmarc.settings`; EXCEPTION: the firewall port list is a
-  plain definition (base nixpkgs ships unconditional `[]` defs at
-  priority 100). Hardening defaults OFF by design (`rateLimits`,
-  `spamFilter.dnsbl`) - do NOT "fix" to ON; the DNSBL plan section
-  ALWAYS carries the reconcile set. `MtaInboundThrottle` matches on
-  `description`; vocabulary `authenticated_as`; dnsbl zone/tag are
-  QUOTED expression constants.
+  plain definition (base nixpkgs ships unconditional `[]` defs there).
+  Hardening defaults OFF by design (`rateLimits`, `spamFilter.dnsbl`) -
+  do NOT "fix" to ON; the DNSBL plan section ALWAYS carries the
+  reconcile set; `MtaInboundThrottle` matches on `description`,
+  vocabulary `authenticated_as`, dnsbl zone/tag QUOTED constants.
 - STALWART 0.16 DOCTRINE: the wrapper renders `services.stalwart.provision`
   plans; `services.stalwart.settings` is ONLY the config.json datastore
   descriptor; the admin is a REQUIRED systemd credential. The FULL
@@ -218,10 +212,9 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   README.md; dprint BEFORE the `git mv`).
 - `docs/TELEMETRY.md` (series names only from MONITORING §5.5 or a live
   dump); `docs/THREAT_MODEL.md`; `SECURITY.md`; `CONTRIBUTING.md`
-  (ledger rules, wrapper rules, the gate + text gates, VM debug loops,
-  release procedure, formatting gate).
+  (wrapper rules, the gate + text gates, VM debug loops, release).
 - `docs/INBOXCLEAN.md` - InboxClean JMAP contract (transcripts under
   `docs/probes/<date>/`, docs-health sweep targets); `docs/MONITORING.md`
   - wrapper sources here, routing/Gatus/scrape on the CONSUMER host;
-  alerts never ride the stack they watch; every checker is
+  alerts never ride the stack they watch; checkers are
   dead-man-monitored.
