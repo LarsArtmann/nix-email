@@ -253,9 +253,13 @@ in
           machine.succeed("grep -q ':25 ' /tmp/ss-post-provision")
 
       with subtest("manual certificate + static-listener extra ride the plan"):
-          # The Certificate upsert (SAN match key) succeeded...
+          # The Certificate upsert (SAN match key) succeeded. The apply
+          # line is CLI-dialect-dependent: stalwart-cli 1.0.x printed
+          # `upserted Certificate`, the pin's 2.0.1 prints
+          # `✓ Upserted Certificate (1 object)` (transcript 2026-12-03, the
+          # run that went red on this grep) - case-insensitive covers both.
           machine.succeed(
-              "grep -q 'upserted Certificate' /tmp/provision.log"
+              "grep -qi 'upserted Certificate' /tmp/provision.log"
           )
           # ...and the merged pop3 listener is bound with implicit TLS
           # answering a real POP3 greeting.
