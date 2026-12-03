@@ -63,12 +63,12 @@ edited nothing there.
    differential harness (about 70 probe runs, same files, repo config
    versus relocated config plus compensation):
 
-   | Candidate                                                              | Mechanism                 | Measured verdict                                                                                                                                                                                                                                               |
-   | ---------------------------------------------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-   | `!` negated CLI patterns in the dynamic flags                          | positionals               | Restores `excludes` (S2), but positionals must follow the subcommand, so they cannot ride in the hook, and `includes` stays dead (X3 DIFF).                                                                                                                       |
-   | Trailing `--excludes` / `--includes-override` after the file list      | documented flags          | Restores both (S3, X3c), but both are multi-value flags: they swallow the files when placed before them (S3b) and are rejected before the subcommand (G1). Needs a new trailing-args hook in the generic formatter provider.                                  |
-   | Rewrite the patterns in the derived config with a `..` prefix          | config content only       | Exact for 12 of 14 pattern classes (W1-W5, B1-B12), WRONG for trailing-slash directory patterns (B13 DIFF); it encodes dprint's anchoring rules in Go (a second implementation).                                                                                |
-   | In-place `--plugins` override                                          | documented flag           | Exact by construction: the repository config stays where it is, so `excludes`, `includes`, `lockfile` and plugin paths keep their native meaning (P1, P2, P4). No file is written. No rule is re-implemented.                                                 |
+   | Candidate                                                         | Mechanism           | Measured verdict                                                                                                                                                                                                             |
+   | ----------------------------------------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | `!` negated CLI patterns in the dynamic flags                     | positionals         | Restores `excludes` (S2), but positionals must follow the subcommand, so they cannot ride in the hook, and `includes` stays dead (X3 DIFF).                                                                                  |
+   | Trailing `--excludes` / `--includes-override` after the file list | documented flags    | Restores both (S3, X3c), but both are multi-value flags: they swallow the files when placed before them (S3b) and are rejected before the subcommand (G1). Needs a new trailing-args hook in the generic formatter provider. |
+   | Rewrite the patterns in the derived config with a `..` prefix     | config content only | Exact for 12 of 14 pattern classes (W1-W5, B1-B12), WRONG for trailing-slash directory patterns (B13 DIFF); it encodes dprint's anchoring rules in Go (a second implementation).                                             |
+   | In-place `--plugins` override                                     | documented flag     | Exact by construction: the repository config stays where it is, so `excludes`, `includes`, `lockfile` and plugin paths keep their native meaning (P1, P2, P4). No file is written. No rule is re-implemented.                |
 
 8. **The fix is chosen and its exact argv is probe-verified** (dprint
    0.64.3, the version on this host):
@@ -243,7 +243,7 @@ edited nothing there.
     that touch excluded paths, and restore from the parent commit (needs
     g/2).
 18. File or fix the hook's `--fix` at session start (e/4) in the
-   crush-config repo (owner decision).
+    crush-config repo (owner decision).
 19. Trash the scratch: `/tmp/dpx.lO1Rak`, six `/tmp/ne-*.log` files.
 20. Leave the 81 stale derived configs in place until the fixed binary is
     deployed, then trash `~/.cache/buildflow/dprint-config/`.
