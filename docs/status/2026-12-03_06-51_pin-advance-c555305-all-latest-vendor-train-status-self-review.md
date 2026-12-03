@@ -204,8 +204,16 @@ Nothing was archived under `docs/probes/` - that is a gap, listed in f).
    run either.
 3. **Consumer compat (the operative doctrine) unverified.** SystemNix
    `checks.nix-email-contract` and pbx-artmann's `nix-email-contract` +
-   host-wiring evals were not run against the new tree; SystemNix floats
-   this repo's master, so their next lock update picks it up.
+   host-wiring evals were not run against the new tree;
+   ~~SystemNix floats this repo's master, so their next lock update
+   picks it up.~~ INCOMPLETE AS WRITTEN (corrected 2026-12-03 16:33,
+   16-33 report a/3): SystemNix does float this repo's master, but their
+   CURRENT lock already sits on nix-email `d24a356` (pre-advance,
+   containing relay-auth commit `cc5b520`), and their
+   `nix-email-contract` is RED AT THAT LOCK (`attribute 'authUsername'
+   missing`) - the break is live now, not at their next float. Measured
+   with `--no-write-lock-file` (see the 16-33 and 20-32 reports; TODO_LIST
+   `repo: SystemNix` hand-off row).
 4. **Runbook steps 3-5 of the pin advance** (front-door update + dated
    verification pass, SystemNix pin advance, release tag): not done.
 

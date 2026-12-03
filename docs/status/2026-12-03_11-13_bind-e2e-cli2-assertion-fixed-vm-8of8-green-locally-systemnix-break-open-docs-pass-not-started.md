@@ -95,9 +95,17 @@ nothing of mine uncommitted.
     `tests/test-nix-email.nix:177`. Cause: for Stalwart >= 1.2.2 the
     wrapper renders the tagged `auth` object and no longer the flat
     `authUsername` / `authSecret` pair (`modules/mail-server.nix`,
-    `relayAuthObject`), and their test reads the flat keys. Their lock
-    still pins nix-email `cd0673f`, so THEIR gate is green until they
-    float it. Their tree was clean before and after (read-only run).
+    `relayAuthObject`), and their test reads the flat keys.
+    ~~Their lock still pins nix-email `cd0673f`, so THEIR gate is green
+    until they float it.~~ WRONG (corrected 2026-12-03 16:33, 16-33 report
+    a/3): their lock sits on nix-email `d24a356` - the pre-advance tree,
+    which ALREADY contains the relay-auth commit `cc5b520` - and their
+    `nix-email-contract` is RED AT THAT LOCK with the same
+    `attribute 'authUsername' missing` (measured with `--no-write-lock-file`,
+    `~/cache/nix-email-logs/2026-12-03/systemnix-contract-at-own-lock.log`).
+    SystemNix floats this repo's master; the pin moves only at their NEXT
+    lock update, but the break does not wait for it. Their tree was clean
+    before and after (read-only run).
     Log: `~/cache/nix-email-logs/systemnix-contract.log`.
 11. **parsedmarc 11.3.0 IP-DB cache logic read at source level**
     (`parsedmarc/utils.py:731-975`): the candidate is
@@ -315,8 +323,11 @@ only repo change of this session is the 6-line test fix.
 1. **SystemNix:** may I edit `tests/test-nix-email.nix` there (the
    version-aware `auth` mirror, forward-compatible with their current
    lock) and float their `nix-email` lock, or does SystemNix stay with
-   its own session? Their gate is green today only because their lock
-   still pins `cd0673f`.
+   its own session? ~~Their gate is green today only because their lock
+   still pins `cd0673f`.~~ WRONG (corrected 2026-12-03 16:33, 16-33
+   report a/3): their lock is nix-email `d24a356` and their
+   `nix-email-contract` is RED at that lock (`attribute 'authUsername'
+   missing`) - the hand-off row sits in TODO_LIST (`repo: SystemNix`).
 2. **Pushing:** the bind-e2e fix is committed but unpushed since
    10:52. May I `git push` master myself when a red-fix commit waits on
    the daemon, or must CI wait for the daemon every time?

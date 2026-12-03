@@ -1,0 +1,51 @@
+# /metrics/prometheus HELP series, stalwart 1.2.2 (stalwart-e2e-v1 metrics subtest dump, 2026-12-03)
+# source: nix build .#checks.x86_64-linux.stalwart-e2e-v1 -L --rebuild (EXIT 0)
+stalwart_auth_failed_total
+stalwart_auth_success_total
+stalwart_cache_hit_total
+stalwart_cache_miss_total
+stalwart_delivery_active_connections
+stalwart_delivery_attempt_start_total
+stalwart_delivery_attempt_time_seconds
+stalwart_delivery_completed_total
+stalwart_delivery_dsn_success_total
+stalwart_delivery_total_time_seconds
+stalwart_domains
+stalwart_http_active_connections
+stalwart_http_connection_start_total
+stalwart_http_request_time_seconds
+stalwart_http_response_body_total
+stalwart_imap_active_connections
+stalwart_imap_connection_start_total
+stalwart_imap_request_time_seconds
+stalwart_message_authenticated_size_bytes
+stalwart_message_ingest_ham_total
+stalwart_pop3_active_connections
+stalwart_queue_authenticated_message_queued_total
+stalwart_resource_error_total
+stalwart_search_index_batch_indexed_total
+stalwart_server_memory_bytes
+stalwart_sieve_active_connections
+stalwart_smtp_active_connections
+stalwart_smtp_connection_start_total
+stalwart_smtp_dkim_fail_total
+stalwart_smtp_iprev_pass_total
+stalwart_smtp_mailbox_does_not_exist_total
+stalwart_smtp_request_time_seconds
+stalwart_smtp_spf_ehlo_fail_total
+stalwart_smtp_spf_from_fail_total
+stalwart_store_blob_read_total
+stalwart_store_blob_write_total
+stalwart_store_data_iterate_total
+stalwart_store_data_write_total
+stalwart_task_manager_task_retry_total
+stalwart_telemetry_log_error_total
+stalwart_users
+# --- HELP text, new and renamed series:
+# HELP stalwart_cache_hit_total Cache hit
+# HELP stalwart_cache_miss_total Cache miss
+# HELP stalwart_domains Total number of domains
+# HELP stalwart_search_index_batch_indexed_total Search index batch written
+# HELP stalwart_task_manager_task_retry_total Task will be retried
+# HELP stalwart_users Total number of users
+# note: stalwart_smtp_rate_limit_exceeded_total (cited by docs/MONITORING.md version note) is ABSENT from this fresh-boot dump; it is lazily registered like 0.16 queue_rescheduled was

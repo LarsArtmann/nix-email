@@ -382,3 +382,16 @@ are batched in `docs/planning/decision-batch.md` (2026-09-22) - answer there.
     (current call) or prepare a minimal upstream repro (stock two-node
     nixpkgs VM test querying 10.0.2.3) for a nixpkgs/discourse note?
     Transcript: `docs/probes/2026-10-31-dnsmasq-forward/`.
+11. **Release `v0.6.0` (owner):** CHANGELOG cut, annotated tag, GitHub
+    release - parked by the whole 2026-12-03 corridor (06-51 g/1, 11-13
+    f/33, 15-50 f/22, 16-33 f/25, 20-32 f/24). Inputs: the docs-gates
+    corpus green (2026-12-03 docs-health pass), the pushed-master CI
+    green (run 47183870003 on `84e1cc6`), and the timing call vs the
+    pbx-artmann 0.16 -> 1.x migration.
+12. **BuildFlow fleet posture (owner, from the 2026-12-03 dprint
+    incident):** (a) should session-start `buildflow --fix` hooks go
+    detect-only fleet-wide or require a green previous run; (b) should
+    BuildFlow REFUSE a formatter `--fix` whose FileContract would touch
+    files outside the repo's declared excludes; (c) may a proven fix
+    reinstall the profile without explicit approval?
+    (16-58 report f/23-f/24 + g/2-g/3.)

@@ -9,6 +9,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Host-side DynamicUser cache proof (2026-12-03):
+  `scripts/host-parsedmarc-ipdb-cache.py` reproduces the parsedmarc
+  IP-database cache trap on the HOST: the vendored 11.3.0
+  `_ip_db_cache_dir` runs inside `sudo systemd-run --quiet --pipe
+  --wait --collect` transient units (`DynamicUser=yes`,
+  `StateDirectory=parsedmarc-ipdbproof`, `CacheDirectory=parsedmarc`,
+  `ProtectHome=yes`, `ProtectSystem=strict`, `PrivateTmp=yes`) in both
+  directions. Without the pin the candidate is `/.cache/parsedmarc`
+  (the DynamicUser synthesized passwd home is `/`) and the chosen dir
+  is the temp fallback, so the IP database would re-download on every
+  start; with `XDG_CACHE_HOME=/var/cache/parsedmarc` the cache dir
+  resolves to `/var/cache/parsedmarc/parsedmarc` and is writable -
+  the exact semantics the wrapper's
+  `Environment = ["XDG_CACHE_HOME=%C/parsedmarc"]` pin buys
+  (modules/dmarc-monitor.nix, eval-pinned in dmarc-eval). The parser
+  closure is located with the same `nix-store -qR` walk as
+  `scripts/host-parse-fixture.py`, over
+  `packages.x86_64-linux.parsedmarc`. Verified live 2026-12-03 (both
+  subtests PASS; transcript /tmp/ipdb-proof.log).
 - All-latest train advance (2026-12-02/03): nixpkgs pin `fe132422` ->
   `c555305` (both locks move together - SystemNix's was already there).
   Vendored Stalwart moved to server **1.2.2** + webui **2.1.2** +

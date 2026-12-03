@@ -81,7 +81,7 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   plans; `services.stalwart.settings` is ONLY the config.json datastore
   descriptor; the admin is a REQUIRED systemd credential. The FULL
   dialect lives in the README ledger (split-brain; `provision-plan-eval`
-  + the e2e checks pin the load-bearing ones).
+  and the e2e checks pin the load-bearing ones).
 - Tests: VM E2E for behavior, eval contract for wiring; never weaken
   defaults for determinism - CONTRIBUTING "Changes to the wrapper
   modules".
@@ -214,6 +214,6 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   (wrapper rules, the gate + text gates, VM debug loops, release).
 - `docs/INBOXCLEAN.md` - InboxClean JMAP contract (transcripts under
   `docs/probes/<date>/`, docs-health sweep targets); `docs/MONITORING.md`
-  - wrapper sources here, routing/Gatus/scrape on the CONSUMER host;
-  alerts never ride the stack they watch; checkers are
+  covers wrapper sources here, routing/Gatus/scrape on the CONSUMER
+  host; alerts never ride the stack they watch; checkers are
   dead-man-monitored.

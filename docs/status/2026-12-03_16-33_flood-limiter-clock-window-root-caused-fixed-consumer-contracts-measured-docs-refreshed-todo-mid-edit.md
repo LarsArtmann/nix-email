@@ -79,22 +79,22 @@ refresh (`0285046`) and everything after 15:35. Both wrote into
 
 ## b) PARTIALLY DONE
 
-1. **TODO_LIST.md is mid-edit and currently FAILS the pipe lint** (3
-   rows, lines 76-78). Content is right: three rows added (SystemNix
-   hand-off with the exact patch, 1.2.x post-upgrade steps for migrated
-   stores, 1.2.2 re-verification debt), three rows deleted (flood posture,
-   EventCatalog publish hand-off, DECIDED-AGAINST kinds), six rows
-   corrected, header note added. But my three new `||` rows are flagged
-   "7 unescaped pipes, header has 6" while the pre-existing `||` rows
-   pass - I did not yet understand the lint's rule for bold rows (the
-   script counts after removing `\|`; the difference to the passing rows
-   is not identified). Along the way I broke the file once (bad cell
-   splitter), the daemon COMMITTED that broken state (`0e73f51`), and I
-   repaired it forward from `aec34e5`. The `text-gates` check is red
-   until this is fixed.
-2. **The gate has NOT been run on the final tree.** No `buildflow` and no
-   full `nix flake check` after the flood fix and the doc edits. Only
-   targeted checks ran (see a/2, a/4-7).
+1. ~~**TODO_LIST.md is mid-edit and currently FAILS the pipe lint** (3~~ **Superseded — docs/status/2026-12-03_20-32_flood-limiter-clock-window-fixed-parsedmarc-ipdb-cache-bug-fixed-full-gate-green-demo-smoke-and-docs-health-open.md a/6 + d/2 - fixed 18:1x the same day, lint EXIT 0.**
+   ~~rows, lines 76-78). Content is right: three rows added (SystemNix~~
+   ~~hand-off with the exact patch, 1.2.x post-upgrade steps for migrated~~
+   ~~stores, 1.2.2 re-verification debt), three rows deleted (flood posture,~~
+   ~~EventCatalog publish hand-off, DECIDED-AGAINST kinds), six rows~~
+   ~~corrected, header note added. But my three new `||` rows are flagged~~
+   ~~"7 unescaped pipes, header has 6" while the pre-existing `||` rows~~
+   ~~pass - I did not yet understand the lint's rule for bold rows (the~~
+   ~~script counts after removing `\|`; the difference to the passing rows~~
+   ~~is not identified). Along the way I broke the file once (bad cell~~
+   ~~splitter), the daemon COMMITTED that broken state (`0e73f51`), and I~~
+   ~~repaired it forward from `aec34e5`. The `text-gates` check is red~~
+   ~~until this is fixed.~~
+2. ~~**The gate has NOT been run on the final tree.** No `buildflow` and no~~ **Superseded — docs/status/2026-12-03_20-32_flood-limiter-clock-window-fixed-parsedmarc-ipdb-cache-bug-fixed-full-gate-green-demo-smoke-and-docs-health-open.md a/3 - the full gate RAN on the final tree the same evening: nix flake check EXIT 0 (20 checks incl. all 8 VM tests).**
+   ~~full `nix flake check` after the flood fix and the doc edits. Only~~
+   ~~targeted checks ran (see a/2, a/4-7).~~
 3. **README carries two sentences that are now stale or wrong**: the
    ledger says SystemNix's gate "is green only while its lock stays on
    the old nix-email rev" (false, see a/3) and "CLI 2.0.1's syntax for
@@ -112,8 +112,8 @@ refresh (`0285046`) and everything after 15:35. Both wrote into
 1. Living docs: `CONTRIBUTING.md` ("three VM tests" -> eight, the
    `--self-test` claim), `SECURITY.md:57`, `FEATURES.md`, `ROADMAP.md`,
    `docs/TELEMETRY.md`, `docs/MONITORING.md` version lines.
-2. parsedmarc 11.3.0 IP-DB cache reproduction under the unit environment
-   (source-read hypothesis only).
+2. ~~parsedmarc 11.3.0 IP-DB cache reproduction under the unit environment~~ **Superseded — docs/status/2026-12-03_20-32_flood-limiter-clock-window-fixed-parsedmarc-ipdb-cache-bug-fixed-full-gate-green-demo-smoke-and-docs-health-open.md a/2 - reproduced host-side under the exact unit sandbox and FIXED the same evening in modules/dmarc-monitor.nix (CacheDirectory + XDG_CACHE_HOME), dmarc-eval + parsedmarc-e2e assertions green.**
+   ~~(source-read hypothesis only).~~
 3. Archive of trimmed transcripts under `docs/probes/2026-12-03/`;
    trash `~/cache/nix-email-snap-2026-12-03` and the dead
    `host-parse-all.sh`.
@@ -176,8 +176,8 @@ refresh (`0285046`) and everything after 15:35. Both wrote into
    VM-check roles and `SpamFilterMaintenance` in the migrate-1x rehearsal.
    1h.
 7. Living-docs findings (c/1). 30m.
-8. IP-DB cache reproduction; fix (`CacheDirectory` + `XDG_CACHE_HOME`)
-   only if the warning reproduces. 30m.
+8. ~~IP-DB cache reproduction; fix (`CacheDirectory` + `XDG_CACHE_HOME`)~~ **Superseded — docs/status/2026-12-03_20-32_flood-limiter-clock-window-fixed-parsedmarc-ipdb-cache-bug-fixed-full-gate-green-demo-smoke-and-docs-health-open.md a/2 - done the same evening (fix landed + proven).**
+   ~~only if the warning reproduces. 30m.~~
 9. Archive transcripts under `docs/probes/2026-12-03/`; trash cache
    leftovers. 20m.
 10. Demo smoke on 1.2.2. 30m.
