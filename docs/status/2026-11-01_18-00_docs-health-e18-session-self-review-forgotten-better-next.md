@@ -87,6 +87,8 @@
    fragments; check-rows flags them PARTIAL on the LIVING doc) were
    left alone deliberately - cosmetic, and check-rows is an archive
    gate - but they are permanent gate noise until normalized.
+   done (2026-11-02 - the alpha pass normalized the living rows; no
+   fragments remain in the current TODO_LIST).
 
 ## d) TOTALLY FUCKED UP (all caught in-session; zero shipped damage)
 
