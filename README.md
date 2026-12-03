@@ -49,12 +49,16 @@ host: [SystemNix integration](#systemnix-integration).
 > `docs/probes/` path this README cites is present. The VM battery is
 > green 8/8 on that train (`stalwart-bind-e2e` after its assertion fix);
 > pbx-artmann's four `nix-email-contract*` checks are green against this
-> tree (override input, 2026-12-03). NOT re-verified: the option-name and
-> migration-path sweep of 2026-11-02, the demo VM smoke (last ran on
+> tree (override input, 2026-12-03). The option-name sweep was re-done
+> (13/13 option paths this README cites exist on the demo eval). NOT
+> re-verified: the migration-path sweep of 2026-11-02, the demo VM smoke
+> (last ran on
 > 1.0.3), the JMAP/CardDAV probes (still transcript-pinned to 0.16.26),
 > the Hetzner port-block policy (2026-09-14). KNOWN BREAK: SystemNix's
 > `nix-email-contract` is RED against this tree - its test asserts the
 > pre-1.2.2 flat relay auth fields (ledger "Stalwart 1.x", TODO_LIST).
+> Its lock (`d24a356`) already points at a nix-email rev that carries the
+> change, so its gate is red at its OWN lock, not only against this tree.
 
 > **Verified 2026-11-02** against that tree and the `fe132422` pin: every
 > option name in the module sections, the migration script's
@@ -1171,10 +1175,9 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   their ids via `stalwart-cli delete Tracer --stdin` (ids on stdin; the
   wrapper re-provisions its own; the store also carries a migrated
   `Log` tracer - fine, the 1.x cap is journal-only).
-  Rehearsal-pinned as the `orphan purge` subtest. (The quoted
-  `stalwart-cli query` / `delete --stdin` spellings date from CLI
-  1.0.14; CLI 2.0.1's syntax for them is not re-verified - the
-  rehearsal's own transcript is the evidence, TODO_LIST.)
+  Rehearsal-pinned as the `orphan purge` subtest; the rehearsal runs
+  exactly these two spellings against CLI 2.0.1 on 1.2.2 (green
+  2026-12-03), and `stalwart-cli --help` lists both verbs.
 - **Relay credentials are a tagged `auth` object from 1.2.2** (source:
   `crates/registry/src/schema/structs.rs` `MtaRouteRelay` +
   `MtaRelayAuth`, diffed v1.2.1 -> v1.2.2: 1.2.1 still carries the flat
@@ -1186,9 +1189,10 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   no `auth` key at all (server default = None). VM-proven on 1.2.2 by
   `stalwart-relay-e2e`. CONSUMER FALLOUT: any consumer test that
   asserts `relay.authUsername` / `relay.authSecret` breaks on the
-  switch - SystemNix's `tests/test-nix-email.nix` does (its gate is
-  green only while its lock stays on the old nix-email rev); the fix is
-  a version-aware mirror like its `host`/`address` branch.
+  switch - SystemNix's `tests/test-nix-email.nix` does (its gate is red
+  at its own lock `d24a356`, which already carries this change); the fix
+  is a version-aware mirror like its `host`/`address` branch (TODO_LIST,
+  `repo: SystemNix`).
 - **stalwart-cli 2.0.1 prints sentence-case result lines** (VM
   transcript 2026-12-03): `✓ Upserted|Updated|Reconciled|Created|Removed
   <Type> (N object[s])` and a `Done: 3 destroyed, 7 updated, 6 created`
