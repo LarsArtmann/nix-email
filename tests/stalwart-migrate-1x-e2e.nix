@@ -298,25 +298,45 @@ in
           # id-space renumbering: login + needle fetch over IMAP.
           mig1x.succeed("imap-wait user1@migrate1x.test '${testPass}' ${needle}")
 
-      with subtest("transcript dump: Role and SpamFilterMaintenance state"):
-          # 1.2.x post-upgrade VM-check (TODO_LIST "MIGRATED stores" row):
-          # whether a store written by stalwart-migrate gets 1.2.x-complete
-          # default roles and the SpamFilterMaintenance update task on
-          # first start. TRANSCRIPT-FIRST (AGENTS: no assertion without a
-          # transcript): this dump IS the transcript - assertions on these
-          # queries ride the strings a run of this test actually printed.
+      with subtest("post-upgrade: default roles in the migrated store"):
+          # 1.2.x post-upgrade VM-check (TODO_LIST "MIGRATED stores" row,
+          # question (a)): whether a store written by stalwart-migrate
+          # gets the 1.x default roles on first 1.x boot. TRANSCRIPT-FIRST
+          # (AGENTS: no assertion without a transcript): the strings
+          # below are the ones `query Role` printed on the migrated
+          # store (run 2026-12-03, /tmp/migrate-1x-run1.log).
           mig1x.succeed(
               "sh -c 'PW=$(cat /etc/test-admin-secret); "
               "run() { ${cli}/bin/stalwart-cli --url http://127.0.0.1:8080 "
               "--user admin --password \"$PW\" \"$@\"; }; "
-              "run query Role > /tmp/roles.dump 2>&1 || true; "
+              "run query Role > /tmp/roles.dump 2>&1; "
               "run query SpamFilterMaintenance "
               "> /tmp/sfm.dump 2>&1 || true; "
+              "run describe Role > /tmp/roles-schema.dump 2>&1 || true; "
+              "run describe SpamFilterMaintenance "
+              "> /tmp/sfm-schema.dump 2>&1 || true; "
               "echo \"=== query Role ===\" >&2; "
               "cat /tmp/roles.dump >&2; "
               "echo \"=== query SpamFilterMaintenance ===\" >&2; "
-              "cat /tmp/sfm.dump >&2'"
+              "cat /tmp/sfm.dump >&2; "
+              "echo \"=== describe SpamFilterMaintenance ===\" >&2; "
+              "cat /tmp/sfm-schema.dump >&2'"
           )
+          mig1x.succeed("grep -q 'System Administrator' /tmp/roles.dump")
+          mig1x.succeed(
+              "grep -q 'Tenant Administrator' /tmp/roles.dump"
+          )
+          mig1x.succeed("grep -qw Group /tmp/roles.dump")
+          mig1x.succeed("grep -qw User /tmp/roles.dump")
+          # NO assertion on /tmp/sfm.dump: the SpamFilterMaintenance
+          # update task (TODO row (b)) is NOT CLI-queryable - cli 2.0.1
+          # answers `error: unknown object: SpamFilterMaintenance`
+          # (run-1 transcript; the 1.2.2 source schedules it into the
+          # task queue at BOOT only when no SpamRule objects exist and
+          # no spam_filter_rules_url is set, crates/common/src/manager/
+          # defaults.rs, and TaskStatus::now() dequeues it right after).
+          # No grounded stable observable for "singleton present" - the
+          # dump stays transcript-only for the runbook question.
 
       with subtest("orphan purge: journal tracers the migration brought over"):
           # stalwart-migrate carries the 0.16-era Tracer row into the v1

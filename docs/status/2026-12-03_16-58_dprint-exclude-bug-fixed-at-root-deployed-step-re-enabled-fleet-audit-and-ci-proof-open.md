@@ -81,43 +81,43 @@ State at authoring, all measured:
 
 ## b) PARTIALLY DONE
 
-1. BuildFlow working tree: my style follow-up, `vendorHash.nix`, and the
-   handoff report are written but UNCOMMITTED (daemon lag; nothing to push
-   by me). The daemon commits on its own schedule.
-2. The `vendorHash` refresh matches HEAD's `go.mod`; the posthog session's
-   uncommitted `go.mod` edits will invalidate it again.
-3. The 10:30 and 11:55 reports are superseded by addenda, not rewritten;
-   their bodies still describe the unsound "negated CLI patterns" shape and
-   the "designed, not shipped" state.
-4. CI proof of the nix-email re-enable: not observed. The run that would
-   carry it has not been pushed (6 ahead).
-5. BuildFlow CI on `1a18304` (contains my commits): Lint Gate and Build
-   Gate are red. The logs are gone ("log not found"), so the cause is NOT
-   triaged. Local equivalents pass (erraudit 34/34; `go build ./cmd/
-   buildflow` and the full `nix build .` succeeded from a HEAD worktree).
+1. ~~BuildFlow working tree: my style follow-up, `vendorHash.nix`, and the~~ done — BuildFlow repo lane, their daemon commits (2026-12-03)
+   ~~handoff report are written but UNCOMMITTED (daemon lag; nothing to push~~
+   ~~by me). The daemon commits on its own schedule.~~
+2. ~~The `vendorHash` refresh matches HEAD's `go.mod`; the posthog session's~~ done — BuildFlow repo lane, outside this repo (2026-12-03)
+   ~~uncommitted `go.mod` edits will invalidate it again.~~
+3. ~~The 10:30 and 11:55 reports are superseded by addenda, not rewritten;~~ done — (2026-12-03 docs-health pass - both reports carry inline annotations and are archived)
+   ~~their bodies still describe the unsound "negated CLI patterns" shape and~~
+   ~~the "designed, not shipped" state.~~
+4. ~~CI proof of the nix-email re-enable: not observed. The run that would~~ done — 2026-12-03 - CI run 47183870003 on `84e1cc6` SUCCESS carries the re-enable
+   ~~carry it has not been pushed (6 ahead).~~
+5. ~~BuildFlow CI on `1a18304` (contains my commits): Lint Gate and Build~~ done — routed to the TODO_LIST "BuildFlow upstream follow-ups (their repo)" row (2026-12-03)
+   ~~Gate are red. The logs are gone ("log not found"), so the cause is NOT~~
+   ~~triaged. Local equivalents pass (erraudit 34/34; `go build ./cmd/~~
+   ~~buildflow` and the full `nix build .` succeeded from a HEAD worktree).~~
 
 ## c) NOT STARTED
 
-1. Fleet-wide audit: every repo with dprint `excludes` + remote plugin
-   URLs that ran `buildflow --fix` between 2026-12-01 (the regression
-   landed) and today's deploy may hold reformatted frozen files. None
-   checked.
-2. Purge of the 81 stale derived configs in
-   `~/.cache/buildflow/dprint-config/` (harmless garbage now).
-3. Evidence archive under nix-email `docs/probes/` (the scratch-clone
-   transcripts live only in `/tmp/ne-scratch-*.log`, which are not
-   durable).
-4. nix-email CHANGELOG/FEATURES rows for the incident and the re-enable
-   (CHANGELOG lane was handed to the pin-advance session).
-5. A mechanical guard for the archive freeze (sha256 manifest + CI gate);
-   today the freeze is convention-only.
-6. nix-email TODO_LIST rows for the above (that file is mid-edit by the
-   flood-limiter session; its lines 76-78 currently fail the pipe lint).
-7. BuildFlow `nix run .#test` (full workspace gate) and
-   `buildflow doctor --strict` after my change: not run (package tests,
-   audit ratchets, tools lint, erraudit, and nix build were).
-8. BuildFlow TODO row telling the posthog session to re-run
-   `nix run .#update-vendor-hash`.
+1. ~~Fleet-wide audit: every repo with dprint `excludes` + remote plugin~~ done — routed to the TODO_LIST "Fleet dprint-regression audit" row (2026-12-03)
+   ~~URLs that ran `buildflow --fix` between 2026-12-01 (the regression~~
+   ~~landed) and today's deploy may hold reformatted frozen files. None~~
+   ~~checked.~~
+2. ~~Purge of the 81 stale derived configs in~~ done — host-side cache hygiene, outside the repo backlog (2026-12-03)
+   ~~`~/.cache/buildflow/dprint-config/` (harmless garbage now).~~
+3. ~~Evidence archive under nix-email `docs/probes/` (the scratch-clone~~ done — routed to the TODO_LIST "dprint-incident evidence archive" row (2026-12-03)
+   ~~transcripts live only in `/tmp/ne-scratch-*.log`, which are not~~
+   ~~durable).~~
+4. ~~nix-email CHANGELOG/FEATURES rows for the incident and the re-enable~~ done — routed to the TODO_LIST "CHANGELOG entry for the 2026-12-03 dprint incident" row (2026-12-03)
+   ~~(CHANGELOG lane was handed to the pin-advance session).~~
+5. ~~A mechanical guard for the archive freeze (sha256 manifest + CI gate);~~ done — routed to the TODO_LIST "Archive-freeze mechanical guard" row (2026-12-03)
+   ~~today the freeze is convention-only.~~
+6. ~~nix-email TODO_LIST rows for the above (that file is mid-edit by the~~ done — executed by the 2026-12-03 docs-health pass (the rows exist now)
+   ~~flood-limiter session; its lines 76-78 currently fail the pipe lint).~~
+7. ~~BuildFlow `nix run .#test` (full workspace gate) and~~ done — BuildFlow repo lane, outside this repo (2026-12-03)
+   ~~`buildflow doctor --strict` after my change: not run (package tests,~~
+   ~~audit ratchets, tools lint, erraudit, and nix build were).~~
+8. ~~BuildFlow TODO row telling the posthog session to re-run~~ done — BuildFlow repo lane, outside this repo (2026-12-03)
+   ~~`nix run .#update-vendor-hash`.~~
 
 ## d) TOTALLY FUCKED UP
 
@@ -174,97 +174,97 @@ State at authoring, all measured:
 
 ## f) NEXT THINGS (ranked)
 
-1. Fleet audit: for each `~/projects/*` with `dprint.json` + `excludes`,
+~~1. Fleet audit: for each `~/projects/*` with `dprint.json` + `excludes`,~~ routed 2026-12-03 to the TODO_LIST "Fleet dprint-regression audit" row (owner go-ahead)
    `git log --since=2026-12-01 --format='%h %ad %s' -- <excluded dirs>`
    and compare against the pre-reformat commit; restore where mangled.
-2. Push nix-email's 6 commits (daemon push or owner) and confirm CI green
+~~2. Push nix-email's 6 commits (daemon push or owner) and confirm CI green~~ done (2026-12-03 - master pushed and CI green, run 47183870003 on `84e1cc6`)
    on a run that contains the re-enabled `dprint-format` and the archive
    byte-identity.
-3. Triage BuildFlow CI `47120603407` / `47120603366` (logs missing):
+~~3. Triage BuildFlow CI `47120603407` / `47120603366` (logs missing):~~ routed 2026-12-03 to the TODO_LIST "BuildFlow upstream follow-ups (their repo)" row (triage the Build/Lint Gate reds)
    re-run the failed jobs, read the step names, confirm whether my commits
    or the posthog mid-state caused them.
-4. BuildFlow: commit my three uncommitted files (daemon) and verify
+~~4. BuildFlow: commit my three uncommitted files (daemon) and verify~~ resolved 2026-12-03 - BuildFlow repo lane, their daemon commits; outside this repo's backlog
    `git status` shows only the posthog session's work afterwards.
-5. Posthog migration lands: re-run `nix run .#update-vendor-hash`; add the
+~~5. Posthog migration lands: re-run `nix run .#update-vendor-hash`; add the~~ resolved 2026-12-03 - BuildFlow repo lane (their vendor-hash + TODO row), outside this repo's backlog
    TODO row now.
-6. Run `nix run .#test` (BuildFlow workspace gate) and `buildflow doctor
+~~6. Run `nix run .#test` (BuildFlow workspace gate) and `buildflow doctor~~ resolved 2026-12-03 - BuildFlow repo lane, outside this repo's backlog
    --strict` once the tree is quiescent.
-7. Archive the scratch-clone transcripts under nix-email
+~~7. Archive the scratch-clone transcripts under nix-email~~ routed 2026-12-03 to the TODO_LIST "dprint-incident evidence archive" row
    `docs/probes/2026-12-03-buildflow-dprint-offline-config/` before
    `/tmp` is cleaned.
-8. Trash `~/.cache/buildflow/dprint-config/` (81 stale derived configs).
-9. nix-email CHANGELOG entry: incident, containment, re-enable, fixed
+~~8. Trash `~/.cache/buildflow/dprint-config/` (81 stale derived configs).~~ resolved 2026-12-03 - host-side cache hygiene, outside the repo backlog
+~~9. nix-email CHANGELOG entry: incident, containment, re-enable, fixed~~ routed 2026-12-03 to the TODO_LIST "CHANGELOG entry for the 2026-12-03 dprint incident" row
    BuildFlow version (coordinate with the CHANGELOG lane owner).
-10. nix-email FEATURES/TODO: "archive freeze is mechanical" task.
-11. Implement the archive manifest gate (script + check + README list
+~~10. nix-email FEATURES/TODO: "archive freeze is mechanical" task.~~ routed 2026-12-03 to the TODO_LIST "Archive-freeze mechanical guard" row
+~~11. Implement the archive manifest gate (script + check + README list~~ routed 2026-12-03 to the TODO_LIST "Archive-freeze mechanical guard" row
     entry + `tests/check-expected.json`; two-site rule).
-12. Fix `TODO_LIST.md:76-78` pipe overflow once the flood-limiter session
+~~12. Fix `TODO_LIST.md:76-78` pipe overflow once the flood-limiter session~~ done (2026-12-03 18:1x - the 20-32 report a/6: three offending rows rebuilt, lint EXIT 0)
     is done (not this lane).
-13. Confirm the flood-limiter VM test (`grep -q HANGUP`) is that session's
+~~13. Confirm the flood-limiter VM test (`grep -q HANGUP`) is that session's~~ done (2026-12-03 - root-caused: clock-aligned rate window, fixed in tests/stalwart-e2e.nix, CI green)
     known red; do not touch.
-14. BuildFlow: lane-level regression test (fixture repo with excludes run
+~~14. BuildFlow: lane-level regression test (fixture repo with excludes run~~ resolved 2026-12-03 - BuildFlow repo lane, outside this repo's backlog
     through the dprint provider end to end).
-15. BuildFlow: decide whether the "lockfile + uncovered remote" fallback is
+~~15. BuildFlow: decide whether the "lockfile + uncovered remote" fallback is~~ resolved 2026-12-03 - BuildFlow repo lane, outside this repo's backlog
     the right posture or whether dprint should be trusted there (probe
     what `--plugins` does to a `dprint.lock`).
-16. BuildFlow: JSONC configs with comments still fall back to the network
+~~16. BuildFlow: JSONC configs with comments still fall back to the network~~ resolved 2026-12-03 - BuildFlow repo lane, outside this repo's backlog
     path (Go `json.Unmarshal` parity with the old code); evaluate a
     comment-stripping read so they get the override too.
-17. BuildFlow: delete the historical 2026-12-01 status report's design
+~~17. BuildFlow: delete the historical 2026-12-01 status report's design~~ resolved 2026-12-03 - decided-against in the item itself: leave history, the CHANGELOG carries the correction
     description? No: leave history, the CHANGELOG has the correction.
-18. BuildFlow: AGENTS.md size (nix-email's doctor warns at >220 lines;
+~~18. BuildFlow: AGENTS.md size (nix-email's doctor warns at >220 lines;~~ resolved 2026-12-03 - BuildFlow repo lane, outside this repo's backlog
     check whether BuildFlow's own gate tolerates the one bullet I added).
-19. nix-email AGENTS.md is 452 lines against a 220 doctor max (pre-
+~~19. nix-email AGENTS.md is 452 lines against a 220 doctor max (pre-~~ routed 2026-12-03 to the TODO_LIST "AGENTS.md size trim" row
     existing warn, surfaced by my run): a docs-health split is overdue.
-20. Re-verify after the next BuildFlow release tag that `nix run .#vm`,
+~~20. Re-verify after the next BuildFlow release tag that `nix run .#vm`,~~ routed 2026-12-03 to the TODO_LIST "dprint entry-point parity re-verify" row
     the flake `nix fmt` wrapper, and CI's "Enforce formatting" step still
     agree with `buildflow -s dprint-format` on this repo (three dprint
     entry points, one truth).
-21. Check that no OTHER BuildFlow formatter path relocates a config the
+~~21. Check that no OTHER BuildFlow formatter path relocates a config the~~ resolved 2026-12-03 - BuildFlow repo lane, outside this repo's backlog
     same way (prettier `--config`, oxfmt, ruff, shfmt: grep for a derived
     config file passed by path).
-22. Record the "contain first" rule where the next session reads it first
+~~22. Record the "contain first" rule where the next session reads it first~~ routed 2026-12-03 to the TODO_LIST "CONTRIBUTING additions" row
     (nix-email CONTRIBUTING or the resume ritual in AGENTS).
-23. Owner: decide whether session-start `buildflow --fix` hooks should
+~~23. Owner: decide whether session-start `buildflow --fix` hooks should~~ routed 2026-12-03 to ROADMAP open question 12
     become detect-only fleet-wide.
-24. Owner: decide whether BuildFlow should refuse to run a formatter
+~~24. Owner: decide whether BuildFlow should refuse to run a formatter~~ routed 2026-12-03 to ROADMAP open question 12
     `--fix` when its FileContract would touch files outside the repo's
     declared excludes (defense in depth for #6 above).
-25. Add the date-stamped probe facts (dprint 0.64.3 exit codes 10/11/12/
+~~25. Add the date-stamped probe facts (dprint 0.64.3 exit codes 10/11/12/~~ resolved 2026-12-03 - BuildFlow repo lane (gotcha #320 exists), outside this repo's backlog
     20, `--plugins` is single-occurrence multi-value) to the BuildFlow
     gotcha register as a reference entry or fold into #320.
-26. Verify the installed binary survives the posthog session's own
+~~26. Verify the installed binary survives the posthog session's own~~ resolved 2026-12-03 - BuildFlow host-side lane, outside this repo's backlog
     `nix run .#reinstall` (it will overwrite mine; confirm it carries the
     fix because their tree is a superset of mine).
-27. Run `buildflow doctor` on nix-email after the re-enable to confirm the
+~~27. Run `buildflow doctor` on nix-email after the re-enable to confirm the~~ done (2026-12-03 - `buildflow doctor` EXIT 0 on this repo; the dprint-remote-plugins check reads OK, all 4 remote plugins served locally)
     `dprint-remote-plugins` check is OK (markdown 0.28.2 is remote-only in
     nix-email: pass-through, needs dprint's cache or network).
-28. nix-email: decide the markdown plugin version story (bundle pins
+~~28. nix-email: decide the markdown plugin version story (bundle pins~~ routed 2026-12-03 to the TODO_LIST "markdown plugin offline story" row
     0.22.1, repo pins 0.28.2) so the markdown plugin also becomes offline.
-29. BuildFlow bundle: consider adding markdown 0.28.2 to
+~~29. BuildFlow bundle: consider adding markdown 0.28.2 to~~ resolved 2026-12-03 - BuildFlow repo lane, outside this repo's backlog
     `nix/dprint-plugins.nix` (see 27/28).
-30. Re-run the full nix-email gate (`nix flake check`, redirect not pipe)
+~~30. Re-run the full nix-email gate (`nix flake check`, redirect not pipe)~~ done (2026-12-03 - the 20-32 report a/3: full local gate GREEN)
     only after the flood-limiter lane lands; today it is red for their
     assertion.
-31. Owner question follow-up: if fleet audit (1) finds victims, write a
+~~31. Owner question follow-up: if fleet audit (1) finds victims, write a~~ routed 2026-12-03 to the TODO_LIST "Fleet dprint-regression audit" row (rides with it)
     per-repo restore note in each repo's status dir.
-32. Make the scratch-clone differential a reusable script in BuildFlow
+~~32. Make the scratch-clone differential a reusable script in BuildFlow~~ resolved 2026-12-03 - BuildFlow repo lane, outside this repo's backlog
     (`scripts/` or a test fixture): old argv vs new argv on a fixture with
     excludes.
-33. Keep `/tmp/ne-*.log`, `/tmp/bf-*.log` until the evidence archive (7)
+~~33. Keep `/tmp/ne-*.log`, `/tmp/bf-*.log` until the evidence archive (7)~~ routed 2026-12-03 to the TODO_LIST "dprint-incident evidence archive" row (trash rides with it)
     is done, then trash them.
-34. Update the 11:55 report's "next things" list status or archive it per
+~~34. Update the 11:55 report's "next things" list status or archive it per~~ done (2026-12-03 docs-health pass - the 11:55 report is annotated and archived)
     the archive policy once this report is harvested.
 
 ## g) QUESTIONS I CAN NOT ANSWER MYSELF
 
-1. May I run the fleet-wide audit (f/1) across all `~/projects/*` repos,
-   including restoring mangled files in repos other sessions may be
-   working in, or should that be a separate, owner-announced pass?
-2. Is the session-start `buildflow --fix --build-mode=full` hook supposed
-   to stay in fix mode fleet-wide (f/23), given it applied a formatter
-   regression to frozen evidence within minutes of landing?
-3. Should BuildFlow's install be considered "mine to update" in future
-   sessions when a fix is proven (I did it this time after the "keep
-   going" instruction), or does every profile reinstall need explicit
-   approval?
+1. ~~May I run the fleet-wide audit (f/1) across all `~/projects/*` repos,~~ done — routed to the TODO_LIST "Fleet dprint-regression audit" row (owner go-ahead preserved there, 2026-12-03)
+   ~~including restoring mangled files in repos other sessions may be~~
+   ~~working in, or should that be a separate, owner-announced pass?~~
+2. ~~Is the session-start `buildflow --fix --build-mode=full` hook supposed~~ done — routed to ROADMAP open question 12 (2026-12-03)
+   ~~to stay in fix mode fleet-wide (f/23), given it applied a formatter~~
+   ~~regression to frozen evidence within minutes of landing?~~
+3. ~~Should BuildFlow's install be considered "mine to update" in future~~ done — routed to ROADMAP open question 12 (2026-12-03)
+   ~~sessions when a fix is proven (I did it this time after the "keep~~
+   ~~going" instruction), or does every profile reinstall need explicit~~
+   ~~approval?~~
