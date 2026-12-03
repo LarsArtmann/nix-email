@@ -62,8 +62,7 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   so a trailing lock here breaks THEIR gate, not just ours.
 - Wrapper doctrine moved to CONTRIBUTING wrapper rules (2026-12-03):
   STALWART SURFACE, ALL-LATEST VENDOR TRAIN, version truth (split-brain:
-  README + ledger only - eval, never memorize), and the
-  consumer-contract rule.
+  README + ledger only - eval, never memorize), consumer-contract rule.
 - flake-parts: FLOATING input (lock-pinned only); `nixpkgs-lib.follows =
   "nixpkgs"` is NOT optional (a dropped follow smuggles a second nixpkgs
   into every consumer lock). Rejected without new evidence: treefmt-nix
