@@ -80,7 +80,7 @@ Blocker: no known pinned local invocation (question g1). Effort: S.
 
 ~~1. `buildflow -s statix` — W20 posture of the restructured node configs~~ done — green in every gate since (pinned statix; CI 2026-10-22 green)
 (machine node kept a `services = { mail-server ...; stalwart.provision
-...; }` wrapper; flood node was fully collapsed) is unproven this
+   ...; }` wrapper; flood node was fully collapsed) is unproven this
 session. Priority: high (CI-adjacent).
 ~~2. `buildflow -s deadnix` — same surface, unused-args class.~~ done — green in every gate since (07-18 verified its auto-fixes)
 ~~3. Local runs of `scripts/check-inventory.sh` +~~ done — pre-push + CI run them (green chain through 2026-10-22)
@@ -187,7 +187,7 @@ Impact: Low. Effort: S. Category: Documentation.
 
 ~~1. **dprint local invocation:** is there a sanctioned pinned way to run~~ done — answered: pinned in the devShell (2026-10-19)
 `dprint check` outside CI in this repo? Tried: PATH, `nix develop -c
-dprint`, bare `dprint` — all absent. Unwilling to use the registry's
+   dprint`, bare `dprint` — all absent. Unwilling to use the registry's
 `nixpkgs#dprint` blindly (version drift vs the CI pin could produce a
 false red/green). Answer unblocks task f4.
 ~~2. **CHANGELOG doctrine:** do internal test-infrastructure refactors get a~~ done — answered by practice: internal infra refactors DO get entries (guard-tooling batch; the dedup entry added 2026-10-23)

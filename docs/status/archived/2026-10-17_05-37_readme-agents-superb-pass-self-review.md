@@ -183,7 +183,7 @@ says README = end-user sales page. Move the ledger to
 "READ THE LEDGER in README.md" muscle memory recorded in AGENTS +
 SystemNix-side references), or is README-as-ledger permanent?
 ~~3. **Canonical dprint home:** should the devShell carry dprint so `nix~~ routed - buildflow -s dprint-format is the canonical pinned path (AGENTS); the devShell gains nothing
-develop` is the one formatting environment (my (e)/1 default), or do you
+   develop` is the one formatting environment (my (e)/1 default), or do you
 prefer buildflow's internal dprint stays the only one (keeping the
 devShell minimal) and AGENTS documents `buildflow -s dprint-format` as
 the pinned path?

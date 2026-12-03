@@ -19,7 +19,7 @@ session iterated on it while this one ran (3 daemon commits to the test
 gained: log-dump-on-failure, explicit assert, and a corrected ordering
 comment). My re-verification against the latest committed state is still
 RED - but the log dump now captures the REAL root cause:
-``Domain: match property \``name\` is missing from the object body`. The
+`Domain: match property \`name\` is missing from the object body`. The
 earlier plan-ordering theory (Account-before-Domain) was a red herring:
 Account-first fails with invalidResultReference, Domain-first is required,
 and the true bug is the missing match property in the Domain upsert body.
@@ -54,7 +54,7 @@ and the true bug is the missing match property in the Domain upsert body.
 6. **Root-cause hunting for the stalwart-e2e catch-all failure advanced from
    silent red to a precise API error.** Started from the foreign diff's
    ordering theory; my recheck against the committed fix refuted it and the
-   new log dump captured the real error: ``Domain: match property \``name\`
+   new log dump captured the real error: `Domain: match property \`name\`
    is missing from the object body` (apply-log transcript, this session's
    e2e-recheck log). Ordering was re-established as correct (Domain-first;
    Account-first fails invalidResultReference).
@@ -112,7 +112,7 @@ only the test works around it) - needs an owner decision, see g3.
 ~~6. **docs-health HARVEST** of this report's section (f) into TODO_LIST /~~ done - this pass
 ROADMAP.
 ~~7. **"4 vs 5 flake checks" reconciliation** (`nix eval .#checks.x86_64-linux~~ partially closed - see b/5
---apply builtins.attrNames` vs the gate log line).
+   --apply builtins.attrNames` vs the gate log line).
 ~~8. **Proof that the new apply-log dump actually fires on failure**~~ routed - TODO_LIST fault-injection/dump-on-failure row
 (deliberate fault-injection in a debug VM run).
 
@@ -131,7 +131,7 @@ ROADMAP.
    - Severity: blocks the full gate; the repo's primary behavioral E2E is
      red on every full run.
    - Root cause (CAPTURED THIS SESSION, replacing the earlier ordering
-     theory): ``upsert Domain: match property \``name\` is missing from the
+     theory): `upsert Domain: match property \`name\` is missing from the
      object body` - the 0.16 API requires the match property in an upsert
      body even when patching an existing object; the test's Domain body
      carries only catchAllAddress. Diagnosis evolution: ordering theory
@@ -238,7 +238,7 @@ guess either duplicates work or clobbers theirs.
 - dmarc-eval + module-import-eval + demo-eval -> exit 0
 - Full `nix flake check` -> exit 1, failing check stalwart-e2e catch-all
   (pre-existing, root-caused, fix committed, re-verification launched)
-- ``nix build .#checks.x86_64-linux.stalwart-e2e`` on the committed fix ->
+- `nix build .#checks.x86_64-linux.stalwart-e2e` on the committed fix ->
   exit 1, BUT the new log dump captured the real error:
-  ``upsert Domain: match property \``name\` is missing from the object body`
+  `upsert Domain: match property \`name\` is missing from the object body`
   (the ordering red herring is retired; see d2)

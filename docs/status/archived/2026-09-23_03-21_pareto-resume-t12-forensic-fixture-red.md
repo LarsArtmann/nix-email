@@ -28,8 +28,8 @@ manually pushed, no force-push). Format note: `.md` per explicit user request
    with three plan-changing findings:
    - `config.py` contains NO forensic keys; the `[general] save_failure`
      default comes from argparse (`save_failure=False`, cli.py:2598) — but:
-   - __`save_output` writes failure.json/failure.csv/samples/*.eml
-     UNCONDITIONALLY once `output` is set__ (cli.py:2117-2130 →
+   - **`save_output` writes failure.json/failure.csv/samples/*.eml
+     UNCONDITIONALLY once `output` is set** (cli.py:2117-2130 →
      `__init__.py:3443+`); the `save_*` flags gate only the NETWORK sinks
      (elastic/kafka/s3/...). So the e2e node needs NO settings change —
      fixture-only extension. (This falsified the resume summary's step (a)
@@ -187,7 +187,7 @@ if pushed, note the red CI run and let the fix flip it.
 ~~8. T15: `buildflow` full pass (dprint table alignment over 2026-09-22 edits);~~ done (05-55 a/3)
 review diff before accepting; `nix fmt -- . --check`.
 ~~9. Final aggregated gate: `nix flake check > /tmp/gate-final.log 2>&1;~~ done (05-55 a/6)
-echo "EXIT:$?"` (~8-9 min) — must be green before T02.
+   echo "EXIT:$?"` (~8-9 min) — must be green before T02.
 ~~10. CHANGELOG: fold the T12 forensic-coverage entry into [Unreleased].~~ done (05-55 a/8)
 ~~11. Close-out: delete TODO_LIST Dependabot row + CHANGELOG line (PR #2 merged~~ done (05-55 a/8)
 last session).

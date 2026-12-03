@@ -140,7 +140,8 @@ smoke, Discussions, branch-protection policy, D1/D2/Q6 verdicts.
    or historical files** — and when sourcing `old_string` from view-tool
    output, strip the `NNN|` prefix programmatically (the `||` doubling
    trap is now a known failure mode).
-3. **Annotate edits should be pure markers-on-original**: `new_string` = `old_string` + `~~` + verdict, nothing else added, nothing
+3. **Annotate edits should be pure markers-on-original**: `new_string`
+   = `old_string` + `~~` + verdict, nothing else added, nothing
    dropped. Mechanically checkable after each edit (diff the
    non-marker text).
 4. **Link-rot policy for archived docs** — expired secret-unblock URLs

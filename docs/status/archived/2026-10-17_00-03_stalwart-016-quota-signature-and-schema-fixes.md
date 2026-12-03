@@ -60,7 +60,8 @@ alias delivery, and the runtime catch-all apply - passes on 0.16.22.
    upstream in 0.16.23 (commit 87de8601, `bit_and` function) - our
    empty-DNSBL reconcile stays anyway (default-OFF posture, not just the
    bug).
-8. Eval checks (module-import-eval, demo-eval, dmarc-eval) green; `nix fmt -- . --check` green; all edited files parse-clean.
+8. Eval checks (module-import-eval, demo-eval, dmarc-eval) green; `nix fmt
+   -- . --check` green; all edited files parse-clean.
 9. Stale VM cleanup: killed the 6.5 h-old parked demo VM (console orphaned
    by the session restart) and two leftover nixbld test VMs (other
    projects' builds were identified and left alone).
