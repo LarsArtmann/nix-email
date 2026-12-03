@@ -52,10 +52,15 @@ host: [SystemNix integration](#systemnix-integration).
 > tree (override input, 2026-12-03); `packages.aarch64-linux.stalwart_1`
 > evaluates to 1.2.2 and its output path is in cache.nixos.org. The
 > option-name sweep was re-done
-> (13/13 option paths this README cites exist on the demo eval). NOT
-> re-verified: the migration-path sweep of 2026-11-02, the demo VM smoke
-> (last ran on
-> 1.0.3), the JMAP/CardDAV probes (still transcript-pinned to 0.16.26),
+> (13/13 option paths this README cites exist on the demo eval).
+> Runtime re-verified on the demo VM 2026-12-03 (stalwart 1.2.2): the
+> five-leg smoke is green (exit 0) and the CardDAV probe reproduces its
+> 17/18 baseline with the dialect unchanged (the T04.5 single-hit is a
+> timing artifact of async ingestion); the 1.2.2 metrics series
+> inventory (41 series, diff vs section 5.5) and the JMAP session shape
+> (unchanged, additive `mdn`/`metadata`/`webpush-vapid` URNs) are in
+> `docs/probes/2026-12-03-demo-smoke-1.2.2/`. NOT
+> re-verified: the migration-path sweep of 2026-11-02,
 > the Hetzner port-block policy (2026-09-14). KNOWN BREAK: SystemNix's
 > `nix-email-contract` is RED against this tree - its test asserts the
 > pre-1.2.2 flat relay auth fields (ledger "Stalwart 1.x", TODO_LIST).
@@ -829,7 +834,11 @@ wrapper deliberately does NOT default the singleton: DNS policy
 
 Enables nixpkgs `services.parsedmarc` (the wrapper default is the vendored parsedmarc 11.3.0; the pin's own is 11.0.4 at `c555305`) with the heavy sinks OFF:
 parsedmarc polls the `rua` mailboxes over IMAP and writes JSON+CSV reports to
-`outputDirectory` (default `/var/lib/parsedmarc/reports`). Options: `enable`,
+`outputDirectory` (default `/var/lib/parsedmarc/reports`). The wrapper also
+sets `StateDirectory = parsedmarc` (writable state for the DynamicUser) and
+`CacheDirectory = parsedmarc` with `XDG_CACHE_HOME` pointed there (added
+2026-12-03), so parsedmarc 11.3.0 keeps its downloaded IP-DB cache across
+restarts instead of re-downloading on every start. Options: `enable`,
 `outputDirectory`, `settings` (passthrough). Closes domains-repo findings
 H1/H2 (rua reports go nowhere today).
 

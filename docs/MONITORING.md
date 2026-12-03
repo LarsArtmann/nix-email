@@ -23,8 +23,9 @@
 > the 0.16.22 transcription; on 1.2.2 the `/metrics/prometheus` endpoint
 > answers with Prometheus HELP/TYPE series (the `stalwart-e2e-v1`
 > metrics subtest, green 2026-12-03, e.g.
-> `stalwart_smtp_rate_limit_exceeded_total`). Re-transcribe §5.5 before
-> writing 1.x-specific alert expressions (TODO_LIST).
+> `stalwart_smtp_rate_limit_exceeded_total`). The 1.2.2 series inventory
+> was dumped 2026-12-03; the dated diff sits at the top of §5.5 - use it
+> for 1.x alert expressions (TODO_LIST).
 
 ## 1. Severity taxonomy
 
@@ -151,7 +152,28 @@ Quarantine review in the 0.15.5 reality = inspect queued messages +
 `GET /api/queue/reports` (ingested reports) - the tag-only spam posture
 (ROADMAP Q6) means there is no separate quarantine folder to review.
 
-### 5.5 Prometheus series inventory (0.16.22, transcript-pinned 2026-10-19, amended 2026-10-26)
+### 5.5 Prometheus series inventory (0.16.22, transcript-pinned 2026-10-19, amended 2026-10-26; 1.2.2 diff 2026-12-03)
+
+> **1.2.2 DIFF (dumped 2026-12-03, fresh `stalwart-e2e-v1` metrics
+> subtest run, EXIT 0; transcript `docs/probes/2026-12-03-demo-smoke-1.2.2/telemetry-1.2.2-series.txt`):**
+> 41 HELP series vs the 37 of the 0.16.22/0.16.26 dumps. Every series
+> now carries the `stalwart_` prefix plus unit suffixes (`_total` on
+> counters, `_seconds`, `_bytes`). ADDED: `stalwart_cache_hit_total`,
+> `stalwart_cache_miss_total`,
+> `stalwart_search_index_batch_indexed_total`,
+> `stalwart_task_manager_task_retry_total`. RENAMED:
+> `domain_count` -> `stalwart_domains`, `user_count` ->
+> `stalwart_users`. REMOVED: `queue_rescheduled` (the retry signal now
+> lives on `stalwart_task_manager_task_retry_total`, HELP "Task will be
+> retried"). The 1.2.2 dump shows pop3/sieve with only
+> `*_active_connections` (no `connection_start`/`request_time`
+> counterpart). LAZY REGISTRATION on 1.2.2:
+> `stalwart_smtp_rate_limit_exceeded_total` is absent from the
+> fresh-boot dump (the version note above cites it from a same-day e2e
+> metrics subtest) - rules on it and on the retry series must expect a
+> missing series, not a zero.
+> The names below stay the 0.16-era transcription for provenance; map
+> through the renames above for 1.2.2.
 
 The canonical transcription of every HELP series in the
 `/metrics/prometheus` payload, from the first full gate's stalwart-e2e

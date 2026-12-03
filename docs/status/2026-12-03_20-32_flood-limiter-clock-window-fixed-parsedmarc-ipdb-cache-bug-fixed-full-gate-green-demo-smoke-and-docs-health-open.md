@@ -85,7 +85,7 @@ stated. Line numbers are as of HEAD.
 
 ## b) PARTIALLY DONE
 
-1. ~~**Demo VM smoke on 1.2.2 and the CardDAV probe re-run are NOT done.**~~ done — routed to the TODO_LIST "1.2.2 re-verification debt" row (2026-12-03)
+1. ~~**Demo VM smoke on 1.2.2 and the CardDAV probe re-run are NOT done.**~~ done (2026-12-03, after this report: docs/probes/2026-12-03-demo-smoke-1.2.2/ - smoke 5/5, CardDAV 17/18, telemetry + JMAP shape)
    ~~I read `scripts/demo-console.sh` and the probe entry points and then~~
    ~~stopped for this report. Nothing was booted.~~
 2. ~~**1.2.x post-upgrade steps for MIGRATED stores** (role permissions~~ done — routed to the TODO_LIST "1.2.x post-upgrade steps for MIGRATED stores" row (2026-12-03)
@@ -169,13 +169,13 @@ stated. Line numbers are as of HEAD.
    `stalwart-e2e`, `stalwart-e2e-v1`, `parsedmarc-e2e`, `dmarc-eval`
    green; if the cache throttle bites, `gh run rerun --failed` after
    grepping the failed log. 15m.
-~~2. Demo VM smoke on 1.2.2: `scripts/demo-console.sh 1500` + `python3~~ routed 2026-12-03 to the TODO_LIST "1.2.2 re-verification debt" row
+~~2. Demo VM smoke on 1.2.2: `scripts/demo-console.sh 1500` + `python3~~ done (2026-12-03 - docs/probes/2026-12-03-demo-smoke-1.2.2/: all five legs PASS, exit 0)
    scripts/demo-smoke.py`; archive the transcript. 30m.
-~~3. CardDAV probe re-run on 1.2.2 against the same demo VM~~ routed 2026-12-03 to the TODO_LIST "1.2.2 re-verification debt" + "Pin-advance contacts probe set" rows
+~~3. CardDAV probe re-run on 1.2.2 against the same demo VM~~ done (2026-12-03 - docs/probes/2026-12-03-demo-smoke-1.2.2/carddav-probe-1.2.2-trimmed.log: 17/18, the same single T04.4 FAIL as the 0.16 baseline; T04.5 proven an async-ingestion timing artifact)
    (`docs/probes/2026-10-19-carddav-demo-vm/carddav_probe.py`, baseline
    17/18); diff the README "Contacts surface" dialect notes. 45m.
-~~4. `docs/INBOXCLEAN.md` JMAP re-verification after 2 (only if changed).~~ routed 2026-12-03 to the TODO_LIST "1.2.2 re-verification debt" row
-~~5. Telemetry series re-dump on 1.2.2; MONITORING 5.5 re-transcription.~~ routed 2026-12-03 to the TODO_LIST "1.2.2 re-verification debt" row
+~~4. `docs/INBOXCLEAN.md` JMAP re-verification after 2 (only if changed).~~ done (2026-12-03 - docs/probes/2026-12-03-demo-smoke-1.2.2/jmap-session-1.2.2-excerpt.txt: JMAP session shape UNCHANGED, additive capability URNs only)
+~~5. Telemetry series re-dump on 1.2.2; MONITORING 5.5 re-transcription.~~ done (2026-12-03 - docs/probes/2026-12-03-demo-smoke-1.2.2/telemetry-1.2.2-series.txt: 41-series inventory + the MONITORING 5.5 diff)
    1h.
 ~~6. 1.2.x post-upgrade steps: VM-check roles + `SpamFilterMaintenance` in~~ routed 2026-12-03 to the TODO_LIST "1.2.x post-upgrade steps for MIGRATED stores" row
    the migrate-1x rehearsal; decide wrapper vs consumer. 1h.

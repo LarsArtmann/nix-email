@@ -19,6 +19,21 @@ that touches Stalwart re-runs the probe (see "Re-verification" below).
 > re-run is still owned by the re-verification section below at the next
 > bump that touches JMAP).
 
+> **1.x CHECK 2026-12-03 (demo VM, Stalwart 1.2.2; transcript
+> `docs/probes/2026-12-03-demo-smoke-1.2.2/`)**: the shape this doc
+> pins is UNCHANGED on 1.2.2 - `/.well-known/jmap` 307 ->
+> `/jmap/session`, synthesized-address basic auth, `accountId` still
+> `"c"`, anonymous session 200 with empty `primaryAccounts`, core
+> limits (`maxCallsInRequest` 16, `maxObjectsInGet/Set` 500, upload
+> 50 MB) and `Mailbox/query`/`Email/query` (`queryState`,
+> `canCalculateChanges: true`) all as documented. ADDITIVE only:
+> `primaryAccounts` gains `urn:ietf:params:jmap:mdn` and
+> `urn:ietf:params:jmap:metadata`, server capabilities gain
+> `urn:ietf:params:jmap:webpush-vapid`. The CardDAV suite reproduced
+> its 17/18 baseline with the dialect unchanged (T04.4 garbage-PUT
+> 201 still true; the T04.5 single-hit readout is the async-ingestion
+> race, not a query change).
+
 > **0.16 RE-VERIFIED (2026-10-18, demo VM on the pin, Stalwart 0.16.22;**
 > transcripts: `docs/probes/2026-10-18-demo-smoke-backup/`): the wire
 > contract SURVIVES 0.16 with these deltas — `/.well-known/jmap` 307 →

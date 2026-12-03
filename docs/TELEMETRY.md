@@ -14,8 +14,24 @@ fit together, and a recommended baseline that avoids the known footguns.
 > on the 0.16 binaries; the 1.x deltas known today are flagged inline
 > (the tracer `level()` table, README ledger "Stalwart 1.x"). The
 > `/metrics/prometheus` endpoint answers on 1.2.2 (`stalwart-e2e-v1`
-> subtest "metrics", 2026-12-03); the series inventory has NOT been
-> re-transcribed on 1.x.
+> subtest "metrics", 2026-12-03), and the series inventory was dumped on
+> 1.2.2 the same day (fresh `nix build
+> .#checks.x86_64-linux.stalwart-e2e-v1 -L --rebuild`, EXIT 0;
+> transcript `docs/probes/2026-12-03-demo-smoke-1.2.2/
+> telemetry-1.2.2-series.txt`): **41 HELP series** vs the 0.16-era 37.
+> Beyond the now-systematic `stalwart_` prefix and `_total`/`_seconds`/
+> `_bytes` unit suffixes: ADDED `stalwart_cache_hit_total`,
+> `stalwart_cache_miss_total`,
+> `stalwart_search_index_batch_indexed_total`,
+> `stalwart_task_manager_task_retry_total` (HELP "Task will be
+> retried", the deferral/retry signal 0.16 knew as
+> `queue_rescheduled`); RENAMED `domain_count` -> `stalwart_domains`,
+> `user_count` -> `stalwart_users`. `queue_rescheduled` does not exist
+> on 1.2.2, and `stalwart_smtp_rate_limit_exceeded_total` is LAZILY
+> REGISTERED (absent from this fresh-boot dump; the MONITORING version
+> note cites it from a same-day e2e metrics subtest) - alert rules must
+> expect the missing-series shape on both counts. Full diff in
+> docs/MONITORING.md section 5.5.
 >
 > **OPERATIVE TRUTH - VERDICT 2026-10-31 (0.16.26 binary + live dump,
 > plan task D8; supersedes every earlier caveat in this doc):**
