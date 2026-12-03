@@ -1,5 +1,11 @@
 # 2026-12-03 10:30 CET - Full session status + self-review: BuildFlow's relocated dprint config mangled 22 archived reports (contained, restored, root-caused); red master triaged and handed off
 
+**Addendum 2026-12-03 11:55 CET:** the "verified upstream fix shape"
+below (negated CLI patterns) was found UNSOUND against BuildFlow's real
+argv, and next steps 5-9 are superseded. The re-derived fix and the full
+state live in
+`2026-12-03_11-55_dprint-offline-config-fix-designed-in-place-plugins-override-status-self-review.md`.
+
 Scope line - what this report covers: the session opened 06:36 CET with the
 generic "read, understand, research, reflect; break it down; execute and
 verify" kickoff. Its baseline ritual caught a 22-file reformat of the frozen

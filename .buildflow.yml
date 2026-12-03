@@ -60,6 +60,10 @@ skip_steps:
   # archived reports under docs/{status,planning}/archived/ (struck table
   # rows split into a `~~` marker column, verdict cells dropped as
   # overflow; check-rows 68 -> 128 findings). The flake's `nix fmt` wrapper
-  # and CI's "Enforce formatting" step stay the dprint gate. Drop this skip
-  # once BuildFlow carries the repo excludes as negated CLI patterns.
+  # and CI's "Enforce formatting" step stay the dprint gate. The upstream
+  # fix is DESIGNED, not shipped (probe-verified shape: keep the repo's
+  # dprint.json in place and override only the plugin list through
+  # `dprint --plugins <bundle files> --config <repo dprint.json>`); drop
+  # this skip only after that fix is deployed into the profile binary AND
+  # a `buildflow -s dprint-format --fix` run leaves `git status` clean.
   - dprint-format

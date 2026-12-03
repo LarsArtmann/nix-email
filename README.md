@@ -28,23 +28,42 @@ host: [SystemNix integration](#systemnix-integration).
 > 2.3.7, carrying the 11.2.x/11.3.0 security fixes incl.
 > GHSA-3588-2mr7-vrcm - see [pkgs/parsedmarc](pkgs/parsedmarc/)).
 > `v0.5.0` is tagged and released on the 1.0.3 line; this train is
-> unreleased. Verified on the new train so far: the eval checks and
-> `stalwart-relay-e2e`; the VM battery re-run is in flight and its
-> result lands in the dated paragraph below. The previous advance's
+> unreleased. Verified on the new train 2026-12-03: the eval checks and
+> the full VM battery (8/8) after one assertion fix (the CLI 2.0 output
+> dialect, ledger "Stalwart 1.x"). The previous advance's
 > ride-alongs (0.16.26 x86-64-v2 CPUs, the localMail storage contract,
 > the `provision.opensearch` port) are recorded in
 > [CHANGELOG.md](CHANGELOG.md); live work in
 > [TODO_LIST.md](TODO_LIST.md); the transcript-pinned fact set in the
 > [ledger](#verified-facts-ledger-do-not-re-derive-from-memory).
 >
-> **Verified 2026-11-02** against this tree and the pin: every option
-> name in the module sections, the migration script's marker/port/dump
-> paths, the runbooks' package claims (`imapsync` 2.314,
+> **Verified 2026-12-03** against this tree and the pin (`c555305`) by
+> `nix eval`: the pin ships `stalwart_1` **1.2.0** (no NixOS module),
+> `stalwart_0_16` **0.16.27**, `stalwart-cli` **2.0.1**, `stalwart-migrate`
+> **1.0.9**, parsedmarc **11.0.4**, mailsuite **2.3.7**, python3 **3.14.10**,
+> imapclient **4.3.0**, `stalwart-vandelay` **1.0.15**, imapsync **2.314**,
+> bulwark **1.14.2**, and `pkgs.stalwart` is still the **0.15.5** line (PR
+> #552103 OPEN). The wrapper defaults render server **1.2.2** + webui
+> **2.1.2** + spam-filter **3.0.5** + parsedmarc **11.3.0** (demo-config
+> eval), the demo port table is contract-pinned by `demo-eval`, and every
+> `docs/probes/` path this README cites is present. The VM battery is
+> green 8/8 on that train (`stalwart-bind-e2e` after its assertion fix);
+> pbx-artmann's four `nix-email-contract*` checks are green against this
+> tree (override input, 2026-12-03). NOT re-verified: the option-name and
+> migration-path sweep of 2026-11-02, the demo VM smoke (last ran on
+> 1.0.3), the JMAP/CardDAV probes (still transcript-pinned to 0.16.26),
+> the Hetzner port-block policy (2026-09-14). KNOWN BREAK: SystemNix's
+> `nix-email-contract` is RED against this tree - its test asserts the
+> pre-1.2.2 flat relay auth fields (ledger "Stalwart 1.x", TODO_LIST).
+
+> **Verified 2026-11-02** against that tree and the `fe132422` pin: every
+> option name in the module sections, the migration script's
+> marker/port/dump paths, the runbooks' package claims (`imapsync` 2.314,
 > `stalwart-vandelay` 1.0.12, `parsedmarc` 11.0.2, `stalwart_0_16`
 > 0.16.26 via `nix eval`), the demo port table (contract-pinned by
 > `demo-eval`), the catalog exporter (selftest green) and every
-> `docs/probes/` path this README cites (all present). GAPS, still on
-> their original dates: the Hetzner port-block policy (2026-09-14) and
+> `docs/probes/` path this README cited (all present). GAPS, on their
+> original dates: the Hetzner port-block policy (2026-09-14) and
 > the upstream 0.16.23-0.16.26 delta details (2026-10-18) were not
 > re-fetched, and JMAP behavior remains transcript-pinned to 0.16.22
 > per the ledger's ride-along note.
@@ -92,8 +111,9 @@ is dead) - provisioning is the declarative plan applied by
 `demo-nixemail-2026` (0.16 enforces zxcvbn strength; `demo` is rejected).
 The domain is `mail.demo.test`, not `mail.demo.invalid` - 0.16 hostname
 validation rejects the special-use `.invalid` TLD. The demo boots the
-wrapper DEFAULT - Stalwart 1.0.3 since the 2026-11-15 flip (a virgin
-demo store, no migration needed). **Fresh 0.16.26 smoke:
+wrapper DEFAULT - the Stalwart 1.x line (1.2.2 on the 2026-12-03 train;
+the 2026-11-15 flip made it the default; a virgin demo store, no
+migration needed). **Fresh 0.16.26 smoke:
 DONE 2026-10-31** (anon JMAP session shape, AUTH submission -> IMAPS
 round-trip, catch-all SMTP-accept + strict rejection outside the
 provisioned domain; transcript
@@ -186,7 +206,7 @@ internet: Internet {
 
 proxy: Reverse proxy (Caddy on consumer host, TLS)
 
-stalwart: Stalwart 1.0.3 (services.mail-server wrapper) {
+stalwart: Stalwart 1.2.2 (services.mail-server wrapper) {
   smtp_in: SMTP listeners (25 MX, 587 submission, 465 submissions)
   imaps: IMAPS listener (993, implicit TLS)
   http: HTTP listener (127.0.0.1:8080, loopback only)
@@ -277,7 +297,8 @@ variants; see the go-live backup step and
 `docs/probes/2026-10-18-demo-smoke-backup/`.)
 
 `nix flake check` runs the full check set against the SAME nixpkgs pin as
-SystemNix (`fe132422`, NixOS 26.11). The canonical machine list is
+SystemNix (`c555305`, NixOS 27.05 pre-release; the consumer's lock moves
+in the same change - "Pin-advance runbook"). The canonical machine list is
 `tests/check-expected.json` - one file read by ci.yml's lockstep steps,
 `scripts/check-inventory.sh` (pre-push), and the `check-set-lockstep`
 check itself; a check add/remove edits that list plus the prose row here,
@@ -353,8 +374,8 @@ and nothing else:
   pipes, and that class had the ambient CI step red since 2026-11-06
   hidden behind the runner-shell anchors red.
 - `stalwart-e2e`: real Stalwart in a VM - the wrapper DEFAULT
-  (1.0.3 since the 2026-11-15 flip; 0.16.26 until it, 0.16.22 before
-  the fe132422 advance) - declarative provisioning
+  (1.2.2 on the 2026-12-03 train; 1.0.3 at the 2026-11-15 flip; 0.16.26
+  until it, 0.16.22 before the fe132422 advance) - declarative provisioning
   plan applied clean (accounts incl. quota + alias, dual declarative DKIM
   rsa+ed25519, listeners, singletons; idempotent second apply),
   unknown-recipient 550 rejection, implicit-TLS IMAPS greeting, JMAP
@@ -369,9 +390,11 @@ and nothing else:
   as of 2026-10-28 (fe132422 advance, `-cpu max` v2CpuPatches) - all 17
   subtests incl. GTUBE, native DMARC ingestion, and the flood limiter.
 - `stalwart-e2e-v1`: the SAME battery (same test file, `package`
-  parameter) against the vendored Stalwart **1.0.3** package
-  (`pkgs/stalwart_1_0/`, ahead of nixpkgs - the pin carries no
-  `stalwart_1_0` attr; owner decision 2026-11-05 "all my tech latest").
+  parameter) against the vendored Stalwart **1.2.2** package
+  (`pkgs/stalwart_1/`, ahead of nixpkgs - the `c555305` pin carries
+  `stalwart_1` 1.2.0 with NO NixOS module; 1.0.3 under the retired
+  `stalwart_1_0` name until 2026-12-02; owner decision 2026-11-05 "all
+  my tech latest"). Green on 1.2.2 2026-12-03.
   Ran ahead of the 2026-11-15 default flip (the wrapper default IS this
   package now) and keeps proving the 1.x dialect explicitly: the
   0.16 -> 1.0 store boundary requires `stalwartlabs/stalwart-migrate`
@@ -458,10 +481,10 @@ and nothing else:
   flip): a 0.16.26 node (PINNED since the flip - the wrapper default is
   the 1.x line; schema 6, accepted by the tool's exact-match gate)
   receives a
-  needle mail over IMAP, the stopped store travels to the vendored-1.0.3
-  consumer node, `stalwart-migrate` v1.0.6 `prepare` (pty, recommended
-  answers) + `run --final --yes` builds the fresh v1 store offline, and
-  the 1.0.3 server then serves it - the 0.16 password and the delivered
+  needle mail over IMAP, the stopped store travels to the vendored-1.x
+  consumer node (1.2.2), `stalwart-migrate` v1.0.9 `prepare` (pty,
+  recommended answers) + `run --final --yes` builds the fresh v1 store
+  offline, and the 1.2.2 server then serves it - the 0.16 password and the delivered
   mail both survive the 1.0 id-space renumbering, and the declarative
   plan still applies post-cutover.
 
@@ -696,11 +719,10 @@ INFO level on 0.16, DEBUG on 1.x - 1.0.3 dropped the explicit Info arms
 for `delivery.completed`/`delivery.dsn-success` in its trc `level()`
 table, so they default to Debug there; `eventsPolicy = include` keeps
 the volume fate-focused on both lines) is always provisioned, so every
-message's fate is readable in the
-journal - accepted into the queue, delivered, deferred (`Message
-rescheduled for delivery`), DSN emitted, permanently rejected, or
-ingested locally (`Message ingested`, Junk filing, duplicate,
-ingest-error).
+message's fate is readable in the journal - accepted into the queue,
+delivered, deferred (`Message rescheduled for delivery`), DSN emitted,
+permanently rejected, or ingested locally (`Message ingested`, Junk
+filing, duplicate, ingest-error).
 
 ```console
 $ journalctl -t stalwart -o short-full | grep -E 'Queued message|Message delivered|Message rescheduled|DSN|Message ingested'
@@ -799,7 +821,7 @@ wrapper deliberately does NOT default the singleton: DNS policy
 
 ## Module: `services.dmarc-monitor`
 
-Enables nixpkgs `services.parsedmarc` (11.0.2 at the fe132422 pin) with the heavy sinks OFF:
+Enables nixpkgs `services.parsedmarc` (the wrapper default is the vendored parsedmarc 11.3.0; the pin's own is 11.0.4 at `c555305`) with the heavy sinks OFF:
 parsedmarc polls the `rua` mailboxes over IMAP and writes JSON+CSV reports to
 `outputDirectory` (default `/var/lib/parsedmarc/reports`). Options: `enable`,
 `outputDirectory`, `settings` (passthrough). Closes domains-repo findings
@@ -848,9 +870,8 @@ consumer-config flip plus filling the real
 
 PIN DISCIPLINE: consumers of this flake SHOULD pin it by a hard rev/tag
 (not `?ref=master`): the wrapper is verified against a SPECIFIC Stalwart
-version (1.0.3 via the vendored module's `pkgs/stalwart_1_0` since the
-2026-11-15 default flip; the pin's `stalwart_0_16` 0.16.26 served until
-then) at a specific
+version (1.2.2 via `pkgs/stalwart_1`, the 1.x line being the default since the
+2026-11-15 flip; the pin's `stalwart_0_16` 0.16.26 served until then) at a specific
 nixpkgs rev, and both repos deliberately pin the SAME nixpkgs rev (compat
 doctrine - bump both together; Renovate PRs are approval-gated so a nixpkgs
 move never lands unreviewed). STATUS 2026-10-28: SystemNix currently
@@ -957,8 +978,9 @@ exporter's data dicts, never in generated trees; details in AGENTS.md
      stop/copy/start unit or accept btrfs-snapshot fallback; pull
      results to the evo-x2 pool via backup-coordination.
    - **Per-account mail**: `stalwart-vandelay` (Stalwart's own export
-     tool) IS in the pin since at least fe132422 (1.0.12, eval-verified
-     2026-10-31 - the older "not in nixpkgs" note is dead), but it is
+     tool) IS in the pin (1.0.15 at `c555305`, eval-verified 2026-12-03; it
+     was 1.0.12 at fe132422 - the older "not in nixpkgs" note is dead),
+     but it is
      UNVERIFIED against a live store here; per-account export rides
      imapsync (2.314 in the pin) until the migration-tooling compare
      (ROADMAP, plan E13) runs on scratch mailboxes.
@@ -1016,10 +1038,12 @@ inside nixpkgs are invisible to it, so the checks below are manual):
    - Stalwart version surface (updated 2026-11-15): the wrapper vendors
      the 0.16 module (`modules/stalwart-module/`, nixpkgs PR #552103 -
      still OPEN, `pkgs.stalwart` is still the 0.15.5 line at
-     fe132422, so the vendored dir stays) and the DEFAULT binary is the
-     vendored `pkgs/stalwart_1_0` **1.0.3** since the owner default
-     flip of 2026-11-15 (was the pin's `stalwart_0_16` **0.16.26**
-     since the fe132422 advance - still the migration-line pin: a
+     `c555305`, so the vendored dir stays) and the DEFAULT binary is the
+     vendored `pkgs/stalwart_1` **1.2.2** (re-based 2026-12-02 on the
+     pin's own `stalwart_1` 1.2.0 expression; 1.0.3 under the retired
+     `stalwart_1_0` name since the owner default flip of 2026-11-15; the
+     pin's `stalwart_0_16` **0.16.26**, now 0.16.27, served before it -
+     still the migration-line pin: a
      pre-1.0 store migrates via stalwart-migrate BEFORE switching, or
      pins `stalwart_0_16`). The re-verification surface at a bump: (a) when PR
      #552103 merges into the pinned rev, retire the vendored dir
@@ -1097,19 +1121,22 @@ gate is missing - but treat aarch64 as untested until someone runs it.
 ### Stalwart 1.x (vendored ahead of nixpkgs; continuously VM-tested, the DEFAULT since 2026-11-15)
 
 - **The vendored train** (owner decision 2026-11-05, "all latest, ahead of
-  nixpkgs"): `packages.stalwart_1_0` = server **1.0.3** + webui **2.0.5** +
-  spam-filter **3.0.4** ([pkgs/stalwart_1_0](pkgs/stalwart_1_0/)),
-  `packages.stalwart-cli-1_0` = cli **1.0.14** (the pin's `stalwart-cli`
-  1.0.13 CANNOT parse the 1.x schema - the "unknown variant `sieve`"
-  apply failure class), and `packages.stalwart-migrate` = **v1.0.6**. The
-  module default IS `pkgs/stalwart_1_0` since the owner flip of
+  nixpkgs"): `packages.stalwart_1` = server **1.2.2** + webui **2.1.2** +
+  spam-filter **3.0.5** ([pkgs/stalwart_1](pkgs/stalwart_1/), re-based
+  2026-12-02 on the pin's own `stalwart_1` 1.2.0 expression; the
+  `stalwart_1_0` and `stalwart-cli-1_0` vendor copies are retired), the
+  provisioning CLI is the pin's `stalwart-cli` **2.0.1** (floor-asserted
+  >= 1.0.14: older CLIs cannot parse the 1.x schema - the "unknown
+  variant `sieve`" apply failure class), and `packages.stalwart-migrate`
+  is the pin's **1.0.9**. The
+  module default IS `pkgs/stalwart_1` since the owner flip of
   2026-11-15: 1.0.0 is a HARD store-migration boundary (new DB layout,
   renumbered ids) - a 1.x binary on a pre-1.0 store is the same poison
   class as 0.16-on-0.15, so a pre-1.0 store migrates BEFORE switching
   (or pins `stalwart_0_16`; the migrate e2es pin their 0.16 seeding
   nodes).
 - **1.0 dialect renames (VM-proven by `stalwart-e2e-v1`, the full battery
-  on 1.0.3)**: listener/relay plan key `tlsImplicit` -> `implicitTls`
+  on 1.0.3 and again on 1.2.2, 2026-12-03)**: listener/relay plan key `tlsImplicit` -> `implicitTls`
   (three render sites in `modules/mail-server.nix` + the
   `provision.nix` example), and `MtaRouteRelay` `address` -> `host` -
   both cross-checked against stalwart-migrate's `SCHEMA_CHANGES.md`.
@@ -1125,13 +1152,14 @@ gate is missing - but treat aarch64 as untested until someone runs it.
 - **Migration rehearsal**: `tests/stalwart-migrate-1x-e2e` (two-node VM)
   seeds a real 0.16.26 store (wrapper provision + authenticated 587
   needle mail), hands the stopped store over as a tar, and drives
-  stalwart-migrate v1.0.6 `prepare` (interactive, through a pty -
+  stalwart-migrate v1.0.9 `prepare` (interactive, through a pty -
   `script -qec` + `yes "" | head -200`; `--non-interactive` only
   VALIDATES an existing answers.toml) and `run --final --yes --owner
-  <uid:gid>`; the 1.0.3 server then serves the migrated store with the
+  <uid:gid>`; the 1.x server then serves the migrated store with the
   0.16 password and needle mail intact, and the declarative plan
-  re-applies. **GREEN end to end 2026-11-06** - the gate that gated the
-  2026-11-15 default flip, and it passed.
+  re-applies. **GREEN end to end 2026-11-06 (server 1.0.3, migrate
+  v1.0.6) and 2026-12-03 (server 1.2.2, migrate 1.0.9)** - the gate
+  that gated the 2026-11-15 default flip, and it passed both times.
 - **Migrated tracers are orphans, and 1.x caps journal tracers at ONE**
   (round-gate transcript 2026-11-15): stalwart-migrate carries the
   0.16-era Tracer row into the v1 store under a NEW opaque id, and the
@@ -1143,14 +1171,39 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   their ids via `stalwart-cli delete Tracer --stdin` (ids on stdin; the
   wrapper re-provisions its own; the store also carries a migrated
   `Log` tracer - fine, the 1.x cap is journal-only).
-  Rehearsal-pinned as the `orphan purge` subtest.
+  Rehearsal-pinned as the `orphan purge` subtest. (The quoted
+  `stalwart-cli query` / `delete --stdin` spellings date from CLI
+  1.0.14; CLI 2.0.1's syntax for them is not re-verified - the
+  rehearsal's own transcript is the evidence, TODO_LIST.)
+- **Relay credentials are a tagged `auth` object from 1.2.2** (source:
+  `crates/registry/src/schema/structs.rs` `MtaRouteRelay` +
+  `MtaRelayAuth`, diffed v1.2.1 -> v1.2.2: 1.2.1 still carries the flat
+  `authUsername`/`authSecret` pair, 1.2.2 drops it). The wrapper
+  branches on the server version (`relayAuthObject`,
+  `modules/mail-server.nix`): >= 1.2.2 renders `auth = { "@type" =
+  "Basic"; username; secret."@type" = "File"; secret.filePath = ... }`,
+  older lines keep the flat pair, and a relay without `username` emits
+  no `auth` key at all (server default = None). VM-proven on 1.2.2 by
+  `stalwart-relay-e2e`. CONSUMER FALLOUT: any consumer test that
+  asserts `relay.authUsername` / `relay.authSecret` breaks on the
+  switch - SystemNix's `tests/test-nix-email.nix` does (its gate is
+  green only while its lock stays on the old nix-email rev); the fix is
+  a version-aware mirror like its `host`/`address` branch.
+- **stalwart-cli 2.0.1 prints sentence-case result lines** (VM
+  transcript 2026-12-03): `✓ Upserted|Updated|Reconciled|Created|Removed
+  <Type> (N object[s])` and a `Done: 3 destroyed, 7 updated, 6 created`
+  summary - CLI 1.x printed `upserted Certificate`. A test that greps
+  the apply log must match case-insensitively or on an object field;
+  `stalwart-bind-e2e` was red on this for one CI run (`7dd8387`).
+  `answering at http://127.0.0.1:8080 (configured: ...)` is the
+  WRAPPER's own `stalwart-provision` line, not CLI output.
 - **stalwart-migrate's Cargo defaults include `enterprise`** (its
   `default = ["rocks", "enterprise"]`): a default build writes an
   enterprise-flavored target store, and the tool's own contract is "the
   edition of the v1 server that will open the target must match the
   edition of this tool". The wrapper's vendored package builds with
   `buildNoDefaultFeatures` + `["rocks"]` to match the OSS
-  `stalwart_1_0` (VM-proven: round 4's run log said
+  `stalwart_1` (VM-proven: round 4's run log said
   `"edition":"enterprise"`, round 5's `"community"` with a clean
   cutover).
 - **The 0.16 store guard is a format-blind heuristic** (non-empty db
@@ -1164,23 +1217,26 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   `tests/common.nix` `v2CpuPatches` (`-cpu max`, TCG-safe, applied at
   test level in every `runNixOSTest`); a real host needs a consumer-side
   CPU check before flipping.
-- **webui pairing**: the 1.x line pairs with webui **2.0.5** (vendored in
-  `pkgs/stalwart_1_0/webui.nix`); the `webui-1.0.10` fact below is the
+- **webui pairing**: the 1.x line pairs with webui **2.1.2** on 1.2.2
+  (**2.0.5** on 1.0.3; vendored in `pkgs/stalwart_1/webui.nix`); the `webui-1.0.10` fact below is the
   0.16/`stalwart_0_16` line and stays true for it.
 
-### parsedmarc / mailsuite (vendored 11.2.1 + 2.3.4 ahead of nixpkgs, 2026-11-06)
+### parsedmarc / mailsuite (vendored 11.3.0 + 2.3.7 ahead of nixpkgs, 2026-11-06; advanced 2026-12-02)
 
-- **The wrapper default IS the vendored closure**: parsedmarc **11.2.1**
-  (2026-11-01, latest; carries the GHSA-3588-2mr7-vrcm fix - the
+- **The wrapper default IS the vendored closure**: parsedmarc **11.3.0**
+  (latest; the line carries the GHSA-3588-2mr7-vrcm fix - the
   STARTTLS-strip credential leak affecting <= 11.2.0) with mailsuite
-  **2.3.4** (fixes GHSA-2x4j-7g3q-wr6f and the Maildir poison GHSA
-  GHSA-9jx3-p8wm-g8vw), via `services.dmarc-monitor.package` (default
-  `import ../pkgs/parsedmarc`). The pin's `pkgs.parsedmarc` stays 11.0.2
-  as a PIN FACT - the nixpkgs module has NO package option and hardcodes
+  **2.3.7** (the pin's own package, fixes GHSA-2x4j-7g3q-wr6f and the
+  Maildir poison GHSA GHSA-9jx3-p8wm-g8vw), via
+  `services.dmarc-monitor.package` (default `import ../pkgs/parsedmarc`).
+  History: vendored 2026-11-06 at 11.2.1 + 2.3.4, advanced to 11.3.0 +
+  2.3.7 on 2026-12-02 (`parsedmarc-e2e` green). The pin's `pkgs.parsedmarc`
+  is 11.0.4 at `c555305` (11.0.2 at fe132422) as a PIN FACT - the nixpkgs
+  module has NO package option and hardcodes
   `ExecStart = ${lib.getExe pkgs.parsedmarc}`, so the wrapper renders
   ExecStart with `mkForce` from its own option. A pin advance that ships
-  > = 11.2.1 deletes the whole vendor tree wholesale (attr names match
-  > nixpkgs by design).
+  >= 11.3.0 deletes the whole vendor tree wholesale (attr names match
+  nixpkgs by design).
 - **mailsuite 2.3.3+ no longer bootstraps a bare Maildir** (VM-proven,
   parsedmarc-e2e round 1): `MaildirConnection.__init__` stats `cur/` and
   dies `FileNotFoundError` on a bare root dir - the wrapper's tmpfiles
@@ -1191,14 +1247,16 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   #883): the base dep set is dnspython[doh], expiringdict, httpx, lxml,
   mailsuite>=2.3.4, maxminddb, publicsuffixlist, python-dateutil, tqdm,
   xmltodict, pyyaml - dateparser/requests/elasticsearch/kafka/azure are
-  GONE from base (the vendored expression re-derived deps from 11.2.1's
-  own pyproject.toml).
-- **Upstream parks `requires_python` inside `[build-system]`** - an
-  invalid build-system property; hatchling REFUSES the build ("Unknown
-  properties: requires_python"). The vendored package carries the
-  nixpkgs-master postPatch that strips it (metadata-only; the pin's
-  python 3.14.7 is inside the >= 3.10, < 3.15 range regardless). Do NOT
-  drop that patch on an "in range" inference.
+  GONE from base (11.2.1's own pyproject.toml; the 11.3.0 expression
+  rides the pin's dependency wiring instead).
+- **11.2.1 parked `requires_python` inside `[build-system]`** - an
+  invalid build-system property; hatchling REFUSED the build ("Unknown
+  properties: requires_python"), so the 11.2.1 vendored package carried
+  a postPatch that stripped it. 11.3.0 removed the line upstream, and
+  the vendored package carries NO postPatch (`pkgs/parsedmarc/package.nix`;
+  python 3.14.10 satisfies `>= 3.11`). Diff that stanza at every bump:
+  re-adding the patch on a version that no longer has the line fails its
+  own replace.
 - **Lockstep follows the wrapper**: `readme-version-lockstep` derives the
   parsedmarc version from a NixOS-eval of the wrapper default
   (`deployedParsedmarc` hop in `flake-modules/checks.nix`, mirroring
@@ -1361,10 +1419,11 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   (gh auth LIVE since 2026-10-30). User webmail remains a non-goal (C34):
   Bulwark on the consumer host is the JMAP-native client (version
   contract re-verified 2026-11-05: Bulwark needs Stalwart >= 0.16.6 and
-  Stalwart 1.0 needs Bulwark >= 1.18.0, so a future `stalwart_1_0` pin
-  advance must ride a deployed Bulwark >= 1.18.0; nixpkgs ships
-  `stalwart_1_0` 1.0.0 with NO module, its bulwark is still 1.14.2, the
-  open bump PR is #574920 -> 1.19.1, and the consumer stays ahead via a
+  Stalwart 1.0 needs Bulwark >= 1.18.0, so a `stalwart_1` pin advance
+  must ride a deployed Bulwark >= 1.18.0; nixpkgs ships `stalwart_1`
+  1.2.0 with NO module, its bulwark is still 1.14.2 (eval at
+  `c555305`, 2026-12-03), the open bump PR is #574920 -> 1.19.1 (still
+  OPEN 2026-12-03), and the consumer stays ahead via a
   host overlay).
 
 ### Stalwart 0.15.5 era (historical facts; several are superseded above)
@@ -1825,9 +1884,10 @@ gate is missing - but treat aarch64 as untested until someone runs it.
     host-side) and then starved: in-guest loopback answered in 1.5 ms while
     host->18080 hung forever and SMTP ports flowed. Fix: the module opens
     the httpBind port exactly when the bind is non-loopback (the
-    raw-exposure warning already covers the tradeoff). Lesson: "connects,
-    never answers" behind a port-forward is a FIREWALL signature, not a
-    transport bug. (l) systemd unit scripts do NOT inherit
+    the raw-exposure warning already covers the tradeoff). Lesson:
+    "connects, never answers" behind a port-forward is a FIREWALL
+    signature, not a transport bug.
+    (l) systemd unit scripts do NOT inherit
     `environment.systemPackages` (demo provisioning transcript 2026-09-22):
     the oneshot's bare `curl` was "command not found" 120x, the `|| true`s
     masked it, and the unit exited SUCCESS having provisioned NOTHING. Fix:
