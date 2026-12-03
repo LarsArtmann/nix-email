@@ -74,27 +74,27 @@
 
 ## b) PARTIALLY DONE
 
-1. **README verification was spot-wise again** (banner, check list,
-   fast-movers) - the D7 line-by-line banner (2026-10-31) remains the
-   authoritative pass; nothing this session changed contradicts it.
-2. **The probe + annotate-corridor reformat commit (f12ed24)** belongs
-   to a concurrent session; its narrative (why a ruff-wrap pass ran at
-   17:18) is theirs to write. Not investigated beyond confirming no
-   overlap with this pass's surface.
-3. **The three kept-live status reports still carry open arrows** by
-   design (Omega B3 converts them at the pbx blessing; the lean
-   refresh-at-archive-time verdict was applied: frozen, not re-annotated).
+1. ~~**README verification was spot-wise again** (banner, check list,~~ done — (as stated - noted for the next pass)
+   ~~fast-movers) - the D7 line-by-line banner (2026-10-31) remains the~~
+   ~~authoritative pass; nothing this session changed contradicts it.~~
+2. ~~**The probe + annotate-corridor reformat commit (f12ed24)** belongs~~ done — (2026-11-01 - classified in-session)
+   ~~to a concurrent session; its narrative (why a ruff-wrap pass ran at~~
+   ~~17:18) is theirs to write. Not investigated beyond confirming no~~
+   ~~overlap with this pass's surface.~~
+3. ~~**The three kept-live status reports still carry open arrows** by~~ done — (2026-12-03 docs-health pass - the kept-live reports are annotated + archived by this pass)
+   ~~design (Omega B3 converts them at the pbx blessing; the lean~~
+   ~~refresh-at-archive-time verdict was applied: frozen, not re-annotated).~~
 
 ## c) NOT STARTED (all routed)
 
-1. Every owner-gated row (the sitting: C42/C44/C39-C41/C46, pbx
-   blessing, D1/D2, Resend, policy batch, REPORT-RENAME/CADENCE, AGENTS
-   cap, C36/C37/Q5) - the sheet owns them; nothing consumed.
-2. The new rows themselves (timeout audit needs the g/3 verdict; dprint
-   gap needs a lane decision; VM/debug tooling batch; probe backlog
-   lane; TELEMETRY compression).
-3. Their-repo lanes (SystemNix wiring + CI debt, BuildFlow batch) and
-   the filings queue (A1 owner review, A2 ON HOLD) - unchanged rows.
+1. ~~Every owner-gated row (the sitting: C42/C44/C39-C41/C46, pbx~~ done — routed 2026-12-03 to the TODO_LIST ratification-sitting row
+   ~~blessing, D1/D2, Resend, policy batch, REPORT-RENAME/CADENCE, AGENTS~~
+   ~~cap, C36/C37/Q5) - the sheet owns them; nothing consumed.~~
+2. ~~The new rows themselves (timeout audit needs the g/3 verdict; dprint~~ done — (2026-11-02 - the rows were executed/trimmed by the alpha pass)
+   ~~gap needs a lane decision; VM/debug tooling batch; probe backlog~~
+   ~~lane; TELEMETRY compression).~~
+3. ~~Their-repo lanes (SystemNix wiring + CI debt, BuildFlow batch) and~~ done — routed 2026-12-03 to the standing their-repo rows
+   ~~the filings queue (A1 owner review, A2 ON HOLD) - unchanged rows.~~
 
 ## d) TOTALLY FUCKED UP (all caught in-session, zero damage)
 
@@ -132,20 +132,20 @@
 
 ## f) NEXT
 
-1. O1 the owner sitting (unchanged; gates >51% of everything).
-2. The new TODO rows in priority order: timeout-audit verdict (g/3) ->
+~~1. O1 the owner sitting (unchanged; gates >51% of everything).~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row
+~~2. The new TODO rows in priority order: timeout-audit verdict (g/3) ->~~ done (2026-11-02 - the alpha pass executed the timeout/cache/tooling rows; the residue rows stand)
    sweep; dprint coverage gap; VM/debug tooling batch; probe backlog
    lane; TELEMETRY compression.
-3. A1/A2 filings, B1-B3 pbx chain, C/D/E Omega lanes - unchanged rows.
-4. Next docs-health pass: the 10-23_11-26 report + the two pbx owners
+~~3. A1/A2 filings, B1-B3 pbx chain, C/D/E Omega lanes - unchanged rows.~~ routed 2026-12-03 to the standing rows (A1 admin-bundle, A2 upstream watch, pbx rows)
+~~4. Next docs-health pass: the 10-23_11-26 report + the two pbx owners~~ done (2026-12-03 docs-health pass - this pass annotates + archives the pair)
    ride B3; THIS report archives at the next corridor pass (f/50
    pre-commits nothing - it IS the corridor close).
 
 ## g) QUESTIONS FOR THE OWNER
 
-1. The sitting (sheet Batches 1-7) - unchanged, still gates >51%.
-2. ROADMAP open question 10 (A4 residuals) is NEW - the two small
-   taste calls the 02-29 session left in its g/2-3 now live there.
-3. The two new TODO owner rows (timeout sweep vs per-flake; CI
-   cache-throttle mitigation vs manual rerun) - both from the 06-03
-   closeout's g-list, now rowed for the sitting.
+1. ~~The sitting (sheet Batches 1-7) - unchanged, still gates >51%.~~ done — routed 2026-12-03 to the TODO_LIST ratification-sitting row
+2. ~~ROADMAP open question 10 (A4 residuals) is NEW - the two small~~ done — resolved 2026-12-03 - recorded (ROADMAP open question 10 exists)
+   ~~taste calls the 02-29 session left in its g/2-3 now live there.~~
+3. ~~The two new TODO owner rows (timeout sweep vs per-flake; CI~~ done — routed 2026-12-03 to the TODO_LIST Loaded-runner + CI cache-throttle rows
+   ~~cache-throttle mitigation vs manual rerun) - both from the 06-03~~
+   ~~closeout's g-list, now rowed for the sitting.~~

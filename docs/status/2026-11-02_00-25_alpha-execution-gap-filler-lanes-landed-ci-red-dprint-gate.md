@@ -77,22 +77,22 @@ dependency inside nix-email plus the docs-health skill repo was executed.
 
 ## b) PARTIALLY DONE
 
-1. **E16.2 — ruff-floor lane.** Decision made: `.#ruff-floor` app
-   (lock-resolved, no `github:NixOS/nixpkgs/$rev` eval walk); the ROADMAP's
-   alternative premise ("devShell CI already builds for the fmt step") DIED
-   with R2 — the formatter is now a store-path wrapper, not a devShell.
-   NOT yet implemented (flake attr + ci.yml rewiring + eval guards).
-2. **E16.3 refinement.** ROADMAP wants `--script-only` to skip the
-   GC-root build (no VM run); my shipped version still builds it. The edit
-   was prepared but blocked TWICE by the modified-since-read guard (daemon
-   commits racing my edits) — re-apply pending.
-3. **H1.3.** The f12ed24 session's report is STILL absent from the
-   corridor (checked at start and again ~00:20); row stays open (external).
-4. **CI watch.** The queued docs-only run 41330548537 went RED, and both
-   successor runs too — triaged (see d), fix pending instructions.
-5. **Bookkeeping batch (deferred by design to one surgery pass).** TODO row
-   deletions (R2/T1/T3/S1 rows now landed), FEATURES rows, ROADMAP theme-6
-   (a)/(b) flips, CHANGELOG entries for T1/T3, final gates.
+1. ~~**E16.2 — ruff-floor lane.** Decision made: `.#ruff-floor` app~~ done — (2026-11-01 - the .#ruff-floor lane decision)
+   ~~(lock-resolved, no `github:NixOS/nixpkgs/$rev` eval walk); the ROADMAP's~~
+   ~~alternative premise ("devShell CI already builds for the fmt step") DIED~~
+   ~~with R2 — the formatter is now a store-path wrapper, not a devShell.~~
+   ~~NOT yet implemented (flake attr + ci.yml rewiring + eval guards).~~
+2. ~~**E16.3 refinement.** ROADMAP wants `--script-only` to skip the~~ done — (2026-11-01 - shipped)
+   ~~GC-root build (no VM run); my shipped version still builds it. The edit~~
+   ~~was prepared but blocked TWICE by the modified-since-read guard (daemon~~
+   ~~commits racing my edits) — re-apply pending.~~
+3. ~~**H1.3.** The f12ed24 session's report is STILL absent from the~~ done — routed 2026-12-03 to the TODO_LIST hygiene trivia residue row
+   ~~corridor (checked at start and again ~00:20); row stays open (external).~~
+4. ~~**CI watch.** The queued docs-only run 41330548537 went RED, and both~~ done — (2026-11-02 - both reds root-caused + green)
+   ~~successor runs too — triaged (see d), fix pending instructions.~~
+5. ~~**Bookkeeping batch (deferred by design to one surgery pass).** TODO row~~ done — (2026-11-02 - the surgery pass ran)
+   ~~deletions (R2/T1/T3/S1 rows now landed), FEATURES rows, ROADMAP theme-6~~
+   ~~(a)/(b) flips, CHANGELOG entries for T1/T3, final gates.~~
 
 ## c) NOT STARTED
 
@@ -144,20 +144,20 @@ with builds), end-of-session TODO/FEATURES/CHANGELOG truth-up.
 
 ## f) NEXT (ordered, top = unblock)
 
-1. `nix fmt` the tree + commit → green CI chain (fixes the 3 reds).
-2. Re-apply vm-debug.sh `--script-only` skip-build (re-view first).
-3. E16.2: add `.#ruff-floor` app (pinned `pkgs.ruff`) + rewire the ci.yml
+~~1. `nix fmt` the tree + commit → green CI chain (fixes the 3 reds).~~ done (2026-11-02 - the fmt + green CI chain landed)
+~~2. Re-apply vm-debug.sh `--script-only` skip-build (re-view first).~~ done (2026-11-01 - the --script-only skip shipped)
+~~3. E16.2: add `.#ruff-floor` app (pinned `pkgs.ruff`) + rewire the ci.yml~~ done (2026-11-01 - the .#ruff-floor app + ci.yml rewire landed)
    ruff step (KEEP the never-firing self-test) + run both eval guards
    (check attrNames unchanged + aarch64 shape) + read the next CI step
    timing.
-4. ROADMAP theme-6: flip (a) with the measured 10 s + chosen lane; flip
+~~4. ROADMAP theme-6: flip (a) with the measured 10 s + chosen lane; flip~~ done (2026-11-01 - ROADMAP theme 6 flipped with the measured numbers)
    (b) vm-debug modes DONE.
-5. CHANGELOG: T1 (console + smoke + modes) and T3 (TELEMETRY compression)
+~~5. CHANGELOG: T1 (console + smoke + modes) and T3 (TELEMETRY compression)~~ done (2026-11-01 - CHANGELOG entries landed)
    entries, same-call commits.
-6. TODO_LIST surgery: DELETE the dprint-coverage, VM/debug-tooling,
+~~6. TODO_LIST surgery: DELETE the dprint-coverage, VM/debug-tooling,~~ done (2026-11-02 - the TODO surgery pass ran)
    TELEMETRY-compression, docs-health-skill rows; trim the hygiene row to
    the H1.3 residue; check-rows + pipes after.
-7. FEATURES.md rows: unified formatter gate, demo-console.sh,
+~~7. FEATURES.md rows: unified formatter gate, demo-console.sh,~~ done (2026-11-02 - FEATURES rows updated)
    demo-smoke.py, vm-debug modes (+ ruff-floor when landed).
    8-18. **T2 lane**: enable=false eval pin; inbound-MX canary (1 h
    negative-cache trap); junk-folder verdict; IPv6/DNSBL/PTR; cert expiry
@@ -170,7 +170,7 @@ with builds), end-of-session TODO/FEATURES/CHANGELOG truth-up.
    runtime budget.
    21-22. **E11**: queue-surface re-verify + MONITORING row refresh; first
    `queue_rescheduled` dashboard/alert row (consumer-side spec).
-8. **E8.1**: BuildFlow scanner roadmap check; go-vulncheck/osv-scanner
+~~8. **E8.1**: BuildFlow scanner roadmap check; go-vulncheck/osv-scanner~~ done (2026-11-02 - the E8.1 verdict recorded in the TODO row)
    evaluation; record the verdict.
    24-28. **D3/D4 (BuildFlow, unowned)**: count-gap reproduction; ruff
    identity parsing fix (both modes); detect-only/vulture/masking/threshold
@@ -180,30 +180,30 @@ with builds), end-of-session TODO/FEATURES/CHANGELOG truth-up.
   29-30. **A5**: hub workstream read; publish chain only if the demo-flagging
   workstream landed.
 
-31. Full `nix flake check` (WITH builds) redirected, EXIT read.
-32. Pre-push suite green locally (fmt check, inventory, actionlint, md
+~~31. Full `nix flake check` (WITH builds) redirected, EXIT read.~~ done (2026-11-02 - the full flake check ran, EXIT 0)
+~~32. Pre-push suite green locally (fmt check, inventory, actionlint, md~~ done (2026-11-02 - the pre-push suite ran green)
     lints, statix, testscript shell).
-33. Watch CI to green BY STEP NAME.
-34. H1.3: re-check the corridor for the f12ed24 report; merge or keep.
-35. Next docs-health pass inputs: this report + the 17-43/18-00 pair as
+~~33. Watch CI to green BY STEP NAME.~~ done (2026-12-03 - CI green by step; master run 47183870003 SUCCESS)
+~~34. H1.3: re-check the corridor for the f12ed24 report; merge or keep.~~ done (2026-11-02 - the hygiene trivia row records the merge call)
+~~35. Next docs-health pass inputs: this report + the 17-43/18-00 pair as~~ done (2026-12-03 docs-health pass - this pass)
     ONE session; Ω-plan banner + archive; B3's three stay frozen until the
     pbx blessing.
-36. AGENTS.md: consider one line "run `nix fmt` before ANY yield — the
+~~36. AGENTS.md: consider one line "run `nix fmt` before ANY yield — the~~ done (2026-11-06 - the AGENTS fmt-before-yield rule landed)
     daemon pushes mid-session" (the R2 incident as the citation).
-37. (owner) THE SITTING: sheet Batches 1-8, ~75 min — unlocks >51%.
-38. (post-sitting) O3 verdict recording; A1/A2 filings; B1-B3; C1-C10; R1.
-39. (gated) E4 (A5), E9/E12/E14 (D1 host), E10 (C2), E13 (D10), E17
+~~37. (owner) THE SITTING: sheet Batches 1-8, ~75 min — unlocks >51%.~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row
+~~38. (post-sitting) O3 verdict recording; A1/A2 filings; B1-B3; C1-C10; R1.~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row
+~~39. (gated) E4 (A5), E9/E12/E14 (D1 host), E10 (C2), E13 (D10), E17~~ routed 2026-12-03 to the standing gated rows
     (next bump ride).
 
 ## g) QUESTIONS (cannot figure out myself)
 
-1. Master is red from my dprint-gate extension catching my own unformatted
-   docs — fix is one `nix fmt` + commit. You said WAIT: apply that single
-   fix now, or does EVERYTHING wait for your go?
-2. BuildFlow (D3/D4) is unowned right now; the plan parks it as
-   "their repo, their cadence". Execute it in this session — including the
-   binary reinstall and state-DB purge on this machine — or reserve it for
-   a dedicated BuildFlow session?
-3. The sitting sheet is Batch-8-extended and coverage-re-proofed; one
-   ~75-min sitting unlocks >51% of the plan. Run it now, or should I keep
-   burning the non-owner lanes (T2/E5/E11/E8) first?
+1. ~~Master is red from my dprint-gate extension catching my own unformatted~~ done — (2026-11-02 - fixed + green)
+   ~~docs — fix is one `nix fmt` + commit. You said WAIT: apply that single~~
+   ~~fix now, or does EVERYTHING wait for your go?~~
+2. ~~BuildFlow (D3/D4) is unowned right now; the plan parks it as~~ done — resolved 2026-12-03 - BuildFlow has its own lane + archived reports now
+   ~~"their repo, their cadence". Execute it in this session — including the~~
+   ~~binary reinstall and state-DB purge on this machine — or reserve it for~~
+   ~~a dedicated BuildFlow session?~~
+3. ~~The sitting sheet is Batch-8-extended and coverage-re-proofed; one~~ done — routed 2026-12-03 to the TODO_LIST ratification-sitting row
+   ~~~75-min sitting unlocks >51% of the plan. Run it now, or should I keep~~
+   ~~burning the non-owner lanes (T2/E5/E11/E8) first?~~

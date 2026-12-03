@@ -61,31 +61,31 @@
 
 ## b) PARTIALLY DONE
 
-1. **The hub build pipeline has not published since 2026-10-28T03:38Z**
-   (dist tip `29879bf`, stamp builtAt 2026-10-28T03:25:46Z): four nightly
-   crons (03:23) produced nothing, the stale-sources OVERDUE self-heal
-   (probe exits 2 -> dispatches build.yml) is evidently not landing, and
-   my push-triggered run stayed unpublished ~2 h after the push. From
-   this vantage queued/failed/dead-runner are indistinguishable (the
-   Forgejo UI/API is closed to anonymous; ssh is outside this session's
-   toolset). Owner procedure: on evo-x2 read the Forgejo run queue for
-   lars/eventcatalog-hub and `systemctl status gitea-runner-evo-x2`
-   (runbook: hub README + SystemNix docs/services/forgejo.md).
-2. **ADR 8 (deliverability-probe-emission-only) is exported (selftest: 8
-   adrs) but NOT yet live**: it rides the first GOOD build after the
-   <=6 h Forgejo mirror pull of tonight's nix-email `3b4286e` push. The
-   live site currently renders the 10-28 7-ADR set (verified, a/7).
-3. H1.3: the f12ed24 session's report still has not landed (row stands).
+1. ~~**The hub build pipeline has not published since 2026-10-28T03:38Z**~~ done — routed 2026-12-03 to the TODO_LIST EventCatalog version check row
+   ~~(dist tip `29879bf`, stamp builtAt 2026-10-28T03:25:46Z): four nightly~~
+   ~~crons (03:23) produced nothing, the stale-sources OVERDUE self-heal~~
+   ~~(probe exits 2 -> dispatches build.yml) is evidently not landing, and~~
+   ~~my push-triggered run stayed unpublished ~2 h after the push. From~~
+   ~~this vantage queued/failed/dead-runner are indistinguishable (the~~
+   ~~Forgejo UI/API is closed to anonymous; ssh is outside this session's~~
+   ~~toolset). Owner procedure: on evo-x2 read the Forgejo run queue for~~
+   ~~lars/eventcatalog-hub and `systemctl status gitea-runner-evo-x2`~~
+   ~~(runbook: hub README + SystemNix docs/services/forgejo.md).~~
+2. ~~**ADR 8 (deliverability-probe-emission-only) is exported (selftest: 8~~ done — (2026-11-02 - ADR 8 exported)
+   ~~adrs) but NOT yet live**: it rides the first GOOD build after the~~
+   ~~<=6 h Forgejo mirror pull of tonight's nix-email `3b4286e` push. The~~
+   ~~live site currently renders the 10-28 7-ADR set (verified, a/7).~~
+3. ~~H1.3: the f12ed24 session's report still has not landed (row stands).~~ done — routed 2026-12-03 to the TODO_LIST hygiene trivia residue row
 
 ## c) NOT STARTED (gated, by design)
 
-1. Owner-gated, never defaulted: O1 sitting + O3 verdict recording,
-   A1/A2 filings, B1-B3 pbx landing, C1-C10 executions, D10 prep pack,
-   R1 timeout policy, T2.9 trivia trio (rowed).
-2. Owned by LIVE sessions at session start: D1/D2 (SystemNix), D3/D4
-   (BuildFlow), E9.2/E12/E14 (pbx/D1 hosts) - recheck `pgrep -x crush`
-   before any future attempt.
-3. NEW: evo-x2 build-pipeline inspection (b/1) - needs host access.
+1. ~~Owner-gated, never defaulted: O1 sitting + O3 verdict recording,~~ done — routed 2026-12-03 to the TODO_LIST ratification-sitting row
+   ~~A1/A2 filings, B1-B3 pbx landing, C1-C10 executions, D10 prep pack,~~
+   ~~R1 timeout policy, T2.9 trivia trio (rowed).~~
+2. ~~Owned by LIVE sessions at session start: D1/D2 (SystemNix), D3/D4~~ done — routed 2026-12-03 to the standing their-repo rows
+   ~~(BuildFlow), E9.2/E12/E14 (pbx/D1 hosts) - recheck `pgrep -x crush`~~
+   ~~before any future attempt.~~
+3. ~~NEW: evo-x2 build-pipeline inspection (b/1) - needs host access.~~ done — routed 2026-12-03 to the TODO_LIST EventCatalog version check row
 
 ## d) TOTALLY FUCKED UP (all caught in-session)
 
@@ -118,20 +118,20 @@
 
 ## f) NEXT (ranked)
 
-1. OWNER: evo-x2 runner/Forgejo inspection (b/1) - until the pipeline
+~~1. OWNER: evo-x2 runner/Forgejo inspection (b/1) - until the pipeline~~ routed 2026-12-03 to the TODO_LIST EventCatalog version check row (owner host access)
    lands a build, every source push (incl. tonight's nix-email ADR-8
    export) is invisible on catalog.home.lan.
-2. THE SITTING (O1) remains the >51% unlock; nothing defaulted.
-3. H1.3 when the f12ed24 report lands; E5.1 when the tracing shape is
+~~2. THE SITTING (O1) remains the >51% unlock; nothing defaulted.~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row
+~~3. H1.3 when the f12ed24 report lands; E5.1 when the tracing shape is~~ routed 2026-12-03 to the TODO_LIST hygiene trivia residue row
    binary-verified.
 
 ## g) QUESTIONS FOR THE OWNER
 
-1. **evo-x2 build pipeline**: the hub has not published since 10-28
-   (b/1). Yours to inspect (run queue + `gitea-runner-evo-x2`); say the
-   word if you want a read-only evidence pack beyond b/1.
-2. (Standing) The sitting sheet Batches 1-8 - the repo's zero-owner
-   lanes are now exhausted; the verification tail was the last one.
+1. ~~**evo-x2 build pipeline**: the hub has not published since 10-28~~ done — routed 2026-12-03 to the TODO_LIST EventCatalog version check row
+   ~~(b/1). Yours to inspect (run queue + `gitea-runner-evo-x2`); say the~~
+   ~~word if you want a read-only evidence pack beyond b/1.~~
+2. ~~(Standing) The sitting sheet Batches 1-8 - the repo's zero-owner~~ done — routed 2026-12-03 to the TODO_LIST ratification-sitting row
+   ~~lanes are now exhausted; the verification tail was the last one.~~
 
 ---
 

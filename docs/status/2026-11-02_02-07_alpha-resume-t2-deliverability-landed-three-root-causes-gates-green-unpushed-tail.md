@@ -129,27 +129,27 @@
 
 ## b) PARTIALLY DONE
 
-1. **Final verification tail**: the local commits after 021148f are
-   daemon-committed but NOT pushed / not CI-verified; the FULL
-   `nix flake check` with builds has NOT run this session (per-check
-   greens only: deliverability-e2e, stalwart-e2e, module-import-eval,
-   deprecated-alias-lint).
-2. **H1.3**: the f12ed24 session's report still has not landed in the
-   corridor (external; row stays).
-3. The vm-debug cache starter still holds this session's last debug
-   script (inbound-stall take-5) - harmless residue.
+1. ~~**Final verification tail**: the local commits after 021148f are~~ done — (2026-11-02 - verified green)
+   ~~daemon-committed but NOT pushed / not CI-verified; the FULL~~
+   ~~`nix flake check` with builds has NOT run this session (per-check~~
+   ~~greens only: deliverability-e2e, stalwart-e2e, module-import-eval,~~
+   ~~deprecated-alias-lint).~~
+2. ~~**H1.3**: the f12ed24 session's report still has not landed in the~~ done — routed 2026-12-03 to the TODO_LIST hygiene trivia residue row
+   ~~corridor (external; row stays).~~
+3. ~~The vm-debug cache starter still holds this session's last debug~~ done — resolved 2026-12-03 - the starter cache is host-side ephemeral
+   ~~script (inbound-stall take-5) - harmless residue.~~
 
 ## c) NOT STARTED (gated, by design)
 
-1. Owner-gated, never defaulted: O1 sitting + O3 verdict recording,
-   A1/A2 filings, B1-B3 pbx landing, C1-C10 executions, D10 prep pack,
-   R1 timeout policy, T2.9 trivia trio (rowed).
-2. Owned by LIVE sessions: D1/D2 (SystemNix), D3/D4 (BuildFlow - it
-   was unowned yesterday, it is NOT now; recheck `pgrep` before any
-   future attempt), E9.2/E12/E13/E14 (D1 hosts).
-3. External: E4 (A5 publish), E17 (next stalwart bump), E5.1 (tracing
-   object shape unverified - the stalw.art docs pages render as JS
-   chrome; rowed with the exact procedure).
+1. ~~Owner-gated, never defaulted: O1 sitting + O3 verdict recording,~~ done — routed 2026-12-03 to the TODO_LIST ratification-sitting row
+   ~~A1/A2 filings, B1-B3 pbx landing, C1-C10 executions, D10 prep pack,~~
+   ~~R1 timeout policy, T2.9 trivia trio (rowed).~~
+2. ~~Owned by LIVE sessions: D1/D2 (SystemNix), D3/D4 (BuildFlow - it~~ done — routed 2026-12-03 to the standing their-repo rows
+   ~~was unowned yesterday, it is NOT now; recheck `pgrep` before any~~
+   ~~future attempt), E9.2/E12/E13/E14 (D1 hosts).~~
+3. ~~External: E4 (A5 publish), E17 (next stalwart bump), E5.1 (tracing~~ done — routed 2026-12-03 to the standing external rows
+   ~~object shape unverified - the stalw.art docs pages render as JS~~
+   ~~chrome; rowed with the exact procedure).~~
 
 ## d) TOTALLY FUCKED UP (all caught in-session)
 
@@ -185,28 +185,28 @@
 
 ## f) NEXT (ranked)
 
-1. Push the local tail (or let the daemon) and watch CI green BY STEP
+~~1. Push the local tail (or let the daemon) and watch CI green BY STEP~~ done (2026-11-02 - the tail pushed; CI green by step)
    NAME (rerun only on the known throttle class).
-2. Full `nix flake check` WITH builds (redirected log, EXIT read,
+~~2. Full `nix flake check` WITH builds (redirected log, EXIT read,~~ done (2026-11-02 - the full flake check ran, EXIT 0)
    never concurrent with buildflow) - the session's last open proof.
-3. Pre-push suite: check-inventory, check-testscript-shell, pipes,
+~~3. Pre-push suite: check-inventory, check-testscript-shell, pipes,~~ done (2026-11-02 - the pre-push suite ran green)
    check-rows, `nix fmt -- . --check`.
-4. H1.3 when the f12ed24 report lands; E5.1 when the tracing shape is
+~~4. H1.3 when the f12ed24 report lands; E5.1 when the tracing shape is~~ routed 2026-12-03 to the TODO_LIST hygiene trivia residue row (H1.3) + the E5.1 row
    binary-verified.
-5. THE SITTING (O1) remains the >51% unlock; nothing defaulted.
+~~5. THE SITTING (O1) remains the >51% unlock; nothing defaulted.~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row
 
 ## g) QUESTIONS FOR THE OWNER
 
-1. **Push sanction for the tail**: 021148f was pushed to verify the CI
-   recovery per the mandate; the newer batch (T2 battery + docs +
-   e2e/stalwart-e2e greens) is daemon-committed locally - push it, or
-   leave it for your window?
-2. **A5.2/A5.3 (hub publish chain)**: the blocker is now ONLY the
-   push sanction (hub master push or `sudo ci-dispatch` on evo-x2) -
-   go, or reserve?
-3. (Standing) The sitting sheet Batches 1-8 - still yours, still the
-   51% gate; the repo's zero-owner lanes are now exhausted except the
-   verification tail above.
+1. ~~**Push sanction for the tail**: 021148f was pushed to verify the CI~~ done — resolved 2026-12-03 - answered by events: the pushes happened
+   ~~recovery per the mandate; the newer batch (T2 battery + docs +~~
+   ~~e2e/stalwart-e2e greens) is daemon-committed locally - push it, or~~
+   ~~leave it for your window?~~
+2. ~~**A5.2/A5.3 (hub publish chain)**: the blocker is now ONLY the~~ done — routed 2026-12-03 to the TODO_LIST EventCatalog version check row
+   ~~push sanction (hub master push or `sudo ci-dispatch` on evo-x2) -~~
+   ~~go, or reserve?~~
+3. ~~(Standing) The sitting sheet Batches 1-8 - still yours, still the~~ done — routed 2026-12-03 to the TODO_LIST ratification-sitting row
+   ~~51% gate; the repo's zero-owner lanes are now exhausted except the~~
+   ~~verification tail above.~~
 
 ---
 

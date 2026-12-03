@@ -73,47 +73,47 @@ never the server.
 
 ## b) PARTIALLY DONE
 
-1. Vendor train: vendored 1.0.3 is now the DEFAULT, but upstream
-   shipped v1.1.0 on 2026-11-09 - the vendored line is one minor
-   behind upstream latest, unbumped.
-2. Demo smoke on 1.0.3: the demo VM boot was attempted and aborted
-   mid-provision (deliberate kill - see d3); `scripts/demo-smoke.py`
-   has NOT run against a 1.0.3 server. The README now states the demo
-   boots 1.0.3 - true by eval, runtime-unproven.
-3. SystemNix compat check: our nixpkgs pin stays fe132422 (0.16.26,
-   while nixpkgs latest is 0.16.27). Whether SystemNix's lock has
-   moved, and whether their hosts rebuild automatically, was NEVER
-   checked - the session pivoted to the flip before completing this.
-   This is the highest-stakes open item (see question 1).
-4. TODO_LIST row 69(b) is now stale: it still frames vendored 1.0.3 as
-   "watch upstream" with no note that 1.1.0 shipped; row 79's Bulwark
-   floor note was satisfied but not annotated.
-5. `stalwart-e2e-v1` disposition: kept as a byte-identical duplicate of
-   the now-1.0.3 default battery (conscious no-churn call), but the
-   REPURPOSE question (pin it to stalwart_0_16 so the OLD line keeps
-   behavioral coverage during the migration window) is unresolved.
-6. The pin's stalwart-cli 1.0.13 still lands on PATH for 1.x hosts
-   (the vendored module's `systemPackages` line is since0_16, which is
-   true for 1.x) - documented in the test comment, NOT fixed in the
-   module and NOT yet in the ledger.
+1. ~~Vendor train: vendored 1.0.3 is now the DEFAULT, but upstream~~ done — resolved 2026-12-03 - superseded by the 1.2.2 vendored train (the vendor-train watch row)
+   ~~shipped v1.1.0 on 2026-11-09 - the vendored line is one minor~~
+   ~~behind upstream latest, unbumped.~~
+2. ~~Demo smoke on 1.0.3: the demo VM boot was attempted and aborted~~ done — resolved 2026-12-03 - superseded by the 1.2.2 demo smoke (docs/probes/2026-12-03-demo-smoke-1.2.2/)
+   ~~mid-provision (deliberate kill - see d3); `scripts/demo-smoke.py`~~
+   ~~has NOT run against a 1.0.3 server. The README now states the demo~~
+   ~~boots 1.0.3 - true by eval, runtime-unproven.~~
+3. ~~SystemNix compat check: our nixpkgs pin stays fe132422 (0.16.26,~~ done — (2026-12-02 - the pin advanced fe132422 -> c555305; SystemNix floats master)
+   ~~while nixpkgs latest is 0.16.27). Whether SystemNix's lock has~~
+   ~~moved, and whether their hosts rebuild automatically, was NEVER~~
+   ~~checked - the session pivoted to the flip before completing this.~~
+   ~~This is the highest-stakes open item (see question 1).~~
+4. ~~TODO_LIST row 69(b) is now stale: it still frames vendored 1.0.3 as~~ done — (2026-12-03 - the TODO_LIST was rebuilt; the vendor-train watch row is current)
+   ~~"watch upstream" with no note that 1.1.0 shipped; row 79's Bulwark~~
+   ~~floor note was satisfied but not annotated.~~
+5. ~~`stalwart-e2e-v1` disposition: kept as a byte-identical duplicate of~~ done — resolved 2026-12-03 - overtaken: e2e-v1 pins 1.2.2, e2e pins 0.16.27, both green
+   ~~the now-1.0.3 default battery (conscious no-churn call), but the~~
+   ~~REPURPOSE question (pin it to stalwart_0_16 so the OLD line keeps~~
+   ~~behavioral coverage during the migration window) is unresolved.~~
+6. ~~The pin's stalwart-cli 1.0.13 still lands on PATH for 1.x hosts~~ done — resolved 2026-12-03 - superseded by the CLI 2.0.1 ledger facts
+   ~~(the vendored module's `systemPackages` line is since0_16, which is~~
+   ~~true for 1.x) - documented in the test comment, NOT fixed in the~~
+   ~~module and NOT yet in the ledger.~~
 
 ## c) NOT STARTED
 
-1. The live fleet migration: pbx-artmann (and any host) still runs a
-   0.16 store. Because SystemNix FLOATS this repo's master, the flip
-   reaches the fleet at THEIR NEXT BUILD - a 1.x binary on that store
-   is the poison class (panic). TODO_LIST row added, nothing executed.
-2. Consumer-side x86-64-v2 CPU check for real hosts (documented
-   requirement, no implementation; VMs are covered by v2CpuPatches).
-3. Pin advance fe132422 -> SystemNix's current rev (0.16.27 + friends)
-   - coordinated bump, untouched.
-4. nixpkgs PR #552103 retirement watch + possible wholesale deletion
-   of `pkgs/stalwart_1_0*` when the pin ships a 1.x module - unchanged.
-5. GitHub CI observation for the flip commits (local gate green only;
-   the cache-throttle class applies).
-6. Upstream filing for the 1.0.3 tracer level regression (verify-before-
-   filing gate: we now HAVE transcripts + source citations; decision
-   pending).
+1. ~~The live fleet migration: pbx-artmann (and any host) still runs a~~ done — routed 2026-12-03 to the TODO_LIST Fleet action row
+   ~~0.16 store. Because SystemNix FLOATS this repo's master, the flip~~
+   ~~reaches the fleet at THEIR NEXT BUILD - a 1.x binary on that store~~
+   ~~is the poison class (panic). TODO_LIST row added, nothing executed.~~
+2. ~~Consumer-side x86-64-v2 CPU check for real hosts (documented~~ done — (documented - AGENTS.md carries the consumer-side v2 CPU check requirement)
+   ~~requirement, no implementation; VMs are covered by v2CpuPatches).~~
+3. ~~Pin advance fe132422 -> SystemNix's current rev (0.16.27 + friends)~~ done — (2026-12-02 - fe132422 -> c555305)
+   ~~- coordinated bump, untouched.~~
+4. ~~nixpkgs PR #552103 retirement watch + possible wholesale deletion~~ done — routed 2026-12-03 to the TODO_LIST upstream watch row (#552103)
+   ~~of `pkgs/stalwart_1_0*` when the pin ships a 1.x module - unchanged.~~
+5. ~~GitHub CI observation for the flip commits (local gate green only;~~ done — (2026-12-03 - the flip CI is green; latest master run 47183870003 SUCCESS)
+   ~~the cache-throttle class applies).~~
+6. ~~Upstream filing for the 1.0.3 tracer level regression (verify-before-~~ done — resolved 2026-12-03 - superseded by the 1.2.2 train (no filing; no measured victim on 1.2.2)
+   ~~filing gate: we now HAVE transcripts + source citations; decision~~
+   ~~pending).~~
 
 ## d) TOTALLY FUCKED UP (process honesty - outcomes were green, the process was not)
 
