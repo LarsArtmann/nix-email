@@ -180,115 +180,115 @@ Sorted by impact; `[ROADMAP]` items are brainstorm fuel for
 docs-health HARVEST routing, not commitments. (1-6 are the
 migration-critical cluster.)
 
-1. `[NOW]` Decide the fleet hold vs proceed (question 1) and act on
+~~1. `[NOW]` Decide the fleet hold vs proceed (question 1) and act on~~ done (2026-11-15 - the default flip proceeded; the fleet-migration gate is the TODO_LIST Fleet action from the 2026-11-15 1.x default flip row)
    it BEFORE any fleet host rebuilds onto the poison boundary.
-2. `[NOW]` Read SystemNix's flake.lock + rebuild automation (timer vs
+~~2. `[NOW]` Read SystemNix's flake.lock + rebuild automation (timer vs~~ done (measured 2026-12-03 - SystemNix floats master, its lock sits on nix-email d24a356; the 16-33 report a/3)
    manual) to ground that decision.
-3. `[NOW]` Execute the 0.16 -> 1.0 migration on pbx-artmann per the
+~~3. `[NOW]` Execute the 0.16 -> 1.0 migration on pbx-artmann per the~~ routed 2026-12-03 to the TODO_LIST Fleet action row (the migrate rehearsal stalwart-migrate-1x-e2e is green 2026-12-03)
    README runbook (stalwart-migrate v1.0.6, orphan purge, plan apply).
-4. `[NOW]` Post-migration verification on pbx: needle round-trip,
+~~4. `[NOW]` Post-migration verification on pbx: needle round-trip,~~ routed 2026-12-03 to the TODO_LIST Fleet action row (pbx post-migration verification legs)
    delivery-trail lines, Bulwark webmail login.
-5. `[NOW]` Observe GitHub CI on the flip commits (`gh run view
+~~5. `[NOW]` Observe GitHub CI on the flip commits (`gh run view~~ done (2026-12-03 - the flip CI is green; latest master run 47183870003 SUCCESS)
    --log-failed`; grep the WHOLE failed log before any rerun).
-6. `[NOW]` Demo smoke on 1.0.3 (`nix run .#vm` +
+~~6. `[NOW]` Demo smoke on 1.0.3 (`nix run .#vm` +~~ resolved 2026-12-03 - superseded by the 1.2.2 demo smoke (docs/probes/2026-12-03-demo-smoke-1.2.2/)
    `scripts/demo-smoke.py`), transcript under
    `docs/probes/2026-11-16-demo-smoke-103/`.
-7. `[SOON]` Vendor bump 1.0.3 -> upstream 1.1.0 (3 prefetch hashes +
+~~7. `[SOON]` Vendor bump 1.0.3 -> upstream 1.1.0 (3 prefetch hashes +~~ resolved 2026-12-03 - superseded by the 1.2.2 vendored train (2026-12-03)
    cargoHash/npmDepsHash rounds + stalwart-e2e(-v1) + migrate-1x
    reruns; read SCHEMA_CHANGES for 1.1 deltas first).
-8. `[SOON]` Check whether 1.1.0 pairs newer webui / spam-filter / cli
+~~8. `[SOON]` Check whether 1.1.0 pairs newer webui / spam-filter / cli~~ resolved 2026-12-03 - superseded by the 1.2.2 vendored train
    / migrate components and bump the whole vendored train together.
-9. `[SOON]` Repurpose `stalwart-e2e-v1` to pin `stalwart_0_16` during
+~~9. `[SOON]` Repurpose `stalwart-e2e-v1` to pin `stalwart_0_16` during~~ resolved 2026-12-03 - overtaken: stalwart-e2e-v1 pins the 1.x line (1.2.2) and stalwart-e2e runs 0.16.27, both green
    the migration window (two-site edit: checks.nix + README list) or
    consciously retire it.
-10. `[SOON]` Add the CLI-1.0.13-on-PATH trap to the README ledger as a
+~~10. `[SOON]` Add the CLI-1.0.13-on-PATH trap to the README ledger as a~~ resolved 2026-12-03 - superseded by the CLI 2.0.1 ledger facts (20-32 a/6)
     1.x gotcha (manual CLI work must use `packages.stalwart-cli-1_0`).
-11. `[SOON]` Fix or consciously accept the vendored-module
+~~11. `[SOON]` Fix or consciously accept the vendored-module~~ routed 2026-12-03 to the TODO_LIST vendored stalwart-module package-default row
     `systemPackages` line adding the pin's 1.0.13 CLI on 1.x hosts
     (wrapper override vs documented seam vs VENDOR PATCH).
-12. `[SOON]` Sweep docs for residual "default stays 0.16" /
+~~12. `[SOON]` Sweep docs for residual "default stays 0.16" /~~ done (2026-12-03 - the 12-03 docs passes swept version wording: 16-33 a/4-a/8 + 20-32 a/6)
     "NOT deployed" phrasing (TODO_LIST rows, ROADMAP, ADRs, drafts).
-13. `[SOON]` ADR `stalwart-pin-vs-overlay` (C45, proposed): superseded
+~~13. `[SOON]` ADR `stalwart-pin-vs-overlay` (C45, proposed): superseded~~ done (2026-10-28 - C45 SUPERSEDED, recorded in AGENTS.md + the ADR)
     by the flip - annotate and close or flip its status in the
     exporter data.
-14. `[SOON]` Update TODO row 69(b): 1.1.0 shipped 2026-11-09; attach
+~~14. `[SOON]` Update TODO row 69(b): 1.1.0 shipped 2026-11-09; attach~~ done (2026-12-03 - the TODO_LIST was rebuilt; the vendor-train watch row carries it)
     this session's bump procedure notes (metric renames, level table).
-15. `[SOON]` Update TODO row 79: Bulwark pairing verified-for-flip
+~~15. `[SOON]` Update TODO row 79: Bulwark pairing verified-for-flip~~ done (2026-12-03 - the TODO_LIST Webmail release-train watch row carries the pairing contract)
     (after re-checking their deployed version).
-16. `[SOON]` Harvest this report's (f) list into TODO_LIST/ROADMAP per
+~~16. `[SOON]` Harvest this report's (f) list into TODO_LIST/ROADMAP per~~ done (2026-12-03 docs-health pass)
     docs-health HARVEST routing.
-17. `[SOON]` Re-run `buildflow` once on the tree (skipped this session;
+~~17. `[SOON]` Re-run `buildflow` once on the tree (skipped this session;~~ done (2026-12-03 - 20-32 a/3 + this pass's re-run)
     the lint fleet adds value the gate does not).
-18. `[ROADMAP]` Pin advance fe132422 -> SystemNix's current lock
+~~18. `[ROADMAP]` Pin advance fe132422 -> SystemNix's current lock~~ done (2026-12-02 - fe132422 -> c555305)
     (picks up 0.16.27 as the migration line + nixpkgs updates), per
     the runbook, both repos together.
-19. `[ROADMAP]` After that advance: if the pin ships `stalwart_1_0`
+~~19. `[ROADMAP]` After that advance: if the pin ships `stalwart_1_0`~~ resolved 2026-12-03 - the c555305 pin ships stalwart_1 1.2.0 with NO module; the watch is the TODO_LIST vendor-train row
     WITH a module, evaluate deleting the vendored dir + re-pointing.
-20. `[ROADMAP]` Track nixpkgs #552103; retire `modules/stalwart-module`
+~~20. `[ROADMAP]` Track nixpkgs #552103; retire `modules/stalwart-module`~~ routed 2026-12-03 to the TODO_LIST upstream watch row (#552103 retirement)
     per its in-file checklist when it merges into the pinned rev.
-21. `[ROADMAP]` File the 1.0.3 tracer level regression upstream
+~~21. `[ROADMAP]` File the 1.0.3 tracer level regression upstream~~ resolved 2026-12-03 - superseded by the 1.2.2 train (the 1.0.3-level regression class is moot)
     (verify-before-filing + github-voice; victims + transcripts exist:
     the level() tables at both tags + the relay-e2e journal
     transcripts).
-22. `[ROADMAP]` JMAP/CardDAV/CalDAV transcript re-baselining on 1.0.3
+~~22. `[ROADMAP]` JMAP/CardDAV/CalDAV transcript re-baselining on 1.0.3~~ done (2026-12-03 - superseded by the 1.2.2 probe set: docs/probes/2026-12-03-demo-smoke-1.2.2/)
     (the 0.16.22-era JMAP claims are transcript-pinned to the old
     line; the flip changes their "deployed" framing).
-23. `[ROADMAP]` Re-export the EventCatalog tree after the flip settles
+~~23. `[ROADMAP]` Re-export the EventCatalog tree after the flip settles~~ done (2026-12-03 - export-catalog refreshed + idempotent, 20-32 a/6; the hub check is the TODO_LIST EventCatalog version check row)
     (idempotent exporter; hub version lockstep 1.0.0 unaffected).
-24. `[ROADMAP]` CONTRIBUTING: add the default-change audit checklist
+~~24. `[ROADMAP]` CONTRIBUTING: add the default-change audit checklist~~ resolved 2026-12-03 - the class is covered by the AGENTS version-facts-to-pointers rule (16-33 a/5); a dedicated checklist stays a raw idea
     (item e1) as a section.
-25. `[ROADMAP]` CONTRIBUTING VM debug loops: codify the quoting +
+~~25. `[ROADMAP]` CONTRIBUTING VM debug loops: codify the quoting +~~ routed 2026-12-03 to the TODO_LIST CONTRIBUTING additions row
     transcript-first rules (items e2/e4).
-26. `[ROADMAP]` Release procedure: cut the version tag for the flip
+~~26. `[ROADMAP]` Release procedure: cut the version tag for the flip~~ routed 2026-12-03 to ROADMAP open question 11
     (CHANGELOG [Unreleased] -> release; owner timing).
-27. `[ROADMAP]` FEATURES: add a "Stalwart 1.x default" surface row
+~~27. `[ROADMAP]` FEATURES: add a "Stalwart 1.x default" surface row~~ done (2026-12-03 - FEATURES refreshed, 20-32 a/6)
     after the demo smoke lands.
-28. `[ROADMAP]` TELEMETRY: sweep series-name framing - the 1.x
+~~28. `[ROADMAP]` TELEMETRY: sweep series-name framing - the 1.x~~ done (2026-12-03 - dated version notes 20-32 a/6 + docs/probes/2026-12-03-demo-smoke-1.2.2/telemetry-1.2.2-series.txt)
     `stalwart_*_total` prefix family belongs in its fact set now.
-29. `[ROADMAP]` Consider an eval check pinning the ledger's
+~~29. `[ROADMAP]` Consider an eval check pinning the ledger's~~ resolved 2026-12-03 - the readme-version-lockstep check already mechanizes the class
     "default is 1.0.3" claim (lockstep covers the blockquote only).
-30. `[ROADMAP]` parsedmarc-e2e / deliverability-e2e co-verified 1.0.3
+~~30. `[ROADMAP]` parsedmarc-e2e / deliverability-e2e co-verified 1.0.3~~ done (2026-12-03 - superseded: both co-verified on the 1.2.2/11.3.0 train, CI green)
     in this gate - annotate FEATURES rows with the co-verification.
-31. `[ROADMAP]` Watch stalwartlabs/stalwart-migrate for > v1.0.6
+~~31. `[ROADMAP]` Watch stalwartlabs/stalwart-migrate for > v1.0.6~~ routed 2026-12-03 to the TODO_LIST All-latest vendor-train watch row (the pin ships stalwart-migrate 1.0.9)
     (answers.toml schema stability is the rehearsal's pty contract).
-32. `[ROADMAP]` Upstream watch row (nixpkgs #563651/#563652/#563777,
+~~32. `[ROADMAP]` Upstream watch row (nixpkgs #563651/#563652/#563777,~~ routed 2026-12-03 to the TODO_LIST upstream watch row
     #552103) - standing, re-check dates.
-33. `[ROADMAP]` Consumer-side x86-64-v2 CPU check for real hosts
+~~33. `[ROADMAP]` Consumer-side x86-64-v2 CPU check for real hosts~~ done (documented - AGENTS.md carries the consumer-side v2 CPU check requirement since 2026-10-28)
     (implementation shape TBD; the VM assertion approach is proven
     impossible).
-34. `[ROADMAP]` Consider marking the v1 store's migrated Log tracer in
+~~34. `[ROADMAP]` Consider marking the v1 store's migrated Log tracer in~~ resolved 2026-12-03 - parked raw idea (the migrate-1x rehearsal covers the migrated-store shape)
     the runbook as keep-but-note (operator guidance for hosts that
     provisioned custom Log/Otel tracers).
-35. `[ROADMAP]` Flatten the migrate-1x header comment to include the
+~~35. `[ROADMAP]` Flatten the migrate-1x header comment to include the~~ resolved 2026-12-03 - cosmetic; superseded by the 1.2.2 train comments
     CLI-absolute-path rationale (currently split between header and
     subtest).
-36. `[ROADMAP]` scripts/check-md-anchors: the new ledger bullet added
+~~36. `[ROADMAP]` scripts/check-md-anchors: the new ledger bullet added~~ done (2026-12-03 - the anchor gate is green on the current README)
     no heading - fine; keep the anchor check in the flip checklist.
-37. `[ROADMAP]` Consider `git town sync` stash-ritual caution for the
+~~37. `[ROADMAP]` Consider `git town sync` stash-ritual caution for the~~ done (2026-11-06 - the AGENTS RESUME RITUAL ADDITION documents it)
     next session opening (the daemon pushed several heuristic commits
     this session; verify no stash residue at next resume).
-38. `[ROADMAP]` TODO_LIST fleet row: attach the exact runbook command
+~~38. `[ROADMAP]` TODO_LIST fleet row: attach the exact runbook command~~ done (2026-12-03 - the TODO_LIST Fleet action row carries the runbook pointers)
     sequence (extract - prepare - run --final - marker - purge - plan)
     so the operator does not re-derive it.
-39. `[ROADMAP]` Demo VM: confirm the 1.0.3 default boots clean after
+~~39. `[ROADMAP]` Demo VM: confirm the 1.0.3 default boots clean after~~ resolved 2026-12-03 - superseded by the 1.2.2 demo smoke
     the aborted boot left state in ~/.cache/nix-email-demo (wipe or
     verify).
-40. `[ROADMAP]` Keep the deprecated-alias-lint selftest green on the
+~~40. `[ROADMAP]` Keep the deprecated-alias-lint selftest green on the~~ done (2026-12-03 - the deprecated-alias-lint is green in the check set; hardening is the TODO_LIST row)
     next buildflow pass (the flip removed the last bare-`pkgs.stalwart`
     default comment reference; nothing to do unless red).
 
 ## g) Questions I can NOT figure out myself
 
-1. FLEET BLAST RADIUS: SystemNix floats this repo's master, so the
-   flip reaches fleet hosts at their next rebuild. Do the fleet hosts
-   rebuild AUTOMATICALLY (timer/cron), and do you want a consumer-side
-   hold (`services.stalwart.package = pkgs.stalwart_0_16` in
-   SystemNix) shipped BEFORE the migration, or is a manual rebuild
-   window guaranteed so the migration can happen first?
-2. E2E-V1 DISPOSITION during the migration window: keep it as a
-   redundant 1.0.3 twin, or re-point it to pin `stalwart_0_16` so the
-   OLD line keeps full behavioral coverage until every host has
-   migrated?
-3. VENDOR TRAIN: bump the vendored line 1.0.3 -> upstream 1.1.0 now
-   (new hashes + e2e reruns, one more moving part), or freeze at 1.0.3
-   until the live pbx migration has landed?
+1. ~~FLEET BLAST RADIUS: SystemNix floats this repo's master, so the~~ done — (2026-11-15 - the flip proceeded; the fleet gate is the TODO_LIST Fleet action row)
+   ~~flip reaches fleet hosts at their next rebuild. Do the fleet hosts~~
+   ~~rebuild AUTOMATICALLY (timer/cron), and do you want a consumer-side~~
+   ~~hold (`services.stalwart.package = pkgs.stalwart_0_16` in~~
+   ~~SystemNix) shipped BEFORE the migration, or is a manual rebuild~~
+   ~~window guaranteed so the migration can happen first?~~
+2. ~~E2E-V1 DISPOSITION during the migration window: keep it as a~~ done — resolved 2026-12-03 - overtaken: e2e-v1 pins 1.2.2, e2e pins 0.16.27, both green
+   ~~redundant 1.0.3 twin, or re-point it to pin `stalwart_0_16` so the~~
+   ~~OLD line keeps full behavioral coverage until every host has~~
+   ~~migrated?~~
+3. ~~VENDOR TRAIN: bump the vendored line 1.0.3 -> upstream 1.1.0 now~~ done — resolved 2026-12-03 - superseded by the 1.2.2 vendored train (the standing owner watch)
+   ~~(new hashes + e2e reruns, one more moving part), or freeze at 1.0.3~~
+   ~~until the live pbx migration has landed?~~

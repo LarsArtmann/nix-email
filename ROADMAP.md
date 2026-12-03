@@ -101,6 +101,9 @@ the verified-source work (what the wrapper OWNS) is done or specified in
   2026-10-30 - `deliverabilityChecks.dnsblZones`; consumer wiring remains)
 - Gatus freshness check over the parsedmarc `aggregate.json` sink (verify it
   does not duplicate the consumer registry's `backup.maxAgeHours` coverage)
+- Delivery-trail raw ideas (2026-11-10 harvest, unfiled): InboxClean
+  surfacing the per-message delivery trail (JMAP/journal view), and a
+  webhook-tracer SIEM fan-out (emission-only doctrine applies)
 - Deliverability-probe parked follow-ons (2026-10-30 report f/36-50, raw
   ideas - revisit on demand): MTA-STS / TLS-RPT DNS record checks, a
   DNSSEC-posture option for the dig lookups, rate-limit documentation for

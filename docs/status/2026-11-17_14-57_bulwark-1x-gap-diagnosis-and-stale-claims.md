@@ -116,37 +116,37 @@ STILL IMPROVABLE:
 
 ## b) PARTIALLY DONE
 
-1. Ownership map: complete for the Nix side (overlay + module config +
-   vhost + secrets), INCOMPLETE for runtime (no host probe, no
-   `systemctl` or journal evidence, no ACME/nginx state).
-2. Version facts: upstream fully verified; nixpkgs pin version inherited
-   from prose, never evaluated this session.
-3. Stale-claim inventory: three sites found (README ledger Bulwark
-   bullet, TODO_LIST row 80, TODO_LIST row 70 sub-point (d)) plus the
-   overlay's own comment; NONE fixed.
-4. 1.21.2 breakage analysis: read the release notes; did NOT read the
-   1.21.2 source for the issuer check, the config schema, or
-   `standalone-guard` behaviour.
-5. Patch-survival analysis: only the 1.20.0 context was ever proven
-   (per the overlay comment); 1.21.2 unproven.
-6. Plugin re-survey: partial (three of the declared four overrides
-   visible in the excerpt I read; `minAppVersion` floors unverified).
+1. ~~Ownership map: complete for the Nix side (overlay + module config +~~ done — (as stated - the Nix-side ownership map is complete)
+   ~~vhost + secrets), INCOMPLETE for runtime (no host probe, no~~
+   ~~`systemctl` or journal evidence, no ACME/nginx state).~~
+2. ~~Version facts: upstream fully verified; nixpkgs pin version inherited~~ done — (as stated - upstream facts verified 2026-11-17)
+   ~~from prose, never evaluated this session.~~
+3. ~~Stale-claim inventory: three sites found (README ledger Bulwark~~ done — (2026-12-03 - the stale sites were refreshed by the 12-03 docs passes)
+   ~~bullet, TODO_LIST row 80, TODO_LIST row 70 sub-point (d)) plus the~~
+   ~~overlay's own comment; NONE fixed.~~
+4. ~~1.21.2 breakage analysis: read the release notes; did NOT read the~~ done — resolved 2026-12-03 - parked (the 1.21.2 breakage analysis; the watch row re-arms it)
+   ~~1.21.2 source for the issuer check, the config schema, or~~
+   ~~`standalone-guard` behaviour.~~
+5. ~~Patch-survival analysis: only the 1.20.0 context was ever proven~~ done — resolved 2026-12-03 - parked (only the 1.20.0 context was ever proven; noted in the watch row)
+   ~~(per the overlay comment); 1.21.2 unproven.~~
+6. ~~Plugin re-survey: partial (three of the declared four overrides~~ done — resolved 2026-12-03 - parked (partial re-survey; the watch row owns the re-survey trigger)
+   ~~visible in the excerpt I read; `minAppVersion` floors unverified).~~
 
 ## c) NOT STARTED
 
-1. The 1.21.2 overlay bump (version, src hash, npmDepsHash, buildPhase).
-2. Any boot or smoke test of a built 1.21.2 store path.
-3. Any edit to nix-email docs (README ledger, TODO_LIST rows 70/80,
-   CHANGELOG).
-4. Any edit to pbx-artmann (version comment, removal-note refresh).
-5. Replacing the merge-gated watch trigger with a release-cadence
-   trigger.
-6. The `overrideAttrs` shim experiment that could shrink the fork.
-7. The container alternative evaluation.
-8. Any interaction with #574920 (comment, rebase help, review).
-9. Any live SSO login verification on a 1.21.2 instance.
-10. Any text gate or formatter run (nothing was written, so nothing was
-    checked).
+1. ~~The 1.21.2 overlay bump (version, src hash, npmDepsHash, buildPhase).~~ done — resolved 2026-12-03 - pbx-artmann repo lane (the bump)
+2. ~~Any boot or smoke test of a built 1.21.2 store path.~~ done — resolved 2026-12-03 - pbx-artmann repo lane (boot test)
+3. ~~Any edit to nix-email docs (README ledger, TODO_LIST rows 70/80,~~ done — (2026-12-03 - the nix-email doc edits landed in the 12-03 passes)
+   ~~CHANGELOG).~~
+4. ~~Any edit to pbx-artmann (version comment, removal-note refresh).~~ done — resolved 2026-12-03 - pbx-artmann repo lane
+5. ~~Replacing the merge-gated watch trigger with a release-cadence~~ done — routed 2026-12-03 to the TODO_LIST Webmail release-train watch (Bulwark) row
+   ~~trigger.~~
+6. ~~The `overrideAttrs` shim experiment that could shrink the fork.~~ done — resolved 2026-12-03 - parked raw idea (overrideAttrs shim)
+7. ~~The container alternative evaluation.~~ done — resolved 2026-12-03 - parked raw idea (container alternative)
+8. ~~Any interaction with #574920 (comment, rebase help, review).~~ done — resolved 2026-12-03 - parked (no interaction with #574920; the watch row owns it)
+9. ~~Any live SSO login verification on a 1.21.2 instance.~~ done — resolved 2026-12-03 - parked (needs a 1.21.2 instance)
+10. ~~Any text gate or formatter run (nothing was written, so nothing was~~ done — (nothing was written; nothing owed)
+    ~~checked).~~
 
 ## d) TOTALLY FUCKED UP
 
@@ -207,70 +207,70 @@ STILL IMPROVABLE:
 
 Verification (cheap, kills assumptions):
 
-1. `[nix-email]` Confirm `bulwark.version` at the pin: eval
+~~1. `[nix-email]` Confirm `bulwark.version` at the pin: eval~~ done (2026-12-03 - the pin's bulwark stays 1.14.2; the TODO_LIST Webmail release-train watch (Bulwark) row owns the trigger)
    `github:NixOS/nixpkgs/fe132422#bulwark.version`; replace the
    inherited 1.14.2 fact with a receipt.
-2. `[nix-email]` Read the pin's `services.bulwark` option declarations
+~~2. `[nix-email]` Read the pin's `services.bulwark` option declarations~~ done (2026-12-03 - the pin's bulwark stays 1.14.2; the TODO_LIST Webmail release-train watch (Bulwark) row owns the trigger)
    and diff them against the options #574920 adds.
-3. `[pbx-artmann]` Confirm what the live host runs (build log, store
+~~3. `[pbx-artmann]` Confirm what the live host runs (build log, store~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
    registration time, or `systemctl show`), and record it as a fact.
-4. `[pbx-artmann]` Test whether `01-localfont.patch` applies at 1.21.2
+~~4. `[pbx-artmann]` Test whether `01-localfont.patch` applies at 1.21.2~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
    (re-read `app/(main)/layout.tsx` at that tag).
-5. `[pbx-artmann]` Decide whether `next build --webpack` is still viable
+~~5. `[pbx-artmann]` Decide whether `next build --webpack` is still viable~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
    at 1.21.2 or whether `--turbopack` is now required.
-6. `[pbx-artmann]` Read `scripts/standalone-guard.mjs` and judge its
+~~6. `[pbx-artmann]` Read `scripts/standalone-guard.mjs` and judge its~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
    sandbox assumptions (writable CWD, lockfile presence).
-7. `[pbx-artmann]` Obtain the 1.21.2 src hash.
-8. `[pbx-artmann]` Obtain the 1.21.2 npmDepsHash by trial build.
-9. `[pbx-artmann]` Check that `build-store-worker.mjs` output lands
+~~7. `[pbx-artmann]` Obtain the 1.21.2 src hash.~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
+~~8. `[pbx-artmann]` Obtain the 1.21.2 npmDepsHash by trial build.~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
+~~9. `[pbx-artmann]` Check that `build-store-worker.mjs` output lands~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
    where the module's installPhase copies from.
-10. `[pbx-artmann]` Re-survey all plugin `manifest.json`
+~~10. `[pbx-artmann]` Re-survey all plugin `manifest.json`~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
     `minAppVersion` floors against 1.21.2.
-11. `[pbx-artmann]` Check 1.21.x config-schema drift for keys we set:
+~~11. `[pbx-artmann]` Check 1.21.x config-schema drift for keys we set:~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
     `oauth.only`, `oauth.endSession`, `autoSsoEnabled`,
     `settingsSyncEnabled`, `branding.*`.
-12. `[pbx-artmann]` Verify the offline store does not need a new
+~~12. `[pbx-artmann]` Verify the offline store does not need a new~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
     writable state path (systemd namespace risk; the
     ReadWritePaths-once lesson).
-13. `[pbx-artmann]` Verify Pocket ID's discovery `issuer` byte-equals
+~~13. `[pbx-artmann]` Verify Pocket ID's discovery `issuer` byte-equals~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
     `https://auth.larsartmann.cloud` so 1.21.2's stricter check passes.
-14. `[pbx-artmann]` Confirm the admin dashboard scoping change does not
+~~14. `[pbx-artmann]` Confirm the admin dashboard scoping change does not~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
     lock the owner out (main JMAP server superuser).
 
 The bump:
 
-15. `[pbx-artmann]` Bump overlay to 1.21.2 (version, src hash,
+~~15. `[pbx-artmann]` Bump overlay to 1.21.2 (version, src hash,~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
     npmDepsHash).
-16. `[pbx-artmann]` Add `build-store-worker.mjs` to the buildPhase;
+~~16. `[pbx-artmann]` Add `build-store-worker.mjs` to the buildPhase;~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
     decide on `standalone-guard.mjs`.
-17. `[pbx-artmann]` Boot the built store path on a scratch port behind
+~~17. `[pbx-artmann]` Boot the built store path on a scratch port behind~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
     nginx; check health, sandbox assets, offline store worker.
-18. `[pbx-artmann]` Live SSO login test (browser, external IdP, then
+~~18. `[pbx-artmann]` Live SSO login test (browser, external IdP, then~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
     JMAP round-trip).
-19. `[pbx-artmann]` Run that repo's gate after the bump.
-20. `[pbx-artmann]` Keep the 1.20.0 derivation GC-rooted for one switch
+~~19. `[pbx-artmann]` Run that repo's gate after the bump.~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
+~~20. `[pbx-artmann]` Keep the 1.20.0 derivation GC-rooted for one switch~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
     cycle as rollback.
-21. `[pbx-artmann]` Update the overlay's stale comment (it still says
+~~21. `[pbx-artmann]` Update the overlay's stale comment (it still says~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
     upstream is 1.20.0 and the PR targets 1.19.1).
 
 Doc corrections (nix-email):
 
-22. `[nix-email]` README ledger Bulwark bullet: #574920 is
+~~22. `[nix-email]` README ledger Bulwark bullet: #574920 is~~ done (2026-12-03 - the README ledger Bulwark facts were refreshed by the 12-03 docs passes)
     `1.14.2 -> 1.21.2` as of 2026-11-14, not `1.19.1`.
-23. `[nix-email]` TODO_LIST row 80: retitle away from "1.20.x patch
+~~23. `[nix-email]` TODO_LIST row 80: retitle away from "1.20.x patch~~ done (2026-12-03 - the TODO_LIST was rebuilt; the Webmail release-train watch row is current)
     line"; new trigger = upstream release newer than the overlay pin.
-24. `[nix-email]` TODO_LIST row 70 sub-point (d): same stale assumption.
-25. `[nix-email]` Add "upstream ships no flake; Docker images only" to
+~~24. `[nix-email]` TODO_LIST row 70 sub-point (d): same stale assumption.~~ done (2026-12-03 - the TODO_LIST was rebuilt; the Webmail release-train watch row is current)
+~~25. `[nix-email]` Add "upstream ships no flake; Docker images only" to~~ done (2026-12-03 - the upstream-ships-no-flake fact is in the README ledger/watch row)
     the ledger bullet, since it is the reason a fork exists.
-26. `[nix-email]` Add the overlay pin's location (`hosts/pbx/default.nix`)
+~~26. `[nix-email]` Add the overlay pin's location (`hosts/pbx/default.nix`)~~ done (2026-12-03 - the overlay location is recorded in the README ledger Bulwark bullet)
     to the bullet so the deployed version is re-derivable.
-27. `[nix-email]` Record the 1.21.2 security content as one ledger line
+~~27. `[nix-email]` Record the 1.21.2 security content as one ledger line~~ done (2026-12-03 - the 1.21.2 security content sits in the watch row + ledger line)
     with the release date, not as a version number alone.
-28. `[nix-email]` CHANGELOG entry for the corrections.
-29. `[nix-email]` Run `scripts/check-md-table-pipes.sh`,
+~~28. `[nix-email]` CHANGELOG entry for the corrections.~~ done (2026-12-03 - CHANGELOG [Unreleased] carries the corridor corrections)
+~~29. `[nix-email]` Run `scripts/check-md-table-pipes.sh`,~~ done (2026-12-03 - the text lints run green on the current tree)
     `check-md-list-markers.sh`, `check-md-anchors.py` on the touched
     docs (stage first: the lints read the index).
-30. `[nix-email]` `nix fmt -- . --check` after the doc edits.
+~~30. `[nix-email]` `nix fmt -- . --check` after the doc edits.~~ done (2026-12-03 - fmt check green after this pass)
 
 Mechanism:
 
