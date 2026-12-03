@@ -1209,9 +1209,10 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   hit. A burst at :59 followed by a probe at :01 sees a fresh bucket.
   This is the root cause of two "refill flakes" in the e2e flood
   subtest (2026-10-19 single observation; CI run `47112189601`,
-  2026-12-03: burst 13:15:59.4, probe 13:16:01.5, 3 banners + 7
+  2026-12-03: burst 13:15:59.2, probe 13:16:01.3, 3 banners + 7
   hangups in the burst, then a banner). The subtest now parks the VM
-  in the first half of a minute before the burst (`tests/stalwart-e2e.nix`);
+  in the first half of a minute before the burst (`tests/stalwart-e2e.nix`; transcript set under
+  `docs/probes/2026-12-03/`);
   any new limiter probe must do the same or stay well inside one
   window. Sizing consequence: a limiter can admit up to 2x its rate
   across a boundary (the tail of one window plus the head of the next).

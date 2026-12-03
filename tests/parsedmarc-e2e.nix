@@ -641,17 +641,28 @@ in
               "systemctl show parsedmarc -p CacheDirectory --value > /tmp/cache-dir.txt"
           )
           machine.succeed("grep -qx parsedmarc /tmp/cache-dir.txt")
+          # The running process's REAL environ (not `systemctl show`,
+          # which expands the %C specifier): the specifier must have
+          # resolved to the unit's cache directory for the dynamic user.
           machine.succeed(
-              "systemctl show parsedmarc -p Environment --value > /tmp/env.txt"
+              "systemctl show parsedmarc -p MainPID --value > /tmp/pid.txt"
           )
-          machine.succeed("grep -q 'XDG_CACHE_HOME=%C/parsedmarc' /tmp/env.txt")
+          machine.succeed("test \"$(cat /tmp/pid.txt)\" -gt 1")
+          machine.succeed(
+              "tr '\\0' '\\n' < /proc/$(cat /tmp/pid.txt)/environ > /tmp/env.txt"
+          )
+          machine.succeed("cat /tmp/env.txt >&2")
+          machine.succeed(
+              "grep -qx XDG_CACHE_HOME=/var/cache/parsedmarc /tmp/env.txt"
+          )
           machine.succeed(
               "stat -c '%a %u' /var/cache/parsedmarc > /tmp/cache-stat.txt"
           )
+          machine.succeed("cat /tmp/cache-stat.txt >&2")
           # Fails unless the dir is non-root-owned and carries no
           # group/other write bit (parsedmarc refuses such a cache dir).
           machine.succeed(
-              "! awk '{bad = (substr($1, 2, 1) ~ /[2367]/) || (substr($1, 3, 1) ~ /[2367]/) || ($2 == 0); exit !bad}' /tmp/cache-stat.txt"
+              "! awk '$1 ~ /[2367][2367]$/ || $2 == 0 {exit 1}' /tmp/cache-stat.txt"
           )
 
       # --- TLS node: the production-shaped IMAPS collection path ----------
