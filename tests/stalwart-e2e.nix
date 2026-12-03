@@ -1045,6 +1045,19 @@ in
           # never blind-rerun (a rerun destroys the bucket state).
           flood.wait_for_unit("stalwart.service", timeout=180)
           flood.wait_for_open_port(25, timeout=60)
+          # CLOCK-ALIGNED WINDOW (source-proven at 1.2.2:
+          # crates/store/src/dispatch/lookup.rs RateWindow::new - the
+          # bucket key carries `now / period`, so a 1m bucket refills at
+          # every wall-clock :00, NOT 60 s after the first hit). A burst
+          # that straddles a minute boundary refills for the 2 s probe
+          # below: CI run 47112189601 (2026-12-03) burst at 13:15:59.4,
+          # probe at 13:16:01.5, exactly 3 banners + 7 hangups in the
+          # burst, then a banner - and the 2026-10-19 single-observation
+          # flake is the same class. Park the VM in the first half of a
+          # minute so burst and probe share one window.
+          flood.succeed(
+              "s=$(date +%S); if [ \"$s\" -gt 25 ]; then sleep $((61 - s)); fi"
+          )
           # 10 rapid connections from one source IP: the wrapper's 3/1m
           # remote_ip bucket must allow exactly 3 banners; the rest are
           # pre-banner hangups (connection gating, ledger (m)). File-based

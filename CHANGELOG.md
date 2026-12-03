@@ -9,6 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- All-latest train advance (2026-12-02/03): nixpkgs pin `fe132422` ->
+  `c555305` (both locks move together - SystemNix's was already there).
+  Vendored Stalwart moved to server **1.2.2** + webui **2.1.2** +
+  spam-filter **3.0.5** and was re-based on the pin's own `stalwart_1`
+  1.2.0 expression (vendored dir renamed `pkgs/stalwart_1_0` ->
+  `pkgs/stalwart_1`, nixpkgs' real attr name); parsedmarc moved to
+  **11.3.0** on the pin's mailsuite 2.3.7. Retired vendor copies:
+  `pkgs/stalwart-cli-1_0` (the pin ships cli 2.0.1, which parses both
+  schemas) and `pkgs/stalwart-migrate` (the pin ships 1.0.9, OSS
+  build); `packages.stalwart-migrate` now re-exports the pin's. An
+  eval-time assertion floors `services.stalwart.provision.package` at
+  1.0.14 for 1.x servers (the "unknown variant `sieve`" failure class
+  now fails at eval instead of at the first provision run). VM battery
+  8/8 green on the new train 2026-12-03.
+- `docs/DOMAIN_LANGUAGE.md`: terms "Consumer contract", "Vendor train",
+  the 1.2.2 relay `auth` object, and the clock-aligned rate-limiter
+  window (2026-12-03).
 - Per-message delivery tracking (`services.mail-server.deliveryTracking`,
   default ON, 2026-11-10): 0.16 release builds ship NO default tracer -
   with zero provisioned `Tracer` objects the event stream drops before
@@ -294,6 +311,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Relay credentials follow the server version (2026-12-02): Stalwart
+  1.2.2 replaced the flat `authUsername`/`authSecret` pair of
+  `MtaRouteRelay` with a tagged `auth` object (`None`, `Basic`,
+  `OAuthToken`, `OAuthClient`; source: `crates/registry/src/schema/
+  structs.rs`, diffed v1.2.1 -> v1.2.2). The wrapper renders
+  `auth = { "@type" = "Basic"; username; secret = { File, filePath } }`
+  for >= 1.2.2 and the flat pair before it; a relay without credentials
+  emits no `auth` key. Pinned by `stalwart-relay-e2e` for both branches.
+  CONSUMER FALLOUT: tests that assert the flat fields break on the
+  switch (SystemNix's `tests/test-nix-email.nix`; handed off).
+- `.config/metadata.yaml` is dprint-excluded (2026-12-02): the fleet's
+  project-meta tool rewrites it with 4-space sequence indents, which
+  kept the CI "Enforce formatting" step red 2026-11-19 to 2026-12-02.
 - The wrapper's default Stalwart is the vendored **1.0.3** line
   (`pkgs/stalwart_1_0`; owner decision 2026-11-15, superseding the
   "default stays 0.16" posture of the all-latest train). HARD STORE
@@ -412,6 +442,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- `stalwart-e2e` / `stalwart-e2e-v1` "wrapper rate limiter trips at
+  runtime" was a wall-clock flake (root-caused 2026-12-03 from CI run
+  47112189601): Stalwart's rate window is CLOCK-ALIGNED
+  (`crates/store/src/dispatch/lookup.rs` `RateWindow::new` - the bucket
+  key carries `now / period`), so a 3/1m bucket refills at every
+  wall-clock :00. A burst that straddles a minute boundary refilled for
+  the "still gated after 2 s" probe (about 4% per run; the 2026-10-19
+  single-observation flake is the same class). The subtest now parks
+  the VM in the first half of a minute before the burst.
+- `stalwart-bind-e2e` asserted on CLI 1.x prose (2026-12-03): stalwart-cli
+  2.0.1 prints `✓ Upserted Certificate (1 object)` (sentence case);
+  the grep is case-insensitive now. Rule added to AGENTS.md: on a CLI
+  major bump, grep every test for assertions on CLI output BEFORE the
+  VM battery.
+- `tests/module-import-eval.nix` trip checks were presence-only and
+  could never fire (2026-12-02): `config.assertions` is the raw list
+  (every assertion sits in it, passing or not). All trip checks are
+  truth-based now, plus new pins: a planted cli 1.0.13 trips the floor,
+  the default eval has no failing wrapper assertion, and a disabled
+  stack stays lazy (throw-probe).
+- 24 `stalwart is currently pinned to 0.15.5` warnings per SystemNix
+  flake check (2026-12-02): the vendored module's migration assertions
+  read `cfg.package.version` even with the stack disabled; gated on
+  `cfg.enable &&` (local delta vs upstream PR #552103).
 - `nix fmt` died outside the repository root (2026-11-02): the unified
   wrapper hands its non-`.nix` paths to dprint, which discovers
   `dprint.json` from the CWD, so BuildFlow's `nix-fmt` step - which copies

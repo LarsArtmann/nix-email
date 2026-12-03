@@ -19,7 +19,8 @@ has to wade through linting jargon.
 ## The wrapper and the fleet
 
 - **Wrapper** - this flake's two NixOS modules, `services.mail-server`
-  (the Stalwart 0.16 mail stack) and `services.dmarc-monitor`
+  (the Stalwart 1.x mail stack, wrapper-owned version policy; see
+  "Vendor train") and `services.dmarc-monitor`
   (parsedmarc). Defaults are `mkDefault`; consumers override through
   `services.stalwart.settings` / `services.parsedmarc.settings`. The
   name `services.stalwart-mail` is FORBIDDEN (nixpkgs rename-alias
@@ -28,15 +29,32 @@ has to wade through linting jargon.
   consumer is SystemNix (the fleet host). Consumers layer their own
   sops secrets, ports, Gatus checks, and backups; those belong to the
   consumer, never here (AGENTS.md "SystemNix layers").
+- **Consumer contract** - the eval-only check a consumer repo runs
+  against this wrapper (SystemNix `nix-email-contract`, pbx-artmann
+  `nix-email-contract` + `-flip`/`-cut`/`-retire`). A change to what
+  the wrapper RENDERS is checked against them first, read-only
+  (`--override-input nix-email <tree> --no-write-lock-file`); a break
+  is handed off as a TODO_LIST row tagged `(repo: <name>)`, never by
+  editing the consumer's tree.
+- **Vendor train** - the packages this repo vendors AHEAD of the pin
+  under the all-latest doctrine (`pkgs/stalwart_1`,
+  `pkgs/parsedmarc`): the wrapper DEFAULTS, newer than the pin's own
+  attrs with the same names. Current numbers live in the README status
+  blockquote and ledger only.
 - **Upstream-flake pattern** - SystemNix floats this repo's `master`
   input (`nixpkgs.follows`), so a commit here reaches the fleet at
   THEIR next build; the operative compat contract is the follow, not a
   hard pin.
 - **Pin / lock rev** - the `nixpkgs` input rev in `flake.lock`
-  (currently `fe132422`, 2026-10-28), which decides which stalwart and
-  parsedmarc versions actually run. Every "pinned version" claim must
-  be grounded in the lock, never the registry (`nix eval
-  github:NixOS/nixpkgs/<rev>#stalwart_0_16.version`).
+  (currently `c555305`, 2026-12-01; advanced from `fe132422` on
+  2026-12-02), which decides which stalwart and
+  parsedmarc versions the pin ships (the wrapper defaults are the
+  VENDORED-AHEAD packages and can be newer). Every "pinned version"
+  claim must be grounded in the lock, never the registry: read the rev
+  from `flake.lock`, then `nix eval --impure --json --expr 'let p =
+  (builtins.getFlake "github:NixOS/nixpkgs/<rev>").legacyPackages.x86_64-linux;
+  in p.<attr>.version'` (top-level flake outputs do not expose
+  `python3Packages`; wrap `getFlake` in parentheses).
 - **Vendored module** - `modules/stalwart-module/`, the nixpkgs
   Stalwart 0.16 provisioning module copied in-tree while upstream PR
   #552103 is open. Retires (with a checklist in its header) when the PR
@@ -108,8 +126,10 @@ JSON operations applied sequentially by `stalwart-cli apply`.
   (Resend in the fleet design) that takes every non-local message.
   Wrapper shape: `services.mail-server.relay`.
 - **MtaRoute** - the store row describing a relay target (Relay
-  variant: address, port, TLS mode, optional SASL secret by File
-  reference).
+  variant: host, port, TLS mode, and since Stalwart 1.2.2 a tagged
+  `auth` object - `None`, `Basic`, `OAuthToken`, `OAuthClient` - that
+  replaced the flat `authUsername`/`authSecret` pair; the wrapper
+  renders both dialects version-aware).
 - **Route expression / MtaOutboundStrategy** - the singleton deciding
   per-message routing: `is_local_domain -> 'local'`, else the relay's
   route id (or `'mx'` when direct-to-MX). The 0.16 replacement of the
@@ -130,6 +150,9 @@ JSON operations applied sequentially by `stalwart-cli apply`.
 - **Rate limiter / MtaInboundThrottle** - a Stalwart throttle row; the
   wrapper's `rateLimits` renders one with key vocabulary like
   `authenticated_as` and matches on `description` (it has no `name`).
+  Its window is CLOCK-ALIGNED (`now / period` is part of the bucket
+  key), so "3 per 1m" means 3 per wall-clock minute, refilling at
+  every :00 - not 60 s after the first hit.
   Hardening defaults stay OFF by design.
 - **Deliverability probe** - the wrapper's continuous self-check
   (`deliverabilityChecks` + the bundled probe binary): transport/TLS
