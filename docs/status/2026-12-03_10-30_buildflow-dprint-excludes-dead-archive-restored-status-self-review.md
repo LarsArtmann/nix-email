@@ -166,7 +166,7 @@ run (the hook says: only on request).
 4. `docs/probes/` archive of the dprint probe transcript.
 5. The `stalwart-bind-e2e` red (`upserted Certificate` grep on cli 2.0.1)
    - pin-advance lane (its f/4 and f/12). A plain rerun of `47061316742`
-   would NOT fix it (real assertion), so no rerun was triggered.
+     would NOT fix it (real assertion), so no rerun was triggered.
 6. A CI rerun after that fix (the stacked throttle flake then needs
    `gh run rerun --failed`, with the failing STEP name read first).
 7. next-queue: two external-human items in OTHER repos sit unclaimed
