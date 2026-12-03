@@ -35,6 +35,14 @@ transcript-pinned dialect).
   that by pinning the config inside the wrapper: BuildFlow's copy does not
   carry `dprint.json`, and `${../dprint.json}` then resolves to a store
   path that does not exist at eval time (tried, broke the step differently).
+- The archive freeze (`dprint.json` excludes) is convention-only: a tool
+  that runs dprint through a RELOCATED config drops the excludes (dprint
+  resolves them against the config file's directory). BuildFlow did exactly
+  that until 2026-12-03 (BuildFlow gotcha #320) and `buildflow --fix`
+  reformatted 22 frozen reports; fixed binary = `buildflow --version`
+  6f8356a6 or newer. If frozen files ever show up reformatted: contain via
+  `.buildflow.yml` `skip_steps`, restore from the commit BEFORE the
+  reformat, then check the binary version before anything else.
 - `nix run .#vm` (x86_64) - throwaway demo VM; ports/credentials live in
   the README quickstart + login banner (single source); demo disk at
   ~/.cache/nix-email-demo/ (app pins NIX_DISK_IMAGE; no CWD pollution).

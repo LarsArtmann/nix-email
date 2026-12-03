@@ -49,21 +49,11 @@ skip_steps:
   # is the accepted-noise class (bandit/vulture), not signal. The old
   # "only Python is the test-driver template" rationale is retired.
   - mypy-check
-  # dprint-format is SKIPPED since 2026-12-03: it rewrites dprint-EXCLUDED
-  # frozen evidence. BuildFlow's offline config (2026-12-01, DPR-10) runs
-  # dprint through a config DERIVED into ~/.cache/buildflow/dprint-config/
-  # (remote plugin URLs swapped for the bundle), and dprint resolves
-  # `excludes` relative to the CONFIG file's directory. Relocated, this
-  # repo's dprint.json excludes go dead (probe 2026-12-03: a config in an
-  # ancestor dir keeps them, any other location drops them, with explicit
-  # file args too), so the session-start `buildflow --fix` reformatted 22
-  # archived reports under docs/{status,planning}/archived/ (struck table
-  # rows split into a `~~` marker column, verdict cells dropped as
-  # overflow; check-rows 68 -> 128 findings). The flake's `nix fmt` wrapper
-  # and CI's "Enforce formatting" step stay the dprint gate. The upstream
-  # fix is DESIGNED, not shipped (probe-verified shape: keep the repo's
-  # dprint.json in place and override only the plugin list through
-  # `dprint --plugins <bundle files> --config <repo dprint.json>`); drop
-  # this skip only after that fix is deployed into the profile binary AND
-  # a `buildflow -s dprint-format --fix` run leaves `git status` clean.
-  - dprint-format
+  # dprint-format was SKIPPED 2026-12-03 after BuildFlow's relocated derived
+  # config dropped this repo's dprint excludes and `buildflow --fix`
+  # reformatted 22 frozen reports under docs/{status,planning}/archived/
+  # (BuildFlow gotcha #320). Re-enabled the same day once the fixed binary
+  # (in-place `--plugins` override, BuildFlow 6f8356a6) was installed and
+  # `buildflow -s dprint-format --fix` left `git status` clean here. If the
+  # archive is ever reformatted again: contain with this skip, restore from
+  # the commit before the reformat, and check `buildflow --version` first.

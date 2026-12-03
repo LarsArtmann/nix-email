@@ -7,6 +7,18 @@ nix-email fallout, and the red-master triage. The pin advance, the VM
 battery and the docs passes belong to the session behind the 06-51, 10-35
 and 11-13 reports and were NOT touched.
 
+**Addendum 2026-12-03 16:35 CET:** everything below is the 11:55 snapshot.
+Since then, DONE: the BuildFlow fix is implemented, lint- and audit-green,
+and deployed (profile binary `6f8356a6`, in-place `--plugins` override, real
+binary regression test with built-in control, gotcha #320, CHANGELOG,
+DOMAIN_LANGUAGE, TODO DS2 corrected); `vendorHash` refreshed with the
+flake's own updater; proof on a scratch clone (old binary reports the 22
+frozen files, fixed binary leaves the tree byte-identical and still formats
+real drift); `dprint-format` re-enabled in `.buildflow.yml` after a clean
+`buildflow -s dprint-format --fix` on the real repo. Question g/1 was
+answered by the "keep going" instruction; g/2 (fleet-wide audit) and g/3
+remain open.
+
 This report supersedes two statements of the 10:30 report
 (`2026-12-03_10-30_buildflow-dprint-excludes-dead-archive-restored-status-self-review.md`):
 its "verified upstream fix shape" (negated CLI patterns) is unsound as a
