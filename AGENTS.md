@@ -136,12 +136,17 @@ transcript-pinned dialect).
   nixos-unstable and their flake floats `github:LarsArtmann/nix-email`
   master + `nixpkgs.follows`) - the contract test via follows is the
   operative doctrine; a trailing lock here breaks THEIR gate, not just
-  ours. STALWART SURFACE: the wrapper VENDORS the 0.16 module
+  ours. ADVANCED AGAIN 2026-12-02 fe132422 -> c555305 (SystemNix's
+  lock had NOT followed by 2026-12-03 12:30 CET: it sits on nix-email
+  `d24a356`, the pre-advance tree - their gate is green on OLD code, and
+  their `nix-email-contract` is RED against this tree until
+  `tests/test-nix-email.nix` mirrors the >= 1.2.2 relay `auth` object;
+  hand-off row in TODO_LIST). STALWART SURFACE: the wrapper VENDORS the 0.16 module
   (`modules/stalwart-module/`, nixpkgs PR #552103; provenance +
-  retirement checklist in-file; PR still OPEN 2026-10-28 - `pkgs.stalwart`
-  remains the 0.15.5 line); binary = the pin's `stalwart_0_16` = 0.16.26
-  since fe132422 (C45 SUPERSEDED - the overlay question dissolved when
-  the pin itself shipped 0.16.26; x86-64-v2 absorbed in VMs by
+  retirement checklist in-file; PR still OPEN 2026-12-03 - `pkgs.stalwart`
+  remains the 0.15.5 line); the pre-1.0 binary = the pin's `stalwart_0_16`
+  (0.16.26 at fe132422, 0.16.27 at c555305; C45 SUPERSEDED - the overlay
+  question dissolved when the pin itself shipped 0.16.26; x86-64-v2 absorbed in VMs by
   tests/common.nix `v2CpuPatches` = `-cpu max`, TCG-safe, applied at
   TEST level via `defaults = common.v2CpuPatches;` in every
   runNixOSTest so a node cannot forget it - real hosts need a
@@ -152,20 +157,34 @@ transcript-pinned dialect).
   declares its options in EVERY NixOS eval (provision-plan-eval
   proved it). Proven 2026-10-28).
 - ALL-LATEST VENDOR TRAIN (owner decision 2026-11-05, standing): (a)
-  parsedmarc is VENDORED-AHEAD - the wrapper default is the 11.2.1 +
-  mailsuite 2.3.4 closure via `services.dmarc-monitor.package`
-  (single-source: `pkgs/parsedmarc/default.nix`; the pin's 11.0.2 is a
-  pin FACT; the nixpkgs module has NO package option, so the wrapper
-  renders ExecStart with mkForce); (b) Stalwart 1.0.3 + webui 2.0.5 +
-  spam-filter 3.0.4 + cli 1.0.14 + migrate v1.0.6 are vendored
-  (`pkgs/stalwart_1_0*`) and the module DEFAULT is that 1.0.3 line since
-  the owner flip of 2026-11-15 (supersedes the "default stays 0.16"
-  posture) - 1.0.0 is a hard store boundary: a pre-1.0 store runs the
-  migration (`stalwart-migrate-1x-e2e` is the rehearsal) BEFORE
-  switching, or pins `stalwart_0_16`; the migrate e2es pin their 0.16
-  seeding nodes explicitly; stalwart-migrate MUST be built without its
-  default `enterprise` feature to match the OSS server. Version facts live in the README
-  ledger, never restate here (split-brain rule).
+  parsedmarc is VENDORED-AHEAD via `services.dmarc-monitor.package`
+  (single-source: `pkgs/parsedmarc/`; the nixpkgs module has NO package
+  option, so the wrapper renders ExecStart with mkForce); (b) the
+  Stalwart 1.x server + webui + spam-filter are vendored in
+  `pkgs/stalwart_1/` (re-based on the pin's own `stalwart_1` expression
+  2026-12-02; the retired `stalwart_1_0` / `stalwart-cli-1_0` names
+  must not come back), the provisioning CLI is the pin's `stalwart-cli`
+  (floor-asserted) and `packages.stalwart-migrate` re-exports the
+  pin's; the module DEFAULT is that 1.x line since the owner flip of
+  2026-11-15 (supersedes the "default stays 0.16" posture) - 1.0.0 is
+  a hard store boundary: a pre-1.0 store runs the migration
+  (`stalwart-migrate-1x-e2e` is the rehearsal) BEFORE switching, or
+  pins `stalwart_0_16`; the migrate e2es pin their 0.16 seeding nodes
+  explicitly; stalwart-migrate MUST be built without its default
+  `enterprise` feature to match the OSS server. CURRENT version
+  numbers live in the README status blockquote + ledger ONLY
+  (split-brain rule): eval them
+  (`nix eval .#nixosConfigurations.demo.config.services.stalwart.package.version`,
+  `.services.stalwart.package.webui.version`, `.services.dmarc-monitor.package.version`;
+  pin attrs via `(builtins.getFlake "github:NixOS/nixpkgs/<rev>").legacyPackages.x86_64-linux`),
+  never from memory. CONSUMER-CONTRACT RULE: a change to what the
+  wrapper RENDERS (e.g. the >= 1.2.2 relay `auth` object) is checked
+  against the consumers FIRST, read-only, about a minute:
+  `nix build .#checks.x86_64-linux.<name> --override-input nix-email
+  /home/lars/projects/nix-email --no-write-lock-file` in SystemNix
+  (`nix-email-contract`) and pbx-artmann (`nix-email-contract`,
+  `-flip`, `-cut`, `-retire`); a break there is a TODO_LIST row tagged
+  `(repo: <name>)`, not an edit in their tree.
 - flake-parts: FLOATING input (lock-pinned only - the fleet's control);
   `nixpkgs-lib.follows = "nixpkgs"` is NOT optional (a dropped follow
   smuggles a second nixpkgs into every consumer lock). Rejected without
@@ -193,8 +212,10 @@ transcript-pinned dialect).
   nodes with a REAL resolver, e.g. relay-e2e's dnsmasq, must NOT import
   it), the /etc/test-admin-secret fallback-admin file, and the upstream
   DMARC aggregate fixture each have ONE canonical copy there - import,
-  never restate. flake8 E501 guards python inside writers'' strings:
-  keep lines <= 79 chars AFTER the nix 4-space strip (<= 83 in the file).
+  never restate. No python linter runs in this gate (the old "flake8
+  E501" rule was false and is deleted 2026-12-03): keep python inside
+  `writers''` strings at the surrounding width and compile a touched
+  script with `python3 -m py_compile`.
 - STALWART 0.16 DOCTRINE: the wrapper renders `services.stalwart.provision`
   plans; `services.stalwart.settings` is ONLY the config.json datastore
   descriptor; the admin is a REQUIRED systemd credential. The FULL dialect
@@ -317,6 +338,26 @@ transcript-pinned dialect).
   Mechanized by `deprecated-alias-lint`, which parses the alias set from
   the SAME pin the build uses (`pkgs.path`) and masks comments/strings
   before scanning, so a pin advance widens the net for free.
+- `.config/metadata.yaml` is dprint-EXCLUDED since 2026-12-02: the
+  fleet's project-meta tool rewrites it with 4-space sequence indents
+  (`yaml.Marshal`), so formatting it re-breaks at the next `meta touch`
+  (that was the red "Enforce formatting" CI step 2026-11-19 to
+  2026-12-02). Do not remove the exclude, never hand-format the file.
+- `config.assertions` is the RAW list: every assertion sits in it
+  whether it passes or fails, so a test that checks an assertion's
+  PRESENCE can never fire (two "trips" checks were exactly that until
+  2026-12-02). Trip checks are truth-based (`!a.assertion && a.message == ...`), and asserts bound in a `let` are dead unless forced;
+  `tests/module-import-eval.nix` is the pattern.
+- Never assert on human-readable CLI prose case-sensitively: stalwart-cli
+  2.0.1 prints `✓ Upserted Certificate (1 object)` (CLI 1.x:
+  `upserted Certificate`). On a CLI major bump, grep every test for
+  assertions on CLI output BEFORE the VM battery, not after the red
+  (`stalwart-bind-e2e`, 2026-12-03).
+- The auto-commit daemon COMMITS within minutes but does NOT push on a
+  schedule (the pushes on 2026-12-03 all came from sessions). A red-fix
+  commit is "unpushed, no CI evidence" until
+  `git rev-list --left-right --count origin/master...HEAD` reads `0 0`;
+  state it that way in reports and ask for the push.
 - Session-start baseline ritual: `git status --short`, `pgrep -af crush`,
   scan EVERY corridor dir (`docs/status`, `docs/planning`, `docs/reviews`)
   for same-day reports BEFORE the first edit; never
@@ -329,7 +370,7 @@ transcript-pinned dialect).
 - Stalwart source-assessment discipline: ground every "pinned version" claim in flake.lock (parse rev, then
   `nix eval github:NixOS/nixpkgs/<rev>#stalwart_0_16.version`) - bare
   `nix eval nixpkgs#...` answers the REGISTRY, not this deployment (a
-  whole review ran against 0.16.26 while the lock ships 0.16.22).
+  whole review ran against 0.16.26 while the lock shipped 0.16.22).
   Wire-claims stay source-level until a demo-VM transcript set exists
   under docs/probes/ - the INBOXCLEAN transcript rule extends to
   CardDAV/JMAP-contacts. Upstream issues: no filing without a measured
