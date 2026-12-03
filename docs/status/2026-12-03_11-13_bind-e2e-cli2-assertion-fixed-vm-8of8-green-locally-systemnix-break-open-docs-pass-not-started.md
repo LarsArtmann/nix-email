@@ -184,12 +184,14 @@ nothing of mine uncommitted.
    `~/cache/nix-email-snap-2026-12-03` (5.2 MB), 5.7 MB of logs, three
    helper scripts, four fixture store paths realised without a GC
    root. The repo tree carries nothing of mine uncommitted.
-9. **The 06:51 report's clock caveat is probably wrong** (found, not
-   corrected): `~/.local/share/crush/projects.json` and `hyper.json`
-   were written at 07:09:35 CET, the same minute and second as the
-   message stamp that report reads as "Singapore time"; the stamp was
-   most likely machine-local CET with a wrong label, so "the machine
-   clock is 7.5 h later" is doubtful.
+9. **The 06:51 report's clock caveat is unverified and probably wrong**
+   (found, not corrected): `~/.local/share/crush/projects.json` and
+   `hyper.json` were written at 07:09:35 CET, the same minute and
+   second as the message stamp that report reads as "Singapore time =
+   23:09 CET the day before". A crush-side write at that machine time
+   fits a CET stamp far better than an 8-hour offset, but I could not
+   reconcile it with that report's `date` 06:51; treat "the machine
+   clock is 7.5 h later" as unproven until someone re-checks it.
 
 Nothing destructive happened: no file of another session was edited, no
 commit or push by me, SystemNix and pbx-artmann trees untouched, the
