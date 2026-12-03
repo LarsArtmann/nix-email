@@ -1,11 +1,10 @@
 # nix-email: Agent Guide
 
-Upstream NixOS flake for the LarsArtmann mail stack. Consumed by SystemNix
+Upstream NixOS flake for the LarsArtmann mail stack, consumed by SystemNix
 (upstream-flake pattern). Architecture, runbook, and the VERIFIED-FACTS
 LEDGER live in README.md - READ THE LEDGER before touching Stalwart or
-parsedmarc config keys (several "obvious" keys are wrong; the 0.16 object
-model broke most 0.15 intuitions - ledger "Stalwart 0.16" owns the full
-transcript-pinned dialect).
+parsedmarc config keys: several "obvious" keys are wrong, and ledger
+"Stalwart 0.16" owns the full transcript-pinned dialect.
 
 ## Commands
 
@@ -14,11 +13,15 @@ transcript-pinned dialect).
   resolvable). Warning-level findings do NOT fail the gate (threshold:
   error); "N tools unavailable" = expected noise for a Nix-only repo.
   Budget `--max-time` >= 30m - the per-step deadline kills VM-e2e builds.
+  Its `nix-fmt` step runs `nix fmt` in a TEMP DIR, so the wrapper must
+  tolerate a CWD without `dprint.json`; never pin the config inside the
+  wrapper, and the archive freeze is convention-only (a RELOCATED config
+  drops the excludes; BuildFlow gotcha, fixed 6f8356a6+; containment:
+  CONTRIBUTING "Formatting gate").
 - `nix flake check` - the full gate: eval contract checks + x86_64-only
   VM E2E. The check set is SINGLE-SOURCED = `tests/check-expected.json`
-  (read by ci.yml's lockstep steps, `scripts/check-inventory.sh`, and
-  the `check-set-lockstep` check); README owns the prose list - never
-  restate it; live truth:
+  (lockstep-checked against ci.yml and `scripts/check-inventory.sh`);
+  README owns the prose list - never restate it; live truth:
   `nix eval .#checks.x86_64-linux --apply builtins.attrNames`; failed
   results are CACHED (`--no-build` = eval-noise triage). After editing
   ONE check, build THAT first
@@ -31,12 +34,6 @@ transcript-pinned dialect).
   client-side forensics only. Every VM/demo debug loop (FIFO console,
   driver dance, host sandbox probe, fixture traps) lives in CONTRIBUTING
   "VM debug loops": consult BEFORE rerunning a failed VM test.
-- `buildflow`'s `nix-fmt` step runs `nix fmt` in a TEMP DIR, so the
-  wrapper must tolerate a CWD without `dprint.json`; never pin the
-  config inside the wrapper (details: CONTRIBUTING "Formatting gate").
-- The archive freeze is convention-only: a tool running dprint through a
-  RELOCATED config drops the excludes (BuildFlow gotcha, fixed
-  6f8356a6+; containment: CONTRIBUTING "Formatting gate").
 - `nix run .#vm` (x86_64) - throwaway demo VM; ports/credentials live in
   the README (single source); demo disk at ~/.cache/nix-email-demo/
   (app pins NIX_DISK_IMAGE).
@@ -84,9 +81,9 @@ transcript-pinned dialect).
   plain definition (base nixpkgs ships unconditional `[]` defs at
   priority 100). Hardening defaults OFF by design (`rateLimits`,
   `spamFilter.dnsbl`) - do NOT "fix" to ON; the DNSBL plan section
-  ALWAYS carries the reconcile set. Limiter identity:
-  `MtaInboundThrottle` matches on `description`; vocabulary
-  `authenticated_as`; dnsbl zone/tag are QUOTED expression constants.
+  ALWAYS carries the reconcile set. `MtaInboundThrottle` matches on
+  `description`; vocabulary `authenticated_as`; dnsbl zone/tag are
+  QUOTED expression constants.
 - STALWART 0.16 DOCTRINE: the wrapper renders `services.stalwart.provision`
   plans; `services.stalwart.settings` is ONLY the config.json datastore
   descriptor; the admin is a REQUIRED systemd credential. The FULL
@@ -96,11 +93,11 @@ transcript-pinned dialect).
   defaults for determinism - CONTRIBUTING "Changes to the wrapper
   modules".
 - Shared VM-test/demo blocks have ONE canonical copy in tests/common.nix
-  (DNS-less-VM provision patches - nodes with a REAL resolver, e.g.
-  relay-e2e's dnsmasq, must NOT import it; the /etc/test-admin-secret
-  file; the upstream DMARC fixture) - import, never restate. Keep python
-  inside `writers''` strings at the surrounding width; compile a touched
-  script with `python3 -m py_compile`.
+  (DNS-less-VM provision patches - nodes with a REAL resolver must NOT
+  import it; the /etc/test-admin-secret file; the upstream DMARC
+  fixture) - import, never restate. Keep python inside `writers''`
+  strings at the surrounding width; compile touched scripts with
+  `python3 -m py_compile`.
 - SystemNix layers (sops, ports, Gatus, onFailure, backup-coordination)
   belong to the CONSUMER wrapper, not here.
 
@@ -132,17 +129,17 @@ transcript-pinned dialect).
   2026-10-17): the 0.16 binary PANICS (exit 101) on a pre-0.16 store AND
   poisons the settings subspace for 0.15.5 BEFORE panicking. The unit
   guard (default.nix) is the hard boundary; the dump runs from a
-  pre-0.16 copy (--backup-dir) while recovery mode fixes the LIVE store
+  pre-0.16 copy (--backup-dir); recovery mode fixes the LIVE store
   (port = STALWART_RECOVERY_MODE_PORT - never assume 8080).
 - Flake structure (mechanism comments in flake.nix,
   flake-modules/checks.nix): keep the outputs-lambda ELLIPSIS (dropping
   it once killed the whole flake); outputs live in
   `flake-modules/*.nix`; in perSystem use the built-in `pkgs`
-  (`_module.args.pkgs` redefinition leaves pkgs UNBOUND) and
-  `pkgs.lib`, never bare `lib`. Reference-first migrations (sibling
-  repo's shape, verify green, then deviate one step at a time); run the
-  two `nix eval` guards (attrNames + aarch64 shape) right after every
-  flake-structure write.
+  (`_module.args.pkgs` redefinition leaves pkgs UNBOUND) and `pkgs.lib`,
+  never bare `lib`. Reference-first migrations (sibling repo's shape,
+  verify green, then deviate one step at a time); run the two `nix eval`
+  guards (attrNames + aarch64 shape) right after every flake-structure
+  write.
 - Known lint noise (fetchurl fixture pin, debug-template F821,
   `{ ... }` vs `{...}`, nix-checker port findings, bandit/vulture
   findings) is deliberate, do NOT "repair": CONTRIBUTING "The gate".
@@ -173,7 +170,7 @@ transcript-pinned dialect).
   never edit a file another session is mid-iterating on - hand off via
   TODO_LIST rows. Register reads with `view` (bash does NOT arm the
   modified-since-read guard). Annotated reports are formatter-fragile:
-  per-cell canonical strikes, `annotate.go check-rows` after every
+  per-cell canonical strikes, `annotate.go check-rows` after each
   formatter pass.
 - Source-assessment discipline: ground "pinned version" claims in
   flake.lock (`nix eval github:NixOS/nixpkgs/<rev>#<pkg>.version`) -
