@@ -19,17 +19,21 @@ stack in a throwaway VM (x86_64-linux) - accounts, ports and API probes
 in [Quickstart](#quickstart-try-it-in-a-vm). Consuming it from a NixOS
 host: [SystemNix integration](#systemnix-integration).
 
-> **Status (2026-11-15, 1.x default flip):** Stalwart **1.0.3**
-> (vendored ahead of nixpkgs and IS the wrapper default since this
-> flip, continuously VM-tested - see
-> [pkgs/stalwart_1_0](pkgs/stalwart_1_0/); a 0.16 store must run the
-> migration runbook BEFORE switching), parsedmarc **11.2.1**
-> (vendored ahead of nixpkgs with mailsuite 2.3.4, SECURITY fix
-> GHSA-3588-2mr7-vrcm - see [pkgs/parsedmarc](pkgs/parsedmarc/)), full
-> check set green, `v0.5.0` tagged and
-> released. The advance's ride-alongs (0.16.26 x86-64-v2 CPUs, the
-> localMail storage contract, the `provision.opensearch` port) are
-> recorded in [CHANGELOG.md](CHANGELOG.md); live work in
+> **Status (2026-12-03, pin advance `c555305` + all-latest train):**
+> Stalwart **1.2.2** (vendored ahead of nixpkgs - the pin ships 1.2.0 -
+> and IS the wrapper default since the 2026-11-15 flip, see
+> [pkgs/stalwart_1](pkgs/stalwart_1/); a 0.16 store must run the
+> migration runbook BEFORE switching), parsedmarc **11.3.0** (vendored
+> ahead of nixpkgs - the pin ships 11.0.4 - on the pin's mailsuite
+> 2.3.7, carrying the 11.2.x/11.3.0 security fixes incl.
+> GHSA-3588-2mr7-vrcm - see [pkgs/parsedmarc](pkgs/parsedmarc/)).
+> `v0.5.0` is tagged and released on the 1.0.3 line; this train is
+> unreleased. Verified on the new train so far: the eval checks and
+> `stalwart-relay-e2e`; the VM battery re-run is in flight and its
+> result lands in the dated paragraph below. The previous advance's
+> ride-alongs (0.16.26 x86-64-v2 CPUs, the localMail storage contract,
+> the `provision.opensearch` port) are recorded in
+> [CHANGELOG.md](CHANGELOG.md); live work in
 > [TODO_LIST.md](TODO_LIST.md); the transcript-pinned fact set in the
 > [ledger](#verified-facts-ledger-do-not-re-derive-from-memory).
 >
