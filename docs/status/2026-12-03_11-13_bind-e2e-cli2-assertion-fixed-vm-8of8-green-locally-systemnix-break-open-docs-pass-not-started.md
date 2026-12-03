@@ -229,94 +229,94 @@ only repo change of this session is the 6-line test fix.
 
 ## f) Next (ranked, bounded; 1-4 are this session's direct debt)
 
-1. Get `7dd8387` onto origin (daemon push, or an owner-authorized
+~~1. Get `7dd8387` onto origin (daemon push, or an owner-authorized~~ done (2026-12-03 - pushed; CI run 47183870003 on `84e1cc6` SUCCESS)
    `git push`) and read the CI run for it; if any VM check is red,
    fix it. Until then master is red on `stalwart-bind-e2e`.
-2. On the fixed tree: `buildflow --max-time 30m`, then the full
+~~2. On the fixed tree: `buildflow --max-time 30m`, then the full~~ done (2026-12-03 - 20-32 a/3: buildflow ran, full `nix flake check` EXIT 0)
    `nix flake check` (never concurrent), logs to `~/cache`, redirect
    never pipe. Read `.buildflow.yml` first (the BuildFlow session added
    14 lines in `cacfcbb`).
-3. TODO_LIST cross-repo row (`repo: SystemNix`): `tests/test-nix-email.nix`
+~~3. TODO_LIST cross-repo row (`repo: SystemNix`): `tests/test-nix-email.nix`~~ done (2026-12-03 - the TODO_LIST (repo: SystemNix) row exists, exact patch included)
    must mirror the `auth` object for Stalwart >= 1.2.2 (the
    `relay.auth.username` / `relay.auth.secret.filePath` form), same
    precedent as its `host` / `address` branch.
-4. pbx-artmann: run its four `nix-email-contract*` evals against this
+~~4. pbx-artmann: run its four `nix-email-contract*` evals against this~~ done (2026-12-03 - 16-33 a/3: 4/4 EXIT 0)
    tree (override input, no lock write) and record the verdict.
-5. README: replace "the VM battery re-run is in flight" with the
+~~5. README: replace "the VM battery re-run is in flight" with the~~ done (2026-12-03 - the README Verified-2026-12-03 paragraph, 16-33 a/4)
    measured result; write the dated "Verified 2026-12-03" paragraph
    from real evals (package versions at `c555305`, option names,
    migration marker/port/dump paths, demo port table, every cited
    `docs/probes/` path).
-6. README ledger "Stalwart 1.x": `stalwart_1` rename, the relay `auth`
+~~6. README ledger "Stalwart 1.x": `stalwart_1` rename, the relay `auth`~~ done (2026-12-03 - README ledger, 16-33 a/4 + 20-32 a/6)
    object (source citation + relay-e2e date), CLI and migrate from
    the pin, the CLI 2.0 output format (`✓ Upserted Certificate (1
    object)`), role-permission env var, spam-filter rules maintenance;
    parsedmarc section: correct "Do NOT drop that patch" (11.3.0 needs
    no postPatch); runbook executed entries; rule-F spacing at :709 and
    :1828.
-7. CHANGELOG `[Unreleased]` for everything since `v0.5.0` (pin advance,
+~~7. CHANGELOG `[Unreleased]` for everything since `v0.5.0` (pin advance,~~ done (2026-12-03 - 16-33 a/7)
    vendor train, retired vendor copies, relay `auth` dialect, CLI floor
    assertion, migration-assertion gating, module-import-eval truth
    fix, dprint exclude, bind-e2e assertion).
-8. AGENTS.md: ALL-LATEST version facts, the pin line, the
+~~8. AGENTS.md: ALL-LATEST version facts, the pin line, the~~ done (2026-12-03 - 16-33 a/5)
    `.config/metadata.yaml` gotcha, the false flake8 E501 rule at :196,
    the nix traps (`config.assertions` is the raw list; `let`-bound
    asserts are dead unless forced), the CLI-output trap, the daemon
    push-cadence caveat.
-9. `docs/DOMAIN_LANGUAGE.md`: pin rev, "0.16 mail stack" wording,
+~~9. `docs/DOMAIN_LANGUAGE.md`: pin rev, "0.16 mail stack" wording,~~ done (2026-12-03 - 16-33 a/6)
    relay auth wording.
-10. TODO_LIST audit: verify the claimed LANDED rows (L64, L82, L84) and
+~~10. TODO_LIST audit: verify the claimed LANDED rows (L64, L82, L84) and~~ done (2026-12-03 - 16-33 a/8 + the TODO header notes)
     STALE rows (L61, L87, L100, L111) against code and the consumer
     repos before touching them; re-date the header.
-11. Harvest the 06-51, 10-35 and this report's next-lists into
+~~11. Harvest the 06-51, 10-35 and this report's next-lists into~~ done (2026-12-03 docs-health pass)
     TODO_LIST (harvest-first rule).
-12. Living-docs audit findings (CONTRIBUTING.md:90 and :179, ROADMAP,
+~~12. Living-docs audit findings (CONTRIBUTING.md:90 and :179, ROADMAP,~~ done (2026-12-03 - 20-32 a/6)
     FEATURES, SECURITY.md:57) - each checked against the tree first.
-13. IP-DB cache: run the deployed parsedmarc 11.3.0 host-side with the
+~~13. IP-DB cache: run the deployed parsedmarc 11.3.0 host-side with the~~ done (2026-12-03 - 20-32 a/2)
     unit's environment (no `HOME`, no `XDG_CACHE_HOME`, DynamicUser-like
     uid) and see whether the WARNING fires; if yes, add
     `CacheDirectory` + `XDG_CACHE_HOME` with an eval pin and a VM
     assertion from that transcript.
-14. Verify the `stalwart-cli` 2.0.1 syntax the ledger quotes (`query
+~~14. Verify the `stalwart-cli` 2.0.1 syntax the ledger quotes (`query~~ done (2026-12-03 - 20-32 a/6)
     Tracer`, `delete Tracer --stdin`).
-15. Archive trimmed transcripts under `docs/probes/2026-12-03/`.
-16. Trash the `~/cache` leftovers (snapshot dir, dead helper script);
+~~15. Archive trimmed transcripts under `docs/probes/2026-12-03/`.~~ done (2026-12-03 - docs/probes/2026-12-03/)
+~~16. Trash the `~/cache` leftovers (snapshot dir, dead helper script);~~ done (verified 2026-12-03 - snap dir + dead helper gone; log-dir merge host-side)
     merge the two log directories.
-17. `scripts/check-deprecated-aliases.py`: re-measure the warnAlias
+~~17. `scripts/check-deprecated-aliases.py`: re-measure the warnAlias~~ done (2026-12-03 - the export-catalog half: 20-32 a/6; the warnAlias re-measure is the TODO_LIST deprecated-alias-lint hardening backlog row)
     count at `c555305`; `scripts/export-catalog.py`: version refresh +
     selftest + re-export.
-18. Demo VM smoke on 1.2.2 (`scripts/demo-smoke.py`); aarch64 build
+~~18. Demo VM smoke on 1.2.2 (`scripts/demo-smoke.py`); aarch64 build~~ done (2026-12-03 - docs/probes/2026-12-03-demo-smoke-1.2.2/ + 20-32 a/4 aarch64)
     proof for `packages.aarch64-linux.stalwart_1`.
-19. `docs/TELEMETRY.md` and `docs/MONITORING.md` version lines on
+~~19. `docs/TELEMETRY.md` and `docs/MONITORING.md` version lines on~~ done (2026-12-03 - 20-32 a/6 dated version notes; the residue is the TODO_LIST 1.2.2 re-verification residue row)
     1.2.2; CardDAV contacts probe re-run (row L81 re-arms).
-20. Re-run `deliverability-e2e` and `stalwart-relay-e2e` with
+~~20. Re-run `deliverability-e2e` and `stalwart-relay-e2e` with~~ resolved 2026-12-03 - not needed; the green CI runs are the evidence of record
     `--rebuild` only if their transcripts are needed.
-21. Annotate the 06-51 report's clock caveat once d) 9 is confirmed.
-22. SystemNix: float the `nix-email` lock and run their zero-warning
+~~21. Annotate the 06-51 report's clock caveat once d) 9 is confirmed.~~ resolved 2026-12-03 - NOT-DO: the d/9 confirmation never landed, so the annotation condition never fired
+~~22. SystemNix: float the `nix-email` lock and run their zero-warning~~ routed 2026-12-03 to the TODO_LIST (repo: SystemNix) hand-off row
     verification (their repo, owner nod, question g/1).
-23. Upstream nixpkgs PR #552103: the migration-assertion gating patch
+~~23. Upstream nixpkgs PR #552103: the migration-assertion gating patch~~ routed 2026-12-03 to the TODO_LIST Upstream PR #552103 migration-assertion patch row
     (owner review).
-24. pbx-artmann: tell them the 1.x migration rehearsal target moved to
+~~24. pbx-artmann: tell them the 1.x migration rehearsal target moved to~~ routed 2026-12-03 to the TODO_LIST 1.2.x post-upgrade steps row (pbx-artmann hand-off)
     1.2.2 and that CLI 2.0 output changed.
-25. Keep-or-drop `packages.stalwart-migrate` (equals the pin's).
-26. Docs corridor ritual: 25 overdue reports, 123 historical open
+~~25. Keep-or-drop `packages.stalwart-migrate` (equals the pin's).~~ routed 2026-12-03 to the TODO_LIST packages.stalwart-migrate keep-or-drop row
+~~26. Docs corridor ritual: 25 overdue reports, 123 historical open~~ done (2026-12-03 docs-health pass)
     items, 7 unharvested items of the 2026-11-18 13-32 report (owned by
     the BuildFlow session - coordinate).
-27. dprint plugin freshness (json, markdown, dockerfile) and the
+~~27. dprint plugin freshness (json, markdown, dockerfile) and the~~ routed 2026-12-03 to the TODO_LIST markdown plugin offline story row
     GitHub Actions pin audit.
-28. Bulwark row L80 re-check (nixpkgs#574920, upstream 1.21.x).
-29. Clean the repo root of stale `result*` symlinks.
-30. Tell project-meta its 4-space `yaml.Marshal` conflicts with dprint
+~~28. Bulwark row L80 re-check (nixpkgs#574920, upstream 1.21.x).~~ routed 2026-12-03 to the TODO_LIST Webmail release-train watch (Bulwark) row
+~~29. Clean the repo root of stale `result*` symlinks.~~ routed 2026-12-03 to the TODO_LIST Stale result* symlinks row
+~~30. Tell project-meta its 4-space `yaml.Marshal` conflicts with dprint~~ resolved 2026-12-03 - project-meta repo lane, outside this repo's backlog
     in formatting-enforced repos.
-31. A flake check that builds the wrapper toplevel with the stack
+~~31. A flake check that builds the wrapper toplevel with the stack~~ resolved 2026-12-03 - the throw-probe lives in module-import-eval; the SystemNix-side variant is their lane
     disabled (SystemNix-side variant of the throw-probe).
-32. `docs/INBOXCLEAN.md` re-verify if the demo smoke shows changes.
-33. Release decision `v0.6.0` (CHANGELOG cut, tag, GitHub release) -
+~~32. `docs/INBOXCLEAN.md` re-verify if the demo smoke shows changes.~~ done (2026-12-03 - JMAP shape UNCHANGED per docs/probes/2026-12-03-demo-smoke-1.2.2/)
+~~33. Release decision `v0.6.0` (CHANGELOG cut, tag, GitHub release) -~~ routed 2026-12-03 to ROADMAP open question 11
     owner, question g/3.
-34. `renovate.json`: dead config, drop or install (owner).
-35. Owner decisions parked: C39, C42, C44, C54, C18, C19, C22, the
+~~34. `renovate.json`: dead config, drop or install (owner).~~ routed 2026-12-03 to the TODO_LIST Renovate install-or-drop row (C19)
+~~35. Owner decisions parked: C39, C42, C44, C54, C18, C19, C22, the~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row
     demo.qcow2 history purge, the ratification sitting.
-36. SystemNix catalog description sync for the wrapper (their repo).
+~~36. SystemNix catalog description sync for the wrapper (their repo).~~ routed 2026-12-03 to the TODO_LIST SystemNix description-sync cadence row
 
 ## g) Questions for the owner (cannot be self-answered)
 

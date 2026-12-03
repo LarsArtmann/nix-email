@@ -205,83 +205,83 @@ untouched.
 
 ## f) Next (ranked, bounded; 1-6 are this session's direct debt)
 
-1. Fix `tests/stalwart-bind-e2e.nix`: assert the CLI 2.0.1 line the
+~~1. Fix `tests/stalwart-bind-e2e.nix`: assert the CLI 2.0.1 line the~~ done (2026-12-03 - `7dd8387`)
    transcript prints (`Upserted Certificate`), walk the REST of that
    test for the same class, rebuild the check
    (`nix build .#checks.x86_64-linux.stalwart-bind-e2e -L`), then
    confirm master green (`gh run list`). It is the only red.
-2. Sweep all tests for CLI-output assertions (`upserted`, `Updated`,
+~~2. Sweep all tests for CLI-output assertions (`upserted`, `Updated`,~~ done (2026-12-03 - 11-13 a/7: exactly one CLI-output grep)
    `Reconciled`, `Created`, `Removed`, `Done:`) against the recovered
    transcripts of the six green tests, so the next CLI bump cannot
    repeat item 1.
-3. Record the SystemNix break as a cross-repo TODO_LIST row (`repo:
+~~3. Record the SystemNix break as a cross-repo TODO_LIST row (`repo:~~ done (2026-12-03 - the TODO_LIST (repo: SystemNix) row exists)
    SystemNix`): `tests/test-nix-email.nix` must mirror the `auth`
    object for Stalwart >= 1.2.2, same precedent as its `host` /
    `address` mirror.
-4. Run pbx-artmann's four `nix-email-contract*` evals against this
+~~4. Run pbx-artmann's four `nix-email-contract*` evals against this~~ done (2026-12-03 - 16-33 a/3: pbx 4/4 EXIT 0)
    tree (override input, no lock write).
-5. Replace the README sentence "the VM battery re-run is in flight"
+~~5. Replace the README sentence "the VM battery re-run is in flight"~~ done (2026-12-03 - the README Verified-2026-12-03 paragraph, 16-33 a/4)
    with the measured result once item 1 is green; then write the dated
    "Verified 2026-12-03" paragraph from real evals.
-6. Trash the leftovers of d) 8; merge the two log directories.
-7. README ledger "Stalwart 1.x": `stalwart_1` rename, relay `auth`
+~~6. Trash the leftovers of d) 8; merge the two log directories.~~ done (verified 2026-12-03 - the snap dir + dead helper are gone; the log-dir merge is host-side housekeeping)
+~~7. README ledger "Stalwart 1.x": `stalwart_1` rename, relay `auth`~~ done (2026-12-03 - README ledger, 16-33 a/4 + 20-32 a/6)
    object, CLI / migrate from the pin, the CLI 2.0 output-format
    change; correct the parsedmarc "Do NOT drop that patch" bullet.
-8. CHANGELOG `[Unreleased]` for everything since `v0.5.0`.
-9. AGENTS.md: ALL-LATEST version facts, the pin line, the
+~~8. CHANGELOG `[Unreleased]` for everything since `v0.5.0`.~~ done (2026-12-03 - 16-33 a/7)
+~~9. AGENTS.md: ALL-LATEST version facts, the pin line, the~~ done (2026-12-03 - 16-33 a/5)
    `.config/metadata.yaml` gotcha, the false flake8 rule, the two nix
    traps (`config.assertions` is the raw list; `let`-bound asserts are
    dead unless forced), the CLI-output trap.
-10. `docs/DOMAIN_LANGUAGE.md`: pin rev, "0.16 mail stack" wording,
+~~10. `docs/DOMAIN_LANGUAGE.md`: pin rev, "0.16 mail stack" wording,~~ done (2026-12-03 - 16-33 a/6)
     relay auth wording.
-11. TODO_LIST audit: verify the claimed LANDED rows (L64, L82, L84)
+~~11. TODO_LIST audit: verify the claimed LANDED rows (L64, L82, L84)~~ done (2026-12-03 - 16-33 a/8 + the TODO header notes)
     and STALE rows before touching them; re-date the header.
-12. Harvest both reports' next-lists into TODO_LIST.
-13. Living-docs audit findings (CONTRIBUTING.md:90 and :179, ROADMAP,
+~~12. Harvest both reports' next-lists into TODO_LIST.~~ done (2026-12-03 docs-health pass)
+~~13. Living-docs audit findings (CONTRIBUTING.md:90 and :179, ROADMAP,~~ done (2026-12-03 - 20-32 a/6)
     FEATURES, SECURITY.md:57) - each checked against the tree first.
-14. IP-DB cache: reproduce parsedmarc 11.3.0's cache-path behaviour
+~~14. IP-DB cache: reproduce parsedmarc 11.3.0's cache-path behaviour~~ done (2026-12-03 - 20-32 a/2)
     host-side under the unit's sandbox; fix only if it reproduces.
-15. `buildflow --max-time 30m`, then the full `nix flake check`
+~~15. `buildflow --max-time 30m`, then the full `nix flake check`~~ done (2026-12-03 - 20-32 a/3)
     (never concurrent), then CI green.
-16. Read what `cacfcbb` did to `.buildflow.yml` (+14 lines) and to the
+~~16. Read what `cacfcbb` did to `.buildflow.yml` (+14 lines) and to the~~ done (2026-12-03 - read by the later passes; the dprint-format re-enable is 16-58 a/11)
     22 archived-corridor files before touching BuildFlow config or the
     corridor.
-17. Agree ownership with the concurrent session (docs corridor versus
+~~17. Agree ownership with the concurrent session (docs corridor versus~~ resolved 2026-12-03 - ownership settled by events; this corridor is archived by the docs-health pass
     tests / consumer contracts).
-18. Archive the evidence under `docs/probes/` (the recovered
+~~18. Archive the evidence under `docs/probes/` (the recovered~~ done (2026-12-03 - docs/probes/2026-12-03/ + the flood CI transcript, 20-32 a/1)
     transcripts).
-19. Re-run `deliverability-e2e` and `stalwart-relay-e2e` with
+~~19. Re-run `deliverability-e2e` and `stalwart-relay-e2e` with~~ resolved 2026-12-03 - not needed; the green CI runs are the evidence of record
     `--rebuild` only if their transcripts are needed.
-20. Verify the `stalwart-cli` 2.0.1 syntax the ledger quotes
+~~20. Verify the `stalwart-cli` 2.0.1 syntax the ledger quotes~~ done (2026-12-03 - 20-32 a/6: proven by the green migrate-1x rehearsal)
     (`query Tracer`, `delete Tracer --stdin`).
-21. Demo VM smoke on 1.2.2 (`scripts/demo-smoke.py`).
-22. CardDAV contacts probe re-run on 1.2.2.
-23. `scripts/check-deprecated-aliases.py` floor re-measure at
+~~21. Demo VM smoke on 1.2.2 (`scripts/demo-smoke.py`).~~ done (2026-12-03 - docs/probes/2026-12-03-demo-smoke-1.2.2/: five legs PASS)
+~~22. CardDAV contacts probe re-run on 1.2.2.~~ done (2026-12-03 - docs/probes/2026-12-03-demo-smoke-1.2.2/carddav-probe-1.2.2-trimmed.log: 17/18)
+~~23. `scripts/check-deprecated-aliases.py` floor re-measure at~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
     `c555305`; `scripts/export-catalog.py` version refresh + selftest.
-24. SystemNix: float the `nix-email` lock and run their zero-warning
+~~24. SystemNix: float the `nix-email` lock and run their zero-warning~~ routed 2026-12-03 to the TODO_LIST (repo: SystemNix) hand-off row
     verification (their repo, owner nod).
-25. Docs corridor ritual: 25 overdue reports, 123 historical open
+~~25. Docs corridor ritual: 25 overdue reports, 123 historical open~~ done (2026-12-03 docs-health pass)
     items.
-26. Release decision `v0.6.0` (owner).
-27. dprint plugin freshness (json, markdown, dockerfile) and the
+~~26. Release decision `v0.6.0` (owner).~~ routed 2026-12-03 to ROADMAP open question 11
+~~27. dprint plugin freshness (json, markdown, dockerfile) and the~~ routed 2026-12-03 to the TODO_LIST markdown plugin offline story row
     GitHub Actions pin audit.
-28. Bulwark row L80 re-check.
-29. `docs/TELEMETRY.md` and `docs/MONITORING.md` version lines on
+~~28. Bulwark row L80 re-check.~~ routed 2026-12-03 to the TODO_LIST Webmail release-train watch (Bulwark) row
+~~29. `docs/TELEMETRY.md` and `docs/MONITORING.md` version lines on~~ done (2026-12-03 - 20-32 a/6 dated version notes; the series diff is the TODO_LIST 1.2.2 re-verification residue row)
     1.2.2.
-30. Upstream nixpkgs PR #552103: the migration-assertion gating patch
+~~30. Upstream nixpkgs PR #552103: the migration-assertion gating patch~~ routed 2026-12-03 to the TODO_LIST Upstream PR #552103 migration-assertion patch row
     (owner review).
-31. pbx-artmann: tell them the 1.x migration rehearsal target moved to
+~~31. pbx-artmann: tell them the 1.x migration rehearsal target moved to~~ routed 2026-12-03 to the TODO_LIST 1.2.x post-upgrade steps row (pbx-artmann hand-off)
     1.2.2.
-32. Keep-or-drop `packages.stalwart-migrate` (equals the pin's).
-33. Clean the repo root of stale `result*` symlinks.
-34. aarch64 build proof for `packages.aarch64-linux.stalwart_1`.
-35. `docs/INBOXCLEAN.md` re-verify if the demo smoke shows changes.
-36. SystemNix catalog description sync for the wrapper (their repo).
-37. Tell project-meta its 4-space `yaml.Marshal` conflicts with dprint.
-38. `renovate.json`: dead config, drop or install (owner).
-39. Owner decisions parked: C39, C42, C44, C54, C18, C19, C22, the
+~~32. Keep-or-drop `packages.stalwart-migrate` (equals the pin's).~~ routed 2026-12-03 to the TODO_LIST packages.stalwart-migrate keep-or-drop row
+~~33. Clean the repo root of stale `result*` symlinks.~~ routed 2026-12-03 to the TODO_LIST Stale result* symlinks row
+~~34. aarch64 build proof for `packages.aarch64-linux.stalwart_1`.~~ done (2026-12-03 - 20-32 a/4)
+~~35. `docs/INBOXCLEAN.md` re-verify if the demo smoke shows changes.~~ done (2026-12-03 - JMAP shape UNCHANGED per docs/probes/2026-12-03-demo-smoke-1.2.2/)
+~~36. SystemNix catalog description sync for the wrapper (their repo).~~ routed 2026-12-03 to the TODO_LIST SystemNix description-sync cadence row
+~~37. Tell project-meta its 4-space `yaml.Marshal` conflicts with dprint.~~ resolved 2026-12-03 - project-meta repo lane, outside this repo's backlog
+~~38. `renovate.json`: dead config, drop or install (owner).~~ routed 2026-12-03 to the TODO_LIST Renovate install-or-drop row (C19)
+~~39. Owner decisions parked: C39, C42, C44, C54, C18, C19, C22, the~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row
     demo.qcow2 history purge, the ratification sitting.
-40. A flake check that builds the wrapper toplevel with the stack
+~~40. A flake check that builds the wrapper toplevel with the stack~~ resolved 2026-12-03 - the throw-probe lives in module-import-eval; the SystemNix-side variant is their lane
     disabled (SystemNix-side variant of the throw-probe).
 
 ## g) Questions for the owner (cannot be self-answered)
