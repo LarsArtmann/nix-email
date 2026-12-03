@@ -110,6 +110,48 @@ test comments) is load-bearing. Discoverability instead rests on the
   (`nix-email-contract`) and pbx-artmann (`nix-email-contract`, `-flip`,
   `-cut`, `-retire`). A break there is a TODO_LIST row tagged
   `(repo: <name>)`, not an edit in their tree.
+- STALWART SURFACE: the wrapper VENDORS the 0.16 module
+  (`modules/stalwart-module/`, nixpkgs PR #552103; `pkgs.stalwart`
+  remains the 0.15.5 line); the pre-1.0 binary = the pin's
+  `stalwart_0_16`. x86-64-v2 is absorbed in VMs by tests/common.nix
+  `v2CpuPatches` (`-cpu max`, TCG-safe), applied at TEST level via
+  `defaults = common.v2CpuPatches;` in every runNixOSTest so a node
+  cannot forget it; real hosts need a consumer-side v2 CPU check (an
+  assertion-based guard is IMPOSSIBLE: reading
+  `virtualisation.qemu.options` from assertions recurses via
+  system.build.toplevel, and options-existence cannot discriminate VM
+  evals - proven 2026-10-28).
+- ALL-LATEST VENDOR TRAIN (owner decision 2026-11-05, standing):
+  parsedmarc is VENDORED-AHEAD via `services.dmarc-monitor.package`
+  (single-source `pkgs/parsedmarc/`; the nixpkgs module has NO package
+  option, the wrapper renders ExecStart with mkForce); Stalwart 1.x
+  server + webui + spam-filter are vendored in `pkgs/stalwart_1/` (the
+  retired `stalwart_1_0`/`stalwart-cli-1_0` names must not come back);
+  the provisioning CLI is the pin's `stalwart-cli` (floor-asserted),
+  `packages.stalwart-migrate` re-exports the pin's and MUST build
+  WITHOUT its default `enterprise` feature. The module DEFAULT is the
+  1.x line since the owner flip of 2026-11-15; 1.0.0 is a hard store
+  boundary: a pre-1.0 store runs the migration
+  (`stalwart-migrate-1x-e2e` is the rehearsal) BEFORE switching, or
+  pins `stalwart_0_16`; the migrate e2es pin their 0.16 seeding nodes
+  explicitly.
+- Version truth (split-brain rule): CURRENT version numbers live in the
+  README status blockquote + ledger ONLY - eval them
+  (`nix eval .#nixosConfigurations.demo.config.services.stalwart.package.version`,
+  `.services.stalwart.package.webui.version`,
+  `.services.dmarc-monitor.package.version`; pin attrs via
+  `(builtins.getFlake "github:NixOS/nixpkgs/<rev>")
+  .legacyPackages.x86_64-linux`), never from memory.
+- systemd namespace traps (three VM runs, 2026-10-28): ReadWritePaths
+  with the `-` prefix is evaluated ONCE at namespace setup - a path that
+  appears LATER (e.g. postfix's localMail maildir at first delivery)
+  never gets the rw bind and ProtectSystem=strict keeps it read-only
+  forever (silent Errno 30). EVERY ExecStartPre command is namespaced -
+  the `+` prefix exempts only user/group/credentials, NOT mounts, so a
+  pre-creation step dies at `226/NAMESPACE` before its command runs.
+  Pre-create such paths via systemd.tmpfiles (boot time) and whitelist
+  UNPREFIXED so regressions fail the unit loudly; the dmarc localMail
+  contract is eval-pinned in dmarc-eval's localMail-shape eval.
 
 ## The gate
 
@@ -133,6 +175,32 @@ the claim. `--rebuild` trap (hit twice, 2026-10-30): on a derivation
 that was NEVER built it errors with "some outputs are not valid, so
 checking is not possible" (it implies --check against a prior build) -
 drop it for first builds, they execute anyway.
+
+Known lint noise - deliberate non-fixes, do NOT "repair": the
+parsedmarc-e2e fetchurl sha256 fixture pin (nix-checker hardcoded-hash
+findings are wrong about fixtures); ruff F821 in
+tests/fixtures/debug-template.py (silenced in-file - the driver injects
+names at runtime); `{ ... }` vs `{...}` in tests/*.nix coexist
+intentionally; nix-checker port-collision findings are cross-context
+false positives (root-fixed in the checker - keep the step); bandit
+B404/B603/B108 on host-parse-fixture.py and vulture `auth` on
+migrate_v016.py are accepted noise / false positive.
+
+Workflow edits need a LOCAL actionlint WITH shellcheck (devShell or the
+pre-push `nix shell` fallback - bare `nix run nixpkgs#actionlint` is
+blind); heredocs with quoted delimiters dissolve the SC2016/2064/1012
+quoting crab-walk. statix W20 is FIXED, not tolerated: collapse
+`services = { stalwart = { ... }; }` blocks ALL the way down in VM-test
+node configs. vulnix crashes fleet-wide (NVD retired the legacy feeds),
+skipped in .buildflow.yml (BuildFlow's "unscannable store path" hint is
+a misdiagnosis of that crash).
+
+`config.assertions` is the RAW list: every assertion sits in it whether
+it passes or fails, so a test that checks an assertion's PRESENCE can
+never fire (two "trips" checks were exactly that until 2026-12-02). Trip
+checks are truth-based (`!a.assertion && a.message == ...`), and asserts
+bound in a `let` are dead unless forced; `tests/module-import-eval.nix`
+is the pattern.
 
 Reading a CI log: `gh run view <id> --log-failed` stamps every line with
 its FLUSH time and output arrives in batches, so a batch that did not
@@ -241,6 +309,16 @@ The markdown lints and the drift alarm read the git INDEX, not the
 working tree (`git ls-files` supplies the file list), so an uncommitted
 add/delete makes them scan a different set than the tree you are looking
 at - stage first, or pass the paths explicitly.
+
+Repo-tool traps: `rg -rln` is NOT "recursive + line-number" (`-r`
+REPLACES matches with the next arg and corrupts output; use `rg -l -n`);
+bare `nix fmt` forwards no paths and dies on STDIN (check-mode:
+`nix fmt -- . --check`; run before yielding on any session that touched
+`.nix` - the daemon pushes mid-session). Since 2026-11-01 the flake
+`nix fmt` is a UNIFIED wrapper (alejandra for `.nix`, dprint for
+json/yaml/markdown/dockerfile), so a green `nix fmt` proves BOTH
+toolchains. Extract cross-file identifiers mechanically (`grep -o`,
+`git diff` read-back), never from memory.
 
 Convention for new repo python: `#!/usr/bin/env python3`, `from __future__
 import annotations`, typed signatures on the helpers, `check=False` where
@@ -354,6 +432,19 @@ refusals - the DynamicUser/XDG trap above was pinned this way) and
 nothing else. It never exercises the VM listener/network path, so a
 green probe never retires a VM run.
 
+Reload-action egress dependence (2026-10-30, proven from this tree + the
+pbx-artmann VM): the provision plan's trailing reload action makes
+stalwart RE-VALIDATE its settings, and an Oidc Directory in the plan
+turns that validation into a NETWORK operation - the discovery document
+AND the jwks_uri are GETed over HTTPS via the system resolver and the
+SYSTEM trust store (rustls-platform-verifier; the issuer field must
+byte-equal the plan's issuerUrl). Inside a nix build sandbox the VM has
+no egress at all, so ANY test that provisions an Oidc directory dies at
+the reload's fetch (validationFailed, "Discovery fetch failed"). The
+working stub pattern lives in pbx-artmann's
+tests/stalwart-host-wiring.nix: /etc/hosts pin + loopback HTTPS server
+serving the real discovery doc + security.pki.certificateFiles CA.
+
 ## Release procedure
 
 Distilled from the v0.3.0/v0.3.1 cuts (2026-09-17). The auto-commit daemon
@@ -418,6 +509,22 @@ indents, so formatting it re-breaks at the next `meta touch`; that was
 the red "Enforce formatting" CI step 2026-11-19 to 2026-12-02). When
 touching hook config, `core.hooksPath` can dangle silently: `git config
 core.hooksPath && ls "$(git config core.hooksPath)"`.
+
+Buildflow's `nix-fmt` step copies the `.nix` files into a temp dir and
+runs `nix fmt` THERE, so the unified wrapper must tolerate a CWD without
+`dprint.json` (it skips the dprint half with a note since 2026-11-02).
+Do NOT "fix" that by pinning the config inside the wrapper: BuildFlow's
+copy does not carry `dprint.json`, and `${../dprint.json}` resolves to a
+store path that does not exist at eval time (tried, broke the step
+differently). The archive freeze (`dprint.json` excludes) is
+convention-only: a tool that runs dprint through a RELOCATED config
+drops the excludes (dprint resolves them against the config file's
+directory). BuildFlow did exactly that until 2026-12-03 (gotcha #320)
+and `buildflow --fix` reformatted 22 frozen reports; fixed binary =
+`buildflow --version` 6f8356a6 or newer. If frozen files ever show up
+reformatted: contain via `.buildflow.yml` `skip_steps`, restore from the
+commit BEFORE the reformat, then check the binary version before
+anything else.
 
 ## Probe scripts (docs/probes)
 
