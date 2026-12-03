@@ -1201,6 +1201,20 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   `stalwart-bind-e2e` was red on this for one CI run (`7dd8387`).
   `answering at http://127.0.0.1:8080 (configured: ...)` is the
   WRAPPER's own `stalwart-provision` line, not CLI output.
+- **Rate limiter windows are CLOCK-ALIGNED** (source: 1.2.2
+  `crates/store/src/dispatch/lookup.rs` `RateWindow::new` - `index =
+  now / period` and `expires_in = period - now % period` both derive
+  from the wall clock, and `index` is part of the bucket key): a `3/1m`
+  bucket refills at every wall-clock :00, NOT 60 s after its first
+  hit. A burst at :59 followed by a probe at :01 sees a fresh bucket.
+  This is the root cause of two "refill flakes" in the e2e flood
+  subtest (2026-10-19 single observation; CI run `47112189601`,
+  2026-12-03: burst 13:15:59.4, probe 13:16:01.5, 3 banners + 7
+  hangups in the burst, then a banner). The subtest now parks the VM
+  in the first half of a minute before the burst (`tests/stalwart-e2e.nix`);
+  any new limiter probe must do the same or stay well inside one
+  window. Sizing consequence: a limiter can admit up to 2x its rate
+  across a boundary (the tail of one window plus the head of the next).
 - **stalwart-migrate's Cargo defaults include `enterprise`** (its
   `default = ["rocks", "enterprise"]`): a default build writes an
   enterprise-flavored target store, and the tool's own contract is "the
