@@ -117,7 +117,7 @@ Interrupted by this report demand mid-investigation.
    ANNOTATE scope, `syn_` policy, and now the Renovate-app install
    decision (new evidence: never ran).~~ PR #1 done (merged); ANNOTATE done; rest _(routed: TODO_LIST rows / ROADMAP)_
 8. ~~Cut release 0.3.0 once PR #1 resolves (Unreleased is thick).~~ _(routed: TODO_LIST High row - PR #1 merged, UNBLOCKED)_
-9. ~~Standing D1-gated and user-blocked rows otherwise unchanged.~~ standing (TODO_LIST)
+9. ~~Standing D1-gated and user-blocked rows otherwise unchanged.~~ **→ routed to the TODO_LIST D1-gated rows (2026-12-03 docs-health pass)**
 
 ## g) QUESTIONS (cannot resolve myself)
 

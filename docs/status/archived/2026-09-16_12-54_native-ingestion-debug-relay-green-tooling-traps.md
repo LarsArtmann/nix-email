@@ -186,7 +186,7 @@ STILL OPEN — four real bugs found and fixed, one mystery remaining.
    repo is green-path.~~ done (solved within the hour: wrong endpoint, 15-21 §a/1 - no budget call needed)
 3. ~~**Q6 verdict** (standing from earlier): junk-filing — accept
    per-account sieve (webmail/JMAP) as the answer, or draft the Stalwart
-   feature request from the README ledger first?~~ standing user decision (ROADMAP Q6)
+   feature request from the README ledger first?~~ standing user decision (ROADMAP Q6) **→ routed to ROADMAP open question 6 (2026-12-03 docs-health pass)**
 
 ## Session artifacts
 

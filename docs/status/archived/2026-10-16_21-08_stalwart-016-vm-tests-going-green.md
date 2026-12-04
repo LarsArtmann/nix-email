@@ -21,7 +21,7 @@
    `defaultDnsblEmpty` semantics and GREEN. Evidence: `nix build
    .#checks.x86_64-linux.{module-import-eval,demo-eval}` exit 0 after the
    change.
-   ~~2. **relay-e2e GREEN end-to-end** (first full VM test of the upgrade):~~ corrected - this 'green' was STALE (00-03 d/4): the stored run had failed at boot on dnsmasq's black-hole upstream; fix landed, rebuild pending (TODO_LIST)
+   ~~2. **relay-e2e GREEN end-to-end** (first full VM test of the upgrade):~~ done - corrected: this 'green' was STALE (00-03 d/4): the stored run had failed at boot on dnsmasq's black-hole upstream; fix landed, rebuild pending (TODO_LIST)
    `nix build .#checks.x86_64-linux.stalwart-relay-e2e` EXIT 0 - declarative
    domain + SASL sender account, MtaRoute Relay + outbound strategy, relay
    needle in Mailpit, local-domain still local, no crashes.

@@ -35,12 +35,12 @@ Headline: the one in-progress plan item (M14) is now **shipped with a stronger d
 
 ## c) NOT STARTED
 
-- ~~**D1/D2-gated production build-out**: M22 declarative domains/accounts, M23 backup/DR, M24 DNS Terraform, M25 migration/cutover, M26 DMARC-live + OIDC; C12 live rua validation; C14 placeholder-secret rotation; sops-key-audit run.~~ still open - TODO_LIST D1-gated rows (unchanged; hard-gated by design)
-- ~~**Monitoring encoding** (C24/C29-gated): queue-poll alert rule, auth-failure journald rules, dead-man switch, Gatus templates, capacity rules, Resend webhook telemetry, routing table, round-trip canary implementation.~~ still open - all SPECCED in MONITORING.md; encoding waits on C24/C29 + consumer-side work
+- ~~**D1/D2-gated production build-out**: M22 declarative domains/accounts, M23 backup/DR, M24 DNS Terraform, M25 migration/cutover, M26 DMARC-live + OIDC; C12 live rua validation; C14 placeholder-secret rotation; sops-key-audit run.~~ still open - TODO_LIST D1-gated rows (unchanged; hard-gated by design) **→ routed to ROADMAP themes 1-3 (2026-12-03 docs-health pass)**
+- ~~**Monitoring encoding** (C24/C29-gated): queue-poll alert rule, auth-failure journald rules, dead-man switch, Gatus templates, capacity rules, Resend webhook telemetry, routing table, round-trip canary implementation.~~ still open - all SPECCED in MONITORING.md; encoding waits on C24/C29 + consumer-side work **→ routed to ROADMAP theme 4 (2026-12-03 docs-health pass)**
 - ~~**demo-VM hostfwd/API hang root-cause** (C57) and the g2 Mailpit-sink demo extension.~~ root-cause DONE (02-58 a/3-a/4: firewall + systemd-PATH curl); g2 still open (user call)
 - ~~**docs-health ANNOTATE passes** over the five candidate reports + archive sweep (zero eligible until annotate runs).~~ done - 02-58 a/11-a/14 (five candidates) + the 2026-09-29 pass (seven more reports annotated; 17_17-28 archived)
-- ~~**Resend live actions**: API key for the :587 smoke; webhook endpoint setup.~~ still open - TODO_LIST blocked row + decision-batch C16-adjacent (user actions)
-- ~~**User-decision batch**: C18/C19/C20/C22/C34, Q4/Q5/Q6 — all unanswered (all have recommendations ready).~~ still open - decision-batch (unchanged)
+- ~~**Resend live actions**: API key for the :587 smoke; webhook endpoint setup.~~ **→ routed to the TODO_LIST Resend SASL smoke row + decision-batch C16-adjacent (2026-12-03 docs-health pass)**
+- ~~**User-decision batch**: C18/C19/C20/C22/C34, Q4/Q5/Q6 — all unanswered (all have recommendations ready).~~ **→ routed to the TODO_LIST ratification-sitting row (decision-batch unchanged, 2026-12-03 docs-health pass)**
 - ~~**New from this session**: repo-wide sweep for further stale version claims (ROADMAP.md and older planning docs were NOT checked this session — the v0.2.0 rot was found in four files; odds are it is not alone).~~ done - the 2026-09-29 docs-health pass checked ROADMAP + both planning docs; the 19-23 plan's two v0.2.0→v0.3.1 pin-claims corrected inline; living docs grep-clean
 - ~~Dependabot branch (`dependabot/github_actions/...`) review.~~ done - PR #2 squash-merged 2026-09-22 (02-58 a/2)
 

@@ -99,7 +99,7 @@ paid as tuition along the way.
 - ~~mailsuite issue file-or-skip (draft ready).~~ _(routed: TODO_LIST row)_
 - ~~Dependabot PR #1 merge decision (MERGEABLE/CLEAN since session 6).~~ done (user MERGED it 2026-09-16 16:08 UTC - `20fd3a9`)
 - ~~GH013 / GitHub Discussions enable-or-keep-issues-only.~~ GH013: _(routed: SystemNix row)_; Discussions: _(routed: TODO_LIST row)_
-- ~~D1 (rua mailbox / live enablement), D2, Q6 verdicts — gate ROADMAP work.~~ standing user decisions (ROADMAP)
+- ~~D1 (rua mailbox / live enablement), D2, Q6 verdicts — gate ROADMAP work.~~ **→ routed to ROADMAP open questions 1-2 + 6 (2026-12-03 docs-health pass)**
 - ~~Release 0.3.0 cut (waits on PR #1 resolution).~~ _(routed: TODO_LIST High row - gate CLEARED, PR #1 merged)_
 - ~~SystemNix ~75-commit push + CI-debt clearing (parallel-session overlap).~~ _(routed: TODO_LIST SystemNix row)_
 - ~~Resend SASL smoke test (needs account/API key).~~ _(routed: TODO_LIST row)_
@@ -163,9 +163,9 @@ User decisions (minutes each, unblock everything below them):
 2. ~~mailsuite: file / tweak / skip the staged draft.~~ _(routed: TODO_LIST row)_
 3. ~~Dependabot PR #1: merge or close.~~ done (MERGED 2026-09-16 16:08 UTC)
 4. ~~GH013 / Discussions enable-or-issues-only.~~ _(routed: SystemNix row / TODO_LIST row)_
-5. ~~D1 rua-mailbox decision → unblocks 19/20/21.~~ standing (ROADMAP D1)
-6. ~~Q6 Junk-filing verdict → gates 24.~~ standing (ROADMAP Q6)
-7. ~~D2 license follow-through (whatever ROADMAP D2 resolves to).~~ standing (ROADMAP D2)
+5. ~~D1 rua-mailbox decision → unblocks 19/20/21.~~ **→ routed to ROADMAP open question 1 (2026-12-03 docs-health pass)**
+6. ~~Q6 Junk-filing verdict → gates 24.~~ **→ routed to ROADMAP open question 6 (2026-12-03 docs-health pass)**
+7. ~~D2 license follow-through (whatever ROADMAP D2 resolves to).~~ **→ routed to ROADMAP open question 2 (2026-12-03 docs-health pass)**
 
 Small self-serve (each verified-needed by this session):
 8. ~~FEATURES.md: add offline + option-docs assertions to the `dmarc-eval`
@@ -181,10 +181,10 @@ on tags), notes with lock rev/narHash pin (1h).~~ _(routed: TODO_LIST High row -
 Watch items (passive, recurring):
 13. ~~nixpkgs#563651 / #563652 / #563777 / mjs#662 / mjs#663 responses
 (dotlambda's "upstream PR first" is answered by #663 — watch merge).~~ _(routed: TODO_LIST watch row)_
-14. ~~Stalwart >0.15.5 release watch (module README note requirement).~~ standing (Pin-advance runbook doctrine, README)
+14. ~~Stalwart >0.15.5 release watch (module README note requirement).~~ **→ routed to the README Pin-advance runbook doctrine (2026-12-03 docs-health pass)**
 15. ~~parsedmarc / mailsuite / imapclient minor bumps on nixpkgs moves
-(always paired with SystemNix lock rev, compat doctrine).~~ standing (Pin-advance runbook, README)
-16. ~~mailsuite issue thread (once filed): PR offer stands in the draft.~~ _(rides the TODO_LIST file-or-skip row)_
+(always paired with SystemNix lock rev, compat doctrine).~~ standing (Pin-advance runbook, README) **→ routed to the TODO_LIST All-latest vendor-train watch row (2026-12-03 docs-health pass)**
+16. ~~mailsuite issue thread (once filed): PR offer stands in the draft.~~ done (2026-10-31 - upstream fixed mailsuite#65 themselves; the watch row records it)
 
 SystemNix side (parallel-session overlap, user-gated):
 17. ~~Push the ~75 commits, clear CI debt (statix sweep, `syn_` policy,
@@ -196,7 +196,7 @@ SystemNix side (parallel-session overlap, user-gated):
 
 Hardening / quality (self-serve, low urgency):
 22. ~~ROADMAP Gatus external-view checks (starttls :25, tls :993, cert
-expiry).~~ standing (already a ROADMAP §4 raw idea - no TODO row needed)
+expiry).~~ standing (already a ROADMAP §4 raw idea - no TODO row needed) **→ routed to ROADMAP theme 4 (2026-12-03 docs-health pass)**
 23. ~~Consider strict required-check enforcement (no bypass) once the
 daemon/commit flow is settled — see g/7.~~ _(routed: TODO_LIST branch-protection policy row)_
 24. ~~Stalwart upstream FR: declarative server-side Junk filing (30m, Q6).~~ _(routed: TODO_LIST row, Q6-gated)_

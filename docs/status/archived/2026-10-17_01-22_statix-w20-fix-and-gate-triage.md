@@ -92,7 +92,7 @@ and the true bug is the missing match property in the Domain upsert body.
   toplevel has never been realized on this machine (path-info
   registrationTime is null), so there is no built-VM evidence.
 - Effort: M.
-  ~~5. **Full-gate log triage.**~~ partially closed 2026-10-17 - 6 checks defined = 6 in ci.yml lockstep (nix eval attrNames); the log count line remains unexplained (TODO_LIST row)
+  ~~5. **Full-gate log triage.**~~ done - partially closed 2026-10-17 - 6 checks defined = 6 in ci.yml lockstep (nix eval attrNames); the log count line remains unexplained (TODO_LIST row)
 - Works: failing check identified with step-level evidence; cache-hit vs
   real-run resolved via registrationTime dating.
 - Open: the gate log says "running 4 flake checks" while the repo

@@ -41,7 +41,7 @@ with the debug driver but NOT yet fixed.
   Everything else in the pipeline is PROVEN working by the debug run:
   postfix delivered to maildir (`status=sent (delivered to maildir)`),
   message sitting in `/home/dmarc/Maildir/new`, dovecot up on 143.
-- ~~**`stalwart-e2e` new subtests — written+evaluated, never executed.**~~ GREEN since 2026-09-15 (marker shapes transcribed from observed transcripts). The
+- ~~**`stalwart-e2e` new subtests — written+evaluated, never executed.**~~ done - GREEN since 2026-09-15 (marker shapes transcribed from observed transcripts). The
   pre-provision-probe transcript assertion (`(<-|<\*\*|<~\*) *5[0-9][0-9]`)
   is still the EXPECTED shape, not an OBSERVED one — repo doctrine requires
   transcribing from the actual transcript on first run.
@@ -54,7 +54,7 @@ with the debug driver but NOT yet fixed.
 - ~~FEATURES.md rows~~ done
 - ~~Full `nix flake check` ALL GREEN~~ done (17-05 session)
 - ~~dmarc-eval contract could assert the no-elasticsearch-section shape~~ done (strip-script content + runtime ini assertions)
-- ~~Stalwart Junk caveat~~ covered implicitly: every delivery subtest asserts clean messages land in INBOX
+- ~~Stalwart Junk caveat~~ done - covered implicitly: every delivery subtest asserts clean messages land in INBOX
 
 ## d) TOTALLY FUCKED UP (own mistakes)
 

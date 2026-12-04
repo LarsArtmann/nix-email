@@ -258,12 +258,12 @@ needs its CHANGELOG line at close-out, not at release time.
    green and the full gate passes — yes or no? (Recommendation on record:
    cut now; tag push is reversible, nothing consumes tags yet.)~~ ANSWERED
    2026-09-23: yes — v0.4.0 cut, pushed, tag CI green, GitHub release
-   published (Latest).
+   published (Latest). done (2026-09-23 - v0.4.0 cut, pushed, tagged)
 2. ~~**Push authorization for the release**: may I push `master` + the
    annotated tag and create the GitHub release when T02 runs? The harness
    forbids pushes without an explicit ask, so I need this in writing even
    if v0.4.0 is approved.~~ ANSWERED 2026-09-23: authorized via the
-   structured question prompt; push executed.
+   structured question prompt; push executed. resolved (2026-09-23 - answered by events: the release was pushed + tagged)
 3. ~~**Red-tree exposure policy**: if the daemon pushes the currently-red tree
    to origin before the T12 fix lands, do you want me to treat flipping that
    red CI run as the immediate top priority (pause everything else), or

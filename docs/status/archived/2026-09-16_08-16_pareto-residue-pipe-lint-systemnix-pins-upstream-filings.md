@@ -171,8 +171,8 @@ run 35060437773 exercised). Disclosed above in full.
 11. ~~_(user click)_ GH013 unblock URL → push SystemNix (~52 commits) → watch
     the workflows run on a clean tree for the first time in days.~~ _(routed: TODO_LIST SystemNix row - still user-gated)_
 12. ~~_(user)_ Q6 junk-filing verdict (c+d recommended) → if (d), draft the
-    Stalwart upstream feature request.~~ standing user decision (ROADMAP Q6; the FR is a TODO_LIST row gated on it)
-13. ~~_(user)_ D1/D2 → unlocks the P2 spine (Terraform → VPS → migration).~~ standing user decisions (ROADMAP)
+    Stalwart upstream feature request.~~ standing user decision (ROADMAP Q6; the FR is a TODO_LIST row gated on it) **→ routed to ROADMAP open question 6 (2026-12-03 docs-health pass)**
+13. ~~_(user)_ D1/D2 → unlocks the P2 spine (Terraform → VPS → migration).~~ **→ routed to ROADMAP open questions 1-2 (2026-12-03 docs-health pass)**
 14. ~~_(user)_ ANNOTATE scope for docs/status.~~ done (2026-09-16 evening pass: all `2026-0*` files annotated + archived)
 15. ~~_(user)_ secret-scan `syn_` policy decision on SystemNix CI.~~ _(routed: inside the TODO_LIST SystemNix row)_
 
@@ -186,10 +186,10 @@ run 35060437773 exercised). Disclosed above in full.
 2. ~~**Q6 junk-filing** (ROADMAP): a JMAP-automation / b webmail / c tag-only
    end-state / d upstream feature request — recommendation on the table is
    **c+d** (source-verified: settings sieve cannot fileinto on 0.15.5).
-   This decides whether I draft the Stalwart upstream filing (18a).~~ standing user decision (ROADMAP Q6; TODO_LIST row pre-staged for the (d) branch)
+   This decides whether I draft the Stalwart upstream filing (18a).~~ standing user decision (ROADMAP Q6; TODO_LIST row pre-staged for the (d) branch) **→ routed to ROADMAP open question 6 (2026-12-03 docs-health pass)**
 3. ~~**D1/D2**: still gate the entire production spine (Terraform, VPS,
    migration, cutover). Even a one-line "D1 = stay on evo-x2 for monitoring"
-   unblocks task 25+ scoping.~~ standing user decisions (ROADMAP)
+   unblocks task 25+ scoping.~~ **→ routed to ROADMAP open questions 1-2 (2026-12-03 docs-health pass)**
 
 ---
 
