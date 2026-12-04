@@ -174,7 +174,7 @@ Gated on D1 (rotation-due check before live enablement). **No recommendation nee
 
 `[Unreleased]` carries a release-worthy payload: M14 hardening options, fleet eval guards, `module-import-eval`, TLS-RPT e2e, the nixpkgs pin advance (+ workaround retirement).
 
-- **[rec] Cut `v0.4.0` now** — checkpoints the pin advance for the fleet and gives SystemNix's hard-pin call (C17a) a stable ref to pin to. ~~user approved 2026-09-23; v0.4.0 cut, pushed, tag CI green, GitHub release published (Latest).~~
+- **[rec] Cut `v0.4.0` now** — checkpoints the pin advance for the fleet and gives SystemNix's hard-pin call (C17a) a stable ref to pin to. ~~user approved 2026-09-23; v0.4.0 cut, pushed, tag CI green, GitHub release published (Latest).~~ resolved 2026-09-23 (v0.4.0 shipped)
 
 ### C39 — MemoryMax ownership (new 2026-10-16, from the nix-review session)
 
