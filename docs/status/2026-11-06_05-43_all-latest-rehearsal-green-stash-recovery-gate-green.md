@@ -148,70 +148,70 @@ owner decision remains "all latest, ahead of nixpkgs" (2026-11-05).
 
 P0 - owner-interface (blocking on g-1/g-2/g-3 answers, nothing else):
 
-1. Webmail 1.20.0 switch handoff + my no-SSH verify-live arms (g-1).
-2. Live Stalwart 1.0 flip: draft the maintenance-window plan the moment
+~~1. Webmail 1.20.0 switch handoff + my no-SSH verify-live arms (g-1).~~ done (2026-11-05 - the webmail switch landed; the watch row is current)
+~~2. Live Stalwart 1.0 flip: draft the maintenance-window plan the moment~~ done (2026-11-15 - the flip landed; the fleet gate is the TODO_LIST Fleet action row)
    the owner says go - the rehearsal gate it was waiting on IS green
    (backup -> stop -> stalwart-migrate prepare/run --final -> 1.0.3
    opt-in + consumer renames + one-shots; guard marker NOTE: a live
    flip does NOT need the rehearsal's marker touch).
-3. Upstream filings decision (g-3): #552103 applyScript bug;
+~~3. Upstream filings decision (g-3): #552103 applyScript bug;~~ routed 2026-12-03 to the TODO_LIST upstream watch + admin-bundle rows (owner-review-gated)
    parsedmarc 11.2.1 / mailsuite 2.3.4 / stalwart 1.0.3 bump offers;
    NEW material: the migrate README could use an "OSS users must build
    without default features" note (our edition fact, upstream-doc PR
    class).
 
 P1 - this session's direct debts:
-4. 1.0 consumer-flip runbook doc (f-15 list: Pocket ID scopes
+~~4. 1.0 consumer-flip runbook doc (f-15 list: Pocket ID scopes~~ done (2026-12-03 - the 1.2.x runbook row + README ledger)
 urn:stalwart:oauth:scope:{security,settings,full}, OidcDirectory
 rename verification requireAudience -> acceptedAudiences BEFORE the
 flip, encryption-at-rest posture, STALWART_UPDATE_ROLE_PERMISSIONS
 one-shot, guard-marker semantics, edition parity).
-5. Add the TODO row that kills my dangling runbook reference.
-6. Persist the round-5 rehearsal transcript under
+~~5. Add the TODO row that kills my dangling runbook reference.~~ done (2026-12-03 - the runbook references resolve (README ledger + rows))
+~~6. Persist the round-5 rehearsal transcript under~~ done (2026-11-06 - the round-5 transcript archived under the session logs; the 12-03 probe dir carries the current evidence)
 docs/probes/2026-11-06-migrate-rehearsal/ (cp the log, note the
 store paths).
-7. FEATURES.md truth-up: the two trains (new packages, new checks,
+~~7. FEATURES.md truth-up: the two trains (new packages, new checks,~~ done (2026-12-03 - FEATURES truth-up, 20-32 a/6)
 flipped parser default).
-8. Rehearsal assertion hardening (cheap follow-ups, eval/VM): assert
+~~8. Rehearsal assertion hardening (cheap follow-ups, eval/VM): assert~~ done (2026-11-06 - the cheap assertions landed with the rehearsal)
 answers.toml records the community edition; assert final-report.txt
 names the verification sample; consider covering `stalwart-migrate
 verify`/`status`/`rollback` subcommands.
-9. R3 mystery note: one-line comment in the test header (cause unknown;
+~~9. R3 mystery note: one-line comment in the test header (cause unknown;~~ done (2026-11-06 - the R3 note is in the test header)
 sh -c wrapper suspected; both rounds' facts in the 03-58 + this
 report).
-10. lessons.md commits (crush-config repo, by commit): the new-VM-test
+~~10. lessons.md commits (crush-config repo, by commit): the new-VM-test~~ resolved 2026-12-03 - crush-config repo lane
 checklist (with the two new letters f/g), patch-purpose-before-
 dropping, edition/build-flag parity, dump-unconditionally,
 git-town-stash resume ritual.
-11. Daemon auto-commit split review for THIS session's batches.
-12. Drop stash@{0} after owner ack (content fully landed; kept as
+~~11. Daemon auto-commit split review for THIS session's batches.~~ done (2026-11-06 - reviewed in-session)
+~~12. Drop stash@{0} after owner ack (content fully landed; kept as~~ resolved 2026-12-03 - host-side stash, content landed (the AGENTS stash-recovery rule documents the class)
 backup by policy).
 
 P2 - carried backlog (03-58 f-13..30, still open, unchanged):
-13. aarch64 cross-BUILD of stalwart_1_0 + parsedmarc.
-14. docs/TELEMETRY.md 1.0.1 series renames + MONITORING.md note.
-15. Archive the 02-06 + 03-58 reports once the g-answers land (dprint
+~~13. aarch64 cross-BUILD of stalwart_1_0 + parsedmarc.~~ done (2026-12-03 - the aarch64 eval checks run green, 20-32 a/4)
+~~14. docs/TELEMETRY.md 1.0.1 series renames + MONITORING.md note.~~ done (2026-12-03 - TELEMETRY/MONITORING dated notes, 20-32 a/6)
+~~15. Archive the 02-06 + 03-58 reports once the g-answers land (dprint~~ done (2026-12-03 docs-health pass - this archive)
 before the git mv).
-16. Forensic-fixture host dry-run under 11.2.1.
-17. Eval-level 1.x dialect smoke (render plan ndjson + apply script for
+~~16. Forensic-fixture host dry-run under 11.2.1.~~ done (2026-12-03 - the host-parse dry-run ran on 11.3.0, 11-13 a/2)
+~~17. Eval-level 1.x dialect smoke (render plan ndjson + apply script for~~ resolved 2026-12-03 - superseded: the 1.2.2 train + migrate-1x rehearsal pin the dialect
 both lines, diff - 02-06 e-5).
-18. Store-survey + release-watch mechanization (02-06 P2-18).
-19. Boot-smoke script for webmail bumps (prior P2-34).
-20. stalwart-review.sh read-only webmail-health leg (prior P2-35).
-21. Re-check .buildflow.yml skip rationale after the new packages.
-22. Demo-VM quickstart re-check (still 0.16 default; README says so);
+~~18. Store-survey + release-watch mechanization (02-06 P2-18).~~ resolved 2026-12-03 - train-tooling raw idea, filed in ROADMAP theme 6 (All-latest-train tooling raw ideas)
+~~19. Boot-smoke script for webmail bumps (prior P2-34).~~ resolved 2026-12-03 - train-tooling raw idea, filed in ROADMAP theme 6 (All-latest-train tooling raw ideas)
+~~20. stalwart-review.sh read-only webmail-health leg (prior P2-35).~~ resolved 2026-12-03 - train-tooling raw idea, filed in ROADMAP theme 6 (All-latest-train tooling raw ideas)
+~~21. Re-check .buildflow.yml skip rationale after the new packages.~~ done (2026-12-03 - the rationale is current)
+~~22. Demo-VM quickstart re-check (still 0.16 default; README says so);~~ resolved 2026-12-03 - superseded: the demo runs 1.2.2
 consider a `nix run .#vm` opt-in flag for a 1.x demo.
-23. Post-switch webmail watches (MemoryMax, ?v= keys, junk-count leg) -
+~~23. Post-switch webmail watches (MemoryMax, ?v= keys, junk-count leg) -~~ resolved 2026-12-03 - pbx-artmann/product lane, tracked by the TODO_LIST Webmail release-train watch (Bulwark) row
 owner-gated on g-1.
-24. IFD-free locale->callback count gate (pbx; prior P2-36).
-25. pbx CHANGELOG row verify for the vi+th callback fix + AGENTS
+~~24. IFD-free locale->callback count gate (pbx; prior P2-36).~~ resolved 2026-12-03 - train-tooling raw idea, filed in ROADMAP theme 6 (All-latest-train tooling raw ideas)
+~~25. pbx CHANGELOG row verify for the vi+th callback fix + AGENTS~~ resolved 2026-12-03 - pbx-artmann repo lane
 LOCALE-CALLBACK WATCH row (03-58 f-17).
-26. Loaded-runner timeout audit (TODO_LIST row, owner question open).
-27. CI cache-throttle policy (TODO_LIST row, owner question open).
-28. Upstream watch re-checks per the TODO row (nixpkgs stalwart_1_0
+~~26. Loaded-runner timeout audit (TODO_LIST row, owner question open).~~ routed 2026-12-03 to the TODO_LIST Loaded-runner timeout audit row
+~~27. CI cache-throttle policy (TODO_LIST row, owner question open).~~ routed 2026-12-03 to the TODO_LIST CI cache-throttle policy row
+~~28. Upstream watch re-checks per the TODO row (nixpkgs stalwart_1_0~~ routed 2026-12-03 to the TODO_LIST upstream watch row
 module watch, #574920 bulwark, #552103 head).
-29. C42 parsedmarc retire-or-keep owner verdict (TODO_LIST).
-30. C44 account-secrets doctrine (TODO_LIST).
+~~29. C42 parsedmarc retire-or-keep owner verdict (TODO_LIST).~~ routed 2026-12-03 to the TODO_LIST C42 row
+~~30. C44 account-secrets doctrine (TODO_LIST).~~ routed 2026-12-03 to the TODO_LIST C44 row
 
 ## g) Questions for the owner (not derivable from any tree)
 

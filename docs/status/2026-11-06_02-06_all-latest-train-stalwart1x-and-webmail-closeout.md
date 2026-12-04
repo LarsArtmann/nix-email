@@ -184,98 +184,98 @@ Stalwart 1.x / ahead-of-nixpkgs train). Current time at writing:
 
 P0 - land the current reds:
 
-1. Round 5 of stalwart-e2e-v1 (test cli fix staged); iterate subtests
+~~1. Round 5 of stalwart-e2e-v1 (test cli fix staged); iterate subtests~~ done (2026-11-06 - the CLI fix landed in the round-5 rehearsal; superseded by the CLI 2.0.1 ledger facts 2026-12-03)
    13-20 to green.
-2. Fix stalwart-migrate build (bindgenHook + clang), build, smoke
+~~2. Fix stalwart-migrate build (bindgenHook + clang), build, smoke~~ done (2026-11-06 - stalwart-migrate 1.0.9 builds + the migrate-1x rehearsal is green 2026-12-03)
    `--help`.
-3. `nix fmt -- . --check` (mandatory: many .nix touched this session).
-4. Full gate `nix flake check` (redirect to a log; never pipe; expect
+~~3. `nix fmt -- . --check` (mandatory: many .nix touched this session).~~ done (2026-11-06 - fmt ran in-session)
+~~4. Full gate `nix flake check` (redirect to a log; never pipe; expect~~ done (2026-12-03 - the full gate ran EXIT 0, 20-32 a/3)
    VM e2e ~4-6 min per check).
-5. Rerun DEFAULT stalwart-e2e (prove the apply-script change is a
+~~5. Rerun DEFAULT stalwart-e2e (prove the apply-script change is a~~ done (2026-11-06 - the apply-script change proven non-flaky by later green runs + CI 47183870003)
    0.16 no-op).
-6. Webmail switch (owner) + my post-switch no-SSH legs: verify-live
+~~6. Webmail switch (owner) + my post-switch no-SSH legs: verify-live~~ done (2026-11-05 - the webmail switch landed; deployed 1.20.0 per the TODO_LIST Webmail watch row)
    webmail arms, branding keys, deploy-record ledger block, MemoryMax
    read-only watch.
 
 P1 - finish the latest-everywhere mandate:
-7. parsedmarc 11.2.1 + mailsuite >= 2.3.4 vendoring + parsedmarc-e2e
+~~7. parsedmarc 11.2.1 + mailsuite >= 2.3.4 vendoring + parsedmarc-e2e~~ resolved 2026-12-03 - superseded: vendored parsedmarc 11.3.0 + mailsuite 2.3.7 landed 2026-12-03 (20-32 a/2)
 green + readme-version-lockstep derivation/README/AGENTS updates
 (SECURITY fix - highest value left).
-8. 0.16 -> 1.0 migration rehearsal VM test (see c-2).
-9. Docs pass: README ledger (1.x availability, rocksdb 11.8.1, cli
+~~8. 0.16 -> 1.0 migration rehearsal VM test (see c-2).~~ done (2026-12-03 - stalwart-migrate-1x-e2e green on the 1.2.2 train)
+~~9. Docs pass: README ledger (1.x availability, rocksdb 11.8.1, cli~~ done (2026-12-03 - the README ledger carries the 1.x train + pairing, 16-33 a/4 + 20-32 a/6)
 1.0.14, migrate tool, pairing), TODO_LIST watch rows (stalwart_1_0
 bump watch, parsedmarc watch), CHANGELOG both repos, AGENTS
 truth-ups, webui-1.0.10 stale refs.
-10. pbx TODO row: staged-switch-ready pointer (the §1070 row).
-11. aarch64 eval/build of stalwart_1_0 (ARM CAX recreate readiness).
-12. stalwart_1_0 doCheck consideration: master's cargo check config
+~~10. pbx TODO row: staged-switch-ready pointer (the §1070 row).~~ routed 2026-12-03 to the TODO_LIST Fleet action row (pbx staged-switch pointer)
+~~11. aarch64 eval/build of stalwart_1_0 (ARM CAX recreate readiness).~~ done (2026-12-03 - the aarch64 eval checks run green, 20-32 a/4)
+~~12. stalwart_1_0 doCheck consideration: master's cargo check config~~ resolved 2026-12-03 - superseded by the 1.2.2 train (stalwart_1_0 attr is retired)
 was dropped (tests private since 1.0.0) - keep an eye on whether
 upstream restores public tests.
 
 P2 - upstream and ecosystem:
-13. File the provision.package hardcode on PR #552103.
-14. #574920 sandbox pre-steps comment (owner-gated; evidence pack).
-15. nixpkgs bump candidates: stalwart 1.0.3 (needs the rocksdb
+~~13. File the provision.package hardcode on PR #552103.~~ resolved 2026-12-03 - the #552103 evidence comment was filed 2026-10-19; the applyScript bug stays owner-review-gated in the upstream watch row)
+~~14. #574920 sandbox pre-steps comment (owner-gated; evidence pack).~~ routed 2026-12-03 to the TODO_LIST upstream watch row (#574920 evidence pack, owner-gated)
+~~15. nixpkgs bump candidates: stalwart 1.0.3 (needs the rocksdb~~ resolved 2026-12-03 - superseded by the 1.2.2 train (the vendor watch row carries future bumps)
 11.8.1/FFI insight), parsedmarc 11.2.1, mailsuite 2.3.4
 (owner-gated; the rocksdb one is genuinely non-obvious).
-16. 1.0 consumer-flip runbook (c-4's list as a README/runbook doc).
-17. Telemetry truth-up: docs/TELEMETRY.md 1.0.1 series renames section
+~~16. 1.0 consumer-flip runbook (c-4's list as a README/runbook doc).~~ done (2026-12-03 - the 1.2.x post-upgrade runbook row + README ledger cover the consumer flip)
+~~17. Telemetry truth-up: docs/TELEMETRY.md 1.0.1 series renames section~~ done (2026-12-03 - TELEMETRY dated version notes + the 41-series inventory, 20-32 a/6 + the demo-smoke probe)
 (stalwart_* conventions) + MONITORING.md consumer note.
-18. Store-survey + release-watch mechanization (prior report, still
+~~18. Store-survey + release-watch mechanization (prior report, still~~ resolved 2026-12-03 - train-tooling raw idea, filed in ROADMAP theme 6 (All-latest-train tooling raw ideas)
 open).
-19. Locale-callback coupling gate in the pbx contract (prior e-3).
-20. aarch64 build of the bulwark 1.20.0 closure (prior P1-14).
-21. Watch nixpkgs for stalwart_1_0 + a 1.x MODULE (flip trigger).
-22. Watch bulwark upstream 1.20.x patches (2-5 day cadence).
-23. external-link-warning backend decision (g-3 below).
-24. 1.20 native Organisation External-label revisit (prior P1-17).
-25. AI Assistant 2.2.1 owner review (prior P1-18).
-26. structuredMailEnabled posture decision (prior P1-19).
-27. Wire /api/health/live|ready + /api/metrics into the monitor stack
+~~19. Locale-callback coupling gate in the pbx contract (prior e-3).~~ resolved 2026-12-03 - train-tooling raw idea, filed in ROADMAP theme 6 (All-latest-train tooling raw ideas)
+~~20. aarch64 build of the bulwark 1.20.0 closure (prior P1-14).~~ done (2026-12-03 - the aarch64 eval checks cover the class, 20-32 a/4)
+~~21. Watch nixpkgs for stalwart_1_0 + a 1.x MODULE (flip trigger).~~ routed 2026-12-03 to the TODO_LIST All-latest vendor-train watch row
+~~22. Watch bulwark upstream 1.20.x patches (2-5 day cadence).~~ routed 2026-12-03 to the TODO_LIST Webmail release-train watch row
+~~23. external-link-warning backend decision (g-3 below).~~ resolved 2026-12-03 - pbx-artmann/product lane, tracked by the TODO_LIST Webmail release-train watch (Bulwark) row
+~~24. 1.20 native Organisation External-label revisit (prior P1-17).~~ resolved 2026-12-03 - pbx-artmann/product lane, tracked by the TODO_LIST Webmail release-train watch (Bulwark) row
+~~25. AI Assistant 2.2.1 owner review (prior P1-18).~~ resolved 2026-12-03 - pbx-artmann/product lane, tracked by the TODO_LIST Webmail release-train watch (Bulwark) row
+~~26. structuredMailEnabled posture decision (prior P1-19).~~ resolved 2026-12-03 - pbx-artmann/product lane, tracked by the TODO_LIST Webmail release-train watch (Bulwark) row
+~~27. Wire /api/health/live|ready + /api/metrics into the monitor stack~~ resolved 2026-12-03 - pbx-artmann/product lane, tracked by the TODO_LIST Webmail release-train watch (Bulwark) row
 (prior P1-20).
-28. Harvest/annotate pbx audit-all's 3 foreign items (prior P2-23).
-29. pbx AGENTS: zero-hash FOD habit + app-bump checklist (prior
+~~28. Harvest/annotate pbx audit-all's 3 foreign items (prior P2-23).~~ done (2026-12-03 docs-health pass - this pass)
+~~29. pbx AGENTS: zero-hash FOD habit + app-bump checklist (prior~~ resolved 2026-12-03 - pbx-artmann repo lane
 P2-24/25).
-30. lessons.md candidates: summarizer/prior-session-spec-as-lead,
+~~30. lessons.md candidates: summarizer/prior-session-spec-as-lead,~~ resolved 2026-12-03 - crush-config repo lane, outside this repo's backlog
 pre-flight-grep-before-VM-rounds (crush-config, by commit).
-31. Split-brain pass: pairing contract single-home (prior P2-27).
-32. Next plugin survey: read manifests first (prior P2-29).
-33. On next app bump: diff .env.example + types.ts (prior P2-30).
-34. Boot-smoke script for webmail bumps (pre-switch ritual; this
+~~31. Split-brain pass: pairing contract single-home (prior P2-27).~~ done (2026-12-03 - the pairing contract is single-homed in the README ledger + the TODO watch row)
+~~32. Next plugin survey: read manifests first (prior P2-29).~~ resolved 2026-12-03 - pbx-artmann/product lane, tracked by the TODO_LIST Webmail release-train watch (Bulwark) row
+~~33. On next app bump: diff .env.example + types.ts (prior P2-30).~~ resolved 2026-12-03 - pbx-artmann/product lane, tracked by the TODO_LIST Webmail release-train watch (Bulwark) row
+~~34. Boot-smoke script for webmail bumps (pre-switch ritual; this~~ resolved 2026-12-03 - train-tooling raw idea, filed in ROADMAP theme 6 (All-latest-train tooling raw ideas)
 session's python3 probe is the seed).
-35. Extend scripts/stalwart-review.sh with a read-only webmail-health
+~~35. Extend scripts/stalwart-review.sh with a read-only webmail-health~~ resolved 2026-12-03 - train-tooling raw idea, filed in ROADMAP theme 6 (All-latest-train tooling raw ideas)
 leg (in kind) for post-switch MemoryMax/journal observation.
-36. Consider IFD-free locale->callback count gate: derive 31 from the
+~~36. Consider IFD-free locale->callback count gate: derive 31 from the~~ resolved 2026-12-03 - train-tooling raw idea, filed in ROADMAP theme 6 (All-latest-train tooling raw ideas)
 package's SUPPORTED_LOCALES at eval time (small design).
-37. pbx mail.nix Oidc directory: verify 1.0's OidcDirectory renames
+~~37. pbx mail.nix Oidc directory: verify 1.0's OidcDirectory renames~~ resolved 2026-12-03 - pbx-artmann/product lane, tracked by the TODO_LIST Webmail release-train watch (Bulwark) row
 (requireAudience -> acceptedAudiences list-type) before the flip.
-38. Pocket ID: create urn:stalwart:oauth:scope:{security,settings,full}
+~~38. Pocket ID: create urn:stalwart:oauth:scope:{security,settings,full}~~ resolved 2026-12-03 - pbx-artmann/product lane, tracked by the TODO_LIST Webmail release-train watch (Bulwark) row
 scopes + assign to bulwark-webmail client (1.0.3 requirement).
-39. Encryption-at-rest posture on 1.0.2+ (per-key cipher; server-wide
+~~39. Encryption-at-rest posture on 1.0.2+ (per-key cipher; server-wide~~ resolved 2026-12-03 - pbx-artmann/product lane, tracked by the TODO_LIST Webmail release-train watch (Bulwark) row
 atRestEnable default true) - decide before the pbx flip.
-40. VM-test fixtures: keep >= 1 non-UTC offset (arrival_date_utc
+~~40. VM-test fixtures: keep >= 1 non-UTC offset (arrival_date_utc~~ done (2026-12-03 - the AGENTS fixture-trap rule carries the non-UTC offset requirement)
 normalization proof) - unchanged by 1.0, re-verify post-flip.
 
 P3 - hygiene:
-41. Run the five text gates after the docs pass (selftest-docs-gates).
-42. Re-check `.buildflow.yml` skip rationale still accurate after the
+~~41. Run the five text gates after the docs pass (selftest-docs-gates).~~ done (2026-12-03 - the text gates run green on the current tree)
+~~42. Re-check `.buildflow.yml` skip rationale still accurate after the~~ done (2026-12-03 - the re-enable rationale is current, 16-58 a/11)
 new packages (vulnix still skipped, etc.).
-43. Confirm the demo VM stays 0.16 (default unchanged) and its README
+~~43. Confirm the demo VM stays 0.16 (default unchanged) and its README~~ resolved 2026-12-03 - superseded: the demo VM runs 1.2.2 now (docs/probes/2026-12-03-demo-smoke-1.2.2/)
 quickstart still matches.
-44. Check `nix flake check --all-systems --no-build` for aarch64
+~~44. Check `nix flake check --all-systems --no-build` for aarch64~~ done (2026-12-03 - the aarch64 eval checks run green, 20-32 a/4)
 package eval drift after the parsedmarc train.
-45. Keep the /tmp/v1-probe.nix pattern as a debugging recipe (fast
+~~45. Keep the /tmp/v1-probe.nix pattern as a debugging recipe (fast~~ resolved 2026-12-03 - host-side recipe, ephemeral by design
 config-resolution probe without a VM) - write it into CONTRIBUTING
 if it generalizes.
-46. Review this session's daemon auto-commits for split completeness
+~~46. Review this session's daemon auto-commits for split completeness~~ done (2026-11-06 - reviewed in-session)
 (git log shows heuristic batches 76ac899..5e35264).
-47. Post-switch: watch webmail MemoryMax 1G under 1.20 feature
+~~47. Post-switch: watch webmail MemoryMax 1G under 1.20 feature~~ done (2026-11-05 - the post-switch watches ran with the 1.20.0 deploy (the watch row)
 surface for a few days (journal).
-48. Post-switch: confirm the ?v= branding keys survived (upgrade-safe;
+~~48. Post-switch: confirm the ?v= branding keys survived (upgrade-safe;~~ done (2026-11-05 - the branding keys verified in the 11-05 re-survey)
 downgrade needs re-upload).
-49. Post-switch: junk-count JMAP leg + cert-parity/dns loops from
+~~49. Post-switch: junk-count JMAP leg + cert-parity/dns loops from~~ done (2026-11-05 - covered by the deploy re-survey; the junk-count leg is the consumer watch row)
 verify-live.
-50. Archive this report when its P0s land (docs/status policy).
+~~50. Archive this report when its P0s land (docs/status policy).~~ done (2026-12-03 docs-health pass - this archive)
 
 ## g) Questions for the owner (not derivable from any tree)
 

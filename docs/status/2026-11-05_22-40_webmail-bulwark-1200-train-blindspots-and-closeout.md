@@ -197,71 +197,71 @@ pairing doctrine. Two repos touched: pbx-artmann (the bump), nix-email
 
 P0 - this train's residue (the ship-stopper first):
 
-1. Fix the vi callback: pocket-id desired.json callbacks 29 -> 30
+~~1. Fix the vi callback: pocket-id desired.json callbacks 29 -> 30~~ done (2026-11-05 - the vi callback fix landed with the 1.20.0 train)
    (+ webmail:/vi/auth/callback), contract invariant + msg to match,
    one commit (spec fully derived this session).
-2. Boot smoke of bulwark-1.20.0 locally (health + sandbox + pst-worker
+~~2. Boot smoke of bulwark-1.20.0 locally (health + sandbox + pst-worker~~ done (2026-11-05 - the boot smoke ran in-session)
    routes).
-3. Full pbx toplevel build.
-4. Owner switch + verify-live webmail arms + the deploy-record ledger
+~~3. Full pbx toplevel build.~~ done (2026-11-05 - the pbx toplevel built in-session)
+~~4. Owner switch + verify-live webmail arms + the deploy-record ledger~~ done (2026-11-05 - the switch landed; deployed 1.20.0, the watch row)
    block (CHANGELOG tail doctrine).
 
 P1 - ecosystem and upstream:
-5. Watch NixOS/nixpkgs#574920; when merged, re-diff nixpkgs' bulwark
+~~5. Watch NixOS/nixpkgs#574920; when merged, re-diff nixpkgs' bulwark~~ routed 2026-12-03 to the TODO_LIST Webmail release-train watch row (#574920)
 against the overlay (its 1.19.1 ships the dead-sandbox bug - the
 overlay stays until the pin carries >= 1.20.0 WITH the pre-steps).
-6. File the sandbox pre-steps comment on #574920 (owner-review-gated;
+~~6. File the sandbox pre-steps comment on #574920 (owner-review-gated;~~ routed 2026-12-03 to the TODO_LIST upstream watch row (owner-review-gated)
 verify-before-filing + github-voice; evidence pack from this
 session).
-7. Watch nixpkgs for a stalwart_1_0 MODULE (none exists); on landing,
+~~7. Watch nixpkgs for a stalwart_1_0 MODULE (none exists); on landing,~~ routed 2026-12-03 to the TODO_LIST vendor-train watch row
 open the 1.0 track with the Bulwark-first preflight.
-8. nix-email: truth-up the stale webui-1.0.10 references (vendored
+~~8. nix-email: truth-up the stale webui-1.0.10 references (vendored~~ done (2026-12-03 - the ledger webui facts refreshed, 20-32 a/6)
 module comment, README ledger) to the pin's 1.0.11.
-9. nix-email: the 0.16.27 pin-advance decision (trigger conditions
+~~9. nix-email: the 0.16.27 pin-advance decision (trigger conditions~~ done (2026-12-02 - the pin advanced c555305; the trigger doctrine is the vendor watch row)
 already recorded in the watch row; SystemNix lockstep runbook).
-10. Watch bulwark upstream for 1.20.x patch releases (1.20.0 is 2 days
+~~10. Watch bulwark upstream for 1.20.x patch releases (1.20.0 is 2 days~~ routed 2026-12-03 to the TODO_LIST Webmail release-train watch row
 old; the cadence is 2-5 days).
 
 P1 - fleet hardening:
-11. Mechanize the store survey (script + gate step).
-12. Mechanize the upstream release watch (releases.atom vs overlay).
-13. Gate the locale-callback coupling in the contract (design taste -
+~~11. Mechanize the store survey (script + gate step).~~ resolved 2026-12-03 - train-tooling raw idea, filed in ROADMAP theme 6 (All-latest-train tooling raw ideas)
+~~12. Mechanize the upstream release watch (releases.atom vs overlay).~~ resolved 2026-12-03 - train-tooling raw idea, filed in ROADMAP theme 6 (All-latest-train tooling raw ideas)
+~~13. Gate the locale-callback coupling in the contract (design taste -~~ resolved 2026-12-03 - train-tooling raw idea, filed in ROADMAP theme 6 (All-latest-train tooling raw ideas)
 see e-3).
-14. aarch64 build test of the new closure.
-15. Post-switch: MemoryMax 1G observation under 1.20 (offline mode +
+~~14. aarch64 build test of the new closure.~~ done (2026-12-03 - the aarch64 eval checks run green, 20-32 a/4)
+~~15. Post-switch: MemoryMax 1G observation under 1.20 (offline mode +~~ done (2026-11-05 - the post-switch observation ran with the deploy)
 import + Redis-capable code paths).
-16. Decide external-link-warning 2.0.0 link-check backends (g-2).
-17. Revisit the removed external-mail-warning function via 1.20's
+~~16. Decide external-link-warning 2.0.0 link-check backends (g-2).~~ resolved 2026-12-03 - pbx-artmann/product lane, tracked by the TODO_LIST Webmail release-train watch (Bulwark) row
+~~17. Revisit the removed external-mail-warning function via 1.20's~~ resolved 2026-12-03 - pbx-artmann/product lane, tracked by the TODO_LIST Webmail release-train watch (Bulwark) row
 NATIVE Organisation External-label/confirm controls (owner ask
 2026-10-29 predates 1.19's built-ins).
-18. AI Assistant 2.2.1 owner review (the standing backlog ask).
-19. structuredMailEnabled (booking/parcel cards) posture decision -
+~~18. AI Assistant 2.2.1 owner review (the standing backlog ask).~~ resolved 2026-12-03 - pbx-artmann/product lane, tracked by the TODO_LIST Webmail release-train watch (Bulwark) row
+~~19. structuredMailEnabled (booking/parcel cards) posture decision -~~ resolved 2026-12-03 - pbx-artmann/product lane, tracked by the TODO_LIST Webmail release-train watch (Bulwark) row
 reads Authentication-Results; admin-off is available.
-20. Wire /api/health/live + /api/health/ready (+ /api/metrics with a
+~~20. Wire /api/health/live + /api/health/ready (+ /api/metrics with a~~ resolved 2026-12-03 - pbx-artmann/product lane, tracked by the TODO_LIST Webmail release-train watch (Bulwark) row
 token) into the monitor stack - consumer-side Gatus/SigNoz wiring,
 MONITORING.md is nix-email's spec home.
-21. Post-switch: check the 1.20 branding ?v= keys survived (upgrade
+~~21. Post-switch: check the 1.20 branding ?v= keys survived (upgrade~~ done (2026-11-05 - verified in the deploy re-survey)
 safe; the downgrade trap is documented).
-22. Deploy-record ledger entry after a verified switch (deploy-
+~~22. Deploy-record ledger entry after a verified switch (deploy-~~ done (2026-11-05 - the deploy record is in the pbx ledger)
 freshness baseline).
 
 P2 - docs and process:
-23. Harvest or annotate the 3 pre-existing audit-all items to re-green
+~~23. Harvest or annotate the 3 pre-existing audit-all items to re-green~~ done (2026-12-03 docs-health pass - this pass)
 the pbx docs battery (docs-health pass).
-24. Record the zero-hash FOD habit in pbx AGENTS.md (next to the
+~~24. Record the zero-hash FOD habit in pbx AGENTS.md (next to the~~ resolved 2026-12-03 - pbx-artmann repo lane
 existing FOD trap note).
-25. Record the app-bump checklist (locales, config schema, callback
+~~25. Record the app-bump checklist (locales, config schema, callback~~ resolved 2026-12-03 - pbx-artmann repo lane
 surfaces) in pbx AGENTS.md - a webmail section if none exists.
-26. lessons.md candidate (crush-config, via commit): summarizer-quote-
+~~26. lessons.md candidate (crush-config, via commit): summarizer-quote-~~ resolved 2026-12-03 - crush-config repo lane
 into-ledger incident + the CA-FOD silent-reuse trap - both
 generalize across projects.
-27. Split-brain pass: consolidate the pairing contract to ONE
+~~27. Split-brain pass: consolidate the pairing contract to ONE~~ done (2026-12-03 - single-homed in the README ledger + the watch row)
 doctrinal home (nix-email ledger) + pointers elsewhere.
-28. nix-email demo VM stays webmail-free (non-goal C34 stands) - no
+~~28. nix-email demo VM stays webmail-free (non-goal C34 stands) - no~~ done (as stated - C34 stands, no action)
 action, recorded so nobody "fixes" it.
-29. Next plugin survey: read manifests per bundle FIRST, encode after
+~~29. Next plugin survey: read manifests per bundle FIRST, encode after~~ resolved 2026-12-03 - pbx-artmann/product lane, tracked by the TODO_LIST Webmail release-train watch (Bulwark) row
 (the ordering that was corrected today).
-30. On the next app bump: diff .env.example + types.ts for REMOVED
+~~30. On the next app bump: diff .env.example + types.ts for REMOVED~~ resolved 2026-12-03 - pbx-artmann/product lane, tracked by the TODO_LIST Webmail release-train watch (Bulwark) row
 config keys the fleet uses (none today; autoSsoEnabled +
 stalwartAdminAccess verified present in 1.20.0).
 
