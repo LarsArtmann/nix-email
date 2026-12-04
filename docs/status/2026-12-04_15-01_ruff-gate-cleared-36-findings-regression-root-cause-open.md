@@ -40,20 +40,20 @@ Commit described: `1cde2e1` plus the uncommitted working-tree diff.
 
 ## a) FULLY DONE
 
-| Item | Evidence |
-| ---- | -------- |
-| All 36 ruff findings across 5 files | `buildflow -s ruff-check-fix`: All checks passed |
-| Executable bit on the 4 shebang scripts that lacked it (EXE001 x4) | `git diff` shows mode 100644 to 100755 on annotate-corridor.py, demo-smoke.py, host-parsedmarc-ipdb-cache.py, deliverability-probe.py |
-| Percent format to f-strings (UP031 x15) | lint green |
-| Explicit `check=False` on `subprocess.run` (PLW1510 x10) | lint green |
-| Unused unpack `code, message` to `code, _` in the probe (RUF059) | lint green |
-| Nested `with` merged in `check_tls_verification` (SIM117) | lint green |
-| `open()` loops to `Path.read_text()` in annotate-corridor (SIM115, one left with a noqa) | self-test PASS |
-| `startswith` tuple in export-catalog (PIE810) | selftest PASS |
-| `next(iter(...))` in demo-smoke (RUF015) | compiled only |
-| BLE001 x3 in demo-smoke: `# noqa: BLE001 - probe reports, never raises` | lint green |
-| ruff format on the reformatted annotate-corridor | format verify green |
-| text-gates check on the tree including this report's predecessors | exit 0 |
+| Item                                                                                     | Evidence                                                                                                                              |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| All 36 ruff findings across 5 files                                                      | `buildflow -s ruff-check-fix`: All checks passed                                                                                      |
+| Executable bit on the 4 shebang scripts that lacked it (EXE001 x4)                       | `git diff` shows mode 100644 to 100755 on annotate-corridor.py, demo-smoke.py, host-parsedmarc-ipdb-cache.py, deliverability-probe.py |
+| Percent format to f-strings (UP031 x15)                                                  | lint green                                                                                                                            |
+| Explicit `check=False` on `subprocess.run` (PLW1510 x10)                                 | lint green                                                                                                                            |
+| Unused unpack `code, message` to `code, _` in the probe (RUF059)                         | lint green                                                                                                                            |
+| Nested `with` merged in `check_tls_verification` (SIM117)                                | lint green                                                                                                                            |
+| `open()` loops to `Path.read_text()` in annotate-corridor (SIM115, one left with a noqa) | self-test PASS                                                                                                                        |
+| `startswith` tuple in export-catalog (PIE810)                                            | selftest PASS                                                                                                                         |
+| `next(iter(...))` in demo-smoke (RUF015)                                                 | compiled only                                                                                                                         |
+| BLE001 x3 in demo-smoke: `# noqa: BLE001 - probe reports, never raises`                  | lint green                                                                                                                            |
+| ruff format on the reformatted annotate-corridor                                         | format verify green                                                                                                                   |
+| text-gates check on the tree including this report's predecessors                        | exit 0                                                                                                                                |
 
 Finding classes fixed: EXE001 4, UP031 15, PLW1510 10, SIM115 1, SIM117 1,
 RUF059 1, RUF015 1, PIE810 1, BLE001 3. Total 37 counting the RUF100 that
@@ -147,20 +147,20 @@ Ordered by impact within what this session touched. This is not padded to 50:
 the owner asked for up to 50, and nothing else in this session's scope
 produced more real items.
 
-| # | Task | Size |
-| - | ---- | ---- |
-| 1 | Fix the `splitlines` equivalence gap in `load_verdicts` (item e1) | 10m |
-| 2 | Run the full `buildflow` gate with `--max-time 30m` on this tree | 10-30m |
-| 3 | Rebuild `deliverability-probe-bin` and eval the probe on the pinned python3 | 10m |
-| 4 | Root-cause the ruff regression (c, first bullet) and record it in CONTRIBUTING | 30m |
-| 5 | Push and read the CI run for the pushed sha; confirm the text-gates step stays green | 10m + CI |
-| 6 | Document the ruff policy split in CONTRIBUTING "Known lint noise" (e3) | 15m |
-| 7 | Sharpen the `SIM115` noqa reason on the temp file (e6) | 2m |
-| 8 | Run `scripts/demo-smoke.py` once against `nix run .#vm` since the probe legs changed shape | 20m |
-| 9 | Add the lint cleanup to CHANGELOG if the project logs such cleanups | 5m |
-| 10 | Rebuild BuildFlow (`nix build . && nix run .#reinstall` in its repo) and re-run the ruff step | 15m |
-| 11 | VACUUM or purge the 1.24 GB buildflow state DB per the preflight recipe | 5m |
-| 12 | Harvest items 1 to 7 into TODO_LIST.md rows (docs-health HARVEST) | 15m |
+| #  | Task                                                                                          | Size     |
+| -- | --------------------------------------------------------------------------------------------- | -------- |
+| 1  | Fix the `splitlines` equivalence gap in `load_verdicts` (item e1)                             | 10m      |
+| 2  | Run the full `buildflow` gate with `--max-time 30m` on this tree                              | 10-30m   |
+| 3  | Rebuild `deliverability-probe-bin` and eval the probe on the pinned python3                   | 10m      |
+| 4  | Root-cause the ruff regression (c, first bullet) and record it in CONTRIBUTING                | 30m      |
+| 5  | Push and read the CI run for the pushed sha; confirm the text-gates step stays green          | 10m + CI |
+| 6  | Document the ruff policy split in CONTRIBUTING "Known lint noise" (e3)                        | 15m      |
+| 7  | Sharpen the `SIM115` noqa reason on the temp file (e6)                                        | 2m       |
+| 8  | Run `scripts/demo-smoke.py` once against `nix run .#vm` since the probe legs changed shape    | 20m      |
+| 9  | Add the lint cleanup to CHANGELOG if the project logs such cleanups                           | 5m       |
+| 10 | Rebuild BuildFlow (`nix build . && nix run .#reinstall` in its repo) and re-run the ruff step | 15m      |
+| 11 | VACUUM or purge the 1.24 GB buildflow state DB per the preflight recipe                       | 5m       |
+| 12 | Harvest items 1 to 7 into TODO_LIST.md rows (docs-health HARVEST)                             | 15m      |
 
 ## g) Questions I can not answer myself
 
