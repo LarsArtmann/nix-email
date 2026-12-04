@@ -59,36 +59,36 @@
 
 ## b) PARTIALLY DONE
 
-1. **Hub publish chain**: the push side is DONE (a/8) but the build has
-   not landed - the pipeline has published NOTHING since
-   2026-10-28T03:38Z (dist `29879bf`, stamp builtAt 10-28T03:25Z).
-   Four 03:23 nightly crons produced nothing; the stale-sources OVERDUE
-   self-heal (exit 2 -> dispatch build.yml) is evidently not landing
-   either; my push-triggered run stayed unpublished ~2.5 h. From this
-   vantage queued/failed/dead-runner are INDISTINGUISHABLE (Forgejo
-   UI/API closed to anonymous; ssh outside this session's tools). NOT
-   diagnosed further - needs host access (g/1).
-2. **ADR 8 (deliverability-probe-emission-only)**: exported + selftest
-   green (8 adrs) but NOT live - rides the first GOOD build after the
-   <=6 h Forgejo mirror pull of tonight's `3e8faf2` push. Live site
-   still renders the 7-ADR set (verified, a/9).
-3. **vm-debug guard**: manually proven only - no mechanized self-test
-   (the `--check` lint has one; the new guard does not).
-4. **H1.3**: the f12ed24 report was checked at session START only; not
-   re-checked mid-session before reporting (it is still absent at
-   03:26).
+1. ~~**Hub publish chain**: the push side is DONE (a/8) but the build has~~ done — routed 2026-12-03 to the TODO_LIST EventCatalog version check row
+   ~~not landed - the pipeline has published NOTHING since~~
+   ~~2026-10-28T03:38Z (dist `29879bf`, stamp builtAt 10-28T03:25Z).~~
+   ~~Four 03:23 nightly crons produced nothing; the stale-sources OVERDUE~~
+   ~~self-heal (exit 2 -> dispatch build.yml) is evidently not landing~~
+   ~~either; my push-triggered run stayed unpublished ~2.5 h. From this~~
+   ~~vantage queued/failed/dead-runner are INDISTINGUISHABLE (Forgejo~~
+   ~~UI/API closed to anonymous; ssh outside this session's tools). NOT~~
+   ~~diagnosed further - needs host access (g/1).~~
+2. ~~**ADR 8 (deliverability-probe-emission-only)**: exported + selftest~~ done — (2026-11-02 - exported + selftest green)
+   ~~green (8 adrs) but NOT live - rides the first GOOD build after the~~
+   ~~<=6 h Forgejo mirror pull of tonight's `3e8faf2` push. Live site~~
+   ~~still renders the 7-ADR set (verified, a/9).~~
+3. ~~**vm-debug guard**: manually proven only - no mechanized self-test~~ done — routed 2026-12-03 to the TODO_LIST Mechanization queue row (the self-test mechanization)
+   ~~(the `--check` lint has one; the new guard does not).~~
+4. ~~**H1.3**: the f12ed24 report was checked at session START only; not~~ done — routed 2026-12-03 to the TODO_LIST hygiene trivia residue row
+   ~~re-checked mid-session before reporting (it is still absent at~~
+   ~~03:26).~~
 
 ## c) NOT STARTED (gated, by design)
 
-1. Owner-gated, never defaulted: O1 sitting (still the >51% unlock) +
-   O3 verdict recording, A1/A2 filings, B1-B3 pbx, C1-C10, D10, R1,
-   T2.9 trivia trio (rowed).
-2. Owned by LIVE sessions: D1/D2 (SystemNix), D3/D4 (BuildFlow),
-   E9.2/E12/E14 (pbx/D1 hosts) - recheck `pgrep -x crush` first.
-3. evo-x2 pipeline inspection (b/1) - host access needed.
-4. Not attempted (out of scope, correctly): any edit in the hub repo
-   beyond the sanctioned push; any SystemNix/Gatus-side freshness
-   probe.
+1. ~~Owner-gated, never defaulted: O1 sitting (still the >51% unlock) +~~ done — routed 2026-12-03 to the TODO_LIST ratification-sitting row
+   ~~O3 verdict recording, A1/A2 filings, B1-B3 pbx, C1-C10, D10, R1,~~
+   ~~T2.9 trivia trio (rowed).~~
+2. ~~Owned by LIVE sessions: D1/D2 (SystemNix), D3/D4 (BuildFlow),~~ done — routed 2026-12-03 to the standing their-repo rows
+   ~~E9.2/E12/E14 (pbx/D1 hosts) - recheck `pgrep -x crush` first.~~
+3. ~~evo-x2 pipeline inspection (b/1) - host access needed.~~ done — routed 2026-12-03 to the TODO_LIST EventCatalog version check row
+4. ~~Not attempted (out of scope, correctly): any edit in the hub repo~~ done — (as stated - correctly out of scope)
+   ~~beyond the sanctioned push; any SystemNix/Gatus-side freshness~~
+   ~~probe.~~
 
 ## d) TOTALLY FUCKED UP (all caught; one shipped red)
 
@@ -175,18 +175,18 @@
 
 ## g) QUESTIONS FOR THE OWNER (cannot be answered from here)
 
-1. **evo-x2 pipeline**: will you inspect (or grant a path to) the
-   Forgejo run queue + `gitea-runner-evo-x2`? Every hub-side publish -
-   including tonight's ADR-8 export - is invisible until the pipeline
-   lands a build again. I can only see the dist tip and the stamp from
-   here.
-2. **Sanction retro-check**: I read your blanket mandate as push
-   sanction for BOTH the nix-email tail and the hub master push
-   (non-force, your own repos, already-committed work; d/5). Correct
-   call, or too broad - and if too broad, do you want the hub push
-   reverted?
-3. **The sitting (O1)**: the repo's zero-owner lanes are exhausted;
-   Batches 1-8 clear ~20 BLOCKED rows in one sitting. When?
+1. ~~**evo-x2 pipeline**: will you inspect (or grant a path to) the~~ done — routed 2026-12-03 to the TODO_LIST EventCatalog version check row
+   ~~Forgejo run queue + `gitea-runner-evo-x2`? Every hub-side publish -~~
+   ~~including tonight's ADR-8 export - is invisible until the pipeline~~
+   ~~lands a build again. I can only see the dist tip and the stamp from~~
+   ~~here.~~
+2. ~~**Sanction retro-check**: I read your blanket mandate as push~~ done — resolved 2026-12-03 - answered by events: the pushes are standing practice
+   ~~sanction for BOTH the nix-email tail and the hub master push~~
+   ~~(non-force, your own repos, already-committed work; d/5). Correct~~
+   ~~call, or too broad - and if too broad, do you want the hub push~~
+   ~~reverted?~~
+3. ~~**The sitting (O1)**: the repo's zero-owner lanes are exhausted;~~ done — routed 2026-12-03 to the TODO_LIST ratification-sitting row
+   ~~Batches 1-8 clear ~20 BLOCKED rows in one sitting. When?~~
 
 ---
 

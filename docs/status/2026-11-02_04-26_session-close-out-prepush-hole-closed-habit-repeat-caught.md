@@ -64,12 +64,12 @@
 
 ## c) NOT STARTED (gated, by design - unchanged from 03-26)
 
-1. Owner-gated, never defaulted: O1 sitting (+O3 recording), A1/A2
-   filings, B1-B3 pbx, C1-C10, D10, R1, T2.9 trio (rowed).
-2. Owned by LIVE sessions: D1/D2 (SystemNix), D3/D4 (BuildFlow),
-   E9.2/E12/E14 (pbx/D1 hosts).
-3. evo-x2 pipeline inspection (host access needed).
-4. H1.3: f12ed24 report still absent (corridor re-scanned at 04:26).
+1. ~~Owner-gated, never defaulted: O1 sitting (+O3 recording), A1/A2~~ done — routed 2026-12-03 to the TODO_LIST ratification-sitting row
+   ~~filings, B1-B3 pbx, C1-C10, D10, R1, T2.9 trio (rowed).~~
+2. ~~Owned by LIVE sessions: D1/D2 (SystemNix), D3/D4 (BuildFlow),~~ done — routed 2026-12-03 to the standing their-repo rows
+   ~~E9.2/E12/E14 (pbx/D1 hosts).~~
+3. ~~evo-x2 pipeline inspection (host access needed).~~ done — routed 2026-12-03 to the TODO_LIST EventCatalog version check row
+4. ~~H1.3: f12ed24 report still absent (corridor re-scanned at 04:26).~~ done — routed 2026-12-03 to the TODO_LIST hygiene trivia residue row
 
 ## d) TOTALLY FUCKED UP (all caught; nothing shipped red this round)
 
@@ -131,17 +131,17 @@
 
 ## g) QUESTIONS FOR THE OWNER (cannot be answered from here)
 
-1. **evo-x2 pipeline**: will you inspect (or grant a path to) the
-   Forgejo run queue + `gitea-runner-evo-x2`? Nothing hub-side -
-   including tonight's ADR-8 export - is observable/publishable until
-   it lands a build; I can only see the dist tip and the stamp.
-2. **Sanction retro-check**: I read your blanket mandate as push
-   sanction for the nix-email tail AND the one hub master push
-   (non-force, your repos, already-committed work). Correct, or too
-   broad - and if too broad, want the hub push reverted?
-3. **The sitting (O1)**: the repo's zero-owner lanes are exhausted
-   (including every mechanizable self-review item); Batches 1-8 remain
-   the unlock. When?
+1. ~~**evo-x2 pipeline**: will you inspect (or grant a path to) the~~ done — routed 2026-12-03 to the TODO_LIST EventCatalog version check row
+   ~~Forgejo run queue + `gitea-runner-evo-x2`? Nothing hub-side -~~
+   ~~including tonight's ADR-8 export - is observable/publishable until~~
+   ~~it lands a build; I can only see the dist tip and the stamp.~~
+2. ~~**Sanction retro-check**: I read your blanket mandate as push~~ done — resolved 2026-12-03 - answered by events
+   ~~sanction for the nix-email tail AND the one hub master push~~
+   ~~(non-force, your repos, already-committed work). Correct, or too~~
+   ~~broad - and if too broad, want the hub push reverted?~~
+3. ~~**The sitting (O1)**: the repo's zero-owner lanes are exhausted~~ done — routed 2026-12-03 to the TODO_LIST ratification-sitting row
+   ~~(including every mechanizable self-review item); Batches 1-8 remain~~
+   ~~the unlock. When?~~
 
 ---
 

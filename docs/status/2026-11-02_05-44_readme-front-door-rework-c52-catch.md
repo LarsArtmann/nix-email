@@ -54,24 +54,24 @@
 
 ## b) PARTIALLY DONE / BY DESIGN
 
-1. **File length** - 1680 lines, unchanged in substance: the 644-line
-   ledger stays where C52 put it. The TOC is the mitigation; a length cut
-   is an owner call, not a docs pass.
+1. ~~**File length** - 1680 lines, unchanged in substance: the 644-line~~ done — (2026-11-02 - the front-door shipped in the 06-04 pass; length is C54-priced)
+   ~~ledger stays where C52 put it. The TOC is the mitigation; a length cut~~
+   ~~is an owner call, not a docs pass.~~
 
 ## c) FAILED ATTEMPTS (kept for the next session)
 
-1. **Ledger move (executed, then reverted).** The reference scan that
-   should precede any relocation caught it late: `docs/planning/decision-batch.md`
-   C52 + the ratified verdict sheet. Revert verified: the
-   `## Verified-facts ledger` .. `## Non-goals` slice is byte-identical to
-   the pre-session file (`git show 20da24e:README.md`).
-2. **Transient `docs/LEDGER.md` in history** - the auto-commit daemon
-   committed the in-flight move (`c1ef1a6`) before the revert landed. The
-   final tree deletes the file (deletion staged); history keeps one
-   add-then-delete pair. No live pointer refers to it: the only remaining
-   mentions are this report and the CHANGELOG entry that explains the revert
-   (`rg 'docs/LEDGER' README.md AGENTS.md CONTRIBUTING.md scripts modules tests`
-   = no hits).
+1. ~~**Ledger move (executed, then reverted).** The reference scan that~~ done — (2026-11-02 - the move was reverted byte-identically; C52 stands; AGENTS carries the rule)
+   ~~should precede any relocation caught it late: `docs/planning/decision-batch.md`~~
+   ~~C52 + the ratified verdict sheet. Revert verified: the~~
+   ~~`## Verified-facts ledger` .. `## Non-goals` slice is byte-identical to~~
+   ~~the pre-session file (`git show 20da24e:README.md`).~~
+2. ~~**Transient `docs/LEDGER.md` in history** - the auto-commit daemon~~ done — (2026-11-02 - the transient file is history-only; nothing tracks it)
+   ~~committed the in-flight move (`c1ef1a6`) before the revert landed. The~~
+   ~~final tree deletes the file (deletion staged); history keeps one~~
+   ~~add-then-delete pair. No live pointer refers to it: the only remaining~~
+   ~~mentions are this report and the CHANGELOG entry that explains the revert~~
+   ~~(`rg 'docs/LEDGER' README.md AGENTS.md CONTRIBUTING.md scripts modules tests`~~
+   ~~= no hits).~~
 
 ## d) VERIFICATION (commands + results)
 
