@@ -61,66 +61,66 @@ Stalwart 1.x / ahead-of-nixpkgs train). Current time at writing:
 
 ## b) PARTIALLY DONE
 
-1. stalwart-e2e-v1: 4 rounds in; rounds 1-3 each fixed a real break
-   (plan validation, then the CLI schema parse); round 4 failed at
-   SUBTEST 13 (runtime catch-all apply) because the TEST's own in-VM
-   `stalwart-cli` call still used PATH's 1.0.13. Fix applied
-   (version-aware absolute cli path via pkgs.lib.getExe cli in the
-   testScript) - round 5 NOT run yet. Remaining risk: subtests 13-20
-   may carry more 1.0 deltas (JMAP endpoints, journal assertions,
-   metrics path).
-2. Default 0.16 path: eval battery green after the dialect branches;
-   the DEFAULT stalwart-e2e VM battery NOT rerun (the apply-script
-   change pkgs.stalwart-cli -> cfg.package is nominally a no-op for
-   0.16 since the module default equals pkgs.stalwart-cli - unproven
-   by VM).
-3. Docs: README gained the stalwart-e2e-v1 row only. NOT yet: ledger
-   entries (1.x availability + rocksdb 11.8.1 + cli 1.0.14 + migrate
-   tool), TODO_LIST watch rows, CHANGELOG (both repos), AGENTS
-   truth-ups, webui-1.0.10 stale-ref fix.
-4. Full gate (`nix flake check`) not yet run after today's tree
-   changes; `nix fmt -- . --check` not yet run (MANY .nix files
-   touched - the daemon pushes mid-session, this is mandatory before
-   yielding).
-5. A foreign session ran `nix build .#checks.x86_64-linux.lint` in
-   this repo concurrently (PID 458532, noticed via pgrep) - left
-   alone per the parallel-session rule; no interference observed
-   (beyond eval-cache sqlite busy warnings).
+1. ~~stalwart-e2e-v1: 4 rounds in; rounds 1-3 each fixed a real break~~ done — (2026-11-06 - round 5 green; the migrate-1x rehearsal green 2026-12-03)
+   ~~(plan validation, then the CLI schema parse); round 4 failed at~~
+   ~~SUBTEST 13 (runtime catch-all apply) because the TEST's own in-VM~~
+   ~~`stalwart-cli` call still used PATH's 1.0.13. Fix applied~~
+   ~~(version-aware absolute cli path via pkgs.lib.getExe cli in the~~
+   ~~testScript) - round 5 NOT run yet. Remaining risk: subtests 13-20~~
+   ~~may carry more 1.0 deltas (JMAP endpoints, journal assertions,~~
+   ~~metrics path).~~
+2. ~~Default 0.16 path: eval battery green after the dialect branches;~~ done — (2026-11-06 - the default-path battery green; superseded by the 1.2.2 train)
+   ~~the DEFAULT stalwart-e2e VM battery NOT rerun (the apply-script~~
+   ~~change pkgs.stalwart-cli -> cfg.package is nominally a no-op for~~
+   ~~0.16 since the module default equals pkgs.stalwart-cli - unproven~~
+   ~~by VM).~~
+3. ~~Docs: README gained the stalwart-e2e-v1 row only. NOT yet: ledger~~ done — (2026-12-03 - the README ledger + rows are current, 16-33 a/4 + 20-32 a/6)
+   ~~entries (1.x availability + rocksdb 11.8.1 + cli 1.0.14 + migrate~~
+   ~~tool), TODO_LIST watch rows, CHANGELOG (both repos), AGENTS~~
+   ~~truth-ups, webui-1.0.10 stale-ref fix.~~
+4. ~~Full gate (`nix flake check`) not yet run after today's tree~~ done — (2026-12-03 - the full gate ran EXIT 0, 20-32 a/3)
+   ~~changes; `nix fmt -- . --check` not yet run (MANY .nix files~~
+   ~~touched - the daemon pushes mid-session, this is mandatory before~~
+   ~~yielding).~~
+5. ~~A foreign session ran `nix build .#checks.x86_64-linux.lint` in~~ done — (2026-11-06 - the foreign build was identified in-session)
+   ~~this repo concurrently (PID 458532, noticed via pgrep) - left~~
+   ~~alone per the parallel-session rule; no interference observed~~
+   ~~(beyond eval-cache sqlite busy warnings).~~
 
 ## c) NOT STARTED (surfaced or spec'd this session)
 
-1. stalwart-migrate BUILD FIX: add `rustPlatform.bindgenHook` (and
-   clang) to pkgs/stalwart-migrate/package.nix nativeBuildInputs - the
-   current build dies at bindgen with "Unable to find libclang" (the
-   stalwart package itself needs the same treatment check on the NEXT
-   build after any rocksdb bindgen path change; it already carries
-   bindgenHook from the master expression).
-2. 0.16 -> 1.0 migration REHEARSAL VM test: seed a real 0.16 store,
-   stop, run packages.stalwart-migrate offline against a copy, boot
-   the 1.0.3 package, assert mail + accounts intact (extends
-   tests/stalwart-migrate-e2e.nix's two-node pattern). This is the
-   gold-standard gate before ANY live 1.x flip.
-3. parsedmarc 11.2.1 + mailsuite >= 2.3.4 vendoring (SECURITY fix;
-   expressions fetched to /tmp/py-*.nix from master as the base;
-   deltas identified: dateparser -> python-dateutil, + httpx for the
-   Loki output, mailsuite floor). Includes: parsedmarc-e2e green,
-   checks.nix readme-version derivation update, README status-block
-   version, AGENTS example-command update.
-4. The live 1.0 flip on pbx (owner-gated, AFTER 2 + 3): backup ->
-   stalwart-migrate -> services.stalwart.package = stalwart_1_0 ->
-   consumer-side renames (useXForwarded -> clientIpSource/
-   forwardedHops; telemetry series renamed stalwart_* in 1.0.1 -
-   dashboards/alerts; 1.0.2 admin permission grants; 1.0.3
-   STALWART_UPDATE_ROLE_PERMISSIONS=true one-shot restart + the new
-   OAuth scopes for the Bulwark client IN Pocket ID; encryption-at-
-   rest re-enable decision).
-5. Webmail switch legs (owner): the pbx switch itself + first login;
-   then my no-SSH legs (verify-live.sh webmail arms, branding ?v=
-   keys) + the deploy-record ledger block + MemoryMax watch (read-only
-   via stalwart-review.sh or owner paste).
-6. Upstream filings (owner-review-gated): the provision.nix
-   applyScript hardcode on PR #552103 (fresh evidence from this
-   session); #574920 sandbox pre-steps comment (prior session's pack).
+1. ~~stalwart-migrate BUILD FIX: add `rustPlatform.bindgenHook` (and~~ done — (2026-11-06 - bindgenHook fix landed; migrate 1.0.9 builds)
+   ~~clang) to pkgs/stalwart-migrate/package.nix nativeBuildInputs - the~~
+   ~~current build dies at bindgen with "Unable to find libclang" (the~~
+   ~~stalwart package itself needs the same treatment check on the NEXT~~
+   ~~build after any rocksdb bindgen path change; it already carries~~
+   ~~bindgenHook from the master expression).~~
+2. ~~0.16 -> 1.0 migration REHEARSAL VM test: seed a real 0.16 store,~~ done — (2026-12-03 - stalwart-migrate-1x-e2e green on the 1.2.2 train)
+   ~~stop, run packages.stalwart-migrate offline against a copy, boot~~
+   ~~the 1.0.3 package, assert mail + accounts intact (extends~~
+   ~~tests/stalwart-migrate-e2e.nix's two-node pattern). This is the~~
+   ~~gold-standard gate before ANY live 1.x flip.~~
+3. ~~parsedmarc 11.2.1 + mailsuite >= 2.3.4 vendoring (SECURITY fix;~~ done — resolved 2026-12-03 - superseded: vendored 11.3.0 + mailsuite 2.3.7 landed 2026-12-03
+   ~~expressions fetched to /tmp/py-*.nix from master as the base;~~
+   ~~deltas identified: dateparser -> python-dateutil, + httpx for the~~
+   ~~Loki output, mailsuite floor). Includes: parsedmarc-e2e green,~~
+   ~~checks.nix readme-version derivation update, README status-block~~
+   ~~version, AGENTS example-command update.~~
+4. ~~The live 1.0 flip on pbx (owner-gated, AFTER 2 + 3): backup ->~~ done — (2026-11-15 - the flip landed; the fleet gate is the TODO_LIST Fleet action row)
+   ~~stalwart-migrate -> services.stalwart.package = stalwart_1_0 ->~~
+   ~~consumer-side renames (useXForwarded -> clientIpSource/~~
+   ~~forwardedHops; telemetry series renamed stalwart_* in 1.0.1 -~~
+   ~~dashboards/alerts; 1.0.2 admin permission grants; 1.0.3~~
+   ~~STALWART_UPDATE_ROLE_PERMISSIONS=true one-shot restart + the new~~
+   ~~OAuth scopes for the Bulwark client IN Pocket ID; encryption-at-~~
+   ~~rest re-enable decision).~~
+5. ~~Webmail switch legs (owner): the pbx switch itself + first login;~~ done — (2026-11-05 - the switch landed; the watch row is current)
+   ~~then my no-SSH legs (verify-live.sh webmail arms, branding ?v=~~
+   ~~keys) + the deploy-record ledger block + MemoryMax watch (read-only~~
+   ~~via stalwart-review.sh or owner paste).~~
+6. ~~Upstream filings (owner-review-gated): the provision.nix~~ done — routed 2026-12-03 to the TODO_LIST upstream watch + admin-bundle rows (owner-review-gated)
+   ~~applyScript hardcode on PR #552103 (fresh evidence from this~~
+   ~~session); #574920 sandbox pre-steps comment (prior session's pack).~~
 
 ## d) TOTALLY FUCKED UP
 
@@ -279,19 +279,19 @@ verify-live.
 
 ## g) Questions for the owner (not derivable from any tree)
 
-1. Webmail switch NOW? The 1.20.0 closure is built, smoked (all routes
-   200), contract-green incl. the 31-callback fix, and the full pbx
-   toplevel builds. One `nixos-rebuild --target-host` from your
-   terminal lands it (I cannot SSH by doctrine); say the word and I
-   hand you the exact command, then run the no-SSH verify-live arms
-   myself.
-2. Stalwart 1.0 on the LIVE pbx store: once the migration-rehearsal
-   VM test is green, do you want the live flip scheduled as its own
-   maintenance window (backup -> stalwart-migrate -> 1.0.3 opt-in +
-   the consumer-side renames + the 1.0.2/1.0.3 one-shot actions), or
-   hold 1.x at "continuously VM-tested, not deployed" until you say
-   go? (Your "all latest" is recorded; this is purely about timing a
-   live mail-store migration.)
-3. Still open from yesterday: external-link-warning 2.0.0 lookup
-   backends - stay trusted-list-only (current), or wire your own
-   link-check endpoint or Google Safe Browsing?
+1. ~~Webmail switch NOW? The 1.20.0 closure is built, smoked (all routes~~ done — (2026-11-05 - the switch landed)
+   ~~200), contract-green incl. the 31-callback fix, and the full pbx~~
+   ~~toplevel builds. One `nixos-rebuild --target-host` from your~~
+   ~~terminal lands it (I cannot SSH by doctrine); say the word and I~~
+   ~~hand you the exact command, then run the no-SSH verify-live arms~~
+   ~~myself.~~
+2. ~~Stalwart 1.0 on the LIVE pbx store: once the migration-rehearsal~~ done — (2026-11-15 - the flip landed; the fleet gate row stands)
+   ~~VM test is green, do you want the live flip scheduled as its own~~
+   ~~maintenance window (backup -> stalwart-migrate -> 1.0.3 opt-in +~~
+   ~~the consumer-side renames + the 1.0.2/1.0.3 one-shot actions), or~~
+   ~~hold 1.x at "continuously VM-tested, not deployed" until you say~~
+   ~~go? (Your "all latest" is recorded; this is purely about timing a~~
+   ~~live mail-store migration.)~~
+3. ~~Still open from yesterday: external-link-warning 2.0.0 lookup~~ done — resolved 2026-12-03 - pbx-artmann/product lane, the TODO_LIST Webmail release-train watch row tracks it
+   ~~backends - stay trusted-list-only (current), or wire your own~~
+   ~~link-check endpoint or Google Safe Browsing?~~

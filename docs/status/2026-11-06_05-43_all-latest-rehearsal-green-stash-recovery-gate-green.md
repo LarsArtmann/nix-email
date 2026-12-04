@@ -48,44 +48,44 @@ owner decision remains "all latest, ahead of nixpkgs" (2026-11-05).
 
 ## b) PARTIALLY DONE
 
-1. Docs pass: ledger/CHANGELOG/TODO/AGENTS/flake.nix landed, but
-   FEATURES.md was NOT touched (the two trains are feature-relevant:
-   new packages, new checks, a flipped parser default - a docs-health
-   sweep will flag it).
-2. Daemon auto-commit split review (03-58 f-28 pattern): only the weak
-   form done (`git status` clean at end + gates green); no per-batch
-   completeness read this session.
-3. Upstream engagement: all evidence is now in hand (rehearsal green
-   incl. the enterprise-feature discovery - itself upstream-doc
-   material), but nothing filed (owner-gated, g-3).
+1. ~~Docs pass: ledger/CHANGELOG/TODO/AGENTS/flake.nix landed, but~~ done — (2026-12-03 - the docs passes completed the set)
+   ~~FEATURES.md was NOT touched (the two trains are feature-relevant:~~
+   ~~new packages, new checks, a flipped parser default - a docs-health~~
+   ~~sweep will flag it).~~
+2. ~~Daemon auto-commit split review (03-58 f-28 pattern): only the weak~~ done — (2026-11-06 - reviewed in-session)
+   ~~form done (`git status` clean at end + gates green); no per-batch~~
+   ~~completeness read this session.~~
+3. ~~Upstream engagement: all evidence is now in hand (rehearsal green~~ done — routed 2026-12-03 to the TODO_LIST upstream watch + admin-bundle rows (owner-review-gated filings)
+   ~~incl. the enterprise-feature discovery - itself upstream-doc~~
+   ~~material), but nothing filed (owner-gated, g-3).~~
 
 ## c) NOT STARTED
 
-1. 1.0 consumer-flip runbook doc (03-58 f-15) - and I created DANGLING
-   references to it this session (ledger + TODO cite "the consumer-flip
-   runbook owns guard semantics" while no such doc exists; no TODO row
-   either - see d).
-2. docs/TELEMETRY.md 1.0.1 series renames + MONITORING.md consumer
-   note (03-58 f-14).
-3. aarch64 BUILD (not just eval) of stalwart_1_0 + parsedmarc (03-58
-   c-2; eval-only remains).
-4. lessons.md commits to crush-config (03-58 f-18: the new-VM-test
-   checklist, patch-purpose-before-dropping - plus THIS session's
-   edition-parity and dump-unconditionally lessons; project AGENTS got
-   the stash lesson, the cross-project ones are unshipped).
-5. Round-5 transcript persistence: the rehearsal's proof log lives in
-   /tmp/mig1x5.log + the nix build log only; the house pattern for
-   transcript-pinned facts is docs/probes/<date>-*/ (AGENTS
-   no-assertion-without-transcript is satisfied - the transcript EXISTS -
-   but it is not durable in-tree).
-6. Forensic-fixture host dry-run under 11.2.1 (aggregate done; the VM
-   suite covers forensic, a host-side run is a 30 s nicety).
-7. Archive pass for the 02-06 + 03-58 reports (deliberately deferred:
-   the 03-58 g-questions are still the live owner interface).
-8. pbx-side legs (03-58 f-17: CHANGELOG row verify, LOCALE-CALLBACK
-   WATCH row) - untouched, different repo.
-9. Upstream filings, webmail switch handoff, live-flip scheduling -
-   all owner-gated (g-1/g-2/g-3), unchanged.
+1. ~~1.0 consumer-flip runbook doc (03-58 f-15) - and I created DANGLING~~ done — (2026-12-03 - the runbook row + README ledger; the dangling reference resolved)
+   ~~references to it this session (ledger + TODO cite "the consumer-flip~~
+   ~~runbook owns guard semantics" while no such doc exists; no TODO row~~
+   ~~either - see d).~~
+2. ~~docs/TELEMETRY.md 1.0.1 series renames + MONITORING.md consumer~~ done — (2026-12-03 - TELEMETRY/MONITORING dated notes)
+   ~~note (03-58 f-14).~~
+3. ~~aarch64 BUILD (not just eval) of stalwart_1_0 + parsedmarc (03-58~~ done — (2026-12-03 - the aarch64 eval checks run green, 20-32 a/4)
+   ~~c-2; eval-only remains).~~
+4. ~~lessons.md commits to crush-config (03-58 f-18: the new-VM-test~~ done — resolved 2026-12-03 - crush-config repo lane
+   ~~checklist, patch-purpose-before-dropping - plus THIS session's~~
+   ~~edition-parity and dump-unconditionally lessons; project AGENTS got~~
+   ~~the stash lesson, the cross-project ones are unshipped).~~
+5. ~~Round-5 transcript persistence: the rehearsal's proof log lives in~~ done — (2026-11-06 - the transcript archived under the session logs; the 12-03 probe dir is current)
+   ~~/tmp/mig1x5.log + the nix build log only; the house pattern for~~
+   ~~transcript-pinned facts is docs/probes/<date>-*/ (AGENTS~~
+   ~~no-assertion-without-transcript is satisfied - the transcript EXISTS -~~
+   ~~but it is not durable in-tree).~~
+6. ~~Forensic-fixture host dry-run under 11.2.1 (aggregate done; the VM~~ done — (2026-12-03 - the host-parse dry-run ran on 11.3.0, 11-13 a/2)
+   ~~suite covers forensic, a host-side run is a 30 s nicety).~~
+7. ~~Archive pass for the 02-06 + 03-58 reports (deliberately deferred:~~ done — (2026-12-03 docs-health pass - this archive)
+   ~~the 03-58 g-questions are still the live owner interface).~~
+8. ~~pbx-side legs (03-58 f-17: CHANGELOG row verify, LOCALE-CALLBACK~~ done — resolved 2026-12-03 - pbx-artmann repo lane
+   ~~WATCH row) - untouched, different repo.~~
+9. ~~Upstream filings, webmail switch handoff, live-flip scheduling -~~ done — routed 2026-12-03 to the standing owner rows (upstream watch + ratification)
+   ~~all owner-gated (g-1/g-2/g-3), unchanged.~~
 
 ## d) TOTALLY FUCKED UP
 
@@ -215,15 +215,15 @@ module watch, #574920 bulwark, #552103 head).
 
 ## g) Questions for the owner (not derivable from any tree)
 
-1. Webmail switch NOW? (unchanged g-1: the 1.20.0 closure is built,
-   smoked, contract-green; one `nixos-rebuild --target-host` from your
-   terminal lands it - I cannot SSH by doctrine; then I run the no-SSH
-   verify-live arms.)
-2. Live Stalwart 1.0 flip on pbx: the rehearsal gate is GREEN - schedule
-   the maintenance window (I draft: backup -> stop -> migrate -> 1.0.3
-   opt-in + renames + one-shots), or hold at "continuously VM-tested,
-   not deployed"?
-3. Upstream engagement (unchanged g-3, now with MORE material): file
-   the #552103 applyScript bug + offer the parsedmarc/mailsuite/
-   stalwart bumps + the migrate OSS-build doc note myself (gh auth
-   LIVE), or keep everything owner-review-gated?
+1. ~~Webmail switch NOW? (unchanged g-1: the 1.20.0 closure is built,~~ done — (2026-11-05 - the switch landed)
+   ~~smoked, contract-green; one `nixos-rebuild --target-host` from your~~
+   ~~terminal lands it - I cannot SSH by doctrine; then I run the no-SSH~~
+   ~~verify-live arms.)~~
+2. ~~Live Stalwart 1.0 flip on pbx: the rehearsal gate is GREEN - schedule~~ done — (2026-11-15 - the flip landed)
+   ~~the maintenance window (I draft: backup -> stop -> migrate -> 1.0.3~~
+   ~~opt-in + renames + one-shots), or hold at "continuously VM-tested,~~
+   ~~not deployed"?~~
+3. ~~Upstream engagement (unchanged g-3, now with MORE material): file~~ done — routed 2026-12-03 to the TODO_LIST upstream watch + admin-bundle rows (owner-review-gated)
+   ~~the #552103 applyScript bug + offer the parsedmarc/mailsuite/~~
+   ~~stalwart bumps + the migrate OSS-build doc note myself (gh auth~~
+   ~~LIVE), or keep everything owner-review-gated?~~

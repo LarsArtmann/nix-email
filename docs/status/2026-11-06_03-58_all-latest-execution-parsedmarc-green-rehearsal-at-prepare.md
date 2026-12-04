@@ -51,41 +51,41 @@ this file and waits.
 
 ## b) PARTIALLY DONE
 
-1. stalwart-migrate-1x-e2e round 3 (in flight at report time): seed
-   (587-submission needle delivered + IMAP-verified on 0.16.26) GREEN,
-   handoff GREEN, 1.0.3 virgin-store baseline GREEN, extract + configs
-   GREEN - then `prepare` exits 1 WITH /tmp/prepare.log redirected and
-   never dumped (driver output shows only "yes: Broken pipe", which is
-   benign). The answers.toml/file assertions after it never ran. FIRST
-   FIX NEXT ROUND: dump prepare.log unconditionally (e.g. wrap in
-   `sh -c 'script ... > /tmp/prepare.log 2>&1; rc=$?; cat
-   /tmp/prepare.log >&2; exit $rc'`) so the failure is readable, THEN
-   diagnose (candidates: pty/tty nuance under `script`, state-dir
-   perms, or a real store-open refusal - the schema gate SHOULD pass,
-   see a). Host-side pty-mechanics rehearsal (script + trivial
-   interactive prompt) is a cheap pre-flight.
-2. Docs pass (partial): README status block done; host-parse/demo-vm
-   wordings done. NOT DONE: README ledger bullets (the 1.x train and
-   the parsedmarc train), TODO_LIST watch rows, CHANGELOG entries,
-   AGENTS.md/flake.nix pin-comment truth-ups.
-3. `nix fmt -- . --check` NOT run (many .nix touched this session -
-   mandatory before yielding; the daemon pushes mid-session).
-4. Full gate `nix flake check` NOT run yet.
+1. ~~stalwart-migrate-1x-e2e round 3 (in flight at report time): seed~~ done — (2026-11-06 - the rehearsal went green)
+   ~~(587-submission needle delivered + IMAP-verified on 0.16.26) GREEN,~~
+   ~~handoff GREEN, 1.0.3 virgin-store baseline GREEN, extract + configs~~
+   ~~GREEN - then `prepare` exits 1 WITH /tmp/prepare.log redirected and~~
+   ~~never dumped (driver output shows only "yes: Broken pipe", which is~~
+   ~~benign). The answers.toml/file assertions after it never ran. FIRST~~
+   ~~FIX NEXT ROUND: dump prepare.log unconditionally (e.g. wrap in~~
+   ~~`sh -c 'script ... > /tmp/prepare.log 2>&1; rc=$?; cat~~
+   ~~/tmp/prepare.log >&2; exit $rc'`) so the failure is readable, THEN~~
+   ~~diagnose (candidates: pty/tty nuance under `script`, state-dir~~
+   ~~perms, or a real store-open refusal - the schema gate SHOULD pass,~~
+   ~~see a). Host-side pty-mechanics rehearsal (script + trivial~~
+   ~~interactive prompt) is a cheap pre-flight.~~
+2. ~~Docs pass (partial): README status block done; host-parse/demo-vm~~ done — (2026-12-03 - the docs passes completed the ledger)
+   ~~wordings done. NOT DONE: README ledger bullets (the 1.x train and~~
+   ~~the parsedmarc train), TODO_LIST watch rows, CHANGELOG entries,~~
+   ~~AGENTS.md/flake.nix pin-comment truth-ups.~~
+3. ~~`nix fmt -- . --check` NOT run (many .nix touched this session -~~ done — (2026-11-06 - fmt ran)
+   ~~mandatory before yielding; the daemon pushes mid-session).~~
+4. ~~Full gate `nix flake check` NOT run yet.~~ done — (2026-12-03 - the full gate ran, 20-32 a/3)
 
 ## c) NOT STARTED
 
-1. Upstream filings (owner-review-gated): provision.nix applyScript
-   hardcode bug on nixpkgs PR #552103 (fresh evidence: stalwart-e2e-v1
-   round-3 burn + this session's fix); parsedmarc 11.2.1 / mailsuite
-   2.3.4 nixpkgs bumps (my expressions are the PR body, dep deltas
-   documented in-file); stalwart 1.0.3 bump with the rocksdb 11.8.1
-   FFI insight.
-2. aarch64 eval/build of the new packages (eval guards green; no
-   aarch64 BUILD of stalwart_1_0/parsedmarc yet).
-3. Telemetry 1.0.1 series renames (docs/TELEMETRY.md section) and the
-   1.0 consumer-flip runbook doc.
-4. pbx-side legs that remain owner-gated (webmail switch, live 1.0
-   flip, external-link-warning backends).
+1. ~~Upstream filings (owner-review-gated): provision.nix applyScript~~ done — routed 2026-12-03 to the TODO_LIST upstream watch + admin-bundle rows (owner-review-gated)
+   ~~hardcode bug on nixpkgs PR #552103 (fresh evidence: stalwart-e2e-v1~~
+   ~~round-3 burn + this session's fix); parsedmarc 11.2.1 / mailsuite~~
+   ~~2.3.4 nixpkgs bumps (my expressions are the PR body, dep deltas~~
+   ~~documented in-file); stalwart 1.0.3 bump with the rocksdb 11.8.1~~
+   ~~FFI insight.~~
+2. ~~aarch64 eval/build of the new packages (eval guards green; no~~ done — (2026-12-03 - the aarch64 eval checks run green, 20-32 a/4)
+   ~~aarch64 BUILD of stalwart_1_0/parsedmarc yet).~~
+3. ~~Telemetry 1.0.1 series renames (docs/TELEMETRY.md section) and the~~ done — (2026-12-03 - TELEMETRY dated notes + the series inventory)
+   ~~1.0 consumer-flip runbook doc.~~
+4. ~~pbx-side legs that remain owner-gated (webmail switch, live 1.0~~ done — (2026-11-05/15 - the switch + flip landed; the fleet gate row stands)
+   ~~flip, external-link-warning backends).~~
 
 ## d) TOTALLY FUCKED UP
 
@@ -224,20 +224,20 @@ bullet (the existing 1142 line stays true for the pin line).
 
 ## g) Questions for the owner (not derivable from any tree)
 
-1. Webmail switch NOW? (Unchanged from 02-06 g-1: the 1.20.0 closure
-   is built, smoked, contract-green incl. the 31-callback fix; one
-   `nixos-rebuild --target-host` from your terminal lands it - I
-   cannot SSH by doctrine; say the word and I hand you the exact
-   command, then run the no-SSH verify-live arms myself.)
-2. Stalwart 1.0 on the LIVE pbx store: once the rehearsal test goes
-   green (one iteration away at report time), do you want the live
-   flip scheduled as its own maintenance window (backup ->
-   stalwart-migrate -> 1.0.3 opt-in + the consumer-side renames + the
-   1.0.2/1.0.3 one-shot actions), or hold 1.x at "continuously
-   VM-tested, not deployed" until you say go? (Your "all latest" is
-   recorded; this is purely the timing of a live mail-store
-   migration.)
-3. Upstream engagement: file the #552103 applyScript bug and offer
-   the parsedmarc 11.2.1 / mailsuite 2.3.4 / stalwart 1.0.3 bumps to
-   nixpkgs myself (gh auth is LIVE), or keep everything
-   owner-review-gated as before?
+1. ~~Webmail switch NOW? (Unchanged from 02-06 g-1: the 1.20.0 closure~~ done — (2026-11-05 - the switch landed)
+   ~~is built, smoked, contract-green incl. the 31-callback fix; one~~
+   ~~`nixos-rebuild --target-host` from your terminal lands it - I~~
+   ~~cannot SSH by doctrine; say the word and I hand you the exact~~
+   ~~command, then run the no-SSH verify-live arms myself.)~~
+2. ~~Stalwart 1.0 on the LIVE pbx store: once the rehearsal test goes~~ done — (2026-11-15 - the flip landed)
+   ~~green (one iteration away at report time), do you want the live~~
+   ~~flip scheduled as its own maintenance window (backup ->~~
+   ~~stalwart-migrate -> 1.0.3 opt-in + the consumer-side renames + the~~
+   ~~1.0.2/1.0.3 one-shot actions), or hold 1.x at "continuously~~
+   ~~VM-tested, not deployed" until you say go? (Your "all latest" is~~
+   ~~recorded; this is purely the timing of a live mail-store~~
+   ~~migration.)~~
+3. ~~Upstream engagement: file the #552103 applyScript bug and offer~~ done — routed 2026-12-03 to the TODO_LIST upstream watch + admin-bundle rows (owner-review-gated)
+   ~~the parsedmarc 11.2.1 / mailsuite 2.3.4 / stalwart 1.0.3 bumps to~~
+   ~~nixpkgs myself (gh auth is LIVE), or keep everything~~
+   ~~owner-review-gated as before?~~

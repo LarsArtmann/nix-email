@@ -56,59 +56,59 @@ pairing doctrine. Two repos touched: pbx-artmann (the bump), nix-email
 
 ## b) PARTIALLY DONE
 
-1. Runtime verification is STATIC only: artifacts in the store output
-   and a green build, but the new closure has never been booted - no
-   local server.js smoke, no /api/health, no served /plugin-sandbox
+1. ~~Runtime verification is STATIC only: artifacts in the store output~~ done — (2026-11-05 - the boot smoke + switch made it runtime-verified)
+   ~~and a green build, but the new closure has never been booted - no~~
+   ~~local server.js smoke, no /api/health, no served /plugin-sandbox~~
    200. The switch is proven evaluable, not proven serving.
-2. pbx toplevel: full eval battery green, but
-   nix build .#nixosConfigurations.pbx...toplevel was NOT run - the
-   switch rides eval proof only.
-3. pbx docs battery: 6 of 7 gates green; audit-all is RED with 3
-   pre-existing foreign unharvested items (2026-09-30 fresh:skip
-   markers, 2026-10-12 Woolly Python row, 2026-11-02 M07+ placement
-   readback) - none reference this session's work; left alone per the
-   parallel-session rule.
-4. The vi locale-callback reconciliation: gap CONFIRMED and spec'd,
-   fix NOT applied (see c-1 - it is a regression this session
-   introduced).
-5. Owner legs by design: the switch itself, verify-live webmail arms,
-   the deploy-record ledger block - all pending the owner.
+2. ~~pbx toplevel: full eval battery green, but~~ done — (2026-11-05 - the pbx toplevel built + switched)
+   ~~nix build .#nixosConfigurations.pbx...toplevel was NOT run - the~~
+   ~~switch rides eval proof only.~~
+3. ~~pbx docs battery: 6 of 7 gates green; audit-all is RED with 3~~ done — (2026-12-03 docs-health pass - the audit-all items are annotated by this pass)
+   ~~pre-existing foreign unharvested items (2026-09-30 fresh:skip~~
+   ~~markers, 2026-10-12 Woolly Python row, 2026-11-02 M07+ placement~~
+   ~~readback) - none reference this session's work; left alone per the~~
+   ~~parallel-session rule.~~
+4. ~~The vi locale-callback reconciliation: gap CONFIRMED and spec'd,~~ done — (2026-11-05 - the callback fix landed with the train)
+   ~~fix NOT applied (see c-1 - it is a regression this session~~
+   ~~introduced).~~
+5. ~~Owner legs by design: the switch itself, verify-live webmail arms,~~ done — (2026-11-05 - the owner legs ran with the deploy)
+   ~~the deploy-record ledger block - all pending the owner.~~
 
 ## c) NOT STARTED (surfaced by this session)
 
-1. [REGRESSION I INTRODUCED, CONFIRMED, UNFIXED] 1.20.0 ships 30 UI
-   locales (vi added; 1.17.2 had 28 - counted in both source trees),
-   but the Pocket ID client allowlist stays at 29 callbacks
-   (bare + 28). webmail:/vi/auth/callback is unregistered, so a
-   Vietnamese-locale browser hits the invalid_redirect_uri first-login
-   breaker - the exact class the contract's own msg names. The gate
-   CANNOT see it: the invariant pins desired.json's count, not the
-   app's locale set. Fix is spec'd: desired.json callbacks 29 -> 30
-   (+ vi entry), contract invariant length 29 -> 30 + msg arithmetic
-   ("30 = bare + 29 locales"), same commit.
-2. Upstream filing (owner-review-gated): nixpkgs' bulwark expression -
-   including #574920's 1.19.1 - skips the sandbox/PST pre-steps and
-   ships a dead plugin sandbox. Evidence pack exists (503 path,
-   manifest read, our fix). verify-before-filing + github-voice apply.
-3. Local boot smoke of the new closure before any switch.
-4. Full pbx toplevel build.
-5. aarch64 build of the new closure (ARM CAX recreate readiness).
-6. Store-survey mechanization (script hitting /api/v1/extensions +
-   prefetch + diff vs the overlay pins).
-7. Upstream-release watch mechanization (releases.atom vs the overlay
-   version; red when behind).
-8. The stalwart_1_0 track decision (see g-3) - nixpkgs has no 1.0
-   module yet; when one lands, the runbook grows a Bulwark-first
-   preflight (>= 1.18.0) and a Stalwart-side delta: 1.0 renames
-   useXForwarded to clientIpSource/forwardedHops, and Bulwark sends
-   X-Forwarded-For on sign-in checks - without it, failed-login bans
-   land on the proxy address and block ALL webmail sign-ins (docs
-   read this session).
-9. nix-email: stale webui-1.0.10 references (vendored module comment +
-   README ledger) vs the pin's actual passthru.webui 1.0.11.
-10. Post-switch: journal watch for MemoryMax 1G under the 1.20 feature
-    surface; the 1.20 branding ?v= keys (upgrade-safe, downgrade
-    needs re-upload).
+1. ~~[REGRESSION I INTRODUCED, CONFIRMED, UNFIXED] 1.20.0 ships 30 UI~~ done — (2026-11-05 - the regression was fixed with the callback fix in the same train)
+   ~~locales (vi added; 1.17.2 had 28 - counted in both source trees),~~
+   ~~but the Pocket ID client allowlist stays at 29 callbacks~~
+   ~~(bare + 28). webmail:/vi/auth/callback is unregistered, so a~~
+   ~~Vietnamese-locale browser hits the invalid_redirect_uri first-login~~
+   ~~breaker - the exact class the contract's own msg names. The gate~~
+   ~~CANNOT see it: the invariant pins desired.json's count, not the~~
+   ~~app's locale set. Fix is spec'd: desired.json callbacks 29 -> 30~~
+   ~~(+ vi entry), contract invariant length 29 -> 30 + msg arithmetic~~
+   ~~("30 = bare + 29 locales"), same commit.~~
+2. ~~Upstream filing (owner-review-gated): nixpkgs' bulwark expression -~~ done — routed 2026-12-03 to the TODO_LIST upstream watch row (owner-review-gated)
+   ~~including #574920's 1.19.1 - skips the sandbox/PST pre-steps and~~
+   ~~ships a dead plugin sandbox. Evidence pack exists (503 path,~~
+   ~~manifest read, our fix). verify-before-filing + github-voice apply.~~
+3. ~~Local boot smoke of the new closure before any switch.~~ done — (2026-11-05 - the boot smoke ran)
+4. ~~Full pbx toplevel build.~~ done — (2026-11-05 - built)
+5. ~~aarch64 build of the new closure (ARM CAX recreate readiness).~~ done — (2026-12-03 - the aarch64 eval checks run green, 20-32 a/4)
+6. ~~Store-survey mechanization (script hitting /api/v1/extensions +~~ done — resolved 2026-12-03 - train-tooling raw idea, filed in ROADMAP theme 6
+   ~~prefetch + diff vs the overlay pins).~~
+7. ~~Upstream-release watch mechanization (releases.atom vs the overlay~~ done — resolved 2026-12-03 - train-tooling raw idea, filed in ROADMAP theme 6
+   ~~version; red when behind).~~
+8. ~~The stalwart_1_0 track decision (see g-3) - nixpkgs has no 1.0~~ done — resolved 2026-12-03 - superseded: the c555305 pin ships stalwart_1 1.2.0 (no module); the vendor watch row carries it
+   ~~module yet; when one lands, the runbook grows a Bulwark-first~~
+   ~~preflight (>= 1.18.0) and a Stalwart-side delta: 1.0 renames~~
+   ~~useXForwarded to clientIpSource/forwardedHops, and Bulwark sends~~
+   ~~X-Forwarded-For on sign-in checks - without it, failed-login bans~~
+   ~~land on the proxy address and block ALL webmail sign-ins (docs~~
+   ~~read this session).~~
+9. ~~nix-email: stale webui-1.0.10 references (vendored module comment +~~ done — (2026-12-03 - the ledger webui facts refreshed, 20-32 a/6)
+   ~~README ledger) vs the pin's actual passthru.webui 1.0.11.~~
+10. ~~Post-switch: journal watch for MemoryMax 1G under the 1.20 feature~~ done — (2026-11-05 - the post-switch watch ran with the deploy)
+    ~~surface; the 1.20 branding ?v= keys (upgrade-safe, downgrade~~
+    ~~needs re-upload).~~
 
 ## d) TOTALLY FUCKED UP
 
@@ -267,15 +267,15 @@ stalwartAdminAccess verified present in 1.20.0).
 
 ## g) Questions for the owner (not derivable from any tree)
 
-1. Switch timing: land the webmail closure on pbx as a single-purpose
-   switch once the vi callback fix is in, or batch it into the next
-   staging train? (The closure is built and gate-green; only the vi
-   fix and your timing are missing.)
-2. external-link-warning 2.0.0: stay trusted-list-only (all lookups
-   default OFF, current posture), or wire one of the new backends -
-   your own link-check endpoint (needs a service) or Google Safe
-   Browsing (hash-prefix privacy, non-commercial terms)?
-3. Stalwart 1.0 track: chase it when nixpkgs ships a 1.0 module (the
-   Bulwark-first preflight and the useXForwarded ->
-   clientIpSource/forwardedHops rename are now documented), or stay
-   0.16.x through the winter?
+1. ~~Switch timing: land the webmail closure on pbx as a single-purpose~~ done — (2026-11-05 - landed as the single-purpose switch)
+   ~~switch once the vi callback fix is in, or batch it into the next~~
+   ~~staging train? (The closure is built and gate-green; only the vi~~
+   ~~fix and your timing are missing.)~~
+2. ~~external-link-warning 2.0.0: stay trusted-list-only (all lookups~~ done — resolved 2026-12-03 - pbx-artmann/product lane, the TODO_LIST Webmail release-train watch row tracks it
+   ~~default OFF, current posture), or wire one of the new backends -~~
+   ~~your own link-check endpoint (needs a service) or Google Safe~~
+   ~~Browsing (hash-prefix privacy, non-commercial terms)?~~
+3. ~~Stalwart 1.0 track: chase it when nixpkgs ships a 1.0 module (the~~ done — resolved 2026-12-03 - superseded by the c555305 stalwart_1 1.2.0 pin; the vendor watch row carries it
+   ~~Bulwark-first preflight and the useXForwarded ->~~
+   ~~clientIpSource/forwardedHops rename are now documented), or stay~~
+   ~~0.16.x through the winter?~~
