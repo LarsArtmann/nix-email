@@ -98,7 +98,7 @@ left open on the nix-email side is done; the repo is green end to end.
    clean-tree CI, deploy-key recipe in anger.~~ _(routed: TODO_LIST SystemNix row)_
 5. ~~User: Q6 junk-filing verdict (per-account sieve accepted vs draft the
    Stalwart upstream feature request).~~ standing user decision (ROADMAP Q6) **→ routed to ROADMAP open question 6 (2026-12-03 docs-health pass)**
-6. ~~User: D1/D2 license one-liners → unblocks the ROADMAP P2 spine.~~ standing user decisions (ROADMAP)
+6. ~~User: D1/D2 license one-liners → unblocks the ROADMAP P2 spine.~~ **→ routed to ROADMAP open questions 1-2 (2026-12-03 docs-health pass)**
 7. ~~User: ANNOTATE scope verdict for docs/status (this file included).~~ done (2026-09-16 evening pass - this file annotated + archived)
 8. ~~User: `syn_` secret-scan policy for SystemNix.~~ _(routed: inside the TODO_LIST SystemNix row)_
 9. ~~TODO_LIST residue, impact order: Renovate tag-pin activation check;

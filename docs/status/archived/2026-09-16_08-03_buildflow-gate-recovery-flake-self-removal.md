@@ -179,7 +179,7 @@ Remaining warnings are exactly two documented deliberate non-fixes.
 2. ~~Align AGENTS.md deadnix wording with reality (report-only default;
    BuildFlow edit-mode is the removal path) - 2-line fix.~~ done (2026-09-16 evening AUDIT)
 3. ~~Check CI run status for today's commits (parallel session's CI change
-   - this flake fix).~~ done (green through `0de8b3d`, incl. the PR #1 merge run)
+   (this flake fix).~~ done (green through `0de8b3d`, incl. the PR #1 merge run)
 4. ~~Investigate the nixpkgs `dovecot2.protocols` rename warning emitted
    during our check evals - ours to fix or documented noise?~~ _(routed: TODO_LIST Low row)_
 5. ~~Investigate which formatter rewrote `{ ... }` -> `{...}` in
