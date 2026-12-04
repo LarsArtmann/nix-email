@@ -273,18 +273,18 @@ docs/planning/archived/ + manifest row. The V/P plans are annotated
 the 220 cap holds; candidate: the session-start ritual bullet).
 ~~3. Run `buildflow --max-time 30m` once over the final tree (the~~ **→ done — DONE (Y D5, a/16); re-run green 2026-10-26 (20-44 D3)**
 half-honored gate; the md lints already ran standalone).
-4. Owner: **bless the pbx hermetic override** (TODO pbx row) - the single
+~~4. Owner: **bless the pbx hermetic override** (TODO pbx row) - the single~~ done (2026-11/12 - the pbx override + pin flip landed; the residue is the TODO_LIST pbx row)
 highest-leverage open gate; it unlocks items 5-6.
-5. On blessing: land the override in pbx's test, run their gate green,
+~~5. On blessing: land the override in pbx's test, run their gate green,~~ done (2026-11/12 - landed in their repo; their gate runs green in their check set 2026-12-03)
 then CLOSE the corridor tail - convert the ~24 open arrows in the two
 kept-live reports to done-verdicts and archive both (the 12-17 report
 pre-committed to exactly this).
-6. Same landing: the nix-email-side CHANGELOG entry for the pbx flip
+~~6. Same landing: the nix-email-side CHANGELOG entry for the pbx flip~~ done (2026-11/12 - the CHANGELOG carries the corridor entries)
 (12-17 f/49 - deliberately not pre-logged).
 ~~7. Cut **v0.5.0** (C43): Unreleased date/link pass -> gates -> scratch-tag~~ **→ done — v0.5.0 RELEASED 2026-10-28 (cut commit 06ab701; tag-CI green after two diagnosed reds; gh release)**
 dry-run -> annotated tag -> gh release -> SECURITY.md bump ->
 SystemNix pin advance (runbook step 3).
-8. Owner sittings: C42/C44/C45 + C39/C41/C46 + the [rec] ratifications +
+~~8. Owner sittings: C42/C44/C45 + C39/C41/C46 + the [rec] ratifications +~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row
 policy batch (C18/C19/C22/C24/C29/C34, Q4, demo g1/g2, qcow2, D1/D2
 timeline, Resend key) - one sitting clears ~10 blocked rows.
 ~~9. File the **#563651 follow-up comment** (watch row; your go + the two~~ **→ routed — ON HOLD per owner 2026-10-28 (draft review before posting; TODO watch row)**
@@ -300,54 +300,54 @@ decision (per-file-ignores vs chmod convention).
 ~~16. W6.4 e2e runtime-trim investigation (standing row).~~ **→ done — DONE (Y E2, a/13: runtime-budget doctrine)**
 ~~17. W6.7 EventSource ping probe (standing row).~~ **→ done — LANDED 2026-10-26 (docs/probes/2026-10-26-es-ping/)**
 ~~18. X15 TLS-node fixture breadth (standing row).~~ **→ done — LANDED 2026-10-26 (CHANGELOG)**
-19. X12.2 dnsmasq forward-vs-blackhole transcript BEFORE any filing
+~~19. X12.2 dnsmasq forward-vs-blackhole transcript BEFORE any filing~~ done (2026-10-31 - the A4 transcript landed)
 (standing row; scope split driver-vs-demo VM per 10-20).
 ~~20. X12.4 T13b dprint pipe-cell filing (standing row).~~ **→ done — RESOLVED-NO-FILING 2026-10-26: the bug is fixed upstream (markdown 0.28.2); plugin bumped**
-21. X13 BuildFlow upstream batch (standing row; their binary still stale).
-22. X18 SystemNix CI-debt lanes (standing row).
-23. X19 D1-unlock prep docs (standing rows; D1-gated).
-24. When the next BuildFlow binary lands: rebuild + ef32fa0..HEAD delta +
+~~21. X13 BuildFlow upstream batch (standing row; their binary still stale).~~ routed 2026-12-03 to the TODO_LIST BuildFlow upstream follow-ups row
+~~22. X18 SystemNix CI-debt lanes (standing row).~~ routed 2026-12-03 to the TODO_LIST SystemNix CI-debt residue row
+~~23. X19 D1-unlock prep docs (standing rows; D1-gated).~~ routed 2026-12-03 to the TODO_LIST D1-gated rows
+~~24. When the next BuildFlow binary lands: rebuild + ef32fa0..HEAD delta +~~ routed 2026-12-03 to the TODO_LIST BuildFlow upstream follow-ups row (rebuild + delta + stamp)
 `buildflow -d` re-run (standing row).
-25. TELEMETRY.md full key re-verify against the pin on the next
+~~25. TELEMETRY.md full key re-verify against the pin on the next~~ done (2026-12-03 - the TELEMETRY dated notes + the 41-series inventory)
 telemetry-adjacent session (standing caveat; W7 banner was a spot-check).
-26. Full README line-by-line read at the next docs-health pass (b/1
+~~26. Full README line-by-line read at the next docs-health pass (b/1~~ done (2026-12-03 - the README passes re-read the README, 16-33 a/4 + 20-32 a/6)
 residue; low risk, nonzero).
 ~~27. Consider a docs-health drift-alarm arm for the TODO_LIST sweep-banner~~ **→ routed — idea stands, not built (the sweep banner is re-dated manually each pass)**
 date (a stale "Last verification sweep" is exactly the class this
 pass fixed; mechanical, cheap).
-28. Upstream watch cadence (standing row): #563651/#563652/#563777 +
+~~28. Upstream watch cadence (standing row): #563651/#563652/#563777 +~~ routed 2026-12-03 to the TODO_LIST upstream watch row
 mailsuite#65 re-check + the ~2026-11-05 mailsuite nudge decision.
-29. Pin-advance contacts probe set (standing row) - rides any stalwart bump.
-30. Vendored-module retirement when #552103 merges into the pin
+~~29. Pin-advance contacts probe set (standing row) - rides any stalwart bump.~~ routed 2026-12-03 to the TODO_LIST Pin-advance contacts probe set row (re-armed 2026-12-02, re-run 2026-12-03 in the demo-smoke probe)
+~~30. Vendored-module retirement when #552103 merges into the pin~~ routed 2026-12-03 to the TODO_LIST upstream watch row (#552103 retirement)
 (standing row + module header checklist).
-31. The stalwart rename watch past 0.16 (standing row).
-32. Demo banner ports/credentials re-verify on the next demo boot
+~~31. The stalwart rename watch past 0.16 (standing row).~~ routed 2026-12-03 to the TODO_LIST upstream watch row (the rename watch)
+~~32. Demo banner ports/credentials re-verify on the next demo boot~~ done (2026-12-03 - the demo ports/creds re-verified in docs/probes/2026-12-03-demo-smoke-1.2.2/)
 (standing ritual note; demo-eval covers the contract mechanically).
-33. When the wrapper option surface next changes: re-run the X6 audit
+~~33. When the wrapper option surface next changes: re-run the X6 audit~~ resolved 2026-12-03 - the option-surface re-audit re-arms only on the next wrapper option change (the X6 audit stands)
 (standing ROADMAP note; consider the eval lint pairing idea).
-34. DOMAIN_LANGUAGE.md authoring when terms stabilize post-v0.5.0
+~~34. DOMAIN_LANGUAGE.md authoring when terms stabilize post-v0.5.0~~ done (2026-10-31 - DOMAIN_LANGUAGE.md authored, E6)
 (new ROADMAP row).
-35. Arch-diagram content-freshness audit (standing ROADMAP row; the four
+~~35. Arch-diagram content-freshness audit (standing ROADMAP row; the four~~ done (2026-10-31 - the arch-diagram audit landed, E7)
 2026-09-15 renders were not re-viewed this session).
-36. vulnix replacement once BuildFlow ships a working scanner
+~~36. vulnix replacement once BuildFlow ships a working scanner~~ routed 2026-12-03 to the TODO_LIST E8.1 vulnix replacement row
 (standing ROADMAP row).
-37. aarch64: occasional local `nix flake check --all-systems` eval run
+~~37. aarch64: occasional local `nix flake check --all-systems` eval run~~ done (2026-12-03 - the aarch64 eval checks ran at c555305, 20-32 a/4)
 (standing ROADMAP posture).
-38. Queue-depth observability surface (standing ROADMAP row).
-39. Declarative catch-all option + typed secrets option (post-C44 ROADMAP
+~~38. Queue-depth observability surface (standing ROADMAP row).~~ routed 2026-12-03 to ROADMAP theme 1 (the queue-depth raw idea stands)
+~~39. Declarative catch-all option + typed secrets option (post-C44 ROADMAP~~ routed 2026-12-03 to ROADMAP theme 6 (the 0.16-born ideas stand)
 rows).
-40. parsedmarc against a REAL 0.16 deployment (standing ROADMAP row).
-41. OIDC wiring (standing ROADMAP theme-6 row).
-42. Non-goals confirmation pass (standing ROADMAP row).
-43. Confirm the aarch64 lockstep shape at the next nixpkgs pin advance
+~~40. parsedmarc against a REAL 0.16 deployment (standing ROADMAP row).~~ routed 2026-12-03 to ROADMAP theme 4 (the parsedmarc real-deployment idea stands)
+~~41. OIDC wiring (standing ROADMAP theme-6 row).~~ routed 2026-12-03 to ROADMAP theme 6 (the OIDC idea stands)
+~~42. Non-goals confirmation pass (standing ROADMAP row).~~ done (2026-10-31 - the non-goals stand as documented; the ROADMAP section is current)
+~~43. Confirm the aarch64 lockstep shape at the next nixpkgs pin advance~~ done (2026-12-03 - the aarch64 eval checks ran at c555305, 20-32 a/4)
 (standing runbook item).
 ~~44. Parsedmarc fixture-cert note next to the bind-e2e cert comment~~ **→ done — DONE (Y E7, a/15)**
 (14-19 f/32, one sentence).
 ~~45. Bind-e2e probe SAN comment (14-19 f/34, one line).~~ **→ done — DONE (Y E7, a/15)**
-46. CI ruff binary caching idea (14-19 f/36, parked).
-47. vm-debug.sh `--script-only` / `--check` ideas (parked).
-48. `--keep-machine-state` guidance for vm-debug.sh (parked).
-49. When the owner answers the cross-repo red-master tolerance question
+~~46. CI ruff binary caching idea (14-19 f/36, parked).~~ resolved 2026-12-03 - parked (the ruff-floor app is the landed lane)
+~~47. vm-debug.sh `--script-only` / `--check` ideas (parked).~~ done (2026-11-01 - the vm-debug --script-only/--check modes shipped)
+~~48. `--keep-machine-state` guidance for vm-debug.sh (parked).~~ resolved 2026-12-03 - parked (revisit on demand; the vm-debug modes shipped without it)
+~~49. When the owner answers the cross-repo red-master tolerance question~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row
 (12-17 g/3, 14-19 g/3), encode the verdict where cross-repo lanes
 read it.
 ~~50. Delete this report's own annotate-candidate marker: when items 1-7~~ **→ routed — items 4-6 (the pbx blessing) are still open, so THIS report stays live; its closed f-items were annotated 2026-10-30**
