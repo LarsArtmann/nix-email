@@ -186,6 +186,44 @@ false positives (root-fixed in the checker - keep the step); bandit
 B404/B603/B108 on host-parse-fixture.py and vulture `auth` on
 migrate_v016.py are accepted noise / false positive.
 
+Two-layer ruff policy (checked 2026-12-04). CI runs only the error floor
+`ruff check --select E4,E7,E9,F` (`.github/workflows/ci.yml`, binary via the
+`.#ruff-floor` app in `flake-modules/devshells.nix`) fail-closed over every
+tracked `.py`; the repo has no `ruff.toml` or `pyproject.toml`. buildflow
+runs a much wider rule set on the same files (families seen: EXE, UP, PLW,
+SIM, RUF, PIE, BLE) and it is a REQUIRED gate for Python under `scripts/`
+and `modules/`: every finding is fixed in the script. A
+`# noqa: <RULE> - <reason>` is allowed only where the rule cannot be met
+without a behavior change, and must sit on the exact line ruff flags
+(otherwise RUF100 fires). No per-file-ignores.
+
+Why 36 ruff findings appeared "suddenly" on 2026-12-04 (EXE001, UP031,
+PLW1510, SIM, RUF, PIE810, BLE001 in five files; fixed in 750611c at
+15:03): the findings were not new. `buildflow history` shows
+`ruff-check-fix` failing with the same EXE001 on
+modules/deliverability-probe.py on 2026-11-18 (run 20261118-124829) and
+2026-12-02 (run 20261202-094804), and four of the five files were last
+touched before 2026-12-03 19:00. The 06:21 closeout run
+(20261204-052152, HEAD c369b05) passed with `ruff-check` in 2 ms and
+`ruff-check-fix:detect` in 3 ms, inside a run that logged "result cache:
+29 hits, 5 misses", while the 12:26 run that failed (20261204-122640,
+"Result cache: 0 entries written", 306 files hashed) took 212 ms. A fresh
+`ruff check` on this tree needs tens of milliseconds, so the morning step
+was a result-cache replay, not a scan (candidate: result cache). The
+binary did not change in between (`buildflow timings` shows version
+478945b for every run; the profile installed it on 2026-12-03, version
+284). Not proven: buildflow does not expose a per-step cache hit flag, so
+the replay is inferred from timing plus the hit counter. Note that the
+closeout log already listed "ruff-check 269 findings reported" at warning
+severity, so "buildflow zero" there meant zero gate failures, not zero
+ruff findings.
+
+buildflow reports must state the binary sha they ran against
+(`buildflow version`, for example 478945b). The installed binary can lag
+its source repo: `buildflow doctor` warned on 2026-12-04 that HEAD was
+a8bb5df in the BuildFlow repo, so commits after the build were not in the
+binary. Quote the summary's findings section, not only the exit code.
+
 Workflow edits need a LOCAL actionlint WITH shellcheck (devShell or the
 pre-push `nix shell` fallback - bare `nix run nixpkgs#actionlint` is
 blind); heredocs with quoted delimiters dissolve the SC2016/2064/1012

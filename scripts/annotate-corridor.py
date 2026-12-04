@@ -70,9 +70,10 @@ def run_annotate(argv, expect_ok=True):
 
 def load_verdicts(path):
     verdicts = {}
-    for lineno, raw in enumerate(
-        Path(path).read_text(encoding="utf-8").splitlines(keepends=True), 1
-    ):
+    lines = Path(path).read_text(encoding="utf-8").split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    for lineno, raw in enumerate(lines, 1):
         line = raw.rstrip("\n")
         if not line.strip() or line.lstrip().startswith("#"):
             continue
@@ -151,7 +152,7 @@ def main():
             die(msg)
         print(f"{msg}\nproceeding with the {len(keyed)} keyable lines", file=sys.stderr)
 
-    spec = tempfile.NamedTemporaryFile(  # noqa: SIM115 - handle closed below
+    spec = tempfile.NamedTemporaryFile(  # noqa: SIM115 - reopened by path while handle is open, delete=False
         "w", suffix=".tsv", prefix="annotate-spec-", delete=False
     )
     with spec:
