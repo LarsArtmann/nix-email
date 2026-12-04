@@ -86,6 +86,21 @@ stalwart` active, `stalwart-provision` exited 0, `ss -tlnp` shows
 serial log; if it recurs, capture `journalctl -u stalwart-provision`
 in-guest before killing the VM.
 
+RESOLVED 2026-12-04 (root cause, two reproductions with in-guest
+journal): not a boot race. The demo disk at
+`~/.cache/nix-email-demo/demo.qcow2` carried a 0.16-era store
+(`/var/lib/stalwart/db` with `v016-store-migrated`, Oct 19), and Stalwart
+1.2.2 refuses it: `server.startup-error: The data store was created by a
+Stalwart version prior to 1.0 and cannot be opened by this version`,
+repeating until `stalwart-provision.service` hit its 3-minute
+`TimeoutStartSec`. The guest journal of that disk shows the same error on
+every boot since 2026-11-16; the "good" boots of 2026-12-03 ran on a
+different disk (`./demo.qcow2` in the repo root, written by
+`scripts/demo-console.sh` before it pinned `NIX_DISK_IMAGE`). Fix: the
+`vm` app stamps the disk with the Stalwart major version and moves a disk
+from another series aside (README "Demo VM"). Still open: the apply loop
+logs nothing while it waits for a server that will never come up.
+
 ## Files
 
 - `demo-smoke-1.2.2.log` - the five-leg smoke, exit code 0
