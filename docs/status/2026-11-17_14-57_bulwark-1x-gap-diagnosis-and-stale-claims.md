@@ -274,43 +274,43 @@ Doc corrections (nix-email):
 
 Mechanism:
 
-31. `[nix-email]` Add a release-cadence watch (scheduled or cron'd row)
+~~31. `[nix-email]` Add a release-cadence watch (scheduled or cron'd row)~~ routed 2026-12-03 to the TODO_LIST Webmail release-train watch (Bulwark) row
     that reads `releases.atom` and compares to the overlay pin.
-32. `[nix-email]` State webmail ownership in AGENTS.md in one line, so
+~~32. `[nix-email]` State webmail ownership in AGENTS.md in one line, so~~ done (2026-12-03 - AGENTS assigns SystemNix layers to the consumer; the README ledger carries the webmail facts)
     sessions stop re-deriving it.
-33. `[nix-email]` Make the watch row point at a file:line in
+~~33. `[nix-email]` Make the watch row point at a file:line in~~ routed 2026-12-03 to the TODO_LIST Webmail release-train watch (Bulwark) row
     pbx-artmann, not at prose.
-34. `[nix-email]` Add an as-of-date convention for external facts in the
+~~34. `[nix-email]` Add an as-of-date convention for external facts in the~~ routed 2026-12-03 to the TODO_LIST Webmail release-train watch (Bulwark) row
     README ledger (the ledger already owns receipts; extend it to time).
-35. `[nix-email]` Add a severity-triage line to the watch row so the
+~~35. `[nix-email]` Add a severity-triage line to the watch row so the~~ routed 2026-12-03 to the TODO_LIST Webmail release-train watch (Bulwark) row
     next session reports exposure, not release counts.
 
 Architecture / exit:
 
-36. `[pbx-artmann]` Test the `overrideAttrs` shim: prove or refute the
+~~36. `[pbx-artmann]` Test the `overrideAttrs` shim: prove or refute the~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
     "cannot reach version inside finalAttrs" claim; if false, shrink the
     fork to a few lines.
-37. `[pbx-artmann]` Evaluate running upstream's published image to end
+~~37. `[pbx-artmann]` Evaluate running upstream's published image to end~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
     the fork; quantify what the NixOS module's hardening actually gives
     us before trading it.
-38. `[both]` Track #574920 to merge, then delete the overlay halves in
+~~38. `[both]` Track #574920 to merge, then delete the overlay halves in~~ routed 2026-12-03 to the TODO_LIST Webmail release-train watch (Bulwark) row
     the order the overlay comment prescribes.
-39. `[both]` Read #574920's module reshape for options we would lose or
+~~39. `[both]` Read #574920's module reshape for options we would lose or~~ routed 2026-12-03 to the TODO_LIST Webmail release-train watch (Bulwark) row
     gain (`PLUGIN_SIGNING_KEY_FILE`, plugin secrets dir).
-40. `[pbx-artmann]` Decide whether store plugins need a signing key under
+~~40. `[pbx-artmann]` Decide whether store plugins need a signing key under~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
     1.21.x before enabling any new plugin.
-41. `[owner]` Decide the permanent home for the webmail packaging:
+~~41. `[owner]` Decide the permanent home for the webmail packaging:~~ routed 2026-12-03 to the TODO_LIST vendored stalwart-module package-default row class (owner packaging calls)
     nixpkgs (wait), a small dedicated flake (reusable), or the consumer
     flake (current, least reusable).
-42. `[nix-email]` Revisit C34 if the webmail keeps forcing consumer-side
+~~42. `[nix-email]` Revisit C34 if the webmail keeps forcing consumer-side~~ routed 2026-12-03 to the TODO_LIST Webmail release-train watch (Bulwark) row
     forks; the decision was "non-goal", not "forbid a shared home".
-43. `[nix-email]` If a dedicated flake appears, this repo's pairing
+~~43. `[nix-email]` If a dedicated flake appears, this repo's pairing~~ routed 2026-12-03 to the TODO_LIST Webmail release-train watch (Bulwark) row
     contract becomes a pointer to it rather than prose.
-44. `[pbx-artmann]` Add a drift alarm: overlay version vs upstream feed,
+~~44. `[pbx-artmann]` Add a drift alarm: overlay version vs upstream feed,~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
     failing loudly when the gap exceeds one minor.
-45. `[pbx-artmann]` Record the 1.21.2 breaking changes that DO affect us
+~~45. `[pbx-artmann]` Record the 1.21.2 breaking changes that DO affect us~~ resolved 2026-12-03 - pbx-artmann repo lane, outside this repo's backlog
     (SSO issuer, admin scoping) in that repo's own notes.
-46. `[nix-email]` Do not restate the bulwark version in more than one
+~~46. `[nix-email]` Do not restate the bulwark version in more than one~~ done (2026-12-03 - the single-home rule stands: the ledger + watch row carry the facts)
     place; the ledger says it, TODO rows should point.
 47. `[both]` Keep the pairing contract (Stalwart 1.0 needs Bulwark >=
     1.18.0) re-verified at every pin advance.

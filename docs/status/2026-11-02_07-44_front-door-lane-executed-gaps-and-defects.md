@@ -222,93 +222,93 @@ below rests on a remembered command rather than a fresh one, it says so.
 
 ## f) WHAT WE SHOULD GET DONE NEXT (50 items, impact-ordered)
 
-1. Fix the anchor lint's unicode slugging (keep `\p{L}\p{N}`-equivalent
+~~1. Fix the anchor lint's unicode slugging (keep `\p{L}\p{N}`-equivalent~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
    letters; ASCII fallback only for punctuation) + fixtures.
-2. Add reference-style (`[label]: #slug`) and HTML (`href="#slug"`) anchor
+~~2. Add reference-style (`[label]: #slug`) and HTML (`href="#slug"`) anchor~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
    extraction to the same lint.
-3. Correct the lint's header/CHANGELOG/README claims to the true coverage.
-4. Fixture matrix for `check-md-anchors.sh`: unicode, reference links, HTML
+~~3. Correct the lint's header/CHANGELOG/README claims to the true coverage.~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
+~~4. Fixture matrix for `check-md-anchors.sh`: unicode, reference links, HTML~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
    anchors, duplicate headings, fenced blocks, table-cell anchors.
-5. Make `readme-version-lockstep` derive the Stalwart version from the
+~~5. Make `readme-version-lockstep` derive the Stalwart version from the~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
    wrapper default (eval the module's `package` default), not a literal
    attribute.
-6. Flake-level negative test: build the check against a drifted README copy.
-7. Register that negative test so it cannot silently rot (`--self-test` can
+~~6. Flake-level negative test: build the check against a drifted README copy.~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
+~~7. Register that negative test so it cannot silently rot (`--self-test` can~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
    cover it if the check takes a path argument).
-8. Add both new lints to AGENTS' gate command list (not only the trap bullet).
-9. Replace FEATURES' CI run ids with workflow + date phrasing.
-10. Extend the plan's §10 record with the final green run (`41398783497`).
-11. Run `buildflow --max-time 30m` on this tree and triage its findings.
-12. Decide C54(a): runbooks keep / trim / move (owner).
-13. If (a) = move: create `docs/RUNBOOKS.md`, add the README summary, update
+~~8. Add both new lints to AGENTS' gate command list (not only the trap bullet).~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
+~~9. Replace FEATURES' CI run ids with workflow + date phrasing.~~ done (2026-11-02 - FEATURES rows were rewritten with dated phrasing in the follow-up pass)
+~~10. Extend the plan's §10 record with the final green run (`41398783497`).~~ done (2026-11-02 - the plan record is in docs/planning/archived with the run id)
+~~11. Run `buildflow --max-time 30m` on this tree and triage its findings.~~ done (2026-12-03 - buildflow ran on the corridor, 20-32 a/3 + this pass's re-run)
+~~12. Decide C54(a): runbooks keep / trim / move (owner).~~ routed 2026-12-03 to the TODO_LIST C54 docs-structure pack row
+~~13. If (a) = move: create `docs/RUNBOOKS.md`, add the README summary, update~~ routed 2026-12-03 to the TODO_LIST C54 row (the (a)=move branch)
     AGENTS map, CONTRIBUTING, exporter bodies, Contents row.
-14. Decide C54(b): corridor index vs documented absence; apply.
-15. Decide C54(c): move the ledger below the footer sections (order only).
-16. Mirror the status-report scope-line rule into
+~~14. Decide C54(b): corridor index vs documented absence; apply.~~ routed 2026-12-03 to the TODO_LIST C54 row
+~~15. Decide C54(c): move the ledger below the footer sections (order only).~~ routed 2026-12-03 to the TODO_LIST C54 row
+~~16. Mirror the status-report scope-line rule into~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     `references/section-quality-guide.md` (SKILLS repo).
-17. Add a `check-md-anchors.sh` note to CONTRIBUTING's pre-push section.
-18. Add a docs-lint section to `docs/TELEMETRY.md`? (No - wrong doc; skip if
+~~17. Add a `check-md-anchors.sh` note to CONTRIBUTING's pre-push section.~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
+~~18. Add a docs-lint section to `docs/TELEMETRY.md`? (No - wrong doc; skip if~~ resolved 2026-12-03 - decided-against in the item itself (wrong doc)
     it does not belong.)
-19. Audit remaining README numeric claims for date-or-drop (a standing
+~~19. Audit remaining README numeric claims for date-or-drop (a standing~~ done (2026-12-03 - the README passes re-audited the numeric claims, 16-33 a/4 + 20-32 a/6)
     sweep; FD6 covered the two flagged ones).
-20. Re-run the FD4 verify pass at the next pin advance and update the dated
+~~20. Re-run the FD4 verify pass at the next pin advance and update the dated~~ done (2026-12-03 - the README Verified paragraph is dated 2026-12-03 and re-derives at pin advances)
     line (make it a runbook step).
-21. Add "update the README status block" as an explicit step in the
+~~21. Add "update the README status block" as an explicit step in the~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     pin-advance runbook (the new check fails the gate, but the runbook
     should say what to write).
-22. Consider a `docs/probes/README.md` index (currently only the archive has
+~~22. Consider a `docs/probes/README.md` index (currently only the archive has~~ resolved 2026-12-03 - parked raw idea, unfiled by design
     one) - or document the absence.
-23. Delete the duplicate "Last row change" blocks in TODO_LIST or merge them
+~~23. Delete the duplicate "Last row change" blocks in TODO_LIST or merge them~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     into one running note.
-24. Re-check the TODO row that still says "7 ADRs live" against the current
+~~24. Re-check the TODO row that still says "7 ADRs live" against the current~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     exporter output (8) and either date it or fix it.
-25. Add a feature row in FEATURES for the anchor/Contents lint.
-26. Add a feature row for the version lockstep check.
-27. Verify `docs/DOMAIN_LANGUAGE.md` still defines every term the new docs
+~~25. Add a feature row in FEATURES for the anchor/Contents lint.~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
+~~26. Add a feature row for the version lockstep check.~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
+~~27. Verify `docs/DOMAIN_LANGUAGE.md` still defines every term the new docs~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     use (e.g. "front door", "lockstep check") - or keep them out of the
     glossary deliberately.
-28. Sweep CONTRIBUTING for claims made false by the daemon/branch-protection
+~~28. Sweep CONTRIBUTING for claims made false by the daemon/branch-protection~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     reality (SECURITY.md was fixed; CONTRIBUTING was not checked).
-29. Confirm `README.md`'s Security footer still matches the rewritten
+~~29. Confirm `README.md`'s Security footer still matches the rewritten~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     SECURITY.md posture.
-30. Check `docs/THREAT_MODEL.md` for the same "reviewed/scanning" class of
+~~30. Check `docs/THREAT_MODEL.md` for the same "reviewed/scanning" class of~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     claim.
-31. Re-run the four "does the gate fire" probes as a documented script
+~~31. Re-run the four "does the gate fire" probes as a documented script~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     (`scripts/selftest-docs-gates.sh`) so this class is reproducible.
-32. Add that selftest script to CI (one step, ~10 s).
-33. Decide whether `check-md-anchors.sh` should run over `docs/status/**` at
+~~32. Add that selftest script to CI (one step, ~10 s).~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
+~~33. Decide whether `check-md-anchors.sh` should run over `docs/status/**` at~~ resolved 2026-12-03 - decided-against for living reports (the archived corridor is excluded from dprint anyway)
     all (archived corridors may legitimately carry dead anchors).
-34. If yes, exclude `docs/status/archived/**` from the TOC-completeness half.
-35. Re-verify the `.githooks/pre-push` md leg ordering after the new lines
+~~34. If yes, exclude `docs/status/archived/**` from the TOC-completeness half.~~ resolved 2026-12-03 - moot after 33
+~~35. Re-verify the `.githooks/pre-push` md leg ordering after the new lines~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     (anchors self-test runs before the tree pass - confirmed, keep).
-36. Add a `--quiet` flag or quieter success output to the lints (CI noise).
-37. Verify the new python script under `python3 -W error` (no warnings).
-38. Add type hints/`from __future__` consistency notes to CONTRIBUTING for
+~~36. Add a `--quiet` flag or quieter success output to the lints (CI noise).~~ resolved 2026-12-03 - parked raw idea (CI noise tolerance stands)
+~~37. Verify the new python script under `python3 -W error` (no warnings).~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
+~~38. Add type hints/`from __future__` consistency notes to CONTRIBUTING for~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     repo python (the two scripts differ today).
-39. Test `check-readme-versions.py` against a README whose status block is a
+~~39. Test `check-readme-versions.py` against a README whose status block is a~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     plain paragraph (no blockquote) - expect a clear failure message.
-40. Test it against a status block that names the version twice with
+~~40. Test it against a status block that names the version twice with~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     different values (the script handles it; add a fixture to the self-test).
-41. Re-run the full gate cold (`--rebuild` on the two doc checks) once to
+~~41. Re-run the full gate cold (`--rebuild` on the two doc checks) once to~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     prove they execute rather than cache-hit.
-42. Confirm the aarch64 derivation of `readme-version-lockstep` actually
+~~42. Confirm the aarch64 derivation of `readme-version-lockstep` actually~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     BUILDS (needs emulation or a real ARM box) - currently eval-only.
-43. Check whether the daemon's `chore:` commits can be squashed into the
+~~43. Check whether the daemon's `chore:` commits can be squashed into the~~ routed 2026-12-03 to the TODO_LIST Mechanization queue row (the daemon-squash question)
     session's narrative commits (owner call; needs force-push).
-44. Add the session's two new scripts to `scripts/` documentation in
+~~44. Add the session's two new scripts to `scripts/` documentation in~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     CONTRIBUTING ("what each script guards" list, if one exists).
-45. Re-read the plan's FD5 "canonical anchors" definition against the added
+~~45. Re-read the plan's FD5 "canonical anchors" definition against the added~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     dated verify line (it now sits in the same blockquote - confirm the
     check's regex cannot accidentally match a version in the verify line).
-46. Add a guard for that: the verify line must not contain `**x.y.z**`
+~~46. Add a guard for that: the verify line must not contain `**x.y.z**`~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     patterns (or the check must scope to the first blockquote paragraph).
-47. Re-check the Chinese/German heading risk in other tracked docs (probes,
+~~47. Re-check the Chinese/German heading risk in other tracked docs (probes,~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     archived reports) with the fixed slugger.
-48. Promote the unicode + reference-link fixtures into the CI step so the
+~~48. Promote the unicode + reference-link fixtures into the CI step so the~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     regression cannot return.
-49. Update the CHANGELOG's FD1 entry once the fix lands (it currently
+~~49. Update the CHANGELOG's FD1 entry once the fix lands (it currently~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
     overclaims).
-50. Write a one-page `docs/DOCS-GATES.md` explaining which lint owns which
+~~50. Write a one-page `docs/DOCS-GATES.md` explaining which lint owns which~~ resolved 2026-12-03 - parked raw idea, unfiled by design
     failure class - there are now five markdown/py gates and no map.
 
 ---
