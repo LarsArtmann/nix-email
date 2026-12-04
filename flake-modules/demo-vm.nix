@@ -30,7 +30,34 @@ in {
         modulesPath,
         pkgs,
         ...
-      }: {
+      }:
+  let
+    demoStalwartVersion = self.nixosConfigurations.demo.config.services.stalwart.package.version;
+    demoDiskMajor = pkgs.lib.versions.major demoStalwartVersion;
+    demoDiskPrepare = pkgs.writeShellScript "nix-email-demo-disk-prepare" ''
+      set -eu
+      if [ -z "''${HOME:-}" ]; then
+        echo "nix-email demo: HOME unset - falling back to the CWD-relative disk" >&2
+        exit 0
+      fi
+      disk_dir="''${XDG_CACHE_HOME:-$HOME/.cache}/nix-email-demo"
+      mkdir -p "$disk_dir"
+      disk="$disk_dir/demo.qcow2"
+      stamp="$disk_dir/stalwart-major"
+      if [ -e "$disk" ] && [ ! -e "$stamp" ]; then
+        echo "unversioned" > "$stamp"
+      fi
+      if [ -e "$disk" ] && [ "$(cat "$stamp")" != "${demoDiskMajor}" ]; then
+        stale="$disk_dir/demo.stalwart-$(cat "$stamp")-$(date +%Y%m%d-%H%M%S).qcow2"
+        mv "$disk" "$stale"
+        echo "nix-email demo: the demo disk was written by Stalwart $(cat "$stamp") and cannot be opened by ${demoStalwartVersion}; moved it to $stale and starting a fresh one" >&2
+      fi
+      if [ ! -e "$disk" ]; then
+        echo "${demoDiskMajor}" > "$stamp"
+      fi
+      echo "$disk"
+    '';
+  in {
         # The demo IS a VM (telephony hosts/pbx pattern): importing
         # qemu-vm.nix defines the virtualisation.* options below and
         # shapes the toplevel for `system.build.vm`. hostName also names
@@ -192,28 +219,68 @@ in {
     pkgs,
     system,
     ...
-  }: {
+  }:
+  let
+    demoStalwartVersion = self.nixosConfigurations.demo.config.services.stalwart.package.version;
+    demoDiskMajor = pkgs.lib.versions.major demoStalwartVersion;
+    demoDiskPrepare = pkgs.writeShellScript "nix-email-demo-disk-prepare" ''
+      set -eu
+      if [ -z "''${HOME:-}" ]; then
+        echo "nix-email demo: HOME unset - falling back to the CWD-relative disk" >&2
+        exit 0
+      fi
+      disk_dir="''${XDG_CACHE_HOME:-$HOME/.cache}/nix-email-demo"
+      mkdir -p "$disk_dir"
+      disk="$disk_dir/demo.qcow2"
+      stamp="$disk_dir/stalwart-major"
+      if [ -e "$disk" ] && [ ! -e "$stamp" ]; then
+        echo "unversioned" > "$stamp"
+      fi
+      if [ -e "$disk" ] && [ "$(cat "$stamp")" != "${demoDiskMajor}" ]; then
+        stale="$disk_dir/demo.stalwart-$(cat "$stamp")-$(date +%Y%m%d-%H%M%S).qcow2"
+        mv "$disk" "$stale"
+        echo "nix-email demo: the demo disk was written by Stalwart $(cat "$stamp") and cannot be opened by ${demoStalwartVersion}; moved it to $stale and starting a fresh one" >&2
+      fi
+      if [ ! -e "$disk" ]; then
+        echo "${demoDiskMajor}" > "$stamp"
+      fi
+      echo "$disk"
+    '';
+  in {
     # Throwaway demo VM: `nix run .#vm` (x86_64-linux only - same
     # constraint as the VM tests above). The disk is NOT CWD-relative
     # anymore (2026-10-18, the demo.qcow2-in-git-status footgun): the
     # wrapper pins NIX_DISK_IMAGE to a per-user cache path so boots are
     # stable across runs and never pollute the working directory. The
     # runner's own NIX_DISK_IMAGE override (qemu-vm.nix) carries it.
+    #
+    # STORE-SERIES RESET (2026-12-04): the disk outlives the process, so
+    # it survives a Stalwart major bump - and a 1.x server PANICS on a
+    # pre-1.0 store ("created by a Stalwart version prior to 1.0"), which
+    # left `nix run .#vm` dead on every boot after the 1.x default flip
+    # while `stalwart-provision` waited its full timeout in silence. The
+    # disk-prep script (demoDiskPrepare, the single source for every
+    # entry point) stamps the disk with the server's major version and
+    # moves a disk from another series aside (never deletes it). Scripts
+    # that exec run-demo-vm directly MUST call `nix run
+    # .#demo-disk-prepare` first - it prints the disk path.
     apps = pkgs.lib.optionalAttrs (system == "x86_64-linux") {
       vm = {
         type = "app";
         program = "${pkgs.writeShellScript "run-demo-vm-app" ''
           set -eu
-          if [ -z "''${HOME:-}" ]; then
-            echo "nix-email demo: HOME unset - falling back to the CWD-relative disk" >&2
-            exec ${self.nixosConfigurations.demo.config.system.build.vm}/bin/run-demo-vm
+          disk="$(${demoDiskPrepare})"
+          if [ -n "$disk" ]; then
+            export NIX_DISK_IMAGE="$disk"
           fi
-          disk_dir="''${XDG_CACHE_HOME:-$HOME/.cache}/nix-email-demo"
-          mkdir -p "$disk_dir"
-          export NIX_DISK_IMAGE="$disk_dir/demo.qcow2"
           exec ${self.nixosConfigurations.demo.config.system.build.vm}/bin/run-demo-vm
         ''}";
         meta.description = "Boot the demo mail stack as a throwaway QEMU VM (disk: ~/.cache/nix-email-demo/)";
+      };
+      demo-disk-prepare = {
+        type = "app";
+        program = "${demoDiskPrepare}";
+        meta.description = "Print the demo VM disk path, moving aside a disk written by another Stalwart major version";
       };
       # Host-side parsedmarc dry-run (V25): the script walks the check
       # closure itself, so the app only supplies the interpreter - the

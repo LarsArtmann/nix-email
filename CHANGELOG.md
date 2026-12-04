@@ -464,6 +464,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- 36 buildflow ruff findings across five Python files (2026-12-04,
+  commit 750611c + follow-up): executable bits on four shebang scripts
+  (EXE001), percent format to f-strings (UP031), explicit `check=False`
+  on `subprocess.run` (PLW1510), merged `with` blocks (SIM117),
+  `startswith` tuples (PIE810) and justified `BLE001` noqa on the
+  reporting-only demo smoke. The SIM115 rewrite in
+  `scripts/annotate-corridor.py` was corrected to split on `\n` only
+  (`splitlines` would have shifted `path:lineno` verdicts on `\x85` /
+  `\u2028`). Root cause of the "sudden" findings: a buildflow
+  result-cache replay hid an old finding set - recorded in
+  CONTRIBUTING "Two-layer ruff policy".
 - parsedmarc re-downloaded its IP database on every start (2026-12-03,
   host-reproduced under the unit's exact sandbox): a DynamicUser unit has
   no `HOME`/`XDG_CACHE_HOME`, so parsedmarc 11.3.0 picked

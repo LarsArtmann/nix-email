@@ -37,6 +37,12 @@ echo ">>> building demo VM closure (instant when cached)"
 # vm build (bin/run-demo-vm) - build THAT so we can exec it directly.
 VM="$(nix build --no-link --print-out-paths \
 	'.#nixosConfigurations.demo.config.system.build.vm')"
+# Same disk as `nix run .#vm`, with the Stalwart-major reset applied: the
+# prep app prints the disk path (empty when HOME is unset = CWD default).
+DISK="$(nix run .#demo-disk-prepare)"
+if [ -n "$DISK" ]; then
+	export NIX_DISK_IMAGE="$DISK"
+fi
 
 HOLDER_PID=""
 VM_JOB=""
