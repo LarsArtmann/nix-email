@@ -320,11 +320,12 @@ only repo change of this session is the 6-line test fix.
 
 ## g) Questions for the owner (cannot be self-answered)
 
-1. **SystemNix:** may I edit `tests/test-nix-email.nix` there (the
+1. ~~**SystemNix:** may I edit `tests/test-nix-email.nix` there (the
    version-aware `auth` mirror, forward-compatible with their current
    lock) and float their `nix-email` lock, or does SystemNix stay with
-   its own session? ~~Their gate is green today only because their lock
-   still pins `cd0673f`.~~ WRONG (corrected 2026-12-03 16:33, 16-33
+   its own session? Their gate is green today only because their lock
+   still pins `cd0673f`.~~ done (2026-12-03 docs-health pass - routed to
+   the TODO_LIST SystemNix hand-off row). WRONG (corrected 2026-12-03 16:33, 16-33
    report a/3): their lock is nix-email `d24a356` and their
    `nix-email-contract` is RED at that lock (`attribute 'authUsername'
    missing`) - the hand-off row sits in TODO_LIST (`repo: SystemNix`).

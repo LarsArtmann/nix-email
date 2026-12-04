@@ -86,7 +86,7 @@ Remaining warnings are exactly two documented deliberate non-fixes.
    fixtures; statix W20 FP; summary line-count vs finding-count
    discrepancy (statix "60" in summary vs 4 actual findings).~~ _(routed: BuildFlow repo - fleet scope, deliberately out of this repo's TODO_LIST)_
 8. ~~The nixpkgs eval warning observed in gate1:
-   "The option `services.dovecot2.protocols' ... renamed to`services.dovecot2.settings.protocols'" emitted from nixpkgs'
+   "The option `services.dovecot2.protocols' ... renamed to `services.dovecot2.settings.protocols'" emitted from nixpkgs'
    parsedmarc.nix during OUR check evaluation - not investigated whether
    we trigger it or nixpkgs-internal noise.~~ _(routed: TODO_LIST Low row)_
 9. ~~Renovate + Dependabot split-brain check: `renovate.json` exists AND

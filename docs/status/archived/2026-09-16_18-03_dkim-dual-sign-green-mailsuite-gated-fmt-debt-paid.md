@@ -140,7 +140,7 @@ paid as tuition along the way.
    for any management-API call, also verify its precondition guards
    (when does it silently no-op?) before betting a VM cycle on it.
 4. **Assert preconditions directly in tests**: the reload subtest
-   `cat`s the reload response but does not assert
+   prints the reload response via `cat` but does not assert
    `.data.errors | length == 0` — today a re-broken reload fails
    indirectly via "signer not found" one step later. A direct jq
    assertion would localize it.

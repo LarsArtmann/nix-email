@@ -67,7 +67,7 @@
 
 1. **`date` at session start, stamp everything from it** — never inherit a date from adjacent report filenames (the source of the 09-14/09-15 confusion: every file I read that day was dated 09-14).
 2. **Counts and line numbers only ever from a fresh command** (`rg -c`, `wc -l`, re-`view` post-edit) — both shipped errors (24-vs-31, stale line cites) were recall-used-where-compute-was-needed.
-3. **No bulk regex over annotated historical files** — targeted `edit`s only, or route through the shape-checked scripts. The sed loop worked by luck, not by design.
+3. **No bulk regex over annotated historical files** — targeted `edit` calls only, or route through the shape-checked scripts. The sed loop worked by luck, not by design.
 4. **Declare the time-box BEFORE starting an investigation** ("if not root-caused in N probes, bank the symptom explicitly and move on") — the mkDefault case would then have produced a TODO row instead of an implicit surrender.
 5. **TODO_LIST rows should carry a `verified <date>` stamp** — makes verification staleness auditable next pass (candidate schema tweak for the next docs-health run).
 6. **Partial-resolution convention needs one defining sentence** in each annotated file's appendix ("half-struck lines = clause resolved, remainder open") — currently only this report explains it.
