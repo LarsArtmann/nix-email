@@ -154,6 +154,14 @@ second concurrent `nix run .#vm` by the same user dies on the lock
 (observed during the InboxClean spike, 2026-10-05). Serialize, or set
 `NIX_DISK_IMAGE` yourself before `nix run .#vm`.
 
+The disk is stamped with the Stalwart major version that wrote it
+(`stalwart-major` beside it). When the wrapper's server moves to another
+major version, the next `nix run .#vm` moves the old disk aside as
+`demo.stalwart-<old>-<timestamp>.qcow2` and boots a fresh one (2026-12-04:
+a 0.16-era store had left the demo dead on every boot since the 1.x
+default flip, with `stalwart-provision` timing out in silence). Nothing is
+deleted; trash the moved-aside disk when you no longer want it.
+
 ### JMAP quickstart (0.16 shape; transcript-pinned on the demo VM 2026-10-16/17)
 
 The session document MOVED in 0.16: `GET /jmap` is 404 for everyone; the
