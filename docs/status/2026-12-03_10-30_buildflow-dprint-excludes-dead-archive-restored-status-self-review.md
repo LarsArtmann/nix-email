@@ -172,7 +172,7 @@ run (the hook says: only on request).
 4. ~~`docs/probes/` archive of the dprint probe transcript.~~ done — routed 2026-12-03 to the TODO_LIST dprint-incident evidence archive row
 5. ~~The `stalwart-bind-e2e` red (`upserted Certificate` grep on cli 2.0.1)~~ done — (2026-12-03 - `7dd8387`)
    ~~- pin-advance lane (its f/4 and f/12). A plain rerun of `47061316742`~~
-     ~~would NOT fix it (real assertion), so no rerun was triggered.~~
+   ~~would NOT fix it (real assertion), so no rerun was triggered.~~
 6. ~~A CI rerun after that fix (the stacked throttle flake then needs~~ done — (2026-12-03 - CI run 47183870003 on `84e1cc6` SUCCESS)
    ~~`gh run rerun --failed`, with the failing STEP name read first).~~
 7. ~~next-queue: two external-human items in OTHER repos sit unclaimed~~ done — resolved 2026-12-03 - other repos' next-queue items, outside this repo's backlog
@@ -264,73 +264,73 @@ run (the hook says: only on request).
 ## f) Next (ranked, bounded; PA = the pin-advance session's list)
 
 ~~1. PA: `stalwart-bind-e2e` - the provision-log grep `upserted Certificate`~~ done (2026-12-03 - `7dd8387`, the dialect-tolerant assertion, 11-13 a/6)
-   fails on cli 2.0.1. Capture the real `apply` output line from a
-   transcript first (no assertion without a transcript), then fix the
-   assertion. This is its f/12 and the only real red on master.
+fails on cli 2.0.1. Capture the real `apply` output line from a
+transcript first (no assertion without a transcript), then fix the
+assertion. This is its f/12 and the only real red on master.
 ~~2. PA: run the seven cancelled VM checks, then rerun `47061316742` only~~ done (2026-12-03 - 11-13 a/4: 8/8 local; 20-32 a/3 full gate; CI green run 47183870003)
-   after the bind-e2e fix is pushed (the stacked throttle flake otherwise
-   hides the next real red).
+after the bind-e2e fix is pushed (the stacked throttle flake otherwise
+hides the next real red).
 ~~3. This session, after instructions: confirm CI green on master once 1-2~~ done (2026-12-03 - CI run 47183870003 on `84e1cc6` SUCCESS)
-   landed; read the failing STEP name, never "the known one".
+landed; read the failing STEP name, never "the known one".
 ~~4. BuildFlow repo (lane = g/1): in `dprintOfflineConfigArgs` append~~ done (2026-12-03 - the 16-58 report: the in-place plugin override implemented, tested, deployed)
-   `!<exclude>` for every entry of the repo config's global `excludes`
-   (CLI patterns are cwd-relative; probe runs N1-N3); correct the comment
-   "includes and excludes stay working-directory relative"; fix
-   `dprint_offline_config_test.go`, which pins the relative exclude; add
-   a regression test against real dprint.
+`!<exclude>` for every entry of the repo config's global `excludes`
+(CLI patterns are cwd-relative; probe runs N1-N3); correct the comment
+"includes and excludes stay working-directory relative"; fix
+`dprint_offline_config_test.go`, which pins the relative exclude; add
+a regression test against real dprint.
 ~~5. Owner or BuildFlow lane: until 4 ships, every fleet repo with~~ done (2026-12-03 - the fixed BuildFlow is deployed (16-58 a/9-a/10); the residual fleet sweep is the TODO_LIST Fleet dprint-regression audit row)
-   dprint.json `excludes` plus remote plugin URLs is exposed to its
-   session-start `buildflow --fix`. Check `git log --since=2026-12-02`
-   there for reformat-only commits under dprint-excluded paths (frozen
-   archives, `CHANGELOG.md`, `.config/metadata.yaml`). Not audited here -
-   out of this session's scope.
+dprint.json `excludes` plus remote plugin URLs is exposed to its
+session-start `buildflow --fix`. Check `git log --since=2026-12-02`
+there for reformat-only commits under dprint-excluded paths (frozen
+archives, `CHANGELOG.md`, `.config/metadata.yaml`). Not audited here -
+out of this session's scope.
 ~~6. This session, as one surgical insert after PA's AGENTS pass: under~~ done (2026-12-03 - the 16-58 a/12 AGENTS gotcha bullet supersedes the skip note)
-   "Known lint noise" - `dprint-format` is skipped in BuildFlow since
-   2026-12-03 and why; under the baseline ritual - the session-start
-   `buildflow --fix` child; under "Working rules" - containment before
-   autopsy.
+"Known lint noise" - `dprint-format` is skipped in BuildFlow since
+2026-12-03 and why; under the baseline ritual - the session-start
+`buildflow --fix` child; under "Working rules" - containment before
+autopsy.
 ~~7. PA f/7: `CHANGELOG.md` [Unreleased] - the BuildFlow dprint skip and the~~ resolved 2026-12-03 - superseded: the step was RE-ENABLED the same day (16-58 a/11); the incident CHANGELOG entry is a TODO_LIST row
-   restoration of the 22 archived reports (the undo of `d24a356`'s
-   content).
+restoration of the 22 archived reports (the undo of `d24a356`'s
+content).
 ~~8. This session: archive the probe evidence under~~ routed 2026-12-03 to the TODO_LIST dprint-incident evidence archive row
-   `docs/probes/2026-12-03-buildflow-dprint-offline-config/` (fixture
-   matrix, logs, the two derived configs). It is the transcript behind a
-   new verified tool fact.
+`docs/probes/2026-12-03-buildflow-dprint-offline-config/` (fixture
+matrix, logs, the two derived configs). It is the transcript behind a
+new verified tool fact.
 ~~9. This session: trash the `/tmp` scratch once 8 is done.~~ routed 2026-12-03 to the TODO_LIST dprint-incident evidence archive row (trash rides with it)
 ~~10. PA f/41 ("archive manifest intact after `d24a356`?"): answered here -~~ done (answered in the item itself - PA f/41 closed here)
-    byte-identical restore, `git diff 'd24a356^' HEAD` over the archived
-    corpus empty. It can close the row.
+byte-identical restore, `git diff 'd24a356^' HEAD` over the archived
+corpus empty. It can close the row.
 ~~11. PA f/42 (`.buildflow.yml`): the dprint part is done by this session's~~ done (the dprint half done by this session's skip + the 16-58 re-enable)
-    skip; only "new noise at the new pin" remains open for it.
+skip; only "new noise at the new pin" remains open for it.
 ~~12. Owner, crush-config: the session-start hook runs a FIXING~~ routed 2026-12-03 to ROADMAP open question 12
-    `buildflow --fix --build-mode=full` (15 m budget, VM builds) in every
-    session before the model reads anything. Consider a check-only or
-    lightning mode at session start for repos with frozen evidence.
+`buildflow --fix --build-mode=full` (15 m budget, VM builds) in every
+session before the model reads anything. Consider a check-only or
+lightning mode at session start for repos with frozen evidence.
 ~~13. TODO row: `cue-vet` error from the hook run - `.github/workflows/ci.yml`~~ done (2026-12-03 - 20-32 a/7: ci.yml `permissions: contents: read`, cue-vet green)
-    has no `permissions:` field (fleet policy `ci_workflow.cue:41`).
+has no `permissions:` field (fleet policy `ci_workflow.cue:41`).
 ~~14. TODO row: `ruff-check-fix` "failure loop detected: 6 consecutive runs" -~~ routed 2026-12-03 to the TODO_LIST BuildFlow upstream follow-ups (their repo) row
-    34 findings, 6 unsafe fixes (EXE001 on `modules/deliverability-probe.py`,
-    UP031, PLW1510). Decide fix versus suppression.
+34 findings, 6 unsafe fixes (EXE001 on `modules/deliverability-probe.py`,
+UP031, PLW1510). Decide fix versus suppression.
 ~~15. TODO row: shellcheck SC2046 at `scripts/check-vm-pipe-assertions.sh:65`~~ routed 2026-12-03 to the TODO_LIST shellcheck SC2046 residue row
-    (`set -- $(git ls-files -- 'tests/*.nix')`).
+(`set -- $(git ls-files -- 'tests/*.nix')`).
 ~~16. PA f/3: lychee from the hook run flagged `README.md:25` and~~ done (2026-12-03 - README:25 fixed in `d8f50ab`; the 1097 link no longer exists in the reworked README)
-    `README.md:1097` for linking `pkgs/stalwart_1_0` (missing). Line 25
-    was fixed in `d8f50ab`; line 1097 still to check.
+`README.md:1097` for linking `pkgs/stalwart_1_0` (missing). Line 25
+was fixed in `d8f50ab`; line 1097 still to check.
 ~~17. PA f/5: `.config/metadata.yaml` still reports "not formatted" under~~ resolved 2026-12-03 - `.config/metadata.yaml` is dprint-EXCLUDED since 2026-12-02 (AGENTS.md convention), the finding is moot
-    BuildFlow's derived config (probe log `dp-metadata-yaml-check.log`) -
-    protected only by the skip until f/4 lands.
+BuildFlow's derived config (probe log `dp-metadata-yaml-check.log`) -
+protected only by the skip until f/4 lands.
 ~~18. PA, for its VM battery: the 06:36 hook run's buildflow output shows~~ routed 2026-12-03 to the TODO_LIST Loaded-runner timeout audit row (the loaded-run starvation class, now with names)
-    `stalwart-e2e-v1` killed by buildflow's 4m23s deadline while still
-    producing output (legitimately longer than the budget), and
-    `.#stalwart-migrate`, `stalwart-migrate-1x-e2e`,
-    `stalwart-migrate-e2e`, `stalwart-relay-e2e`, `.#stalwart_1`,
-    `statix-lint`, `text-gates`, `vm-test-lint` starved (no output before
-    the deadline). That is the machine-load point of its e/7, now with
-    names.
+`stalwart-e2e-v1` killed by buildflow's 4m23s deadline while still
+producing output (legitimately longer than the budget), and
+`.#stalwart-migrate`, `stalwart-migrate-1x-e2e`,
+`stalwart-migrate-e2e`, `stalwart-relay-e2e`, `.#stalwart_1`,
+`statix-lint`, `text-gates`, `vm-test-lint` starved (no output before
+the deadline). That is the machine-load point of its e/7, now with
+names.
 ~~19. PA f/17 to f/19: the docs-gates battery is still red (annotate,~~ done (2026-12-03 docs-health pass - this pass clears the corpus lanes)
-    audit-all, cadence, freshness) - unchanged by this session.
+audit-all, cadence, freshness) - unchanged by this session.
 ~~20. This session: annotate and archive this report once f/1 to f/11 have~~ done (2026-12-03 docs-health pass - this archive)
-    landed.
+landed.
 
 ## g) Questions for the owner (cannot be self-answered)
 

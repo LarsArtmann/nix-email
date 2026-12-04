@@ -217,83 +217,83 @@ edited nothing there.
 ## f) Up to 50 next things (ranked; owner in brackets)
 
 ~~1. Implement the in-place `--plugins` override in BuildFlow, replacing~~ done (2026-12-03 - implemented + deployed, the 16-58 report a/4 + a/9)
-   `dprint_offline_config.go` and its cache writer (this session).
+`dprint_offline_config.go` and its cache writer (this session).
 ~~2. Rewrite the unit tests: swap list, pass-through entries, `extends`~~ done (2026-12-03 - the 16-58 report a/5)
-   bail-out, `lockfile` guard, explicit bundle wins, args returned under
-   dry-run (this session).
+bail-out, `lockfile` guard, explicit bundle wins, args returned under
+dry-run (this session).
 ~~3. Add the real-dprint regression test with its built-in relocated-config~~ done (2026-12-03 - the 16-58 report a/5)
-   control; mutation-verify it per BuildFlow's rule (this session).
+control; mutation-verify it per BuildFlow's rule (this session).
 ~~4. Remove the stale dry-run audit allowlist entry (this session).~~ done (2026-12-03 - the 16-58 report a/6)
 ~~5. Run the BuildFlow gate ladder on the change: package tests,~~ done (2026-12-03 - the 16-58 report a/7)
-   golangci-lint, `go test ./audit/` (this session).
+golangci-lint, `go test ./audit/` (this session).
 ~~6. Update BuildFlow `AGENTS.md:161`, add gotcha 320 plus its topic-index~~ done (2026-12-03 - the 16-58 report a/8)
-   rows, add the `CHANGELOG.md` entry, note `TODO_LIST.md` row DS2 (this
-   session).
+rows, add the `CHANGELOG.md` entry, note `TODO_LIST.md` row DS2 (this
+session).
 ~~7. `nix build .` in BuildFlow, then reinstall the binary (needs g/1).~~ done (2026-12-03 - the 16-58 report a/9)
 ~~8. Prove it in a scratch clone of nix-email: old binary versus new binary~~ done (2026-12-03 - the 16-58 report a/10)
-   on the real `dprint.json`, archive byte-identical after (this session).
+on the real `dprint.json`, archive byte-identical after (this session).
 ~~9. Update the nix-email `.buildflow.yml` skip rationale: name the fix and~~ done (2026-12-03 - 16-58 a/11: rationale rewritten, step re-enabled)
-   the drop condition (this session).
+the drop condition (this session).
 ~~10. Archive the probe evidence under `docs/probes/2026-12-03-buildflow-dprint-offline-config/`~~ routed 2026-12-03 to the TODO_LIST dprint-incident evidence archive row
-    (this session).
+(this session).
 ~~11. Write the nix-email `AGENTS.md` lesson: a session-start hook is part of~~ done (2026-12-03 - 16-58 a/12)
-    the session; contain first; relocated dprint configs drop excludes
-    (needs g/3).
+the session; contain first; relocated dprint configs drop excludes
+(needs g/3).
 ~~12. Add the archive freeze gate of e/3: manifest plus CI text gate, and~~ routed 2026-12-03 to the TODO_LIST Archive-freeze mechanical guard row
-    its row in `tests/check-expected.json` plus the README check list
-    (two sites, AGENTS.md rule).
+its row in `tests/check-expected.json` plus the README check list
+(two sites, AGENTS.md rule).
 ~~13. Push or wait for the daemon, then read the CI run on the 5 local~~ done (2026-12-03 - pushed; CI run 47183870003 SUCCESS)
-    commits STEP BY STEP (`gh run view --log-failed`), never "the known
-    one".
+commits STEP BY STEP (`gh run view --log-failed`), never "the known
+one".
 ~~14. Re-run `47061316742` only if the stack shows the throttle flake alone~~ resolved 2026-12-03 - superseded: the real red was the flood subtest (20-32 a/1); the blind rerun is moot
-    after the bind-e2e fix landed.
+after the bind-e2e fix landed.
 ~~15. Add an addendum to the 10:30 report pointing at this one (one line).~~ done (2026-12-03 - the 16-58 a/12 addenda; both reports archived by this pass)
 ~~16. Ask BuildFlow's owner lane for a fleet exposure count: which repos'~~ routed 2026-12-03 to the TODO_LIST Fleet dprint-regression audit row
-    `dprint.json` carry `excludes` AND remote plugin URLs (this session
-    can grep `~/projects/*` in one command, needs g/2).
+`dprint.json` carry `excludes` AND remote plugin URLs (this session
+can grep `~/projects/*` in one command, needs g/2).
 ~~17. For each exposed repo, check `git log --since=2026-12-01` for commits~~ routed 2026-12-03 to the TODO_LIST Fleet dprint-regression audit row
-    that touch excluded paths, and restore from the parent commit (needs
-    g/2).
+that touch excluded paths, and restore from the parent commit (needs
+g/2).
 ~~18. File or fix the hook's `--fix` at session start (e/4) in the~~ routed 2026-12-03 to ROADMAP open question 12
-    crush-config repo (owner decision).
+crush-config repo (owner decision).
 ~~19. Trash the scratch: `/tmp/dpx.lO1Rak`, six `/tmp/ne-*.log` files.~~ routed 2026-12-03 to the TODO_LIST dprint-incident evidence archive row (trash rides with it)
 ~~20. Leave the 81 stale derived configs in place until the fixed binary is~~ resolved 2026-12-03 - the fixed binary is deployed (16-58 a/9); the cache purge is host-side housekeeping
-    deployed, then trash `~/.cache/buildflow/dprint-config/`.
+deployed, then trash `~/.cache/buildflow/dprint-config/`.
 ~~21. BuildFlow: decide whether the `dprint-remote-plugins` doctor check~~ resolved 2026-12-03 - `buildflow doctor` EXIT 0 on this repo 2026-12-03 (dprint-remote-plugins OK); the BuildFlow-side posture is their lane
-    should mention the in-place override in its OK text (cosmetic).
+should mention the in-place override in its OK text (cosmetic).
 ~~22. BuildFlow: JSONC `dprint.jsonc` with comments is still unparsable by~~ resolved 2026-12-03 - BuildFlow repo lane, outside this repo's backlog
-    the lane (falls back to the network); a comment stripper would close
-    it (small, optional).
+the lane (falls back to the network); a comment stripper would close
+it (small, optional).
 ~~23. BuildFlow: document the unexplained dprint negation subtlety (a~~ resolved 2026-12-03 - BuildFlow repo lane, outside this repo's backlog
-    negated exclude re-included a file in probes N1 and B7 but not behind
-    an anchored directory glob in X1 and W4b) before anyone relies on it.
+negated exclude re-included a file in probes N1 and B7 but not behind
+an anchored directory glob in X1 and W4b) before anyone relies on it.
 ~~24. nix-email: keep the markdown plugin at 0.28.2 (pinned 2026-10-26, the~~ done (2026-12-03 - the pin stands; the offline story is the TODO_LIST markdown plugin offline story row)
-    overflow-cell lesson) and note that the BuildFlow bundle serves only
-    0.22.1, so markdown stays a remote plugin in this repo.
+overflow-cell lesson) and note that the BuildFlow bundle serves only
+0.22.1, so markdown stays a remote plugin in this repo.
 ~~25. nix-email: confirm the 11-13 report's "8/8 green locally" once CI~~ done (2026-12-03 - CI run 47183870003 on `84e1cc6` SUCCESS)
-    runs on the pushed head.
+runs on the pushed head.
 ~~26. nix-email: watch for the cache throttle flake on the next run; remedy~~ routed 2026-12-03 to the TODO_LIST CI cache-throttle policy row
-    is `gh run rerun --failed` after grepping the whole failed log.
+is `gh run rerun --failed` after grepping the whole failed log.
 ~~27. Keep hands off the pin-advance session's lanes (README, CHANGELOG,~~ done (2026-12-03 - honored; those lanes landed and are archived)
-    AGENTS, TODO_LIST, tests/modules) until it closes (g/3).
+AGENTS, TODO_LIST, tests/modules) until it closes (g/3).
 ~~28. Keep hands off the BuildFlow workflows lane (five uncommitted~~ resolved 2026-12-03 - BuildFlow repo lane
-    `.github/workflows/*.yml` files belong to another session).
+`.github/workflows/*.yml` files belong to another session).
 ~~29. Re-run `annotate.go check-rows` after any formatter pass over the~~ done (2026-12-03 docs-health pass - the ritual ran on both sides of the format pass)
-    archived corpus (68 lines is the baseline).
+archived corpus (68 lines is the baseline).
 ~~30. next-queue: two external-human items in OTHER repos sit unclaimed~~ resolved 2026-12-03 - other repos' items, outside this repo's backlog
-    (`emeet-pixyd#26`, `typespec-asyncapi#295`); claim only on the
-    owner's word.
+(`emeet-pixyd#26`, `typespec-asyncapi#295`); claim only on the
+owner's word.
 ~~31. Run `nix fmt -- . --check` once more before yielding (the daemon~~ done (2026-12-03 docs-health pass)
-    commits mid-session).
+commits mid-session).
 ~~32. Re-read this report and the 11-13 report before the next edit; the~~ done (2026-12-03 docs-health pass - this pass re-read the corridor)
-    corridor moved three times during this continuation.
+corridor moved three times during this continuation.
 ~~33. After the fix lands: drop `dprint-format` from nix-email's~~ done (2026-12-03 - 16-58 a/11)
-    `skip_steps` ONLY once every binary that runs against this repo carries
-    the fix, then verify with a real `buildflow -s dprint-format --fix`
-    on a clean tree.
+`skip_steps` ONLY once every binary that runs against this repo carries
+the fix, then verify with a real `buildflow -s dprint-format --fix`
+on a clean tree.
 ~~34. Record the "relocated config" lesson in the BuildFlow `AGENTS.md`~~ resolved 2026-12-03 - BuildFlow repo lane (their AGENTS Critical Rules bullet, 16-58 a/8)
-    Critical Rules (not only the gotcha register), so a future lane
-    author reads it before writing a config derivation.
+Critical Rules (not only the gotcha register), so a future lane
+author reads it before writing a config derivation.
 
 ## g) Questions I can NOT answer myself
 

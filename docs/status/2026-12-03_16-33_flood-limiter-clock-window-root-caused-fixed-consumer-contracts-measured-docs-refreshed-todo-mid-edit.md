@@ -160,26 +160,26 @@ refresh (`0285046`) and everything after 15:35. Both wrote into
 ## f) Next (ranked, bounded)
 
 ~~1. Fix the three TODO_LIST rows so `check-md-table-pipes.sh TODO_LIST.md`~~ done (2026-12-03 18:1x - the 20-32 report a/6: three offending rows rebuilt, lint EXIT 0)
-   exits 0 (read the lint's bold-row rule, then rebuild those rows in the
-   passing shape). 10m.
+exits 0 (read the lint's bold-row rule, then rebuild those rows in the
+passing shape). 10m.
 ~~2. Correct the two README ledger sentences (b/3) and the AGENTS.md~~ done (2026-12-03 - the sibling README pass + 20-32 a/6)
-   SystemNix sentence (d/4); add the clock-aligned window to the ledger.
-   15m.
+SystemNix sentence (d/4); add the clock-aligned window to the ledger.
+15m.
 ~~3. `buildflow --max-time 30m` (report mode, no `--fix`), then the full~~ done (2026-12-03 - 20-32 a/3 + CI run 47183870003 on `84e1cc6` SUCCESS)
-   `nix flake check`, sequential, redirected logs. Then `gh run rerun
-   --failed 47112189601` once the fix is pushed. 45m.
+`nix flake check`, sequential, redirected logs. Then `gh run rerun
+--failed 47112189601` once the fix is pushed. 45m.
 ~~4. Get the flood fix + docs pushed (owner, question g/2) and read the CI~~ done (2026-12-03 - pushed; CI run 47183870003 SUCCESS)
-   run. 10m.
+run. 10m.
 ~~5. SystemNix `tests/test-nix-email.nix`: apply the version-aware `auth`~~ routed 2026-12-03 to the TODO_LIST (repo: SystemNix) hand-off row
-   mirror (their session, or owner nod - question g/1). 15m.
+mirror (their session, or owner nod - question g/1). 15m.
 ~~6. Decide wrapper vs consumer ownership of the 1.2.x post-upgrade steps;~~ routed 2026-12-03 to the TODO_LIST 1.2.x post-upgrade steps row
-   VM-check roles and `SpamFilterMaintenance` in the migrate-1x rehearsal.
-   1h.
+VM-check roles and `SpamFilterMaintenance` in the migrate-1x rehearsal.
+1h.
 ~~7. Living-docs findings (c/1). 30m.~~ done (2026-12-03 - 20-32 a/6)
 8. ~~IP-DB cache reproduction; fix (`CacheDirectory` + `XDG_CACHE_HOME`)~~ **Superseded — docs/status/2026-12-03_20-32_flood-limiter-clock-window-fixed-parsedmarc-ipdb-cache-bug-fixed-full-gate-green-demo-smoke-and-docs-health-open.md a/2 - done the same evening (fix landed + proven).**
-   ~~only if the warning reproduces. 30m.~~
+~~only if the warning reproduces. 30m.~~
 ~~9. Archive transcripts under `docs/probes/2026-12-03/`; trash cache~~ done (2026-12-03 - docs/probes/2026-12-03/ + the trash verified)
-   leftovers. 20m.
+leftovers. 20m.
 ~~10. Demo smoke on 1.2.2. 30m.~~ done (2026-12-03 - docs/probes/2026-12-03-demo-smoke-1.2.2/: five legs PASS)
 ~~11. CardDAV probe re-run on 1.2.2 (row re-armed). 30m.~~ done (2026-12-03 - docs/probes/2026-12-03-demo-smoke-1.2.2/carddav-probe-1.2.2-trimmed.log: 17/18)
 ~~12. aarch64 eval + cache-substitutability proof for `stalwart_1` 1.2.2.~~ done (2026-12-03 - 20-32 a/4)
@@ -188,11 +188,11 @@ refresh (`0285046`) and everything after 15:35. Both wrote into
 ~~15. `docs/TELEMETRY.md` series re-dump on 1.2.2.~~ done (2026-12-03 - docs/probes/2026-12-03-demo-smoke-1.2.2/telemetry-1.2.2-series.txt; the MONITORING 5.5 transcription is the TODO_LIST 1.2.2 re-verification residue row)
 ~~16. `docs/INBOXCLEAN.md` re-verification after the demo smoke.~~ done (2026-12-03 - JMAP shape UNCHANGED per the demo-smoke probe dir)
 ~~17. Archive the four superseded 12-03 reports (06-51, 10-35, 11-13,~~ done (2026-12-03 docs-health pass - this pass archives all six superseded 12-03 reports)
-    15-50) once their open items are harvested.
+15-50) once their open items are harvested.
 ~~18. Upstream PR #552103: carry the migration-assertion gating as a patch~~ routed 2026-12-03 to the TODO_LIST Upstream PR #552103 migration-assertion patch row
-    for owner review.
+for owner review.
 ~~19. Tell pbx-artmann the rehearsal target moved to 1.2.2 + CLI 2.0~~ routed 2026-12-03 to the TODO_LIST 1.2.x post-upgrade steps row (pbx-artmann hand-off)
-    output changed (their `nixemail-stalwart-1x-migration` row).
+output changed (their `nixemail-stalwart-1x-migration` row).
 ~~20. Keep-or-drop `packages.stalwart-migrate` (equals the pin's now).~~ routed 2026-12-03 to the TODO_LIST packages.stalwart-migrate keep-or-drop row
 ~~21. Bulwark row re-check (#574920 still OPEN).~~ routed 2026-12-03 to the TODO_LIST Webmail release-train watch (Bulwark) row
 ~~22. Stale `result*` symlinks in the repo root.~~ routed 2026-12-03 to the TODO_LIST Stale result* symlinks row
@@ -200,13 +200,13 @@ refresh (`0285046`) and everything after 15:35. Both wrote into
 ~~24. CI cache-throttle policy row (owner taste).~~ routed 2026-12-03 to the TODO_LIST CI cache-throttle policy row
 ~~25. Release decision `v0.6.0` (owner).~~ routed 2026-12-03 to ROADMAP open question 11
 ~~26. Owner decisions parked: C39, C42, C44, C54, C18, C19, C22, history~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row
-    purge, the ratification sitting.
+purge, the ratification sitting.
 ~~27. Flush check: confirm `packages.aarch64-linux.stalwart_1` still~~ done (2026-12-03 - 20-32 a/4: five aarch64 eval checks EXIT 0)
-    evaluates after the re-base.
+evaluates after the re-base.
 ~~28. Retire the dead `host-parse-all.sh` helper from the cache dir.~~ done (verified 2026-12-03 - the dead helper is gone from ~/cache)
 ~~29. Re-run `nix fmt -- . --check` over the whole tree before the gate.~~ done (2026-12-03 - the later passes plus this pass's fmt)
 ~~30. Correct the 11-13 and 06-51 report statements about SystemNix's lock~~ done (2026-12-03 docs-health pass - inline corrections in both reports)
-    (annotate, do not rewrite history).
+(annotate, do not rewrite history).
 
 ## g) Questions for the owner
 

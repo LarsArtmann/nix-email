@@ -160,43 +160,42 @@
 ~~2. g/3 verdict -> execute the timeout-audit row (sweep vs per-flake).~~ routed 2026-12-03 to the TODO_LIST Loaded-runner timeout audit row
 ~~3. g/2 verdict -> execute the CI cache-throttle row.~~ routed 2026-12-03 to the TODO_LIST CI cache-throttle policy row
 ~~4. dprint coverage gap row (fmt wrapper runs dprint, or pre-commit~~ done (2026-11-01 - the dprint-coverage row landed + was deleted 2026-11-02 per the TODO header)
-   dprint check).
+dprint check).
 ~~5. VM/debug tooling batch row (demo-console.sh, vm-debug /tmp guard,~~ done (2026-11-01 - the VM/debug tooling batch landed; row deleted 2026-11-02)
-   checked-in smoke probe script).
+checked-in smoke probe script).
 ~~6. Deliverability probe backlog lane (the f/6-25 residue).~~ done (2026-11-02 - the deliverability lane landed; the residue is the trivia rows)
 ~~7. TELEMETRY 0.15-era compression row.~~ done (2026-11-01 - the TELEMETRY compression row landed; deleted 2026-11-02)
 ~~8. A1: #552103 webui comment (owner review -> re-verify -> post).~~ routed 2026-12-03 to the TODO_LIST admin-bundle row (#552103 comment)
 ~~9. A2: #563651 follow-up (ON HOLD per owner).~~ routed 2026-12-03 to the TODO_LIST upstream watch row (ON HOLD stands)
 ~~10. A5: EventCatalog publish chain (external workstream).~~ routed 2026-12-03 to the TODO_LIST EventCatalog version check row
 ~~11. B1-B3: pbx blessing -> override landing -> corridor tail (the three~~ routed 2026-12-03 to the TODO_LIST pbx rows
-    kept-live reports archive here).
+kept-live reports archive here).
 ~~12. C1-C10: post-sitting verdict executions (sheet).~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row
 ~~13. D1-D4: fleet lanes (SystemNix x2, BuildFlow x2 - their repos).~~ routed 2026-12-03 to the standing their-repo rows
 ~~14. D10: D1-unlock prep pack (O1-gated).~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row (D10 is O1-gated)
 ~~15. E4: catalog content refresh + receipts (A5-gated).~~ routed 2026-12-03 to the TODO_LIST EventCatalog version check row (A5-gated)
 ~~16. E5: report-ingestion test ideas (ARF traced-verbosity et al.).~~ routed 2026-12-03 to the TODO_LIST E5.1 row
 ~~17. E8-E14: backlog lane items (vulnix replacement, OIDC, wrapper~~ routed 2026-12-03 to the standing backlog rows (E8.1 vulnix row + owner rows)
-    options, queue surface, parsedmarc-real, migration compare, secrets
-    rotation).
+options, queue surface, parsedmarc-real, migration compare, secrets
+rotation).
 ~~18. E16: ruff-floor app/devShell path + vm-debug modes (ROADMAP theme~~ done (2026-11-01 - E16 landed: the ruff-floor app + vm-debug modes)
-    6; instrument CI timing first).
+6; instrument CI timing first).
 ~~19. E17: pin-advance RIDE at the next stalwart bump (now also watching~~ routed 2026-12-03 to the TODO_LIST vendor-train watch row
-    `stalwart_1_0`).
+`stalwart_1_0`).
 ~~20. Next docs-health pass: annotate + archive the 17-43 + 18-00 pair~~ done (2026-12-03 docs-health pass - this pass archives the pair)
-    (ONE session) once their f-items' homes are confirmed; B3 still
-    owns the pbx-deferred three.
+(ONE session) once their f-items' homes are confirmed; B3 still
+owns the pbx-deferred three.
 ~~21. docs-health skill repo session: metadata-table rule +~~ resolved 2026-12-03 - the skill-repo session landed (SKILLS 2527308; the row was deleted 2026-11-02)
-    verify-read-back mandate + the parked continuation-row strictness
-    (E1.2 + this pass's e/1-e/2).
+verify-read-back mandate + the parked continuation-row strictness
+(E1.2 + this pass's e/1-e/2).
 ~~22. CONTRIBUTING one-liner (or tooling-row clause): self-test after~~ done (2026-11-01 - H1.2 CONTRIBUTING one-liner landed, CHANGELOG)
-    mutating a tool you depend on.
+mutating a tool you depend on.
 ~~23. Next natural TODO edit: normalize the three open rows' historical~~ done (2026-11-02 - the 11-02 pass normalized the rows)
-    `~~` fragments (kills the standing check-rows noise on the living
-    doc).
+`~~` fragments (kills the standing check-rows noise on the living
+doc).
 ~~24. Read the f12ed24 session's report when it lands; merge semantics~~ routed 2026-12-03 to the TODO_LIST hygiene trivia residue row
-    with my probe-backlog row if it rowed the same lane.
-~~25. Drift-alarm arm for the sweep-banner date (parked, ROADMAP theme 6~~ done (2026-10-31 - the drift-alarm arm is parked in ROADMAP theme 6)
-    - until a stale banner actually costs a session).
+with my probe-backlog row if it rowed the same lane.
+~~25. Drift-alarm arm for the sweep-banner date (parked, ROADMAP theme 6~~ done (2026-10-31 - the drift-alarm arm is parked in ROADMAP theme 6) - until a stale banner actually costs a session).
 
 ## g) QUESTIONS FOR THE OWNER (cannot be figured out from this repo)
 

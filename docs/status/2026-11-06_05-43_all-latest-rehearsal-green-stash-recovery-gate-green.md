@@ -150,15 +150,15 @@ P0 - owner-interface (blocking on g-1/g-2/g-3 answers, nothing else):
 
 ~~1. Webmail 1.20.0 switch handoff + my no-SSH verify-live arms (g-1).~~ done (2026-11-05 - the webmail switch landed; the watch row is current)
 ~~2. Live Stalwart 1.0 flip: draft the maintenance-window plan the moment~~ done (2026-11-15 - the flip landed; the fleet gate is the TODO_LIST Fleet action row)
-   the owner says go - the rehearsal gate it was waiting on IS green
-   (backup -> stop -> stalwart-migrate prepare/run --final -> 1.0.3
-   opt-in + consumer renames + one-shots; guard marker NOTE: a live
-   flip does NOT need the rehearsal's marker touch).
+the owner says go - the rehearsal gate it was waiting on IS green
+(backup -> stop -> stalwart-migrate prepare/run --final -> 1.0.3
+opt-in + consumer renames + one-shots; guard marker NOTE: a live
+flip does NOT need the rehearsal's marker touch).
 ~~3. Upstream filings decision (g-3): #552103 applyScript bug;~~ routed 2026-12-03 to the TODO_LIST upstream watch + admin-bundle rows (owner-review-gated)
-   parsedmarc 11.2.1 / mailsuite 2.3.4 / stalwart 1.0.3 bump offers;
-   NEW material: the migrate README could use an "OSS users must build
-   without default features" note (our edition fact, upstream-doc PR
-   class).
+parsedmarc 11.2.1 / mailsuite 2.3.4 / stalwart 1.0.3 bump offers;
+NEW material: the migrate README could use an "OSS users must build
+without default features" note (our edition fact, upstream-doc PR
+class).
 
 P1 - this session's direct debts:
 ~~4. 1.0 consumer-flip runbook doc (f-15 list: Pocket ID scopes~~ done (2026-12-03 - the 1.2.x runbook row + README ledger)

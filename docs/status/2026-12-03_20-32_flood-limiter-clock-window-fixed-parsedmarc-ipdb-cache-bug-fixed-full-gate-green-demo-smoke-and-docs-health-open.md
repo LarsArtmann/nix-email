@@ -166,40 +166,40 @@ stated. Line numbers are as of HEAD.
 ## f) Next (ranked, bounded)
 
 ~~1. Read the CI run for the pushed master (flood fix + cache fix): confirm~~ done (2026-12-03, CI run 47183870003 on `84e1cc6` SUCCESS - flood + cache fixes CI-proven)
-   `stalwart-e2e`, `stalwart-e2e-v1`, `parsedmarc-e2e`, `dmarc-eval`
-   green; if the cache throttle bites, `gh run rerun --failed` after
-   grepping the failed log. 15m.
+`stalwart-e2e`, `stalwart-e2e-v1`, `parsedmarc-e2e`, `dmarc-eval`
+green; if the cache throttle bites, `gh run rerun --failed` after
+grepping the failed log. 15m.
 ~~2. Demo VM smoke on 1.2.2: `scripts/demo-console.sh 1500` + `python3~~ done (2026-12-03 - docs/probes/2026-12-03-demo-smoke-1.2.2/: all five legs PASS, exit 0)
-   scripts/demo-smoke.py`; archive the transcript. 30m.
+scripts/demo-smoke.py`; archive the transcript. 30m.
 ~~3. CardDAV probe re-run on 1.2.2 against the same demo VM~~ done (2026-12-03 - docs/probes/2026-12-03-demo-smoke-1.2.2/carddav-probe-1.2.2-trimmed.log: 17/18, the same single T04.4 FAIL as the 0.16 baseline; T04.5 proven an async-ingestion timing artifact)
-   (`docs/probes/2026-10-19-carddav-demo-vm/carddav_probe.py`, baseline
-   17/18); diff the README "Contacts surface" dialect notes. 45m.
+(`docs/probes/2026-10-19-carddav-demo-vm/carddav_probe.py`, baseline
+17/18); diff the README "Contacts surface" dialect notes. 45m.
 ~~4. `docs/INBOXCLEAN.md` JMAP re-verification after 2 (only if changed).~~ done (2026-12-03 - docs/probes/2026-12-03-demo-smoke-1.2.2/jmap-session-1.2.2-excerpt.txt: JMAP session shape UNCHANGED, additive capability URNs only)
 ~~5. Telemetry series re-dump on 1.2.2; MONITORING 5.5 re-transcription.~~ done (2026-12-03 - docs/probes/2026-12-03-demo-smoke-1.2.2/telemetry-1.2.2-series.txt: 41-series inventory + the MONITORING 5.5 diff)
-   1h.
+1h.
 ~~6. 1.2.x post-upgrade steps: VM-check roles + `SpamFilterMaintenance` in~~ routed 2026-12-03 to the TODO_LIST "1.2.x post-upgrade steps for MIGRATED stores" row
-   the migrate-1x rehearsal; decide wrapper vs consumer. 1h.
+the migrate-1x rehearsal; decide wrapper vs consumer. 1h.
 ~~7. Online parsedmarc leg: a VM node with egress or a host proof script~~ routed 2026-12-03 to the TODO_LIST "Online parsedmarc IP-DB leg" row (added by this pass)
-   that asserts the IP-DB file lands in `/var/cache/parsedmarc`. 45m.
+that asserts the IP-DB file lands in `/var/cache/parsedmarc`. 45m.
 ~~8. SystemNix `tests/test-nix-email.nix` version-aware `auth` mirror~~ routed 2026-12-03 to the TODO_LIST "(repo: SystemNix) tests/test-nix-email.nix" hand-off row
-   (their repo; patch is in TODO_LIST). 15m.
+(their repo; patch is in TODO_LIST). 15m.
 ~~9. Docs-health archive ritual: 33 unarchived reports (start with the~~ done (2026-12-03 docs-health pass - this pass)
-   five 12-03 reports after harvesting). 2h.
+five 12-03 reports after harvesting). 2h.
 ~~10. Historical harvest: ~30 unharvested September/October items~~ done (2026-12-03 docs-health pass - this pass)
-    (annotate, route to TODO_LIST/ROADMAP, or WONT-DO). 2h.
+(annotate, route to TODO_LIST/ROADMAP, or WONT-DO). 2h.
 ~~11. Harvest the sibling's 16-58 report (6 open items) - sibling.~~ done (2026-12-03 docs-health pass)
 ~~12. Correct the 16-33 report's superseded statements by an inline~~ done (2026-12-03 docs-health pass - inline Superseded markers in the 16-33 report)
-    annotation (TODO_LIST lint, gates, IP-DB row). 10m.
+annotation (TODO_LIST lint, gates, IP-DB row). 10m.
 ~~13. Negative proof for the two new `dmarc-eval` assertions (remove the~~ routed 2026-12-03 to the TODO_LIST "dmarc-eval negative proof" row
-    Environment line in a scratch eval, expect the throw). 15m.
+Environment line in a scratch eval, expect the throw). 15m.
 ~~14. `docs/THREAT_MODEL.md`: the cache dir is a new writable path for the~~ routed 2026-12-03 to the TODO_LIST "THREAT_MODEL note" row
-    parsedmarc unit; note it. 10m.
+parsedmarc unit; note it. 10m.
 ~~15. EventCatalog: re-export + hub adoption check once the mirror pulls~~ routed 2026-12-03 to the TODO_LIST "EventCatalog version check" row
-    (<=6 h); verify `catalog.home.lan` shows 1.2.2/11.3.0. 15m.
+(<=6 h); verify `catalog.home.lan` shows 1.2.2/11.3.0. 15m.
 ~~16. SystemNix description-sync row: catalog descriptions mention the~~ routed 2026-12-03 to the TODO_LIST "SystemNix description-sync cadence" row
-    1.x default (their repo).
+1.x default (their repo).
 ~~17. Tell pbx-artmann the rehearsal target is 1.2.2 and CLI 2.0 output~~ routed 2026-12-03 to the TODO_LIST "1.2.x post-upgrade steps for MIGRATED stores" row (pbx-artmann hand-off half)
-    changed (their row).
+changed (their row).
 ~~18. Upstream PR #552103: migration-assertion gating patch (owner review).~~ routed 2026-12-03 to the TODO_LIST "Upstream PR #552103 migration-assertion patch" row
 ~~19. Bulwark row re-check (#574920 status, pin's bulwark 1.14.2).~~ routed 2026-12-03 to the TODO_LIST "Webmail release-train watch (Bulwark)" row
 ~~20. `packages.stalwart-migrate` keep-or-drop (re-exports the pin's).~~ routed 2026-12-03 to the TODO_LIST "packages.stalwart-migrate keep-or-drop" row
@@ -208,42 +208,42 @@ stated. Line numbers are as of HEAD.
 ~~23. `renovate.json` install-or-drop (owner).~~ routed 2026-12-03 to the TODO_LIST Renovate install-or-drop row (C19)
 ~~24. Release decision `v0.6.0` (owner).~~ routed 2026-12-03 to ROADMAP open question 11
 ~~25. Owner-parked decisions unchanged: C39, C42, C44, C54, C18, C19, C22,~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row (C39/C42/C44/C54/C18/C19/C22 + history purge)
-    history purge (now 9 blobs / 162 MB), ratification sitting.
+history purge (now 9 blobs / 162 MB), ratification sitting.
 ~~26. deprecated-alias-lint hardening backlog row (unchanged).~~ routed 2026-12-03 to the TODO_LIST "deprecated-alias-lint hardening backlog" row
 ~~27. Deliverability probe trivia tail + connection hygiene rows~~ routed 2026-12-03 to the TODO_LIST deliverability trivia-tail + connection-hygiene rows
-    (unchanged).
+(unchanged).
 ~~28. E5.1 ARF event assert (unchanged, blocked on tracing shape).~~ routed 2026-12-03 to the TODO_LIST "E5.1 traced-verbosity ARF event assert" row
 ~~29. E8.1 vulnix replacement (blocked on BuildFlow).~~ routed 2026-12-03 to the TODO_LIST "E8.1 vulnix replacement" row
 30. Re-run `buildflow` after the docs-health lane; target: exit 0.
 ~~31. AGENTS.md is 480 lines (BuildFlow warns, max 220): move rules that~~ routed 2026-12-03 to the TODO_LIST "AGENTS.md size trim" row
-    are now mechanized (rate-window park, environ assertion) into the
-    test headers and keep pointers. 30m.
+are now mechanized (rate-window park, environ assertion) into the
+test headers and keep pointers. 30m.
 ~~32. Merge the two log dirs under `~/cache/nix-email-logs/` (2026-12-03~~ resolved 2026-12-03 - the trash half verified gone (snap dir + dead host-parse-all.sh absent); the log-dir merge is host-side housekeeping outside the repo backlog
-    and the flat files) and trash the stale CI logs after the archive.
+and the flat files) and trash the stale CI logs after the archive.
 ~~33. Stale `result*` symlinks in the repo root (check + trash).~~ routed 2026-12-03 to the TODO_LIST "Stale result* symlinks" row
 ~~34. Annotate the 11-13 and 06-51 reports' wrong SystemNix lock claims.~~ done (2026-12-03 docs-health pass - inline corrections in both reports)
 ~~35. CONTRIBUTING: add the DynamicUser/XDG trap to the wrapper-change~~ routed 2026-12-03 to the TODO_LIST "CONTRIBUTING additions" row
-    rules (AGENTS has it; CONTRIBUTING is the contributor door).
+rules (AGENTS has it; CONTRIBUTING is the contributor door).
 ~~36. Add a "host sandbox probe" recipe (systemd-run shape) to~~ routed 2026-12-03 to the TODO_LIST "CONTRIBUTING additions" row
-    CONTRIBUTING "VM debug loops". 15m.
+CONTRIBUTING "VM debug loops". 15m.
 ~~37. parsedmarc `services.dmarc-monitor` docs in README module section:~~ routed 2026-12-03 to the TODO_LIST "README module docs" row
-    mention `CacheDirectory` next to `StateDirectory`. 10m.
+mention `CacheDirectory` next to `StateDirectory`. 10m.
 ~~38. Consider `RuntimeDirectory`/logs parity check for stalwart unit env~~ routed 2026-12-03 to the TODO_LIST "Stalwart unit env parity check" row
-    (same DynamicUser class, if it runs as one). 15m.
+(same DynamicUser class, if it runs as one). 15m.
 ~~39. Pin `buildflow` binary freshness (it warns: built at 6f8356a, HEAD~~ routed 2026-12-03 to the TODO_LIST "BuildFlow upstream follow-ups (their repo)" row
-    2eb8576) - BuildFlow repo lane.
+2eb8576) - BuildFlow repo lane.
 ~~40. Re-verify the README "Verified 2026-12-03" paragraph's "NOT~~ routed 2026-12-03 to the TODO_LIST "README Verified 2026-12-03 shrink" row
-    re-verified" list after items 2, 3, 5 land and shrink it.
+re-verified" list after items 2, 3, 5 land and shrink it.
 ~~41. Second-run statistics for the flood subtest: build `stalwart-e2e`~~ routed 2026-12-03 to the TODO_LIST "Flood subtest second-run statistics" row
-    and `-v1` once more on a later day (cheap when cached inputs change)
-    to add a second green each.
+and `-v1` once more on a later day (cheap when cached inputs change)
+to add a second green each.
 ~~42. Check whether `pbx-artmann` runs parsedmarc offline or online (if~~ routed 2026-12-03 to the TODO_LIST "pbx-artmann parsedmarc online check" row
-    online, their host was re-downloading the IP DB on every restart -
-    tell them the fix rides with the next float).
+online, their host was re-downloading the IP DB on every restart -
+tell them the fix rides with the next float).
 ~~43. TODO_LIST: replace `🟡 READY` style ad-hoc statuses if any crept in~~ resolved 2026-12-03 - checked: the legend carries exactly the four statuses and no ad-hoc status is present
-    (legend has four).
+(legend has four).
 ~~44. Trash `/tmp/ft`, `/tmp/ec-out-*`, `/tmp/ipdb-pythonpath.txt`,~~ resolved 2026-12-03 - host-side scratch: /tmp/ft + the ipdb/flood trim files verified gone; the rest is ephemeral host state outside the repo backlog
-    `/tmp/flood-trim.txt`, `/tmp/*-edit.py` scratch files.
+`/tmp/flood-trim.txt`, `/tmp/*-edit.py` scratch files.
 ~~45. Archive this report and the 16-33 report once harvested.~~ done (2026-12-03 docs-health pass - both reports archived with verdicts)
 
 ## g) Questions for the owner

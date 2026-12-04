@@ -149,32 +149,32 @@ this file and waits.
 P0 - land the reds and close the session cleanly:
 
 ~~1. Rehearsal round 4: dump prepare.log unconditionally; rehearse the~~ done (2026-11-06 - the rehearsal went green in round 5; the migrate-1x rehearsal is green 2026-12-03)
-   pty mechanics host-side first (script + an interactive python
-   prompt). Iterate to green (candidates after the log: script/tty
-   nuance, state perms, real store refusal).
+pty mechanics host-side first (script + an interactive python
+prompt). Iterate to green (candidates after the log: script/tty
+nuance, state perms, real store refusal).
 ~~2. `nix fmt -- . --check` (many .nix touched; daemon pushes~~ done (2026-11-06 - fmt in-session)
-   mid-session).
+mid-session).
 ~~3. Full gate `nix flake check > /tmp/gate.log 2>&1` (redirect, never~~ done (2026-12-03 - the full gate ran EXIT 0, 20-32 a/3)
-   pipe; budget >= 30 min; never concurrent with buildflow).
+pipe; budget >= 30 min; never concurrent with buildflow).
 ~~4. README ledger bullets: (a) Stalwart 1.x train - vendored~~ done (2026-12-03 - the README ledger 1.x train facts, 16-33 a/4 + 20-32 a/6)
-   packages.stalwart_1_0 1.0.3 + webui 2.0.5 + spam-filter 3.0.4 +
-   cli 1.0.14 + migrate v1.0.6; the 1.0 dialect renames pinned by
-   stalwart-e2e-v1; the schema-6 gate fact; the rehearsal pointer;
-   (b) parsedmarc train - 11.2.1 + mailsuite 2.3.4 vendored, the
-   Maildir bootstrap contract change (four tmpfiles rules), the
-   ExecStart seam (no package option in the pin's module), the
-   lockstep hop + 11.2 floor.
+packages.stalwart_1_0 1.0.3 + webui 2.0.5 + spam-filter 3.0.4 +
+cli 1.0.14 + migrate v1.0.6; the 1.0 dialect renames pinned by
+stalwart-e2e-v1; the schema-6 gate fact; the rehearsal pointer;
+(b) parsedmarc train - 11.2.1 + mailsuite 2.3.4 vendored, the
+Maildir bootstrap contract change (four tmpfiles rules), the
+ExecStart seam (no package option in the pin's module), the
+lockstep hop + 11.2 floor.
 ~~5. TODO_LIST rows: stalwart_1_0 bump watch, parsedmarc 11.2.x watch,~~ done (2026-12-03 - the vendor-train watch row carries the current facts)
-   bulwark 1.20.x patch watch; delete exhausted rows per policy.
+bulwark 1.20.x patch watch; delete exhausted rows per policy.
 ~~6. CHANGELOG (Unreleased): the stalwart 1.x availability block~~ done (2026-11/12 - the CHANGELOG carries the 1.x availability + 12-03 entries)
-   (packages + stalwart-e2e-v1 + dialect fixes + migrate tool +
-   rehearsal check) and the parsedmarc 11.2.1 block (vendored flip +
-   tmpfiles contract + lockstep hop).
+(packages + stalwart-e2e-v1 + dialect fixes + migrate tool +
+rehearsal check) and the parsedmarc 11.2.1 block (vendored flip +
+tmpfiles contract + lockstep hop).
 ~~7. AGENTS.md + flake.nix comment truth-ups: parsedmarc is now~~ done (2026-12-03 - AGENTS ALL-LATEST facts updated, 16-33 a/5)
-   vendored-ahead via services.dmarc-monitor.package (the pin's
-   pkgs.parsedmarc stays 11.0.2 as a pin FACT).
+vendored-ahead via services.dmarc-monitor.package (the pin's
+pkgs.parsedmarc stays 11.0.2 as a pin FACT).
 ~~8. Five text gates (`sh scripts/selftest-docs-gates.sh`) after the~~ done (2026-11-06 - the text gates ran in-session)
-   docs pass.
+docs pass.
 
 P1 - after P0:
 ~~9. Owner-gated: webmail 1.20.0 switch handoff + my post-switch no-SSH~~ done (2026-11-05 - the webmail switch landed; the watch row is current)

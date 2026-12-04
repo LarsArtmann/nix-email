@@ -147,33 +147,33 @@ with builds), end-of-session TODO/FEATURES/CHANGELOG truth-up.
 ~~1. `nix fmt` the tree + commit → green CI chain (fixes the 3 reds).~~ done (2026-11-02 - the fmt + green CI chain landed)
 ~~2. Re-apply vm-debug.sh `--script-only` skip-build (re-view first).~~ done (2026-11-01 - the --script-only skip shipped)
 ~~3. E16.2: add `.#ruff-floor` app (pinned `pkgs.ruff`) + rewire the ci.yml~~ done (2026-11-01 - the .#ruff-floor app + ci.yml rewire landed)
-   ruff step (KEEP the never-firing self-test) + run both eval guards
-   (check attrNames unchanged + aarch64 shape) + read the next CI step
-   timing.
+ruff step (KEEP the never-firing self-test) + run both eval guards
+(check attrNames unchanged + aarch64 shape) + read the next CI step
+timing.
 ~~4. ROADMAP theme-6: flip (a) with the measured 10 s + chosen lane; flip~~ done (2026-11-01 - ROADMAP theme 6 flipped with the measured numbers)
-   (b) vm-debug modes DONE.
+(b) vm-debug modes DONE.
 ~~5. CHANGELOG: T1 (console + smoke + modes) and T3 (TELEMETRY compression)~~ done (2026-11-01 - CHANGELOG entries landed)
-   entries, same-call commits.
+entries, same-call commits.
 ~~6. TODO_LIST surgery: DELETE the dprint-coverage, VM/debug-tooling,~~ done (2026-11-02 - the TODO surgery pass ran)
-   TELEMETRY-compression, docs-health-skill rows; trim the hygiene row to
-   the H1.3 residue; check-rows + pipes after.
+TELEMETRY-compression, docs-health-skill rows; trim the hygiene row to
+the H1.3 residue; check-rows + pipes after.
 ~~7. FEATURES.md rows: unified formatter gate, demo-console.sh,~~ done (2026-11-02 - FEATURES rows updated)
-   demo-smoke.py, vm-debug modes (+ ruff-floor when landed).
-   8-18. **T2 lane**: enable=false eval pin; inbound-MX canary (1 h
-   negative-cache trap); junk-folder verdict; IPv6/DNSBL/PTR; cert expiry
-   25/587; per-check timeouts + metricsUrl; dmarc-freshness +
-   parsedmarc-sink INFO; emission-only ADR 8 + quickstart note; trivia tail
-   (owner-taste flags marked); CONTRIBUTING force-assert pattern;
-   deliverability-e2e + eval rebuilds; full gate.
-   19-20. **E5**: traced-verbosity ARF event assert (transcript-first: run,
-   capture journal, then assert); aggregate-subtest control + combined
-   runtime budget.
-   21-22. **E11**: queue-surface re-verify + MONITORING row refresh; first
-   `queue_rescheduled` dashboard/alert row (consumer-side spec).
+demo-smoke.py, vm-debug modes (+ ruff-floor when landed).
+8-18. **T2 lane**: enable=false eval pin; inbound-MX canary (1 h
+negative-cache trap); junk-folder verdict; IPv6/DNSBL/PTR; cert expiry
+25/587; per-check timeouts + metricsUrl; dmarc-freshness +
+parsedmarc-sink INFO; emission-only ADR 8 + quickstart note; trivia tail
+(owner-taste flags marked); CONTRIBUTING force-assert pattern;
+deliverability-e2e + eval rebuilds; full gate.
+19-20. **E5**: traced-verbosity ARF event assert (transcript-first: run,
+capture journal, then assert); aggregate-subtest control + combined
+runtime budget.
+21-22. **E11**: queue-surface re-verify + MONITORING row refresh; first
+`queue_rescheduled` dashboard/alert row (consumer-side spec).
 ~~8. **E8.1**: BuildFlow scanner roadmap check; go-vulncheck/osv-scanner~~ done (2026-11-02 - the E8.1 verdict recorded in the TODO row)
-   evaluation; record the verdict.
-   24-28. **D3/D4 (BuildFlow, unowned)**: count-gap reproduction; ruff
-   identity parsing fix (both modes); detect-only/vulture/masking/threshold
+evaluation; record the verdict.
+24-28. **D3/D4 (BuildFlow, unowned)**: count-gap reproduction; ruff
+identity parsing fix (both modes); detect-only/vulture/masking/threshold
 
 - jscpd skill note; binary rebuild + delta review + reinstall;
   `buildflow -d` + state-DB purge + rev-stamp cadence.
@@ -182,18 +182,18 @@ with builds), end-of-session TODO/FEATURES/CHANGELOG truth-up.
 
 ~~31. Full `nix flake check` (WITH builds) redirected, EXIT read.~~ done (2026-11-02 - the full flake check ran, EXIT 0)
 ~~32. Pre-push suite green locally (fmt check, inventory, actionlint, md~~ done (2026-11-02 - the pre-push suite ran green)
-    lints, statix, testscript shell).
+lints, statix, testscript shell).
 ~~33. Watch CI to green BY STEP NAME.~~ done (2026-12-03 - CI green by step; master run 47183870003 SUCCESS)
 ~~34. H1.3: re-check the corridor for the f12ed24 report; merge or keep.~~ done (2026-11-02 - the hygiene trivia row records the merge call)
 ~~35. Next docs-health pass inputs: this report + the 17-43/18-00 pair as~~ done (2026-12-03 docs-health pass - this pass)
-    ONE session; Ω-plan banner + archive; B3's three stay frozen until the
-    pbx blessing.
+ONE session; Ω-plan banner + archive; B3's three stay frozen until the
+pbx blessing.
 ~~36. AGENTS.md: consider one line "run `nix fmt` before ANY yield — the~~ done (2026-11-06 - the AGENTS fmt-before-yield rule landed)
-    daemon pushes mid-session" (the R2 incident as the citation).
+daemon pushes mid-session" (the R2 incident as the citation).
 ~~37. (owner) THE SITTING: sheet Batches 1-8, ~75 min — unlocks >51%.~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row
 ~~38. (post-sitting) O3 verdict recording; A1/A2 filings; B1-B3; C1-C10; R1.~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row
 ~~39. (gated) E4 (A5), E9/E12/E14 (D1 host), E10 (C2), E13 (D10), E17~~ routed 2026-12-03 to the standing gated rows
-    (next bump ride).
+(next bump ride).
 
 ## g) QUESTIONS (cannot figure out myself)
 
@@ -205,5 +205,6 @@ with builds), end-of-session TODO/FEATURES/CHANGELOG truth-up.
    ~~binary reinstall and state-DB purge on this machine — or reserve it for~~
    ~~a dedicated BuildFlow session?~~
 3. ~~The sitting sheet is Batch-8-extended and coverage-re-proofed; one~~ done — routed 2026-12-03 to the TODO_LIST ratification-sitting row
-   ~~~75-min sitting unlocks >51% of the plan. Run it now, or should I keep~~
+   ```75-min sitting unlocks >51% of the plan. Run it now, or should I keep~~
    ~~burning the non-owner lanes (T2/E5/E11/E8) first?~~
+   ```

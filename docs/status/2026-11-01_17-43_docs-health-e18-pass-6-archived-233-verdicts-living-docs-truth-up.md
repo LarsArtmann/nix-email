@@ -134,12 +134,12 @@
 
 ~~1. O1 the owner sitting (unchanged; gates >51% of everything).~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row
 ~~2. The new TODO rows in priority order: timeout-audit verdict (g/3) ->~~ done (2026-11-02 - the alpha pass executed the timeout/cache/tooling rows; the residue rows stand)
-   sweep; dprint coverage gap; VM/debug tooling batch; probe backlog
-   lane; TELEMETRY compression.
+sweep; dprint coverage gap; VM/debug tooling batch; probe backlog
+lane; TELEMETRY compression.
 ~~3. A1/A2 filings, B1-B3 pbx chain, C/D/E Omega lanes - unchanged rows.~~ routed 2026-12-03 to the standing rows (A1 admin-bundle, A2 upstream watch, pbx rows)
 ~~4. Next docs-health pass: the 10-23_11-26 report + the two pbx owners~~ done (2026-12-03 docs-health pass - this pass annotates + archives the pair)
-   ride B3; THIS report archives at the next corridor pass (f/50
-   pre-commits nothing - it IS the corridor close).
+ride B3; THIS report archives at the next corridor pass (f/50
+pre-commits nothing - it IS the corridor close).
 
 ## g) QUESTIONS FOR THE OWNER
 

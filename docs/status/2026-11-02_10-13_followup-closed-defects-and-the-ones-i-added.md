@@ -210,107 +210,107 @@ Change footprint of this sitting: 19 files, +1061 / -400.
 ## f) WHAT WE SHOULD GET DONE NEXT (50 items, impact-ordered)
 
 ~~1. Commit each coherent change in the same call as the edit, starting with~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-   this session's follow-ups (habit, mechanized by the release-procedure
-   note).
+this session's follow-ups (habit, mechanized by the release-procedure
+note).
 ~~2. Squash the five `chore:` commits into narrative commits (owner; needs~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-   force-push approval).
+force-push approval).
 ~~3. Re-run `buildflow --max-time 30m` at this HEAD and record the verdict.~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
 ~~4. Push and read back CI; put the run id in the next status report, never in~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-   a living doc.
+a living doc.
 ~~5. Append a rewrite-disclosure note to the 05-44 report ("body edited in~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-   place on 2026-11-02; corrected content is section-name references").
+place on 2026-11-02; corrected content is section-name references").
 ~~6. Fix the FEATURES `nix flake check` row: drop "run 41394557333 at 8d70c9d" (workflow + date~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-   phrasing) and correct "aarch64 eval-only" to name the doc checks that
-   build there.
+phrasing) and correct "aarch64 eval-only" to name the doc checks that
+build there.
 ~~7. Decide the ROADMAP run id (keep as a dated historical measurement,~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-   or rephrase to "the 2026-11-01 ruff-floor measurement").
+or rephrase to "the 2026-11-01 ruff-floor measurement").
 ~~8. Link `docs/probes/README.md` from CONTRIBUTING's "Probe scripts~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-   (docs/probes)" section and from AGENTS' documentation map.
+(docs/probes)" section and from AGENTS' documentation map.
 ~~9. Add `testscript-shell` and `deprecated-aliases` selectors to~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-   `selftest-docs-gates.sh` so all seven gates are covered by one command.
+`selftest-docs-gates.sh` so all seven gates are covered by one command.
 ~~10. Reword "proves all five text gates" to "the five gates it owns" or make~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-    it seven.
+it seven.
 ~~11. Run `sh scripts/selftest-docs-gates.sh` under real `dash` in CI~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-    (`dash scripts/selftest-docs-gates.sh`) and fix anything it finds.
+(`dash scripts/selftest-docs-gates.sh`) and fix anything it finds.
 ~~12. Add a CI step for `--only versions` so the version fixtures run where~~ resolved 2026-12-03 - parked raw idea (CI noise tolerance stands)
-    they are cheapest to diagnose.
+they are cheapest to diagnose.
 ~~13. Update `docs/planning/2026-11-02_06-55_mechanization-queue.md`: P5/P6~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-    landed, the fixture self-test is new evidence, and P1's premise (no
-    positional front-door check) should be re-read now that one exists.
+landed, the fixture self-test is new evidence, and P1's premise (no
+positional front-door check) should be re-read now that one exists.
 ~~14. Measure `nix flake check` eval time before/after `deployedStalwart` and~~ routed 2026-12-03 to the TODO_LIST Mechanization queue row (eval-time measurement)
-    record the delta in the plan's §11.
+record the delta in the plan's §11.
 ~~15. Document why `system = "x86_64-linux"` is hardcoded inside~~ resolved 2026-12-03 - parked (the hardcoded-system note is in the check comments)
-    `deployedStalwart` (the version string is arch-independent), so a future
-    reader does not "fix" it.
+`deployedStalwart` (the version string is arch-independent), so a future
+reader does not "fix" it.
 ~~16. Make `readme-version-lockstep-fires` assert the failure MESSAGE (not~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-    only the exit code), so a wrong-reason failure is caught.
+only the exit code), so a wrong-reason failure is caught.
 ~~17. Add a fixture where the status marker itself is renamed - the check must~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-    fail closed, not silently pass.
+fail closed, not silently pass.
 ~~18. Extend the `-fires` check to parsedmarc drift as well (today only~~ resolved 2026-12-03 - parked raw idea (parsedmarc drift rides the vendor watch)
-    Stalwart is planted).
+Stalwart is planted).
 ~~19. Add a property test: random heading text -> slug -> link round-trip, to~~ resolved 2026-12-03 - parked raw idea, unfiled by design
-    catch slugger regressions without hand-written cases.
+catch slugger regressions without hand-written cases.
 ~~20. Add CRLF and BOM fixtures to the anchor lint.~~ resolved 2026-12-03 - parked raw idea, unfiled by design
 ~~21. Decide whether Setext headings should be supported or reported as~~ resolved 2026-12-03 - decided-against (Setext unsupported, reported)
-    unsupported (silent ignorance is the worst option).
+unsupported (silent ignorance is the worst option).
 ~~22. Model 4-space indented code blocks and HTML comments, or document them~~ resolved 2026-12-03 - documented in the lint comments
-    in the lint's failure message when a link appears inside one.
+in the lint's failure message when a link appears inside one.
 ~~23. Consider an opt-in cross-file check (`README.md#slug`) - currently~~ resolved 2026-12-03 - parked raw idea (cross-file anchors)
-    invisible by design, and the README links to `CHANGELOG.md` etc.
+invisible by design, and the README links to `CHANGELOG.md` etc.
 ~~24. Refactor the three duplicated anchor-extraction loops in~~ resolved 2026-12-03 - parked (cosmetic refactor)
-    `check-md-anchors.py` into one helper.
+`check-md-anchors.py` into one helper.
 ~~25. Run mypy over the two lints (fleet-wide mypy is skipped as noise;~~ resolved 2026-12-03 - parked raw idea (fleet mypy is skipped as noise)
-    these two are typed and would benefit).
+these two are typed and would benefit).
 ~~26. Add a `--json` output mode to both lints for CI annotations.~~ resolved 2026-12-03 - parked raw idea (CI annotations)
 ~~27. Verify the lints under `LC_ALL=C` to prove the slugger is~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-    locale-independent.
+locale-independent.
 ~~28. Add the version-lockstep pair to the release procedure's pre-tag~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-    checklist.
+checklist.
 ~~29. Add "run `scripts/selftest-docs-gates.sh`" to the release procedure.~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
 ~~30. Add a pointer to CONTRIBUTING "Text gates" from AGENTS' documentation~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-    map.
+map.
 ~~31. Decide whether `check-md-table-pipes.sh`,~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-    `check-md-list-markers.sh` and `check-check-set-drift.sh` should be
-    converted to the typed-python shape (consistency) or left as awk/shell
-    (churn).
+`check-md-list-markers.sh` and `check-check-set-drift.sh` should be
+converted to the typed-python shape (consistency) or left as awk/shell
+(churn).
 ~~32. Revisit a `pre-commit` hook for HUMAN commits (the daemon bypasses~~ resolved 2026-12-03 - parked raw idea (the daemon bypasses hooks by design)
-    hooks, so P2's "NO" was about the daemon; human commits still benefit).
+hooks, so P2's "NO" was about the daemon; human commits still benefit).
 ~~33. Trim the FEATURES "Text gates" row against the CI row so the two do not~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-    both describe the same steps.
+both describe the same steps.
 ~~34. Measure `selftest-docs-gates.sh` on the CI runner and note the cost.~~ resolved 2026-12-03 - parked (cost noted in-session)
 ~~35. Check whether `docs/status/**` living reports should be required to~~ resolved 2026-12-03 - decided-against (living reports stay dprint-formatted, not anchor-gated)
-    carry a `## Contents` (today only the README must).
+carry a `## Contents` (today only the README must).
 ~~36. Sweep the living status reports for dead in-file anchors - the lint~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-    covers them, but nobody has looked at the offender count for that
-    directory specifically.
+covers them, but nobody has looked at the offender count for that
+directory specifically.
 ~~37. Add a weekly scheduled `nix flake check` (today it is push-only) so pin~~ routed 2026-12-03 to the TODO_LIST Mechanization queue row (scheduled check idea)
-    rot is noticed without a commit.
+rot is noticed without a commit.
 ~~38. Verify the pinned dprint plugin versions in `dprint.json` against the~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-    dprint binary the wrapper ships (0.28.2 markdown is deliberate).
+dprint binary the wrapper ships (0.28.2 markdown is deliberate).
 ~~39. Add the `nix fmt` config-discovery behaviour to CONTRIBUTING's~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-    formatting section (it is only in AGENTS today).
+formatting section (it is only in AGENTS today).
 ~~40. Decide whether the "counts out of prose" rule should extend to~~ resolved 2026-12-03 - decided-against for now (the rule stays where it earns its keep)
-    CHANGELOG (it now says "a matrix", which is vaguer than a number).
+CHANGELOG (it now says "a matrix", which is vaguer than a number).
 ~~41. Re-read the 06-55 mechanization queue's P3 (weekly drift alarm) against~~ done (2026-11-02 - the mechanization queue doc prices it; row 108 carries the call)
-    this pass's discoveries - is it still LOW priority?
+this pass's discoveries - is it still LOW priority?
 ~~42. Add a docs-gate check that the text-gate TABLE names every script in~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-    `scripts/check-*` that is a text lint (anti-drift).
+`scripts/check-*` that is a text lint (anti-drift).
 ~~43. Add a check that every `scripts/*.py` carries a shebang and mode 100755,~~ resolved 2026-12-03 - parked raw idea, unfiled by design
-    or neither (the `EXE001` class, mechanized).
+or neither (the `EXE001` class, mechanized).
 ~~44. Add `ruff format --check` for `scripts/*.py` to CI (96 files today, so~~ resolved 2026-12-03 - parked raw idea (96 files, cost)
-    the change is a decision, not an edit).
+the change is a decision, not an edit).
 ~~45. Record the throwaway-copy proof recipe ("how to prove a derived value")~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-    in CONTRIBUTING so the next session does not invent it.
+in CONTRIBUTING so the next session does not invent it.
 ~~46. Re-check that `tests/check-expected.json` ordering is enforced (it is~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-    sorted today; a lint would keep it sorted).
+sorted today; a lint would keep it sorted).
 ~~47. Add the two new scripts to the "what each script guards" table if that~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-    table grows beyond text gates (it is text-gate-scoped today).
+table grows beyond text gates (it is text-gate-scoped today).
 ~~48. Decide whether `readme-version-lockstep` should also assert the release~~ resolved 2026-12-03 - parked raw idea, unfiled by design
-    tag named in the status block (`v0.5.0`) against `git tag`.
+tag named in the status block (`v0.5.0`) against `git tag`.
 ~~49. Add a test that the README `## Contents` has NO rows for level-3~~ done (2026-11-02 - landed by the front-door session or the same-day 10-13 follow-up)
-    headings (they are not required, and an extra row would fail check 1).
+headings (they are not required, and an extra row would fail check 1).
 ~~50. Write a one-page doctrine: "a gate is proven by the defect it catches",~~ resolved 2026-12-03 - parked raw idea, unfiled by design
-    with the two 2026-11-02 case studies (unicode slugger, planted version).
+with the two 2026-11-02 case studies (unicode slugger, planted version).
 
 ## g) QUESTIONS I CANNOT ANSWER MYSELF
 

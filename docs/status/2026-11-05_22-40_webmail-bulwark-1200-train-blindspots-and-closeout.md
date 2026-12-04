@@ -198,13 +198,13 @@ pairing doctrine. Two repos touched: pbx-artmann (the bump), nix-email
 P0 - this train's residue (the ship-stopper first):
 
 ~~1. Fix the vi callback: pocket-id desired.json callbacks 29 -> 30~~ done (2026-11-05 - the vi callback fix landed with the 1.20.0 train)
-   (+ webmail:/vi/auth/callback), contract invariant + msg to match,
-   one commit (spec fully derived this session).
+(+ webmail:/vi/auth/callback), contract invariant + msg to match,
+one commit (spec fully derived this session).
 ~~2. Boot smoke of bulwark-1.20.0 locally (health + sandbox + pst-worker~~ done (2026-11-05 - the boot smoke ran in-session)
-   routes).
+routes).
 ~~3. Full pbx toplevel build.~~ done (2026-11-05 - the pbx toplevel built in-session)
 ~~4. Owner switch + verify-live webmail arms + the deploy-record ledger~~ done (2026-11-05 - the switch landed; deployed 1.20.0, the watch row)
-   block (CHANGELOG tail doctrine).
+block (CHANGELOG tail doctrine).
 
 P1 - ecosystem and upstream:
 ~~5. Watch NixOS/nixpkgs#574920; when merged, re-diff nixpkgs' bulwark~~ routed 2026-12-03 to the TODO_LIST Webmail release-train watch row (#574920)

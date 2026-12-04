@@ -262,72 +262,72 @@ failure (details in b).
 ## f) Next (ranked, bounded)
 
 ~~1. Fix the three README statements from d) 5 (SystemNix own-lock red,~~ done (2026-12-03 - the sibling pass + 20-32 a/6)
-   CLI syntax verified, option sweep re-done); re-run
-   `check-readme-versions.py` + the three md lints.
+CLI syntax verified, option sweep re-done); re-run
+`check-readme-versions.py` + the three md lints.
 ~~2. TODO_LIST `(repo: SystemNix)` row with the exact patch: in~~ done (2026-12-03 - the TODO_LIST (repo: SystemNix) row)
-   `tests/test-nix-email.nix:164-182`, branch on
-   `lib.versionAtLeast relayCfg.services.stalwart.package.version
-   "1.2.2"`: new arm asserts `relay.auth."@type" == "Basic"`,
-   `relay.auth.username == "resend"`,
-   `relay.auth.secret."@type" == "File"`, `relay.auth.secret.filePath == "/run/credentials/stalwart.service/mail-server-relay"`; old arm
-   keeps `authUsername` / `authSecret`. Forward-compatible with their
-   current lock because the branch reads the package version.
+`tests/test-nix-email.nix:164-182`, branch on
+`lib.versionAtLeast relayCfg.services.stalwart.package.version
+"1.2.2"`: new arm asserts `relay.auth."@type" == "Basic"`,
+`relay.auth.username == "resend"`,
+`relay.auth.secret."@type" == "File"`, `relay.auth.secret.filePath == "/run/credentials/stalwart.service/mail-server-relay"`; old arm
+keeps `authUsername` / `authSecret`. Forward-compatible with their
+current lock because the branch reads the package version.
 ~~3. Flood-limiter flake: root-cause from the saved dump (bucket~~ done (2026-12-03 - 20-32 a/1)
-   semantics of `MtaInboundThrottle` 3/1m in the 1.2.2 source), then
-   decide the test shape with the owner (g) 3).
+semantics of `MtaInboundThrottle` 3/1m in the 1.2.2 source), then
+decide the test shape with the owner (g) 3).
 ~~4. Rerun CI for the infra part only AFTER 3 is decided; a blind rerun~~ done (2026-12-03 - CI run 47183870003 on `84e1cc6` SUCCESS)
-   proves nothing about the flake.
+proves nothing about the flake.
 ~~5. Document the shared CI-log prefix in CONTRIBUTING's CI triage~~ done (2026-12-03 - 20-32 a/6 new CI-log reading rule)
-   section.
+section.
 ~~6. `buildflow --max-time 30m` (report mode, no `--fix`) and a local~~ done (2026-12-03 - 20-32 a/3)
-   full `nix flake check` on the final tree, sequential, logs
-   redirected.
+full `nix flake check` on the final tree, sequential, logs
+redirected.
 ~~7. `CHANGELOG.md` `[Unreleased]`: pin advance `c555305`, vendor train~~ done (2026-12-03 - 16-33 a/7)
-   to 1.2.2 / webui 2.1.2 / spam-filter 3.0.5 / parsedmarc 11.3.0,
-   retired `stalwart_1_0` + `stalwart-cli-1_0` + migrate vendor copy,
-   relay `auth` dialect, CLI floor assertion, warnAlias fix, eval
-   truth fix, metadata.yaml dprint exclude, bind-e2e assertion fix,
-   README / AGENTS refresh, the flood flake (open).
+to 1.2.2 / webui 2.1.2 / spam-filter 3.0.5 / parsedmarc 11.3.0,
+retired `stalwart_1_0` + `stalwart-cli-1_0` + migrate vendor copy,
+relay `auth` dialect, CLI floor assertion, warnAlias fix, eval
+truth fix, metadata.yaml dprint exclude, bind-e2e assertion fix,
+README / AGENTS refresh, the flood flake (open).
 ~~8. `docs/DOMAIN_LANGUAGE.md`: pin rev, "0.16 mail stack" wording,~~ done (2026-12-03 - 16-33 a/6)
-   eval hint, MtaRoute `auth` wording; add "Consumer contract" and
-   "Vendor train".
+eval hint, MtaRoute `auth` wording; add "Consumer contract" and
+"Vendor train".
 ~~9. Migrated-store upgrade steps for the 1.2.x line (role permissions~~ routed 2026-12-03 to the TODO_LIST 1.2.x post-upgrade steps row
-   via the one-shot env var, spam-filter rules via a
-   `SpamFilterMaintenance` task): decide whether the wrapper provisions
-   them or documents them; today neither exists. Owner decision, and
-   it rides pbx-artmann's open 1.x migration row.
+via the one-shot env var, spam-filter rules via a
+`SpamFilterMaintenance` task): decide whether the wrapper provisions
+them or documents them; today neither exists. Owner decision, and
+it rides pbx-artmann's open 1.x migration row.
 ~~10. TODO_LIST audit: verify the claimed LANDED rows (pbx host-wiring~~ done (2026-12-03 - 16-33 a/8)
-    stub, EventCatalog pipeline, the DONE row) and STALE rows against
-    code and the consumer repos before touching them.
+stub, EventCatalog pipeline, the DONE row) and STALE rows against
+code and the consumer repos before touching them.
 ~~11. Harvest the 06-51, 10-35, 11-13 and 11-55 reports into TODO_LIST.~~ done (2026-12-03 docs-health pass)
 ~~12. Living-docs findings (c) 4), each checked against the tree first.~~ done (2026-12-03 - 20-32 a/6)
 ~~13. IP-DB cache reproduction in the main session: run the deployed~~ done (2026-12-03 - 20-32 a/2)
-    parsedmarc 11.3.0 under `env -i` with the deployed python env and
-    log the chosen cache dir + any warning; fix (`CacheDirectory` +
-    `XDG_CACHE_HOME`, eval pin, VM assertion) only if reproduced.
+parsedmarc 11.3.0 under `env -i` with the deployed python env and
+log the chosen cache dir + any warning; fix (`CacheDirectory` +
+`XDG_CACHE_HOME`, eval pin, VM assertion) only if reproduced.
 ~~14. Archive the flood dump and the bind-e2e fix transcript (trimmed)~~ done (2026-12-03 - docs/probes/2026-12-03/)
-    under `docs/probes/2026-12-03/`.
+under `docs/probes/2026-12-03/`.
 ~~15. Trash `~/cache/nix-email-snap-2026-12-03` and the dead~~ done (verified 2026-12-03 - both gone; the log-dir merge is host-side housekeeping)
-    `host-parse-all.sh`; merge the two log directories.
+`host-parse-all.sh`; merge the two log directories.
 ~~16. Demo VM smoke on 1.2.2 (`scripts/demo-console.sh` +~~ done (2026-12-03 - docs/probes/2026-12-03-demo-smoke-1.2.2/)
-    `scripts/demo-smoke.py`); re-check `docs/INBOXCLEAN.md` only if it
-    shows changes.
+`scripts/demo-smoke.py`); re-check `docs/INBOXCLEAN.md` only if it
+shows changes.
 ~~17. aarch64 proof for `packages.aarch64-linux.stalwart_1` (eval the~~ done (2026-12-03 - 20-32 a/4)
-    output path, query cache.nixos.org; build only if absent).
+output path, query cache.nixos.org; build only if absent).
 ~~18. `scripts/export-catalog.py`: version refresh, selftest, re-export.~~ done (2026-12-03 - 20-32 a/6)
 ~~19. `scripts/check-deprecated-aliases.py`: re-measure the warnAlias~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
-    count at `c555305`.
+count at `c555305`.
 ~~20. `docs/TELEMETRY.md` and `docs/MONITORING.md`: version-line refresh~~ done (2026-12-03 - 20-32 a/6 dated version notes; the series diff is the TODO_LIST residue row)
-    only (series names stay).
+only (series names stay).
 ~~21. CardDAV contacts probe re-run on 1.2.2 (baseline 17/18).~~ done (2026-12-03 - docs/probes/2026-12-03-demo-smoke-1.2.2/: 17/18)
 ~~22. Release decision `v0.6.0` (owner).~~ routed 2026-12-03 to ROADMAP open question 11
 ~~23. Owner-parked decisions unchanged (C39, C42, C44, C54, C18, C19,~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row
-    C22, history purge, ratification).
+C22, history purge, ratification).
 ~~24. Bulwark row re-check (PR #574920 still OPEN, pin's bulwark 1.14.2).~~ routed 2026-12-03 to the TODO_LIST Webmail release-train watch (Bulwark) row
 ~~25. Upstream nixpkgs PR #552103: the migration-assertion gating patch~~ routed 2026-12-03 to the TODO_LIST Upstream PR #552103 migration-assertion patch row
-    (owner review).
+(owner review).
 ~~26. pbx-artmann: tell them the 1.x rehearsal target is 1.2.2 and that~~ routed 2026-12-03 to the TODO_LIST 1.2.x post-upgrade steps row (pbx-artmann hand-off)
-    CLI 2.0 output changed (their row, their repo).
+CLI 2.0 output changed (their row, their repo).
 
 ## g) Questions for the owner (cannot be self-answered)
 

@@ -185,17 +185,17 @@ Stalwart 1.x / ahead-of-nixpkgs train). Current time at writing:
 P0 - land the current reds:
 
 ~~1. Round 5 of stalwart-e2e-v1 (test cli fix staged); iterate subtests~~ done (2026-11-06 - the CLI fix landed in the round-5 rehearsal; superseded by the CLI 2.0.1 ledger facts 2026-12-03)
-   13-20 to green.
+13-20 to green.
 ~~2. Fix stalwart-migrate build (bindgenHook + clang), build, smoke~~ done (2026-11-06 - stalwart-migrate 1.0.9 builds + the migrate-1x rehearsal is green 2026-12-03)
-   `--help`.
+`--help`.
 ~~3. `nix fmt -- . --check` (mandatory: many .nix touched this session).~~ done (2026-11-06 - fmt ran in-session)
 ~~4. Full gate `nix flake check` (redirect to a log; never pipe; expect~~ done (2026-12-03 - the full gate ran EXIT 0, 20-32 a/3)
-   VM e2e ~4-6 min per check).
+VM e2e ~4-6 min per check).
 ~~5. Rerun DEFAULT stalwart-e2e (prove the apply-script change is a~~ done (2026-11-06 - the apply-script change proven non-flaky by later green runs + CI 47183870003)
-   0.16 no-op).
+0.16 no-op).
 ~~6. Webmail switch (owner) + my post-switch no-SSH legs: verify-live~~ done (2026-11-05 - the webmail switch landed; deployed 1.20.0 per the TODO_LIST Webmail watch row)
-   webmail arms, branding keys, deploy-record ledger block, MemoryMax
-   read-only watch.
+webmail arms, branding keys, deploy-record ledger block, MemoryMax
+read-only watch.
 
 P1 - finish the latest-everywhere mandate:
 ~~7. parsedmarc 11.2.1 + mailsuite >= 2.3.4 vendoring + parsedmarc-e2e~~ resolved 2026-12-03 - superseded: vendored parsedmarc 11.3.0 + mailsuite 2.3.7 landed 2026-12-03 (20-32 a/2)

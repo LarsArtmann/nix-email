@@ -186,13 +186,13 @@
 ## f) NEXT (ranked)
 
 ~~1. Push the local tail (or let the daemon) and watch CI green BY STEP~~ done (2026-11-02 - the tail pushed; CI green by step)
-   NAME (rerun only on the known throttle class).
+NAME (rerun only on the known throttle class).
 ~~2. Full `nix flake check` WITH builds (redirected log, EXIT read,~~ done (2026-11-02 - the full flake check ran, EXIT 0)
-   never concurrent with buildflow) - the session's last open proof.
+never concurrent with buildflow) - the session's last open proof.
 ~~3. Pre-push suite: check-inventory, check-testscript-shell, pipes,~~ done (2026-11-02 - the pre-push suite ran green)
-   check-rows, `nix fmt -- . --check`.
+check-rows, `nix fmt -- . --check`.
 ~~4. H1.3 when the f12ed24 report lands; E5.1 when the tracing shape is~~ routed 2026-12-03 to the TODO_LIST hygiene trivia residue row (H1.3) + the E5.1 row
-   binary-verified.
+binary-verified.
 ~~5. THE SITTING (O1) remains the >51% unlock; nothing defaulted.~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row
 
 ## g) QUESTIONS FOR THE OWNER

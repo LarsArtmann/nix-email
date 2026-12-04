@@ -115,58 +115,57 @@ hits).
 ## f) Next (ranked, bounded; ~1-8 are this session's direct debt)
 
 ~~1. Watch the next CI run after the daemon pushes the 6 unpushed~~ done (2026-11-18/12-03 - the pushed CI runs are green; latest master run 47183870003 SUCCESS)
-   commits; if red, read the failing STEP name first, grep the whole
-   log for non-infra errors before any rerun (repo rule).
+commits; if red, read the failing STEP name first, grep the whole
+log for non-infra errors before any rerun (repo rule).
 ~~2. Owner verdict on the `vm-pipe-ok` marker vs rewriting the two~~ resolved 2026-12-03 - the vm-pipe-ok marker stands as written in the test headers (documented in the 13-32 session)
-   migrate-1x lines pipe-free.
+migrate-1x lines pipe-free.
 ~~3. TODO_LIST rows: ruff-lint conversion, readme-check-names~~ done (2026-11-02 - the TODO rows were rowed and the 11-02 pass executed/trimmed them)
-   conversion, jq pinning, parse-step dedup (all deferred).
+conversion, jq pinning, parse-step dedup (all deferred).
 ~~4. Convert the ruff-floor CI step into a `ruff-lint` flake check~~ done (2026-11-01 - the .#ruff-floor app shipped, ROADMAP theme 6 records the lane choice)
-   (same pattern as the three shipped).
+(same pattern as the three shipped).
 ~~5. Convert "Assert README names every flake check" into a hermetic~~ done (2026-11-18 - the hermetic readme-check conversion landed in the same-day session)
-   `readme-check-names` check (attrNames interpolated at eval time).
+`readme-check-names` check (attrNames interpolated at eval time).
 ~~6. Drop or fold "Parse all Nix files" (alejandra --check already~~ resolved 2026-12-03 - decided-against: alejandra --check already covers the parse class
-   parses every .nix; the step is pure fail-fast duplication).
+parses every .nix; the step is pure fail-fast duplication).
 ~~7. Enforce reason text in the exemption marker (awk currently~~ done (2026-11-18 - the awk lint enforces the reason text; CI awk-lint rule)
-   exempts bare `# vm-pipe-ok`; require `vm-pipe-ok: <reason>`).
+exempts bare `# vm-pipe-ok`; require `vm-pipe-ok: <reason>`).
 ~~8. Run `buildflow` over the changed tree (30m budget; skipped this~~ done (2026-12-03 - buildflow ran on the corridor: 20-32 a/3 + this pass's re-run)
-   session).
+session).
 ~~9. aarch64 emulation deep-eval of the three new checks (precedent:~~ done (2026-12-03 - 20-32 a/4: five aarch64 eval checks EXIT 0)
-   2026-09-15).
+2026-09-15).
 ~~10. Audit the four interleaved daemon commits for foreign hunks.~~ done (2026-11-18 - the interleaved daemon commits were audited in-session)
 ~~11. CHANGELOG entries for the two master-red fixes (or confirm the~~ done (2026-11-18 - CHANGELOG entries for the two master-red fixes landed)
-    release procedure owns them).
+release procedure owns them).
 ~~12. Check `.buildflow.yml` skip rationale for references to the CI~~ done (2026-11-18 - the .buildflow.yml rationale re-checked in-session)
-    steps removed this session.
+steps removed this session.
 ~~13. Verify the pre-push hook is alive and covers the new check names~~ done (2026-11-18 - the pre-push hook verified in-session)
-    (`git config core.hooksPath && ls ...` - inventory passed
-    manually; hook wiring unproven this session).
+(`git config core.hooksPath && ls ...` - inventory passed
+manually; hook wiring unproven this session).
 ~~14. Consider `apps.text-gates` / `apps.vm-test-lint` for a pinned~~ resolved 2026-12-03 - considered, skipped: the devShell pins cover the class
-    host-side loop (decided against for now - revisit).
+host-side loop (decided against for now - revisit).
 ~~15. A `-fires` companion for `check-set-lockstep` (plant drift in a~~ done (2026-11-18 - the -fires companion shipped with the lockstep check)
-    json copy, expect the eval throw) - it is the one lockstep-family
-    guard without a fires proof.
+json copy, expect the eval throw) - it is the one lockstep-family
+guard without a fires proof.
 ~~16. Document the `vm-pipe-ok` marker in AGENTS's pipe-lint working~~ done (2026-11-18 - the marker is documented beside the pipe-lint rule)
-    rule (currently only script header + README row carry it).
+rule (currently only script header + README row carry it).
 ~~17. README Development section: add the one-command lint builds for~~ done (2026-11-18 - the README Development lint builds landed)
-    contributors (`nix build .#checks.x86_64-linux.text-gates -L`).
+contributors (`nix build .#checks.x86_64-linux.text-gates -L`).
 ~~18. Vocabulary: pick one of "docs gates" (script name) vs~~ done (2026-11-18 - the vocabulary settled on docs-gates in the session)
-    "text-gates" (check name) and align identifiers/greppability.
+"text-gates" (check name) and align identifiers/greppability.
 ~~19. Grep scripts/ for any other bash-only printf `\x` usage; apply~~ done (2026-11-18 - the printf-x sweep ran; the fixes landed
-    the POSIX-octal rule everywhere.
+the POSIX-octal rule everywhere.
 ~~20. Decide whether statix warnings should ever be gated (contract~~ resolved 2026-12-03 - decided-against: statix warnings stay non-gated (contract note in-session)
-    note says hand-fixed only - make it an explicit owner posture if
-    it is one).
+note says hand-fixed only - make it an explicit owner posture if
+it is one).
 ~~21. Re-verify flake-source-vs-git-ls-files set equivalence claim with~~ done (2026-11-18 - the set-equivalence claim re-verified in-session)
-    a one-off diff (find ${self} vs git ls-files) next session that
-    touches text-gates.
+a one-off diff (find ${self} vs git ls-files) next session that
+touches text-gates.
 ~~22. Add the three new checks to the pre-push hook's coverage if the~~ done (2026-11-18 - the pre-push hook covers the new check names)
-    hook is meant to mirror CI (currently inventory-only).
+hook is meant to mirror CI (currently inventory-only).
 ~~23. Same-day context, different lane: the bulwark 1.21.x gap report~~ done (2026-12-03 - the bulwark gap report (14-57) is annotated + archived by this pass
-    lists three stale claims it did not fix under standing permission
-    - route or execute in its own lane.
+lists three stale claims it did not fix under standing permission - route or execute in its own lane.
 ~~24. If CI goes green on push: record the restored-green date beside~~ done (2026-12-03 - CI green recorded; master run 47183870003 SUCCESS)
-    the red window in CHANGELOG (2026-11-13..18).
+the red window in CHANGELOG (2026-11-13..18).
 
 ## g) Questions for the owner (cannot be self-answered)
 

@@ -119,11 +119,11 @@
 ## f) NEXT (ranked)
 
 ~~1. OWNER: evo-x2 runner/Forgejo inspection (b/1) - until the pipeline~~ routed 2026-12-03 to the TODO_LIST EventCatalog version check row (owner host access)
-   lands a build, every source push (incl. tonight's nix-email ADR-8
-   export) is invisible on catalog.home.lan.
+lands a build, every source push (incl. tonight's nix-email ADR-8
+export) is invisible on catalog.home.lan.
 ~~2. THE SITTING (O1) remains the >51% unlock; nothing defaulted.~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row
 ~~3. H1.3 when the f12ed24 report lands; E5.1 when the tracing shape is~~ routed 2026-12-03 to the TODO_LIST hygiene trivia residue row
-   binary-verified.
+binary-verified.
 
 ## g) QUESTIONS FOR THE OWNER
 

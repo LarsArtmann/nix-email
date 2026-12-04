@@ -147,119 +147,119 @@ today), X18, X19, X20.
 ## f) NEXT (up to 50, ordered by value)
 
 ~~1. OWNER: bless the pbx hermetic override (spec in b.1) - one VM run **→ TODO pbx row (OPEN, owner)**~~ done (2026-11/12 - the pbx hermetic override + pin flip LANDED in their repo; the confirm-then-delete residue is the TODO_LIST pbx stalwart-host-wiring row)
-   lands the stalwart-host-wiring flip.
-   ~~2. Push master (owner/daemon): first CI exercise of~~ done — pushed; run 39864876276 (2026-10-22) green end-to-end
-   ruff -> lockstep -> shape -> nix flake check; watch the step names.
+lands the stalwart-host-wiring flip.
+~~2. Push master (owner/daemon): first CI exercise of~~ done — pushed; run 39864876276 (2026-10-22) green end-to-end
+ruff -> lockstep -> shape -> nix flake check; watch the step names.
 ~~2. Mechanize bash -n over testScript shell fragments (new lint or **→ TODO_LIST row (new 2026-10-23)**~~ done (2026-11/12 - the class is mechanized by vm-test-lint + the CI awk lint)
-   BuildFlow provider; see e.2).
-   ~~4. Sweep sibling repos for store-cached short-validity certs~~ **NOT-DO — cross-repo sweep belongs to each repo; this repo's hazard fixed (d3fb4e7).**
-   (`grep -rn "days [0-7]" --include='*.nix'` on cert generators).
+BuildFlow provider; see e.2).
+~~4. Sweep sibling repos for store-cached short-validity certs~~ **NOT-DO — cross-repo sweep belongs to each repo; this repo's hazard fixed (d3fb4e7).**
+(`grep -rn "days [0-7]" --include='*.nix'` on cert generators).
 ~~3. X8.1/X8.2 relay bounce-path subtest (refusing smarthost, Mailpit **→ TODO_LIST row**~~ routed 2026-12-03 to the TODO_LIST relay/trail rows (the bounce-path subtest legs)
-   counters - never journal greps).
+counters - never journal greps).
 ~~4. X8.3/X8.4 runtime-trim + test-profile TTL doctrine. **→ TODO_LIST row**~~ done (2026-11-01 - the vm-debug --script-only mode + the test-profile doctrine shipped)
 ~~5. X8.5 flood-flake capture-first protocol into the stalwart-e2e **→ TODO_LIST flood row**~~ done (2026-12-03 - the flood-flake capture-first protocol is settled: clock-window root cause + the AGENTS rule)
-   header (the flood logs now dump; the header doctrine is the rest).
+header (the flood logs now dump; the header doctrine is the rest).
 ~~6. X15 TLS-node fixture breadth (Netease + LinkedIn on the IMAPS **→ TODO_LIST row**~~ routed 2026-12-03 to the TODO_LIST 1.2.2 re-verification residue row (fixture breadth)
-   node).
+node).
 ~~7. X11.3 EventSource ping probe on the demo VM (CardDAV session has **→ TODO_LIST row**~~ routed 2026-12-03 to the TODO_LIST 1.2.2 re-verification residue row (the ping probe leg)
-   landed; the lane is free).
+landed; the lane is free).
 ~~8. X12.2 reproduce the dnsmasq forward-vs-blackhole claim FIRST **→ TODO_LIST upstream-filings row**~~ done (2026-10-31 - the dnsmasq scope-split transcript landed, docs/probes/2026-10-31-dnsmasq-forward/)
-   (verify-before-filing), now with the driver-vs-demo scope split.
+(verify-before-filing), now with the driver-vs-demo scope split.
 ~~9. X12.3/X12.4 T13b dprint pipe-cell filing + venue (github-voice). **→ TODO_LIST upstream-filings row**~~ done (2026-10-26 - the dprint filing resolved-no-filing; the 0.28.2 plugin bump landed)
 ~~10. X12.5 #552103 evidence-comments (ExecStartPost-restart + **→ first comment filed 2026-10-19 (6258512488); more when the PR moves (watch row)**~~ done (2026-10-19 - the first #552103 evidence comment filed)
-    bootstrap-fallback transcripts) when it next moves.
+bootstrap-fallback transcripts) when it next moves.
 ~~11. X13.1-X13.8 BuildFlow batch after their concurrent session lands + **→ TODO_LIST BuildFlow row**~~ routed 2026-12-03 to the TODO_LIST BuildFlow upstream follow-ups row
-    binary rebuild (ef32fa0 vs 9e3ccb0 - doctor warns every run).
-    ~~14. Row 71 residue: fold the count-line attribution into the BuildFlow~~ done — carried in the TODO BuildFlow row
-    session.
+binary rebuild (ef32fa0 vs 9e3ccb0 - doctor warns every run).
+~~14. Row 71 residue: fold the count-line attribution into the BuildFlow~~ done — carried in the TODO BuildFlow row
+session.
 ~~12. Row 53: bandit/vulture CI-scope doctrine (owner blessing pending). **→ TODO_LIST CI python-lint row**~~ routed 2026-12-03 to the TODO_LIST CI python-lint gate row
 ~~13. X7.1/X7.2: draft the bandit/vulture scope doctrine so the owner **→ TODO_LIST CI python-lint row**~~ routed 2026-12-03 to the TODO_LIST CI python-lint gate row
-    blessing is a 5-minute read.
+blessing is a 5-minute read.
 ~~14. X2.1 (pre-C43): draft the CHANGELOG link-resolution pass (links **→ TODO_LIST v0.5.0 row**~~ routed 2026-12-03 to the TODO_LIST C54/docs rows (the CHANGELOG link pass)
-    only, no verdict).
-    ~~18. X2.2/X2.3 (pre-C43): draft the C45 0.16.22 -> 0.16.26 delta table~~ done — WRITTEN (README ledger delta table, V15)
-    research; the C45 verdict stays owner-gated.
+only, no verdict).
+~~18. X2.2/X2.3 (pre-C43): draft the C45 0.16.22 -> 0.16.26 delta table~~ done — WRITTEN (README ledger delta table, V15)
+research; the C45 verdict stays owner-gated.
 ~~15. X19.1-X19.3: the three D1-unlock prep docs (owner-gated D1). **→ TODO_LIST D1-gated rows**~~ routed 2026-12-03 to the TODO_LIST D1-gated rows (ROADMAP themes 1-3)
 ~~16. X18 SystemNix CI debt lanes (their repo). **→ TODO_LIST SystemNix row**~~ routed 2026-12-03 to the TODO_LIST SystemNix CI-debt residue row
 ~~17. X20 owner sitting #2 packaging (C18/C19/C22 into decision-batch). **→ decision-batch (open)**~~ routed 2026-12-03 to the TODO_LIST ratification-sitting row
 ~~18. Warning-level ruff batch in probe scripts (EXE001 chmod +x, SIM115 **→ TODO_LIST probe-lint row (new 2026-10-23; EXE001 half fixed by chmod this pass)**~~ routed 2026-12-03 to the TODO_LIST CI python-lint gate row (the warning-level batch)
-    context managers in carddav_bench, FURB167 re.I aliases) - see e.6.
-    ~~23. Fingerprint-first doctrine into CONTRIBUTING's VM debug section~~ done — added 2026-10-23 (CONTRIBUTING VM debug loops rule (e))
-    (one sentence - the probe shape is already in vm-debug history).
+context managers in carddav_bench, FURB167 re.I aliases) - see e.6.
+~~23. Fingerprint-first doctrine into CONTRIBUTING's VM debug section~~ done — added 2026-10-23 (CONTRIBUTING VM debug loops rule (e))
+(one sentence - the probe shape is already in vm-debug history).
 ~~19. Consider `--keep-machine-state` guidance in vm-debug.sh for **→ idea parked (vm-debug.sh)**~~ done (2026-11-01 - the vm-debug modes shipped)
-    repeated TLS-style debugging (avoids full boots between probes).
+repeated TLS-style debugging (avoids full boots between probes).
 ~~20. Re-run `buildflow -d` after the next BuildFlow binary reinstall - **→ TODO_LIST BuildFlow row**~~ routed 2026-12-03 to the TODO_LIST BuildFlow upstream follow-ups row (the reinstall delta review)
-    the skip-unaware "interrogate not installed" preflight WARN may
-    vanish (X14 residue).
-    ~~26. X6 residue: re-run the option-surface audit after any wrapper~~ done — ROADMAP line updated 2026-10-23 (X6 closed: zero dead options; re-run trigger = next wrapper-option change)
-    option change (standing doctrine; consider an eval lint pairing
-    options with consumption sites).
-    ~~27. Contacts wire-claims stay source-level until a demo-VM transcript~~ done — AGENTS rule landed (transcript rule extends to CardDAV/JMAP-contacts)
-    set exists under docs/probes/ (10k+ cards benchmark = filing gate;
-    2026-10-19 assessment owns the verdict).
+the skip-unaware "interrogate not installed" preflight WARN may
+vanish (X14 residue).
+~~26. X6 residue: re-run the option-surface audit after any wrapper~~ done — ROADMAP line updated 2026-10-23 (X6 closed: zero dead options; re-run trigger = next wrapper-option change)
+option change (standing doctrine; consider an eval lint pairing
+options with consumption sites).
+~~27. Contacts wire-claims stay source-level until a demo-VM transcript~~ done — AGENTS rule landed (transcript rule extends to CardDAV/JMAP-contacts)
+set exists under docs/probes/ (10k+ cards benchmark = filing gate;
+2026-10-19 assessment owns the verdict).
 ~~21. X10 residue: buildflow's lychee step private-repo policy once the **→ TODO_LIST BuildFlow row (added 2026-10-23)**~~ routed 2026-12-03 to the TODO_LIST BuildFlow upstream follow-ups row (the lychee policy)
-    gate's lychee step actually exercises INBOXCLEAN.md.
+gate's lychee step actually exercises INBOXCLEAN.md.
 ~~22. Demo VM: re-verify the login banner ports/credentials against the **→ standing ritual; demo-eval pins the ports/roles/admin contract mechanically**~~ done (2026-12-03 - the demo runs 1.2.2; the quickstart is re-verified in docs/probes/2026-12-03-demo-smoke-1.2.2/)
-    README quickstart on the next demo boot (single-source ritual).
+README quickstart on the next demo boot (single-source ritual).
 ~~23. docs/TELEMETRY.md is 0.15.5-era: verify keys against the pin on **→ standing caveat (AGENTS docs map; W7 spot-check banner 2026-10-19)**~~ done (2026-12-03 - the TELEMETRY dated notes + the 41-series inventory, 20-32 a/6 + the probe)
-    the next telemetry-adjacent session.
-    ~~31. Consider a gate-log step-name assertion in CI triage docs: "a red~~ **NOT-DO — the AGENTS prose rule suffices.**
-    run is never 'the known one' without reading the failing STEP
-    name" is prose; the failure-mode table could carry the two known
-    stacked causes.
+the next telemetry-adjacent session.
+~~31. Consider a gate-log step-name assertion in CI triage docs: "a red~~ **NOT-DO — the AGENTS prose rule suffices.**
+run is never 'the known one' without reading the failing STEP
+name" is prose; the failure-mode table could carry the two known
+stacked causes.
 ~~24. Parsedmarc-e2e: the fixture-cert `-days 3650` is in-VM generated **→ small doc note next to the bind-e2e cert comment**~~ done (2026-12-03 - superseded by the 11.3.0 train; the fixture class is documented in AGENTS)
-    (safe) - document that distinction once next to the bind-e2e
-    comment so nobody "harmonizes" it backwards.
+(safe) - document that distinction once next to the bind-e2e
+comment so nobody "harmonizes" it backwards.
 ~~25. vm-debug.sh: optional `--check` arg listing *-e2e checks with **→ idea parked (vm-debug.sh)**~~ done (2026-11-01 - the --check mode shipped)
-    cached-red status (saves the red-build surprise).
+cached-red status (saves the red-build surprise).
 ~~26. Bind-e2e: the probe uses `create_default_context(cafile=...)` - **→ small comment nicety (tests/stalwart-bind-e2e.nix)**~~ done (2026-12-03 - superseded by the 1.2.2 bind-e2e runs; the class is in AGENTS)
-    an SNI/hostname variant assertion (served SAN == bind.test) is
-    already implied; a one-line comment linking probe to cert SAN
-    would future-proof it.
+an SNI/hostname variant assertion (served SAN == bind.test) is
+already implied; a one-line comment linking probe to cert SAN
+would future-proof it.
 ~~27. Stalwart-e2e flood subtest: the assert messages carry counts, and **→ TODO_LIST flood row (output hygiene)**~~ done (2026-12-03 - the flood subtest was root-caused + fixed; the posture row was deleted)
-    the logs now dump - consider asserting per-connection detail only
-    on failure (output hygiene, low).
+the logs now dump - consider asserting per-connection detail only
+on failure (output hygiene, low).
 ~~28. CI: consider caching the locked-rev ruff binary (each lint step **→ idea parked (CI optimization)**~~ resolved 2026-12-03 - parked raw idea (the ruff-floor app is the landed lane)
-    pays `nix run` resolution; ~13 s today, growing with py files).
-    ~~37. README: the check prose row and tests/check-expected.json are the~~ done — verified 2026-10-23: no third copy outside docs/status snapshots; drift alarm + README anti-drift enforce the two sites
-    two sanctioned check-list sites - verify no THIRD copy crept into
-    docs/ during the docs-heavy morning (drift alarm forbids it; a
-    30-second grep).
+pays `nix run` resolution; ~13 s today, growing with py files).
+~~37. README: the check prose row and tests/check-expected.json are the~~ done — verified 2026-10-23: no third copy outside docs/status snapshots; drift alarm + README anti-drift enforce the two sites
+two sanctioned check-list sites - verify no THIRD copy crept into
+docs/ during the docs-heavy morning (drift alarm forbids it; a
+30-second grep).
 ~~29. Confirm the aarch64 lockstep shape after the next nixpkgs **→ README pin-advance runbook owns it**~~ done (2026-12-03 - the aarch64 eval checks run green at c555305, 20-32 a/4)
-    pin-advance (README pin-advance runbook owns it).
-    ~~39. Upstream watch: nixpkgs #563651/#563652/#563777 + mailsuite#65 -~~ done — TODO_LIST watch row
-    re-check on the next upstream-watch cadence.
+pin-advance (README pin-advance runbook owns it).
+~~39. Upstream watch: nixpkgs #563651/#563652/#563777 + mailsuite#65 -~~ done — TODO_LIST watch row
+re-check on the next upstream-watch cadence.
 ~~30. When the hermetic override lands (a/b.1), fold the run-17 **→ TODO pbx row**~~ done (2026-11/12 - the override landed in their repo; the run-17 lessons are folded into the pbx row)
-    transcript into the pbx test header (runs 11-17 tell one story).
-    ~~41. Docs-health sweep: docs/probes/<date> transcripts referenced in~~ **NOT-DO — the /tmp logs are lost to reboot; superseded by the impossibility verdict (test header + CONTRIBUTING carry the doctrine).**
-    today's reports (/tmp/*.log) are volatile - consider copying the
-    two decisive pbx run logs into docs/probes/2026-10-20-pbx-egress/
-    before a reboot loses them.
+transcript into the pbx test header (runs 11-17 tell one story).
+~~41. Docs-health sweep: docs/probes/<date> transcripts referenced in~~ **NOT-DO — the /tmp logs are lost to reboot; superseded by the impossibility verdict (test header + CONTRIBUTING carry the doctrine).**
+today's reports (/tmp/*.log) are volatile - consider copying the
+two decisive pbx run logs into docs/probes/2026-10-20-pbx-egress/
+before a reboot loses them.
 ~~31. CHANGELOG: the [Unreleased] Fixed section is growing release- **→ TODO_LIST v0.5.0 row (release-procedure assessment step)**~~ done (2026-12-03 - the CHANGELOG is current; the v0.6.0 call is ROADMAP open question 11)
-    worthy payload (ruff floor, cert bomb, forensics) - consider the
-    release-procedure assessment step on the next release session.
-    ~~43. AGENTS.md line cap (219/220): the next lesson must EDIT an~~ done — standing constraint honored this pass (no appends)
-    existing bullet, not append (the doctor enforces 220).
-    ~~44. Annotated status reports: none written today (no strike rows) -~~ **NOT-DO — ritual note; this pass ran check-rows over every annotated file.**
-    keep `annotate.go check-rows` in the ritual for future ones.
+worthy payload (ruff floor, cert bomb, forensics) - consider the
+release-procedure assessment step on the next release session.
+~~43. AGENTS.md line cap (219/220): the next lesson must EDIT an~~ done — standing constraint honored this pass (no appends)
+existing bullet, not append (the doctor enforces 220).
+~~44. Annotated status reports: none written today (no strike rows) -~~ **NOT-DO — ritual note; this pass ran check-rows over every annotated file.**
+keep `annotate.go check-rows` in the ritual for future ones.
 ~~32. The `M features/README/INBOXCLEAN` unformatted-commit pattern **→ BuildFlow owns the hook (their repo)**~~ resolved 2026-12-03 - BuildFlow owner lane (their formatting contract)
-    (foreign sessions) - a pre-commit dprint hook would mechanize what
-    I repaired by hand (BuildFlow owns the hook).
+(foreign sessions) - a pre-commit dprint hook would mechanize what
+I repaired by hand (BuildFlow owns the hook).
 ~~33. Reconcile the 84-warning buildflow ruff findings list vs the CI **→ TODO_LIST CI python-lint row (canonical gap list)**~~ routed 2026-12-03 to the TODO_LIST CI python-lint gate row (the findings-count reconciliation)
-    floor select once (row 53 overlaps; keep one canonical gap list).
-    ~~47. Demo VM disk at ~/.cache/nix-email-demo/ - the pbx e2e work never~~ **NOT-DO — no-action note.**
-    touches it; no action, just noting the separation held.
-    ~~48. Next CardDAV-adjacent session: confirm their session's final~~ done — superseded: the debt was fixed by X11 (2026-10-20); the hand-off-protocol note stays with their repo
-    commit closed the probe debt (it did not fix the ruff findings -
-    my fix did; their TODO hand-off protocol could note that error-
-    class lint findings should never ride a hand-off row past landing).
-    ~~49. When CI first exercises the lockstep step, verify the step's~~ **NOT-DO — correct refusal; the local negative test covers drift.**
-    failure MODE once by... no - never weaken or fault-inject CI for
-    proof; the local negative test already covers drift.
-    ~~50. Idle-time hygiene: the 3.5 h idle gap between the final gate and~~ **NOT-DO — process note, consumed.**
-    this closeout - a session that ends green should closeout
-    immediately (the closeout prompt arrived late; the report was
-    already amended in place at 10:48, which softened the cost).
+floor select once (row 53 overlaps; keep one canonical gap list).
+~~47. Demo VM disk at ~/.cache/nix-email-demo/ - the pbx e2e work never~~ **NOT-DO — no-action note.**
+touches it; no action, just noting the separation held.
+~~48. Next CardDAV-adjacent session: confirm their session's final~~ done — superseded: the debt was fixed by X11 (2026-10-20); the hand-off-protocol note stays with their repo
+commit closed the probe debt (it did not fix the ruff findings -
+my fix did; their TODO hand-off protocol could note that error-
+class lint findings should never ride a hand-off row past landing).
+~~49. When CI first exercises the lockstep step, verify the step's~~ **NOT-DO — correct refusal; the local negative test covers drift.**
+failure MODE once by... no - never weaken or fault-inject CI for
+proof; the local negative test already covers drift.
+~~50. Idle-time hygiene: the 3.5 h idle gap between the final gate and~~ **NOT-DO — process note, consumed.**
+this closeout - a session that ends green should closeout
+immediately (the closeout prompt arrived late; the report was
+already amended in place at 10:48, which softened the cost).
 
 ## g) QUESTIONS I CANNOT FIGURE OUT MYSELF
 

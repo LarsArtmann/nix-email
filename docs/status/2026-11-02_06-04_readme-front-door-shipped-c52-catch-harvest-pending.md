@@ -172,92 +172,92 @@ entry, owner decision, or "now" (do immediately). This is brainstorm, not
 a commitment list; HARVEST must dedupe before minting rows.
 
 ~~1. **[High/S/Quality -> now]** Add `scripts/check-md-anchors.sh`~~ done (2026-11-02 - the front-door session + same-day follow-up closed it; the TODO header records the harvest)
-   (anchor + TOC-completeness + self-test) and wire it into pre-push and
-   CI's markdown lint step.
+(anchor + TOC-completeness + self-test) and wire it into pre-push and
+CI's markdown lint step.
 ~~2. **[High/S/Documentation -> TODO]** Read the CI run for HEAD b291c62 and~~ done (2026-11-02 - the CI runs were read in the follow-up pass; later runs green)
-   record its conclusion + run id in this report or a follow-up note.
+record its conclusion + run id in this report or a follow-up note.
 ~~3. **[High/M/L Documentation -> TODO]** Run a dated README line-by-line~~ done (2026-12-03 - the README passes re-verified the README line-by-line class, 16-33 a/4 + 20-32 a/6)
-   verify pass and re-add an honest "verified <date>" line where the D7
-   claim used to sit.
+verify pass and re-add an honest "verified <date>" line where the D7
+claim used to sit.
 ~~4. **[High/S/Documentation -> TODO]** HARVEST this report's f) rows into~~ done (2026-11-02 - the front-door session + same-day follow-up closed it; the TODO header records the harvest)
-   TODO_LIST/ROADMAP (dedupe against ROADMAP Q4 first).
+TODO_LIST/ROADMAP (dedupe against ROADMAP Q4 first).
 ~~5. **[High/S/Decision -> owner]** Answer ROADMAP open question 4: keep the~~ routed 2026-12-03 to the TODO_LIST C54 docs-structure pack row
-   go-live/pin-advance runbooks in README, trim to outline, or move them
-   to `docs/`.
+go-live/pin-advance runbooks in README, trim to outline, or move them
+to `docs/`.
 ~~6. **[High/M/Quality -> TODO]** Add a CI step that asserts the README's~~ done (2026-11-02 - the anchor/TOC gate shipped in the follow-up pass)
-   stated Stalwart and parsedmarc versions match `nix eval` of the pin.
+stated Stalwart and parsedmarc versions match `nix eval` of the pin.
 ~~7. **[High/M/Quality -> TODO]** Prove `nix run github:LarsArtmann/nix-email#vm`~~ done (2026-11-02 - the front-door session + same-day follow-up closed it; the TODO header records the harvest)
-   works from a clean checkout (remote-eval path, not just `apps.vm`'s
-   existence).
+works from a clean checkout (remote-eval path, not just `apps.vm`'s
+existence).
 ~~8. **[Medium/S/Documentation -> TODO]** Date or drop the Stalwart~~ done (2026-12-03 - the README Stalwart facts are dated + eval'd, 16-33 a/4)
-   "~512 MB-1 GiB RAM" figure in the hero.
+"~512 MB-1 GiB RAM" figure in the hero.
 ~~9. **[Medium/S/Documentation -> TODO]** Add an AGENTS gotcha: "Never move~~ done (2026-11-02 - the front-door session + same-day follow-up closed it; the TODO header records the harvest)
-   the verified-facts ledger - owner decision C52; README-as-ledger is
-   permanent."
+the verified-facts ledger - owner decision C52; README-as-ledger is
+permanent."
 ~~10. **[Medium/S/Documentation -> TODO]** Add an AGENTS line: README's top~~ done (2026-11-02 - the front-door session + same-day follow-up closed it; the TODO header records the harvest)
-    is a front door; session narratives belong in CHANGELOG/status.
+is a front door; session narratives belong in CHANGELOG/status.
 ~~11. **[Medium/S/Documentation -> TODO]** Document the~~ done (2026-11-02 - the front-door session + same-day follow-up closed it; the TODO header records the harvest)
-    `check-md-table-pipes.sh` dependency on the GIT INDEX (`git ls-files`),
-    the trap I hit when a not-yet-committed deletion made the lint fail.
+`check-md-table-pipes.sh` dependency on the GIT INDEX (`git ls-files`),
+the trap I hit when a not-yet-committed deletion made the lint fail.
 ~~12. **[Medium/M/Quality -> ROADMAP]** Consider a pre-commit guard that~~ routed 2026-12-03 to the TODO_LIST Mechanization queue P1/P3 row
-    refuses new top-level docs outside an allowlist (would have blocked the
-    accidental `docs/LEDGER.md`).
+refuses new top-level docs outside an allowlist (would have blocked the
+accidental `docs/LEDGER.md`).
 ~~13. **[Medium/M/Documentation -> TODO]** Full FEATURES/TODO/ROADMAP~~ done (2026-11-02 - the front-door session + same-day follow-up closed it; the TODO header records the harvest)
-    freshness pass (I only cross-read the rows this report needed).
+freshness pass (I only cross-read the rows this report needed).
 ~~14. **[Medium/M/Quality -> TODO]** Mechanize README-prose-vs-JSON check-set~~ routed 2026-12-03 to the TODO_LIST Mechanization queue P1/P3 row
-    drift (the file-level gate exists; the README's list is still prose).
+drift (the file-level gate exists; the README's list is still prose).
 ~~15. **[Medium/M/Quality -> ROADMAP]** External-link checker (e.g. lychee)~~ routed 2026-12-03 to the TODO_LIST BuildFlow upstream follow-ups row (the lychee leg)
-    on a schedule for the README's upstream issue links.
+on a schedule for the README's upstream issue links.
 ~~16. **[Medium/S/Quality -> TODO]** Verify the demo-eval port table still~~ done (2026-11-02 - the front-door session + same-day follow-up closed it; the TODO header records the harvest)
-    pins the README's quickstart table after the heading move (it reads
-    forwardPairs, so it should - confirm with one `nix build`).
+pins the README's quickstart table after the heading move (it reads
+forwardPairs, so it should - confirm with one `nix build`).
 ~~17. **[Medium/S/Cleanup -> TODO]** Trash the stale `result`, `result-1`,~~ routed 2026-12-03 to the TODO_LIST Stale result* symlinks row
-    `result-2`, `result-vm` symlinks in the repo root.
+`result-2`, `result-vm` symlinks in the repo root.
 ~~18. **[Medium/S/Documentation -> TODO]** Confirm nothing else in the repo~~ done (2026-11-02 - the front-door session + same-day follow-up closed it; the TODO header records the harvest)
-    says "README ledger" in a way that would break if the ledger ever moved
-    (currently consistent; cheap to pin as a comment).
+says "README ledger" in a way that would break if the ledger ever moved
+(currently consistent; cheap to pin as a comment).
 ~~19. **[Medium/M/Documentation -> ROADMAP]** Decide whether `docs/status/`~~ routed 2026-12-03 to the TODO_LIST C54 docs-structure pack row
-    gets an index file (docs-health's live-index-rot check has no target
-    today).
+gets an index file (docs-health's live-index-rot check has no target
+today).
 ~~20. **[Medium/S/Documentation -> TODO]** Add the "what I did NOT verify"~~ done (2026-11-02 - the front-door session + same-day follow-up closed it; the TODO header records the harvest)
-    line to the status-report template (skill-level; recurring gap).
+line to the status-report template (skill-level; recurring gap).
 ~~21. **[Medium/M/Quality -> ROADMAP]** A `check-readme-frontdoor` eval:~~ routed 2026-12-03 to the TODO_LIST Mechanization queue P1/P3 row
-    hero anchors resolve, TOC complete, quickstart heading present.
+hero anchors resolve, TOC complete, quickstart heading present.
 ~~22. **[Medium/M/Documentation -> TODO]** Cross-check the new SystemNix~~ done (2026-11-02 - the front-door session + same-day follow-up closed it; the TODO header records the harvest)
-    consumption snippet against the real consumer wrapper
-    (`SystemNix/modules/nixos/services/nix-email.nix`) for drift.
+consumption snippet against the real consumer wrapper
+(`SystemNix/modules/nixos/services/nix-email.nix`) for drift.
 ~~23. **[Medium/S/Documentation -> TODO]** Re-read the 05-44 report's CHANGELOG~~ done (2026-11-02 - the front-door session + same-day follow-up closed it; the TODO header records the harvest)
-    line references after any further CHANGELOG edit (line refs are
-    fragile; prefer section names in new reports).
+line references after any further CHANGELOG edit (line refs are
+fragile; prefer section names in new reports).
 ~~24. **[Low/S/Documentation -> TODO]** Add the internal study reference~~ done (2026-11-02 - the front-door session + same-day follow-up closed it; the TODO header records the harvest)
-    (selfhosted-email-guide) somewhere reachable (AGENTS), since it was
-    removed from the public README.
+(selfhosted-email-guide) somewhere reachable (AGENTS), since it was
+removed from the public README.
 ~~25. **[Low/S/Documentation -> TODO]** Note in CONTRIBUTING that the README~~ done (2026-11-02 - the front-door session + same-day follow-up closed it; the TODO header records the harvest)
-    TOC must be regenerated when an H2 is added.
+TOC must be regenerated when an H2 is added.
 ~~26. **[Low/S/Quality -> TODO]** Re-run the link/anchor audit after any~~ done (2026-11-02 - the front-door session + same-day follow-up closed it; the TODO header records the harvest)
-    heading rename (currently manual; see f/1).
+heading rename (currently manual; see f/1).
 ~~27. **[Low/S/Cleanup -> TODO]** Confirm `/tmp` scratch files from this~~ resolved 2026-12-03 - host-side scratch, ephemeral
-    session (`/tmp/ledger-body.md`, `/tmp/head-readme.md`, logs) are gone
-    or harmless.
+session (`/tmp/ledger-body.md`, `/tmp/head-readme.md`, logs) are gone
+or harmless.
 ~~28. **[Low/M/Quality -> ROADMAP]** Evaluate whether the Security section~~ routed 2026-12-03 to the TODO_LIST Mechanization queue P1/P3 row
-    should point at a disclosure SLA (SECURITY.md is a stub-shaped policy).
+should point at a disclosure SLA (SECURITY.md is a stub-shaped policy).
 ~~29. **[Low/M/Documentation -> ROADMAP]** Consider moving the "Verified-facts~~ routed 2026-12-03 to the TODO_LIST C54 docs-structure pack row
-    ledger" below Non-goals/External issues so the file's reading order
-    matches its audience (C52 keeps the file, not the order).
+ledger" below Non-goals/External issues so the file's reading order
+matches its audience (C52 keeps the file, not the order).
 ~~30. **[Low/S/Documentation -> TODO]** Add "Try it" to the repo description~~ done (2026-11-02 - the front-door session + same-day follow-up closed it; the TODO header records the harvest)
-    and GitHub About text (README hero now leads with one command).
+and GitHub About text (README hero now leads with one command).
 ~~31. **[Low/M/Quality -> ROADMAP]** A weekly docs-drift alarm over the~~ done (parked - the drift-alarm arm sits in ROADMAP theme 6 by design)
-    README's check list + version numbers (docs-health's drift-alarm
-    reference implementation).
+README's check list + version numbers (docs-health's drift-alarm
+reference implementation).
 ~~32. **[Low/S/Documentation -> TODO]** Decide whether the empty `## Contents`~~ done (2026-11-02 - the front-door session + same-day follow-up closed it; the TODO header records the harvest)
-    heading should be called "Contents" or "Table of contents" (repo
-    convention has no precedent).
+heading should be called "Contents" or "Table of contents" (repo
+convention has no precedent).
 ~~33. **[Low/M/Quality -> ROADMAP]** Consider a `nix run .#smoke-remote` app~~ resolved 2026-12-03 - parked raw idea, unfiled by design (revisit on demand)
-    that curls the published demo docs? (No: the demo is local-only -
-    drop if rejected.)
+that curls the published demo docs? (No: the demo is local-only -
+drop if rejected.)
 ~~34. **[Low/S/Quality -> TODO]** Re-check that `git config core.hooksPath`~~ done (2026-11-02 - the front-door session + same-day follow-up closed it; the TODO header records the harvest)
-    is set on this checkout before the next human push (CI is the real
-    gate; the hook dangles silently by design).
+is set on this checkout before the next human push (CI is the real
+gate; the hook dangles silently by design).
 
 ## g) QUESTIONS I CANNOT ANSWER MYSELF
 

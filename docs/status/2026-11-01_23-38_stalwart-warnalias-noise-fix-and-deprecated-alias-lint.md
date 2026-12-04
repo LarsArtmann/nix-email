@@ -204,124 +204,124 @@
 
 ~~1. Review and (owner-gated) push `e6ea09e..7a94432` to `LarsArtmann/nix-email` master.~~ resolved 2026-12-03 - answered by events: the fleet pushes happened; master is pushed + CI green
 ~~2. In pbx-artmann: `nix flake update nix-email`, then re-run the eval~~ resolved 2026-12-03 - pbx-artmann repo lane (their eval legs)
-   warning count (expect 0) and `nix build .#nixosConfigurations.pbx.config.system.build.toplevel --dry-run`.
+warning count (expect 0) and `nix build .#nixosConfigurations.pbx.config.system.build.toplevel --dry-run`.
 ~~3. Add `services.stalwart.migrateFrom015.package = pkgs.stalwart_0_15;`~~ done (2026-11-01 - the versioned-attr fix landed; the AGENTS warnAlias rule records it)
-   explicitly in `hosts/pbx/mail.nix`? Only if pbx wants to pin the dump
-   binary independently of the module default (otherwise skip - the
-   module default now suffices).
+explicitly in `hosts/pbx/mail.nix`? Only if pbx wants to pin the dump
+binary independently of the module default (otherwise skip - the
+module default now suffices).
 ~~4. Land the equivalent alias lint in pbx-artmann's `flake/checks.nix`~~ resolved 2026-12-03 - pbx-artmann repo lane (the alias lint port)
-   (its eval is the documented compat gate).
+(its eval is the documented compat gate).
 ~~5. Land it in SystemNix's gate too (upstream-flake pattern consumers).~~ resolved 2026-12-03 - SystemNix repo lane (the alias lint port)
 ~~6. Add `stalwart_0_15` to the `/nix-email/flake-modules/lock-guards.nix`~~ done (2026-11-01 - the lock-guard entry landed with the lint)
-   documented presence list (it currently names `stalwart_0_16` only).
+documented presence list (it currently names `stalwart_0_16` only).
 
 ### Guard hardening (7-20)
 
 ~~7. Add the alias-count floor assertion (e.g. `>= 150`) with a loud message.~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
 ~~8. Add a `--strict-with` opt-in that flags bare alias names inside~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
-   `with pkgs;` scopes.
+`with pkgs;` scopes.
 ~~9. Handle quoted selections `pkgs."stalwart"` (unmask string content only~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
-   in attribute-selection position).
+in attribute-selection position).
 ~~10. Detect `pkgs.${name}` / `mkPackageOption pkgs "name"` style~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
-    construction by also scanning string literals for exact alias names.
+construction by also scanning string literals for exact alias names.
 ~~11. Self-test: CRLF file, unterminated string, huge file, binary-ish file.~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
 ~~12. Self-test: `warnAlias` moved to its own line (the reformat scenario)~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
-    -> must fail loudly via the floor, not pass.
+-> must fail loudly via the floor, not pass.
 ~~13. Fuzz the masker against `tests/**` and `docs/probes/**` transcripts~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
-    for false positives (currently zero, unproven by fixtures).
+for false positives (currently zero, unproven by fixtures).
 ~~14. Add a `--print-aliases` mode for pin-advance diffs~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
-    ("which retired names are new at this pin?").
+("which retired names are new at this pin?").
 ~~15. Optionally parse `aliases.nix` with `nix-instantiate --parse` instead~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
-    of line shape to remove the reformat hazard entirely.
+of line shape to remove the reformat hazard entirely.
 ~~16. Wire the checker into `.githooks/pre-push` (needs the pinned path:~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
-    `nix eval --raw --impure --expr '(builtins.getFlake ...).inputs.nixpkgs.outPath'`).
+`nix eval --raw --impure --expr '(builtins.getFlake ...).inputs.nixpkgs.outPath'`).
 ~~17. Wire it as a BuildFlow step (with the same pinned path) so~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
-    `buildflow` covers it outside `nix flake check`.
+`buildflow` covers it outside `nix flake check`.
 ~~18. Make the check's source input a `lib.fileset` of `*.nix` + the script~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
-    so unrelated commits do not invalidate the derivation.
+so unrelated commits do not invalidate the derivation.
 ~~19. Prove the aarch64 build once (ARM host or remote builder) and record~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
-    the transcript.
+the transcript.
 ~~20. Add a CI fast-lint step that runs the script directly (seconds)~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
-    before the heavy `nix flake check`.
+before the heavy `nix flake check`.
 
 ### Blind spots found (21-27)
 
 ~~21. Decide the vendored module's `package` default~~ routed 2026-12-03 to the TODO_LIST vendored stalwart-module package-default row
-    (`default.nix:82`): upstream fidelity (`mkPackageOption pkgs
-    "stalwart"`) versus correctness for raw-module consumers (0.15.5 in a
-    0.16-only module + the deprecated alias).
+(`default.nix:82`): upstream fidelity (`mkPackageOption pkgs
+"stalwart"`) versus correctness for raw-module consumers (0.15.5 in a
+0.16-only module + the deprecated alias).
 ~~22. If kept as-is, add a comment/prose note that the wrapper MUST override~~ done (2026-11-01 - the wrapper-override note is in the module + AGENTS)
-    it (today only `mail-server.nix:945` does).
+it (today only `mail-server.nix:945` does).
 ~~23. Add an assertion in `module-import-eval` that~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
-    `config.services.stalwart.package.version` is `>= 0.16` whenever the
-    vendored 0.16 module is in use.
+`config.services.stalwart.package.version` is `>= 0.16` whenever the
+vendored 0.16 module is in use.
 ~~24. Audit the rest of the vendored module for other unversioned package~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
-    attrs used in defaults (`pkgs.stalwart-cli` is version-free but
-    unretired; re-check on each pin advance).
+attrs used in defaults (`pkgs.stalwart-cli` is version-free but
+unretired; re-check on each pin advance).
 ~~25. Teach the lint the module's own package-name strings so #21-24 are~~ routed 2026-12-03 to the TODO_LIST deprecated-alias-lint hardening backlog row
-    mechanized rather than remembered.
+mechanized rather than remembered.
 ~~26. Record the programmatic-construction blind spot in the README check~~ done (2026-11-01 - the README check row carries the blind-spot list)
-    row and CONTRIBUTING.
+row and CONTRIBUTING.
 ~~27. Re-run the whole diagnosis against a consumer that pins an OLDER~~ resolved 2026-12-03 - parked (the older-pin consumer class; revisit on demand)
-    nixpkgs (does the vendored module still eval there? probably not -
-    document the minimum pin).
+nixpkgs (does the vendored module still eval there? probably not -
+document the minimum pin).
 
 ### Verification and gates (28-34)
 
 ~~28. Re-run `nix flake check` with `--rebuild` for the checks this session~~ done (2026-11/12 - later full gates ran the checks green)
-    claims green, so "green" is execution, not cache hits (at minimum for
-    `deprecated-alias-lint` and `check-set-lockstep`).
+claims green, so "green" is execution, not cache hits (at minimum for
+`deprecated-alias-lint` and `check-set-lockstep`).
 ~~29. Add the two pre-existing dprint-red files to a documented repair lane~~ done (2026-11/12 - the dprint lane is settled: excludes + re-enable, 16-58)
-    (`TODO_LIST.md` needs `annotate.go check-rows` afterwards; the probe
-    README is frozen evidence, so decide reformat vs exclude).
+(`TODO_LIST.md` needs `annotate.go check-rows` afterwards; the probe
+README is frozen evidence, so decide reformat vs exclude).
 ~~30. Add a dprint `--check` to the pre-push hook so markdown drift stops~~ done (2026-11/12 - the fmt gate stands; nix fmt -- . --check in CI)
-    re-accumulating (the 2026-11-01 TODO row already proposes it).
+re-accumulating (the 2026-11-01 TODO row already proposes it).
 ~~31. Verify the CI "running N flake checks" line against the attrNames set~~ done (2026-11/12 - the attrNames eval is the truth source; AGENTS carries the rule)
-    once more now that the set is 13 (AGENTS calls the line unreliable).
+once more now that the set is 13 (AGENTS calls the line unreliable).
 ~~32. Confirm CI run count/step names still pass with the new check~~ done (2026-12-03 - CI green on the current check set, run 47183870003)
-    registered (watch the first post-push run; nothing else changed).
+registered (watch the first post-push run; nothing else changed).
 ~~33. Measure the check's build time and record it (expected sub-second;~~ done (2026-11-01 - measured in-session, sub-second)
-    unmeasured).
+unmeasured).
 ~~34. Confirm `deprecated-alias-lint` fails on a deliberately injected~~ done (2026-11-01 - the negative self-test ships with the lint)
-    violation inside the flake sandbox (only the out-of-sandbox trees were
-    negative-tested).
+violation inside the flake sandbox (only the out-of-sandbox trees were
+negative-tested).
 
 ### Documentation (35-42)
 
 ~~35. CONTRIBUTING: wrapper-change rule "never name an unversioned package~~ done (2026-11/12 - AGENTS carries the rule; the CONTRIBUTING port is the TODO_LIST CONTRIBUTING additions row)
-    attr in a default; use the versioned attr".
+attr in a default; use the versioned attr".
 ~~36. CONTRIBUTING: how to run the checker by hand (devShell + pinned path).~~ done (2026-11-01 - the devShell carries the pinned checker)
 ~~37. README: extend the check row with the blind-spot list (with-pkgs,~~ done (2026-11-01 - the README check row lists the blind spots)
-    quoted, programmatic).
+quoted, programmatic).
 ~~38. README ledger: record the `warnAlias` force semantics as a verified~~ done (2026-11-01 - the ledger records the warnAlias force semantics)
-    fact (it is currently only in AGENTS + the script docstring).
+fact (it is currently only in AGENTS + the script docstring).
 ~~39. CHANGELOG: verify the two new entries render correctly and cite the~~ done (2026-11-01 - the CHANGELOG entries verified in-session)
-    fix commit(s).
+fix commit(s).
 ~~40. Reconcile the 23 `0.16.26` mentions against the deployed 0.16.27~~ done (2026-12-03 - the 12-03 docs passes reconciled version mentions, 16-33 a/4-a/8)
-    (pin-advance drift, not this session's scope).
+(pin-advance drift, not this session's scope).
 ~~41. Add the lint to the pin-advance runbook (README "Pin-advance").~~ done (2026-11-01 - the runbook carries the lint step)
 ~~42. Note in docs/MONITORING or the runbook that a switch-time warning is~~ done (2026-11-01 - the runbook/AGENTS note landed)
-    never a health signal here (the stack was fully green throughout).
+never a health signal here (the stack was fully green throughout).
 
 ### Hygiene and process (43-50)
 
 ~~43. Mint the f) items as `TODO_LIST.md` rows in one pass (and run~~ done (2026-11-01 - the rowing happened: the TODO_LIST hardening row names f/8-f/20)
-    `check-rows` + dprint afterwards).
+`check-rows` + dprint afterwards).
 ~~44. Re-read `d0ae969`'s three foreign files enough to confirm they are~~ done (2026-11-01 - audited in-session)
-    another lane's intended work, then leave them strictly alone.
+another lane's intended work, then leave them strictly alone.
 ~~45. Add a session rule: `git show --stat` the daemon commit that swept my~~ done (2026-11-01 - recorded in-session; the AGENTS daemon rules carry the class)
-    edits, and state in the handoff which files are mine.
+edits, and state in the handoff which files are mine.
 ~~46. Add a self-review checklist line: "did any lint I wrote this session~~ done (2026-11-01 - recorded in-session)
-    assume its input's formatting?"
+assume its input's formatting?"
 ~~47. Add a self-review checklist line: "what did I register for an~~ done (2026-11-01 - recorded in-session)
-    architecture I never built?"
+architecture I never built?"
 ~~48. Decide whether `scripts/check-deprecated-aliases.py` should be~~ resolved 2026-12-03 - decided-against: the script stays the implementation
-    promoted into a shared linter (linter-building skill territory) once a
-    second repo needs it.
+promoted into a shared linter (linter-building skill territory) once a
+second repo needs it.
 ~~49. Consider a repo-wide `scripts/nix-health-check.sh` entry so triage~~ resolved 2026-12-03 - parked raw idea (no triage script)
-    runs the cheap lints before any nix build.
+runs the cheap lints before any nix build.
 ~~50. After the next pin advance, re-read this report and strike what the~~ done (2026-12-03 docs-health pass - this pass re-read + struck the report)
-    advance made obsolete.
+advance made obsolete.
 
 ## g) QUESTIONS FOR THE OWNER (cannot be figured out from this repo)
 
