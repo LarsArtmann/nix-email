@@ -61,7 +61,9 @@ def find_parser_env() -> tuple[Path, list[Path]]:
     with a python3.X/site-packages goes on PYTHONPATH.
     """
     drv = sh(
-        "nix", "eval", "--raw",
+        "nix",
+        "eval",
+        "--raw",
         ".#packages.x86_64-linux.parsedmarc.drvPath",
     )
     refs = sh("nix-store", "-qR", "--include-outputs", drv).splitlines()
@@ -79,10 +81,7 @@ def find_parser_env() -> tuple[Path, list[Path]]:
             "packages.x86_64-linux.parsedmarc drv\n(build it first: "
             "nix build .#packages.x86_64-linux.parsedmarc)"
         )
-    minor = next(
-        sp.parent.name for sp in site_packages
-        if (sp / "parsedmarc").is_dir()
-    )
+    minor = next(sp.parent.name for sp in site_packages if (sp / "parsedmarc").is_dir())
     site_packages = [sp for sp in site_packages if sp.parent.name == minor]
     python_bin = None
     for ref in refs:
@@ -103,16 +102,25 @@ def run_unit(
 ) -> dict[str, str]:
     """Run PROBE in a DynamicUser transient unit; return its key=val lines."""
     cmd = [
-        "systemd-run", "--quiet", "--pipe", "--wait", "--collect",
-        "-p", "DynamicUser=yes",
-        "-p", "StateDirectory=parsedmarc-ipdbproof",
-        "-p", "CacheDirectory=parsedmarc",
-        "-p", "ProtectHome=yes",
-        "-p", "ProtectSystem=strict",
-        "-p", "PrivateTmp=yes",
-        "-p", "Environment=PYTHONPATH=" + ":".join(
-            str(sp) for sp in site_packages
-        ),
+        "systemd-run",
+        "--quiet",
+        "--pipe",
+        "--wait",
+        "--collect",
+        "-p",
+        "DynamicUser=yes",
+        "-p",
+        "StateDirectory=parsedmarc-ipdbproof",
+        "-p",
+        "CacheDirectory=parsedmarc",
+        "-p",
+        "ProtectHome=yes",
+        "-p",
+        "ProtectSystem=strict",
+        "-p",
+        "PrivateTmp=yes",
+        "-p",
+        "Environment=PYTHONPATH=" + ":".join(str(sp) for sp in site_packages),
     ]
     if xdg_pin is not None:
         cmd += ["-p", f"Environment=XDG_CACHE_HOME={xdg_pin}"]
@@ -124,7 +132,8 @@ def run_unit(
     print("unit cmd: systemd-run ... " + " ".join(props), file=sys.stderr)
     print(
         "unit env: PYTHONPATH=(%d site-packages dirs), "
-        "XDG_CACHE_HOME=%s" % (
+        "XDG_CACHE_HOME=%s"
+        % (
             len(site_packages),
             xdg_pin if xdg_pin is not None else "<unset>",
         ),
@@ -135,9 +144,7 @@ def run_unit(
     if result.stderr:
         print(result.stderr, file=sys.stderr)
     if result.returncode != 0:
-        raise SystemExit(
-            f"{label}: transient unit failed ({result.returncode})"
-        )
+        raise SystemExit(f"{label}: transient unit failed ({result.returncode})")
     out = {}
     for line in result.stdout.splitlines():
         if "=" in line:
@@ -173,8 +180,7 @@ def main() -> None:
 
     pin = run_unit(python, site_packages, "pin (XDG_CACHE_HOME)", EXPECTED_XDG)
     assert pin["IPDB_CANDIDATE"] == EXPECTED_CACHE_DIR, (
-        f"pin: candidate {pin['IPDB_CANDIDATE']!r} != "
-        f"{EXPECTED_CACHE_DIR!r}"
+        f"pin: candidate {pin['IPDB_CANDIDATE']!r} != {EXPECTED_CACHE_DIR!r}"
     )
     assert pin["IPDB_CHOSEN"] == EXPECTED_CACHE_DIR, (
         f"pin: chosen {pin['IPDB_CHOSEN']!r} != {EXPECTED_CACHE_DIR!r} - "
@@ -184,7 +190,8 @@ def main() -> None:
         f"pin: {EXPECTED_CACHE_DIR} is not writable by the dynamic user"
     )
     print(
-        "PASS pin: cache dir resolves to " + EXPECTED_CACHE_DIR
+        "PASS pin: cache dir resolves to "
+        + EXPECTED_CACHE_DIR
         + " and is writable under DynamicUser + CacheDirectory"
     )
 
