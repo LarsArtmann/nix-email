@@ -239,12 +239,12 @@ def run_checks(config):
 
 
 def dig(config, args):
-    cmd = ["dig", "+time=%d" % config.timeout, "+tries=1", "+short"]
+    cmd = ["dig", f"+time={config.timeout}", "+tries=1", "+short"]
     if config.resolver:
         cmd.append("@" + config.resolver)
     cmd += args
     proc = subprocess.run(
-        cmd, capture_output=True, text=True, timeout=config.timeout + 10
+        cmd, capture_output=True, text=True, timeout=config.timeout + 10, check=False
     )
     if proc.returncode != 0:
         raise RuntimeError(f"dig exited {proc.returncode}: {proc.stderr.strip()[:200]}")
@@ -503,7 +503,7 @@ def check_imaps_like(config, port, protocol):
     with smtplib.SMTP_SSL(
         config.host, port, timeout=config.timeout, context=smtp_starttls_context(config)
     ) as client:
-        code, message = client.noop()
+        code, _ = client.noop()
         if code != 250:
             return Check(
                 "", "", FAIL, f"submissions :{port} implicit-TLS NOOP answered {code}"
@@ -528,6 +528,7 @@ def cert_not_after(config, host, port, starttls=False):
         stdin=subprocess.DEVNULL,
         capture_output=True,
         timeout=config.timeout + 10,
+        check=False,
         env={**os.environ, "LANG": "C"},
     )
     x509 = subprocess.run(
@@ -535,6 +536,7 @@ def cert_not_after(config, host, port, starttls=False):
         input=sclient.stdout,
         capture_output=True,
         timeout=config.timeout + 10,
+        check=False,
         env={**os.environ, "LANG": "C"},
     )
     match = re.search(r"notAfter=(.+)", x509.stdout.decode(errors="replace"))
@@ -573,9 +575,11 @@ def check_cert_expiry(config, host, port, starttls=False):
 def check_tls_verification(config, host, port):
     context = ssl.create_default_context()
     try:
-        with socket.create_connection((host, port), timeout=config.timeout) as sock:
-            with context.wrap_socket(sock, server_hostname=host):
-                pass
+        with (
+            socket.create_connection((host, port), timeout=config.timeout) as sock,
+            context.wrap_socket(sock, server_hostname=host),
+        ):
+            pass
     except ssl.SSLCertVerificationError as exc:
         verdict = FAIL if config.tls_verify == "required" else WARN
         return Check(

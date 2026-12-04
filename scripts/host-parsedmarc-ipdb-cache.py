@@ -130,13 +130,10 @@ def run_unit(
     # remaining properties are the reproduction recipe itself.
     props = [v for v in cmd[5:] if not v.startswith("Environment=")]
     print("unit cmd: systemd-run ... " + " ".join(props), file=sys.stderr)
+    xdg_shown = xdg_pin if xdg_pin is not None else "<unset>"
     print(
-        "unit env: PYTHONPATH=(%d site-packages dirs), "
-        "XDG_CACHE_HOME=%s"
-        % (
-            len(site_packages),
-            xdg_pin if xdg_pin is not None else "<unset>",
-        ),
+        f"unit env: PYTHONPATH=({len(site_packages)} site-packages dirs), "
+        f"XDG_CACHE_HOME={xdg_shown}",
         file=sys.stderr,
     )
     result = subprocess.run(cmd, capture_output=True, text=True, check=False)

@@ -652,7 +652,7 @@ def assert_body_links_absolute(rel, text):
         target = m.group(1).strip()
         if target.startswith("#"):
             continue
-        if not (target.startswith("http://") or target.startswith("https://")):
+        if not target.startswith(("http://", "https://")):
             raise AssertionError(
                 f"{rel}: body link target is not absolute (the REPO_BASE "
                 f"class of bug - the hub serves this tree at its own "
@@ -825,8 +825,8 @@ def main() -> None:
         drifted = check_drift(args.out)
         if drifted:
             print(
-                "--check: %d file(s) drifted from the exporter's current "
-                "render:" % len(drifted)
+                f"--check: {len(drifted)} file(s) drifted from the exporter's current "
+                "render:"
             )
             for rel, why in drifted:
                 print(f"  {rel}: {why}")

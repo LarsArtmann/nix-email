@@ -49,7 +49,7 @@ def anon_jmap_session():
         ok = resp.status == 200 and "apiUrl" in body
         leg("anon JMAP session", ok, f"status={resp.status} apiUrl present")
         return ok
-    except Exception as exc:  # probe reports, never raises
+    except Exception as exc:  # noqa: BLE001 - probe reports, never raises
         leg("anon JMAP session", False, repr(exc))
         return False
 
@@ -65,7 +65,7 @@ def round_trip():
             smtp.login(USER, PASSWORD)
             smtp.sendmail(USER, [USER], f"Subject: {needle}\n\n{needle}\n")
         leg("AUTH submission", True, f"STARTTLS+LOGIN accepted, sent {needle}")
-    except Exception as exc:  # probe reports, never raises
+    except Exception as exc:  # noqa: BLE001 - probe reports, never raises
         leg("AUTH submission", False, repr(exc))
         return
     try:
@@ -81,7 +81,7 @@ def round_trip():
             time.sleep(5)
         imap.logout()
         leg("IMAPS round-trip", False, f"needle {needle} never arrived")
-    except Exception as exc:  # probe reports, never raises
+    except Exception as exc:  # noqa: BLE001 - probe reports, never raises
         leg("IMAPS round-trip", False, repr(exc))
 
 
@@ -110,7 +110,7 @@ def catch_all_and_reject():
             "x@demo.test was ACCEPTED - strict rejection missing",
         )
     except smtplib.SMTPRecipientsRefused as exc:
-        code = list(exc.recipients.values())[0][0]
+        code = next(iter(exc.recipients.values()))[0]
         leg(
             "strict domain reject", code == 550, f"x@demo.test -> {code} (550 expected)"
         )

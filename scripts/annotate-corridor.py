@@ -29,6 +29,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 DEFAULT_ANNOTATE = os.path.expanduser("~/.config/crush/skills/docs-health/annotate")
 SKILL_SOURCE = os.path.expanduser(
@@ -47,53 +48,46 @@ def find_annotate(override):
     if os.path.isfile(SKILL_SOURCE):
         return ["go", "run", SKILL_SOURCE]
     die(
-        "no annotate tool: pass --annotate PATH, or install the docs-health"
-        " skill (expected %s)" % DEFAULT_ANNOTATE
+        f"no annotate tool: pass --annotate PATH, or install the docs-health"
+        f" skill (expected {DEFAULT_ANNOTATE})"
     )
 
 
 def die(msg, code=1):
-    print("annotate-corridor: %s" % msg, file=sys.stderr)
+    print(f"annotate-corridor: {msg}", file=sys.stderr)
     sys.exit(code)
 
 
 def run_annotate(argv, expect_ok=True):
-    proc = subprocess.run(argv, capture_output=True, text=True)
+    proc = subprocess.run(argv, capture_output=True, text=True, check=False)
     if expect_ok and proc.returncode != 0:
         die(
-            "annotate %s failed (%d):\n%s%s"
-            % (
-                " ".join(argv[:2]),
-                proc.returncode,
-                proc.stdout,
-                proc.stderr,
-            )
+            f"annotate {' '.join(argv[:2])} failed ({proc.returncode}):\n"
+            f"{proc.stdout}{proc.stderr}"
         )
     return proc
 
 
 def load_verdicts(path):
     verdicts = {}
-    with open(path, encoding="utf-8") as fh:
-        for lineno, raw in enumerate(fh, 1):
-            line = raw.rstrip("\n")
-            if not line.strip() or line.lstrip().startswith("#"):
-                continue
-            parts = line.split("\t", 1)
-            if len(parts) != 2 or not parts[0].strip().isdigit():
-                die(
-                    "%s:%d: expected `LINENO<TAB>verdict`, got %r"
-                    % (path, lineno, line)
-                )
-            no = int(parts[0].strip())
-            verdict = parts[1].strip()
-            if not verdict:
-                die("%s:%d: empty verdict" % (path, lineno))
-            if no in verdicts:
-                die("%s:%d: duplicate line number %d" % (path, lineno, no))
-            verdicts[no] = verdict
+    for lineno, raw in enumerate(
+        Path(path).read_text(encoding="utf-8").splitlines(keepends=True), 1
+    ):
+        line = raw.rstrip("\n")
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        parts = line.split("\t", 1)
+        if len(parts) != 2 or not parts[0].strip().isdigit():
+            die(f"{path}:{lineno}: expected `LINENO<TAB>verdict`, got {line!r}")
+        no = int(parts[0].strip())
+        verdict = parts[1].strip()
+        if not verdict:
+            die(f"{path}:{lineno}: empty verdict")
+        if no in verdicts:
+            die(f"{path}:{lineno}: duplicate line number {no}")
+        verdicts[no] = verdict
     if not verdicts:
-        die("%s: no verdicts loaded" % path)
+        die(f"{path}: no verdicts loaded")
     return verdicts
 
 
@@ -103,9 +97,7 @@ def emit_keys(annotate, path, linenos):
         expect_ok=False,
     )
     if proc.returncode != 0:
-        die(
-            "emit-keys failed (%d):\n%s%s" % (proc.returncode, proc.stdout, proc.stderr)
-        )
+        die(f"emit-keys failed ({proc.returncode}):\n{proc.stdout}{proc.stderr}")
     keys = [k for k in proc.stdout.splitlines() if k.strip()]
     keyed, unkeyed = [], []
     for serr in proc.stderr.splitlines():
@@ -118,8 +110,8 @@ def emit_keys(annotate, path, linenos):
             unkeyed.append(int(m.group(1)))
     if len(keys) != len(keyed):
         die(
-            "emit-keys stream desync: %d stdout keys vs %d keyed stderr"
-            " lines - refusing to zip (truncation hazard)" % (len(keys), len(keyed))
+            f"emit-keys stream desync: {len(keys)} stdout keys vs {len(keyed)} keyed"
+            " stderr lines - refusing to zip (truncation hazard)"
         )
     return dict(zip(keyed, keys)), sorted(unkeyed)
 
@@ -148,20 +140,18 @@ def main():
     keyed, unkeyed = emit_keys(annotate, args.file, sorted(verdicts))
     if unkeyed:
         recipe = "\n".join(
-            "  line %d: ~~<line text>~~ **-> <verdict>** (manual house grammar)" % n
+            f"  line {n}: ~~<line text>~~ **-> <verdict>** (manual house grammar)"
             for n in unkeyed
         )
         msg = (
-            "%d requested line(s) are prose (no mechanical key):\n%s\n"
-            "strike those by hand, then re-run without them" % (len(unkeyed), recipe)
+            f"{len(unkeyed)} requested line(s) are prose (no mechanical key):\n"
+            f"{recipe}\nstrike those by hand, then re-run without them"
         )
         if not args.allow_missing:
             die(msg)
-        print(
-            msg + "\nproceeding with the %d keyable lines" % len(keyed), file=sys.stderr
-        )
+        print(f"{msg}\nproceeding with the {len(keyed)} keyable lines", file=sys.stderr)
 
-    spec = tempfile.NamedTemporaryFile(
+    spec = tempfile.NamedTemporaryFile(  # noqa: SIM115 - handle closed below
         "w", suffix=".tsv", prefix="annotate-spec-", delete=False
     )
     with spec:
@@ -213,13 +203,12 @@ def self_test():
             "- [x] checkbox two\n"
         )
     # Lines: 3,4 items; 5 prose; 7 item; 10,11 table; 14,15 checkboxes.
-    with open(corridor, encoding="utf-8") as fh:
-        lines = fh.read().splitlines()
+    lines = Path(corridor).read_text(encoding="utf-8").splitlines()
     first_table = next(i for i, ln in enumerate(lines, 1) if ln.startswith("| k1"))
     first_box = next(i for i, ln in enumerate(lines, 1) if "checkbox one" in ln)
     vpath = os.path.join(tmp, "verdicts.tsv")
     with open(vpath, "w", encoding="utf-8") as fh:
-        fh.write("3\tdone\n4\trouted\n%d\tdone\n%d\tdone\n" % (first_table, first_box))
+        fh.write(f"3\tdone\n4\trouted\n{first_table}\tdone\n{first_box}\tdone\n")
 
     annotate = find_annotate(None)
     keys, unkeyed = None, None
@@ -229,6 +218,7 @@ def self_test():
         + ["emit-keys", corridor, "3", "4", "5", str(first_table), str(first_box)],
         capture_output=True,
         text=True,
+        check=False,
     )
     keys = [k for k in proc.stdout.splitlines() if k.strip()]
     keyed_lines = [
@@ -256,6 +246,7 @@ def self_test():
         annotate + ["status-items", "--verify", corridor, spec],
         capture_output=True,
         text=True,
+        check=False,
     )
     assert v.returncode == 0 and "VERIFY OK" in v.stdout, (v.stdout, v.stderr)
 
@@ -263,18 +254,18 @@ def self_test():
         annotate + ["status-items", corridor, spec],
         capture_output=True,
         text=True,
+        check=False,
     )
     assert a.returncode == 0 and "annotated 4 items" in a.stdout, (a.stdout, a.stderr)
 
-    with open(corridor, encoding="utf-8") as fh:
-        out = fh.read()
+    out = Path(corridor).read_text(encoding="utf-8")
     assert "~~1. first numbered item~~ done" in out, out
     assert "~~2. second numbered item~~ routed" in out, out
     assert "prose line that no key can match" in out and "~~prose" not in out, out
     assert out.count("~~") >= 8, out
 
     c = subprocess.run(
-        annotate + ["check-rows", corridor], capture_output=True, text=True
+        annotate + ["check-rows", corridor], capture_output=True, text=True, check=False
     )
     assert c.returncode == 0, (c.stdout, c.stderr)
 
