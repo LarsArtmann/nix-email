@@ -101,6 +101,12 @@ the verified-source work (what the wrapper OWNS) is done or specified in
   2026-10-30 - `deliverabilityChecks.dnsblZones`; consumer wiring remains)
 - Gatus freshness check over the parsedmarc `aggregate.json` sink (verify it
   does not duplicate the consumer registry's `backup.maxAgeHours` coverage)
+- All-latest-train tooling raw ideas (2026-11-05/06 harvest, recurring
+  and unbuilt): a store-survey mechanization (script + gate step), an
+  upstream release-watch mechanization (releases.atom vs overlay), a
+  webmail boot-smoke script for app bumps, a read-only webmail-health
+  leg for scripts/stalwart-review.sh, a locale-callback coupling gate
+  in the pbx contract, and an IFD-free locale->callback count gate
 - Delivery-trail raw ideas (2026-11-10 harvest, unfiled): InboxClean
   surfacing the per-message delivery trail (JMAP/journal view), and a
   webhook-tracer SIEM fan-out (emission-only doctrine applies)
