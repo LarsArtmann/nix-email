@@ -47,7 +47,7 @@
    (SECURITY.md + docs/THREAT_MODEL.md), Contributing (CONTRIBUTING.md,
    CHANGELOG.md, TODO_LIST.md, FEATURES.md). CONTRIBUTING was named in
    prose but never linked; every internal link now resolves.
-7. **Two latent render defects fixed** - the 0.16.22 -> 0.16.26 delta
+7. **Two latent render defects fixed** - the 0.16.22 -> 0.16.26 delta done (2026-11-02 - both defects fixed + verified in the follow-up pass)
    heading was SPLIT by an indented `###` mid-parenthesis (rendered as a
    stray heading); Platform support still claimed "`nix fmt` (alejandra)
    formats .nix; dprint covers ..." after the 2026-11-01 unified wrapper.

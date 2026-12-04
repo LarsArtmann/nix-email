@@ -180,7 +180,7 @@
 4. **Fast local front-run for every new lint.** A flake-only check means
    the owner hears about it at gate speed. Pre-push or BuildFlow should
    run the cheap ones.
-5. **Name the versioned attr, always.** Add the rule to CONTRIBUTING's
+5. **Name the versioned attr, always.** Add the rule to CONTRIBUTING's routed 2026-12-03 to the TODO_LIST CONTRIBUTING additions row
    wrapper-change section so it is read before a new default is written,
    not after a consumer complains.
 6. **A deprecation sweep on every pin advance.** Pin advances move the
