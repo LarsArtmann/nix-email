@@ -30,34 +30,33 @@ in {
         modulesPath,
         pkgs,
         ...
-      }:
-  let
-    demoStalwartVersion = self.nixosConfigurations.demo.config.services.stalwart.package.version;
-    demoDiskMajor = pkgs.lib.versions.major demoStalwartVersion;
-    demoDiskPrepare = pkgs.writeShellScript "nix-email-demo-disk-prepare" ''
-      set -eu
-      if [ -z "''${HOME:-}" ]; then
-        echo "nix-email demo: HOME unset - falling back to the CWD-relative disk" >&2
-        exit 0
-      fi
-      disk_dir="''${XDG_CACHE_HOME:-$HOME/.cache}/nix-email-demo"
-      mkdir -p "$disk_dir"
-      disk="$disk_dir/demo.qcow2"
-      stamp="$disk_dir/stalwart-major"
-      if [ -e "$disk" ] && [ ! -e "$stamp" ]; then
-        echo "unversioned" > "$stamp"
-      fi
-      if [ -e "$disk" ] && [ "$(cat "$stamp")" != "${demoDiskMajor}" ]; then
-        stale="$disk_dir/demo.stalwart-$(cat "$stamp")-$(date +%Y%m%d-%H%M%S).qcow2"
-        mv "$disk" "$stale"
-        echo "nix-email demo: the demo disk was written by Stalwart $(cat "$stamp") and cannot be opened by ${demoStalwartVersion}; moved it to $stale and starting a fresh one" >&2
-      fi
-      if [ ! -e "$disk" ]; then
-        echo "${demoDiskMajor}" > "$stamp"
-      fi
-      echo "$disk"
-    '';
-  in {
+      }: let
+        demoStalwartVersion = self.nixosConfigurations.demo.config.services.stalwart.package.version;
+        demoDiskMajor = pkgs.lib.versions.major demoStalwartVersion;
+        demoDiskPrepare = pkgs.writeShellScript "nix-email-demo-disk-prepare" ''
+          set -eu
+          if [ -z "''${HOME:-}" ]; then
+            echo "nix-email demo: HOME unset - falling back to the CWD-relative disk" >&2
+            exit 0
+          fi
+          disk_dir="''${XDG_CACHE_HOME:-$HOME/.cache}/nix-email-demo"
+          mkdir -p "$disk_dir"
+          disk="$disk_dir/demo.qcow2"
+          stamp="$disk_dir/stalwart-major"
+          if [ -e "$disk" ] && [ ! -e "$stamp" ]; then
+            echo "unversioned" > "$stamp"
+          fi
+          if [ -e "$disk" ] && [ "$(cat "$stamp")" != "${demoDiskMajor}" ]; then
+            stale="$disk_dir/demo.stalwart-$(cat "$stamp")-$(date +%Y%m%d-%H%M%S).qcow2"
+            mv "$disk" "$stale"
+            echo "nix-email demo: the demo disk was written by Stalwart $(cat "$stamp") and cannot be opened by ${demoStalwartVersion}; moved it to $stale and starting a fresh one" >&2
+          fi
+          if [ ! -e "$disk" ]; then
+            echo "${demoDiskMajor}" > "$stamp"
+          fi
+          echo "$disk"
+        '';
+      in {
         # The demo IS a VM (telephony hosts/pbx pattern): importing
         # qemu-vm.nix defines the virtualisation.* options below and
         # shapes the toplevel for `system.build.vm`. hostName also names
@@ -219,8 +218,7 @@ in {
     pkgs,
     system,
     ...
-  }:
-  let
+  }: let
     demoStalwartVersion = self.nixosConfigurations.demo.config.services.stalwart.package.version;
     demoDiskMajor = pkgs.lib.versions.major demoStalwartVersion;
     demoDiskPrepare = pkgs.writeShellScript "nix-email-demo-disk-prepare" ''

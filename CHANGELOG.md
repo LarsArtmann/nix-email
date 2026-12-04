@@ -464,6 +464,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- `nix run .#vm` dead on every boot when the demo disk held a Stalwart
+  pre-1.0 store (2026-12-04, guest-journal root cause): the 1.x server
+  refuses such a store and `stalwart-provision` timed out after 3 minutes
+  with nothing listening. The `vm` app now stamps the disk with the
+  Stalwart major version (`stalwart-major` beside it) and moves a disk
+  from another series aside instead of booting it (`demo-disk-prepare`
+  app, shared by `scripts/demo-console.sh`, which also now uses the same
+  cache disk as `nix run .#vm` instead of `./demo.qcow2` in the repo
+  root).
 - 36 buildflow ruff findings across five Python files (2026-12-04,
   commit 750611c + follow-up): executable bits on four shebang scripts
   (EXE001), percent format to f-strings (UP031), explicit `check=False`
