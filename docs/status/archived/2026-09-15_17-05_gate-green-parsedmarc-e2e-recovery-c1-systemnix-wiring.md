@@ -98,7 +98,7 @@ Sorted by impact; items 1–12 are concrete and unblocked-or-decision-gated, 13�
 21. ~~Keep CI's expected-checks list and `flake.nix` checks in lockstep (add a tiny audit test so a new check cannot ship unguarded).~~ done (strict lockstep guard shipped; BOTH drift directions negative-tested 2026-09-16)
 22. ~~Run dmarc-eval on aarch64 in CI (pure eval, cheap) — makes the aarch64 posture more than documentation.~~ done (CI aarch64 shape step shipped; deep build verified locally with emulation)
 23. ~~stalwart-e2e: consider `directoryCacheTtlNegative` already 5 s — verify the 65 s poisoning subtest cost is purely SPF timeouts (documented) and leave it.~~ done (cost measured per run (~65s per RCPT probe, CHANGELOG))
-24. Consider a `mail-server` assertion or warning when a catch-all and strict-rejection intent coexist (product-shape question, low priority).
+~~24. Consider a `mail-server` assertion or warning when a catch-all and strict-rejection intent coexist (product-shape question, low priority).~~ routed 2026-12-03 to ROADMAP theme 6 (the 0.16-born catch-all wrapper-option idea covers the class)
 25. ~~Module docs: document quota semantics (accepted-at-SMTP, retried forever) in the wrapper option description, not just the test comment.~~ done (releases cut: v0.1.0 (retroactive, f603169) + v0.2.0 (598db0f), both published)
 26. ~~CHANGELOG: `[Unreleased]` → cut a real version tag when the consumer pin advances (release discipline per go-release skill).~~ done (cut + released)
 27. ~~GitHub release for v0.1.0 (changelog exists; no release yet) — user decision.~~ **Won't implement — plain push happened; CI green.**
@@ -118,7 +118,7 @@ Sorted by impact; items 1–12 are concrete and unblocked-or-decision-gated, 13�
 41. ~~Same check for imapclient: newer nixpkgs may already carry a py3.14-compatible imapclient (the accidental registry eval suggested 4.0.1 exists) — cite it in the issue.~~ done (checked: 4.0.1 on master fixes open() but NOT starttls() (ledger))
 42. ~~Consider `ref`-less pinning discipline note for `nix-email` input (InboxClean uses `?ref=master`; nix-email uses a hard rev — document why rev-pin won here).~~ done (README pin-discipline rationale shipped)
 43. ~~README runbook: add the "evo-x2 parsedmarc enablement" checklist pointer to the SystemNix wrapper (the runbook targets raw consumers today).~~ done (runbook SystemNix pointer shipped)
-44. dmarc-eval: assert `provision.localMail` interplay once the live path exists (today's eval config is remote-IMAP-shaped).
+~~44. dmarc-eval: assert `provision.localMail` interplay once the live path exists (today's eval config is remote-IMAP-shaped).~~ done (2026-10-28 - the localMail STORAGE contract landed with an eval pin; the upstream watch row records it)
 45. ~~stalwart-e2e: the alias/catch-all subtests log in via `emails[0]`-style addresses — add one by-NAME login assertion to lock the ledger fact.~~ done (catch-all subtest logs in by NAME (test comments 492-498))
 46. Feature idea (ROADMAP): parsedmarc reports-dir freshness is monitored, but no Gatus check reads aggregate.json staleness directly (registry backup.maxAgeHours covers it — confirm duplication is avoided).
 47. ~~Consider a `system.stateVersion`-style migration note for `mail-server.stateVersion` consumers (unit-name coupling is documented in three places — consolidate).~~ done (consolidated (verified 2026-09-15: runbook + module comments))

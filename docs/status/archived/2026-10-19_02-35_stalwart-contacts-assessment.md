@@ -94,7 +94,7 @@ CRM-relevant takeaway (Kith CRM's `Source` seam, "CardDAV later"): viable sync t
 9. Design doc for the CardDAV `Source`: UID key discipline ↔ gcontacts one-key invariant, sync-token vs the atomic per-account state JSON, ETag conflict policy, one-way posture. **→ crm repo (T19 plan)**
 ~~10. Decide one-way vs two-way sync before any code (mirrors the ratified gcontacts strictly-one-way rule).~~ done — answered: one-way mirror (owner decision 2026-10-19, ROADMAP theme 5)
 11. vCard emitter decisions: version (4.0 vs 3.0 for client compat), mandatory FN/N synthesis, photo encoding policy, tags→CATEGORIES mapping. **→ crm repo (T19 plan)**
-12. Matching ladder analog in Go: ext-id (UID) → email → name; never pushdown (mirrors gcontacts). **→ crm repo (T19 plan)**
+~~12. Matching ladder analog in Go: ext-id (UID) → email → name; never pushdown (mirrors gcontacts). **→ crm repo (T19 plan)**~~ resolved 2026-12-03 - crm repo lane (the contacts mirror lives there since the 2026-10-19 source-of-truth verdict)
 13. Reuse `machineapi`'s `phoneMatches` digit-normalization for TEL-based matching (stored phones verbatim — same contract as /rest). **→ crm repo (T19 plan)**
 14. Field mapping table CRM contact → vCard (company→ORG, notes→NOTE, relations: vCard has no relation graph — keep relations CRM-side, RELATED best-effort or skip). **→ crm repo (T19 plan)**
 15. Test harness: fake CardDAV server with scripted specSources (gcontacts pattern) + optional E2E against the demo VM. **→ crm repo (T19 plan)**

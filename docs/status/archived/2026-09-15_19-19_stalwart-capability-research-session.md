@@ -189,7 +189,7 @@
 41. Gatus external checks + Prometheus scrape path (D1-gated)
 42. parsedmarc PostgreSQL sink experiment
 43. InboxClean JMAP/IMAP spike (post-migration)
-44. RBL monitoring for the VPS IP
+~~44. RBL monitoring for the VPS IP~~ done (2026-10-30 - shipped as the probe source deliverabilityChecks.dnsblZones; ROADMAP theme 4 records it; consumer wiring remains)
 45. ~~Threat-model doc~~ done (docs/THREAT_MODEL.md shipped in v0.2.0)
 46. Retire the two in-repo nixpkgs workarounds on upstream fixes (re-check per bump)
 47. ~~aarch64: decide if emulated VM run earns CI time~~ done (decided 2026-09-15: manual-only, not CI-worthy (flake trap comment))

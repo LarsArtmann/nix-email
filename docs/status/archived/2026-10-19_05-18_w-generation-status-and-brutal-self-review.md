@@ -205,7 +205,7 @@
 ## f) Up to 50 things next (tier-ordered; 1-3 gate everything)
 
 1. **ANSWER C43** (cut v0.5.0 with the vendored module now?) — unblocks 2-9. **→ decision-batch C43**
-2. **ANSWER C44** (secrets doctrine for provision plans). **→ decision-batch C44**
+~~2. **ANSWER C44** (secrets doctrine for provision plans). **→ decision-batch C44**~~ routed 2026-12-03 to the TODO_LIST C44 row (decision-batch C44)
 3. **ANSWER C45** (0.16.22 pin vs 0.16.26 overlay; delta table is the input). **→ decision-batch C45**
 4. W4: cut v0.5.0 (Unreleased pass → gates → scratch-tag dry-run → **→ TODO_LIST v0.5.0 row**
    annotated tag → tag-CI → gh release → SECURITY.md bump).

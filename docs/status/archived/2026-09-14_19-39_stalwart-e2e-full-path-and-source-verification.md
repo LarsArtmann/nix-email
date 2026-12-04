@@ -107,7 +107,7 @@
 28. ~~`stateVersion` docs: add migration note hook for the eventual 0.16 nixpkgs move (module-incompatible per ledger).~~ done (stateVersion coupling consolidated (pin-advance runbook + module comments; verified 2026-09-15))
 
 **Go-live prep (29–40)**
-29. VPS NixOS host skeleton in SystemNix consuming this flake (DiscordSync pattern).
+~~29. VPS NixOS host skeleton in SystemNix consuming this flake (DiscordSync pattern).~~ routed 2026-12-03 to ROADMAP theme 1 (the D1-gated VPS build-out)
 30. sops secrets: fallback-admin secret + relay secret via `services.stalwart.credentials`.
 31. Backup oneshot/timer: `stalwart --export` to /backup + pull to evo-x2 pool (backup-coordination).
 32. ~~Restore drill: `--import` into a scratch VM from an export (validates the backup claim).~~ done (offline backup/restore drill shipped in v0.2.0 (export, wipe, import, message survives))
@@ -115,7 +115,7 @@
 34. Prometheus scrape path for /metrics/prometheus (reverse-proxied, basic-auth'd).
 35. DKIM keys + DNS TXT via terraform module; selector rotation plan.
 36. DMARC ladder automation driver (read parsedmarc output, recommend policy step).
-37. imapsync dry-run against Workspace (creds + bandwidth window).
+~~37. imapsync dry-run against Workspace (creds + bandwidth window).~~ routed 2026-12-03 to ROADMAP theme 3 (the migration tooling compare, D1)
 38. rDNS/PTR set at Hetzner + verify with `dig -x`.
 39. MTA-STS policy file + TLS-RPT rua wiring.
 40. Hetzner :25 unblock request the day the 1-month/invoice gate clears (calendar item).

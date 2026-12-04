@@ -103,7 +103,7 @@ _The canonical open list is now `TODO_LIST.md` (31 rows) — do not treat this s
 20. ~~dmarc-eval pin-move guard; parsedmarc hardening mkDefaults~~ done (parsedmarc >= 11 floor guard shipped in v0.2.0)
 21. ~~CONTRIBUTING ledger rules; d2 diagram; Renovate; git-town.toml~~ done (CONTRIBUTING, d2, Renovate, git-town all shipped in v0.2.0)
 22. ~~Quota/alias/Junk subtests; journal details assertion; cache regression test~~ done (quota/alias shipped; Junk NOT-DO (sieve wall); journal hygiene + cache regression shipped)
-23. dmarc-monitor live validation (BLOCKED on D1 mailbox decision)
+~~23. dmarc-monitor live validation (BLOCKED on D1 mailbox decision)~~ routed 2026-12-03 to the TODO_LIST dmarc-monitor live validation row (D1)
 24. R6 vandelay-vs-imapsync compare (BLOCKED on live mailboxes)
 
 **Session-born new items (not yet in TODO_LIST — promote at next HARVEST)**

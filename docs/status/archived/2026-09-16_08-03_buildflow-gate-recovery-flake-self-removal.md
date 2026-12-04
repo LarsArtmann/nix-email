@@ -261,7 +261,7 @@ devShells output exists - contract completeness vs YAGNI [dec].~~ **Won't implem
 ruff.toml per-file-ignores (threshold: 2+ files).~~ done (threshold documented; single fixture keeps the in-file noqa)
 
 **Process / hygiene**
-40. Single-writer or scoped-partition agreement for multi-session work
+~~40. Single-writer or scoped-partition agreement for multi-session work~~ resolved 2026-12-03 - answered by events: the AGENTS session-start + lane-ownership ritual is the practice
 in this repo [dec].
 41. ~~Re-read `git log`/`git status` immediately before every write burst
 while the daemon + parallel sessions are live (cheap, prevents

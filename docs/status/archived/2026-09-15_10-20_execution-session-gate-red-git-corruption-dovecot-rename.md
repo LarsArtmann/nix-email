@@ -93,18 +93,18 @@
 22. ~~Create `platforms/nixos/secrets/nix-email.yaml` (sops -e to evo-x2 age key per `.sops.yaml`; placeholder values documented as rotate-at-go-live)~~ done (sops placeholder file created)
 23. ~~Write `tests/test-nix-email.nix` (mock-sops + integration.nix co-import; assert: `_secret` path wiring, credentials → LoadCredential macro, registry entry fan-out, unit onFailure)~~ done (contract test shipped + registered)
 24. ~~Register test in `tests/default.nix`~~ done (registered in tests/default.nix)
-25. SystemNix eval gate (their `nix flake check` equivalent / pre-commit suite) → green
+~~25. SystemNix eval gate (their `nix flake check` equivalent / pre-commit suite) → green~~ resolved 2026-12-03 - SystemNix repo lane (their gate runs in their own check set)
 26. ~~SystemNix explicit commit (per-task message; daemon races — check status first)~~ done (committed (daemon + explicit commits; pin-advance landed))
 27. ~~Note in nix-email README "SystemNix integration" section: consumer wrapper landed, shape link~~ done (README SystemNix integration section documents the landed wrapper)
 
 **Cross-repo hygiene:**
 28. ~~Push nix-email recover branch / master (needs authorization — push was authorized last session for that push only)~~ done (pushed (1f8bb52..b80137f and later))
-29. SystemNix push (if the daemon's 4f0b90 push was partial — verify remote integrity post-repair)
+~~29. SystemNix push (if the daemon's 4f0b90 push was partial — verify remote integrity post-repair)~~ resolved 2026-12-03 - answered by events: their repo is the source of truth and their gate runs
 30. ~~Consider filing the 3 upstream issues (c/8) — verify-before-filing gate, then github-voice drafting~~ done (two filed + linked from ledger; third (Restart policy) routed to TODO_LIST)
 31. ~~Git-town/config alignment check if sibling-repo workflow expects it (git-town.toml exists nix-email side)~~ **Won't implement — git-town.toml in use; no alignment issue reported.**
 
 **Blocked (user decisions — see g):**
-32. dmarc-monitor live validation (D1)
+~~32. dmarc-monitor live validation (D1)~~ routed 2026-12-03 to the TODO_LIST dmarc-monitor live validation row (D1)
 33. Migration tooling compare stalwart-vandelay vs imapsync (D1)
 34. Everything VPS/Terraform/migration (D1/D2) — ~20 plan tasks stay parked
 

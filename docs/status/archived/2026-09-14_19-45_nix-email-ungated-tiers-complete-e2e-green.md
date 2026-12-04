@@ -105,12 +105,12 @@ _(Impact-ordered inside tiers; D-gated items are marked.)_
 24. V7: Firewall review — exactly the listener ports, admin loopback-only.
 25. V8: Queue-depth/queue-age alerting via Prometheus metrics.
 26. V9: Backups — `stalwart --export` systemd timer + offsite target + MONTHLY restore test.
-27. V10: Log retention + journal size caps on the VPS.
+~~27. V10: Log retention + journal size caps on the VPS.~~ routed 2026-12-03 to ROADMAP theme 1 (D1-gated ops posture)
 28. V11: Disk sizing/quota policy (per-account quotas, `queue.quota`).
 
 **DNS/Terraform (T-domain-tier)**
 29. TF1: `stalwart-mail` Terraform module in the domains repo.
-30. TF2: Apply per-domain `.tf` wiring for the first pilot domain (pick one, not all 16).
+~~30. TF2: Apply per-domain `.tf` wiring for the first pilot domain (pick one, not all 16).~~ routed 2026-12-03 to ROADMAP theme 2 (the D1-gated DNS estate)
 31. TF3: MX TTL lowering procedure + rollback window (2 weeks Workspace overlap).
 32. TF4: rDNS automation via Hetzner API (or documented manual step).
 

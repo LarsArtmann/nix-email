@@ -309,7 +309,7 @@ the 0.16 no-gauge verdict if still absent) + provision-failure alert
 
 11. V4.1 CHANGELOG `[Unreleased]` date/link pass. **→ TODO_LIST v0.5.0 row (Unreleased date/link pass)**
 12. V4.3 scratch-tag dry-run of the CONTRIBUTING release procedure. **→ TODO_LIST v0.5.0 row (C43-gated)**
-13. V16.1 flood subtest transcript check (pre-wait or relaxed bound). **→ TODO_LIST flood watch row**
+~~13. V16.1 flood subtest transcript check (pre-wait or relaxed bound). **→ TODO_LIST flood watch row**~~ done (2026-12-03 - root-caused: clock-aligned rate window; the posture row was deleted and the park fix landed)
 14. V16.2 relay bounce-path via Mailpit/queue state (never the journal). **→ TODO_LIST row**
 15. V16.3 e2e runtime trim investigation (35 s TTL + 75 s reports). **→ TODO_LIST row**
     ~~16. V16.4 restart-persistence: provision must NOT re-run after~~ done — W6: provision NOT re-run pinned across restart

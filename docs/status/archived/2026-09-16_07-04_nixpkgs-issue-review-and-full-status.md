@@ -209,7 +209,7 @@ corrected or confessed above.
 11. _(approval)_ Push SystemNix (≈47 commits, incl. another session's
     work — coordinate first).
 12. ~~_(approval)_ HARVEST plan §10 + predecessor §f into TODO_LIST/ROADMAP.~~ done (HARVEST executed 2026-09-16 (docs-health mandate))
-13. _(D1)_ dmarc-live + migration-compare tasks (L17–L23).
+~~13. _(D1)_ dmarc-live + migration-compare tasks (L17–L23).~~ routed 2026-12-03 to the TODO_LIST dmarc-live + migration-compare rows (both D1)
 14. _(D2)_ Hetzner go-live decisions; _(Q6)_ spam→Junk; _(scope)_
     ANNOTATE pass over old status docs.
 15. ~~Verify auto-commit daemon is actually alive (last commit 02:10;~~ done (daemon alive - it committed a4fc343..de0737d (07:07-07:19) and later picks)
@@ -222,7 +222,7 @@ corrected or confessed above.
     key set per the pin-advance runbook.
 19. Watch: upstream imapclient release with the fix → retire the
     nixpkgs-patch idea, update #563652.
-20. Watch: maintainer triage on both issues; respond within a day.
+~~20. Watch: maintainer triage on both issues; respond within a day.~~ routed 2026-12-03 to the TODO_LIST upstream watch row (issue triage absorbed there)
 
 ## g) Questions I can NOT figure out myself
 
