@@ -100,7 +100,7 @@ stated. Line numbers are as of HEAD.
    and October, plus 6 open items in the sibling's live 16-58 report.
    This is the docs-health corpus lane, not touched by me (AGENTS: the
    foreign BuildFlow/dprint lane owns the archived corridor; the 16-58
-   report belongs to the sibling). Everything else in that run was at or
+   report belongs to the sibling). done - the docs-health pass cleared all four lanes the same evening (annotate corpus, audit-all zero, cadence via the archive, freshness). Everything else in that run was at or
    below warning; the timing "regressions" are cold builds.
 4. ~~**Upstream items still unverified by CI:** the flood fix and the~~ done — 2026-12-03, CI run 47183870003 on `84e1cc6` SUCCESS
    ~~cache fix have no CI run yet (master was pushed at 19:24+; I did not~~
@@ -214,7 +214,7 @@ history purge (now 9 blobs / 162 MB), ratification sitting.
 (unchanged).
 ~~28. E5.1 ARF event assert (unchanged, blocked on tracing shape).~~ routed 2026-12-03 to the TODO_LIST "E5.1 traced-verbosity ARF event assert" row
 ~~29. E8.1 vulnix replacement (blocked on BuildFlow).~~ routed 2026-12-03 to the TODO_LIST "E8.1 vulnix replacement" row
-30. Re-run `buildflow` after the docs-health lane; target: exit 0.
+~~30. Re-run `buildflow` after the docs-health lane; target: exit 0.~~ resolved 2026-12-03 by the docs-health pass re-run: the four docs-gates errors this item names (annotate, audit-all, cadence, freshness) are cleared by the pass (zero unharvested items, the corpus archived); the residual exit 69 rides the two README F/spacing findings, which the README session owns
 ~~31. AGENTS.md is 480 lines (BuildFlow warns, max 220): move rules that~~ routed 2026-12-03 to the TODO_LIST "AGENTS.md size trim" row
 are now mechanized (rate-window park, environ assertion) into the
 test headers and keep pointers. 30m.
