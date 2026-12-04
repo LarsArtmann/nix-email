@@ -71,7 +71,8 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
 - Wrapper options: `services.mail-server` / `services.dmarc-monitor`
   (NOT `services.stalwart-mail` - rename-alias collision). Defaults are
   `mkDefault`; consumers override via `services.stalwart.settings` /
-  `services.parsedmarc.settings`; EXCEPTION: the firewall port list is a
+  `services.parsedmarc.settings`; EXCEPTION: the firewall port list
+  (`networking.firewall.allowedTCPPorts`) is a
   plain definition (base nixpkgs ships unconditional `[]` defs there).
   Hardening defaults OFF by design (`rateLimits`, `spamFilter.dnsbl`) -
   do NOT "fix" to ON; the DNSBL plan section ALWAYS carries the

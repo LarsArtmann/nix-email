@@ -743,7 +743,7 @@ Why this needs provisioning at all: 0.16 release builds ship NO default
 tracer - with zero `Tracer` objects the event stream is dropped before
 any subscriber sees it (source-proven at the pin,
 `telemetry.rs Tracers::parse`), which is why 0.16 looked per-message
-silent. The tracer is `reconcile`d with an `@type = Journal` scope, so
+silent. The tracer is managed by `reconcile` with an `@type = Journal` scope, so
 the wrapper owns the Journal slot (only one is allowed server-side) while
 consumer-added Log/Otel tracers survive; `deliveryTracking.enable =
 false` renders it disabled rather than stranded. The trail is
@@ -1919,7 +1919,7 @@ gate is missing - but treat aarch64 as untested until someone runs it.
     signature, not a transport bug.
     (l) systemd unit scripts do NOT inherit
     `environment.systemPackages` (demo provisioning transcript 2026-09-22):
-    the oneshot's bare `curl` was "command not found" 120x, the `|| true`s
+    the oneshot's bare `curl` was "command not found" 120x, the `|| true` guards
     masked it, and the unit exited SUCCESS having provisioned NOTHING. Fix:
     absolute store paths + `--max-time` in unit scripts, and fail loudly
     when a readiness gate exhausts. (m) A tripped inbound limiter is a

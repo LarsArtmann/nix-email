@@ -185,3 +185,56 @@ EventCatalog publish plan, decision-batch, and the Omega plan.
 | 2026-10-30_20-29_docs-health-pass-12-archived-ci-red-fixed-living-docs…  | ARCHIVE        | 64 verdicts: its b-residues closed by the 10-31 Omega D-lane (D7/D8/D9) + this pass (f/37 arrow rule settled, f/38 ROADMAP line added); the rest routed to sheet/TODO/Omega tasks |
 | 2026-11-01_02-29_omega-execution-13-tasks-landed-a4-scope-split…         | ARCHIVE        | 59 verdicts: b-residuals done per its own h) addendum (gates, 0fa32c4, e09376f, CI green stamped); carries routed to Omega tasks + the new TODO rows |
 | 2026-11-01_06-03_gate-closeout-two-ci-flake-classes-parsedmarc-timeout…  | ARCHIVE        | 47 verdicts: its own f/1-5 residuals executed BY this pass (timeout-audit row, cache-throttle row, run-id stamp, AGENTS clauses, dprint-gap row); carries routed |
+
+## Manifest - 2026-12-03 docs-health pass (34 files, full-corridor archive)
+
+The WHOLE live corridor (2026-10-19 -> 2026-12-03) annotated and archived
+in one pass. Every b/c/f/g item carries an inline dated verdict (done /
+routed / resolved / NOT-DO; sections a/d/e historical by policy);
+check-rows green per file BEFORE and AFTER the dprint pass; freshness
+`--audit-all` zero unharvested afterwards; the two pbx-owner reports
+(12-17 + 14-19) and the pbx-deferred 10-23 report are archived TOO per
+this pass's mandate (the pbx flip landed in their repo; the residue
+rows live in TODO_LIST). Route targets used throughout: the TODO_LIST
+rows added 2026-12-03 (16 harvest rows), ROADMAP open questions 11-12
+(v0.6.0 release; BuildFlow fleet posture), the standing TODO rows, and
+the "parked, unfiled" class (deliberately rowless raw ideas). Verdict
+scheme for items whose work landed in a LATER report: done citing the
+successor report; for their-repo lanes: resolved naming the lane.
+
+| File (date prefix) | Classification | Deciding reason |
+| --- | --- | --- |
+| 2026-10-19_12-17_x-generation-nine-lanes | ARCHIVE | no numbered open sections left open by the 14-19 closeout; the pbx flip landed (TODO pbx row) |
+| 2026-10-20_14-19_x-generation-closeout | ARCHIVE | 33 f-items struck: pbx blessing done by events (their pin flip + stub), vm-debug modes shipped 11-01, the rest routed to standing rows |
+| 2026-10-23_11-26_docs-health-full-corridor-pass | ARCHIVE | 31 f-items struck: standing rows verified current, A4/E6/E7 done, parked classes resolved as parked |
+| 2026-11-01_17-43_docs-health-e18-pass-6 | ARCHIVE | 4 f-items + b/c: rows executed/trimmed by the 11-02 alpha pass; sitting routed to the ratification row |
+| 2026-11-01_18-00_docs-health-e18-self-review | ARCHIVE | 25 f-items: E16/E18 rows landed, the rest routed to standing rows; c/5 fragments normalized by the 11-02 pass |
+| 2026-11-01_23-38_stalwart-warnalias-noise-fix | ARCHIVE | 50 f-items: the lint landed + CI-proven; f/8-f/20 = the TODO hardening row; fleet ports are their-repo lanes |
+| 2026-11-02_00-25_alpha-execution-gap-filler | ARCHIVE | 17 f-items executed by the alpha session itself (ruff-floor app, vm-debug modes, fmt chain); b/c routed |
+| 2026-11-02_02-07_alpha-resume-t2-deliverability | ARCHIVE | 5 f-items done same day (push + full gate + pre-push suite); the rest routed |
+| 2026-11-02_03-08_alpha-verification-tail-cleared | ARCHIVE | 3 f-items routed (EventCatalog check, sitting, hygiene row); ADR 8 done |
+| 2026-11-02_03-26_self-review-tail-closed | ARCHIVE | b/c/g routed or done (EventCatalog check, mechanization queue, sitting); no f-section |
+| 2026-11-02_04-26_session-close-out-prepush-hole | ARCHIVE | b/c/g routed or done; the 03-26 annotation completed in-pass |
+| 2026-11-02_05-44_readme-front-door-rework-c52 | ARCHIVE | the C52 revert + rules landed; b/c done per the 06-04 pass |
+| 2026-11-02_06-04_readme-front-door-shipped | ARCHIVE | 34 f-items: harvested + closed by the front-door session; C54 + mechanization rows carry the owner calls |
+| 2026-11-02_07-44_front-door-lane-executed | ARCHIVE | 50 f-items: the defect list closed by the same-day 10-13 follow-up; parked classes resolved as parked |
+| 2026-11-02_10-13_followup-closed-defects | ARCHIVE | 50 f-items: closed same day or parked-raw-idea (each named); gates green since |
+| 2026-11-05_22-40_webmail-bulwark-1200-train | ARCHIVE | 30 f-items: the 1.20.0 switch landed 11-05; recurring tooling ideas filed in ROADMAP theme 6; pbx lanes named |
+| 2026-11-06_02-06_all-latest-train-closeout | ARCHIVE | 50 f-items: superseded by the 1.2.2 train or done; webmail watches ran with the deploy |
+| 2026-11-06_03-58_all-latest-execution | ARCHIVE | 30 f-items: rehearsal green, migrate-1x green 12-03; filings routed owner-gated |
+| 2026-11-06_05-43_all-latest-rehearsal-green | ARCHIVE | 30 f-items: same verdict set as 03-58; stash note landed as the AGENTS resume ritual |
+| 2026-11-10_04-20_smart-email-tracking-shipped | ARCHIVE | no numbered open sections (the feature shipped; the 04-57 self-review owns the residue) |
+| 2026-11-10_04-57_smart-email-self-review | ARCHIVE | 50 f-items: standing rows or filed ROADMAP ideas (Delivery-trail raw ideas); assessment-only filings resolved by doctrine |
+| 2026-11-16_05-47_stalwart-1x-default-flip | ARCHIVE | 40 f-items: the flip landed 11-15; 1.0.3-era items superseded by the 1.2.2 train |
+| 2026-11-17_14-57_bulwark-1x-gap-diagnosis | ARCHIVE | 46 f-items: pbx-artmann lanes named; nix-email doc halves done by the 12-03 passes; the watch row owns the trigger |
+| 2026-11-18_12-43_hermetic-lint-gates | ARCHIVE | both master-red fixes landed in-session; no numbered open items |
+| 2026-11-18_13-32_hermetic-lint-gates-full-status | ARCHIVE | 24 f-items done in-session or routed; CI green recorded (47183870003) |
+| 2026-12-03_06-51_pin-advance-c555305 | ARCHIVE | 45 f-items: the corridor executed them same-day; the SystemNix lock claim corrected inline (red at own lock d24a356) |
+| 2026-12-03_10-30_buildflow-dprint-excludes | ARCHIVE | 20 f-items: the fix shipped + deployed (16-58); the archive restored byte-identical |
+| 2026-12-03_10-35_vm-battery-6of7 | ARCHIVE | 40 f-items: superseded by the 11-13 fix + the 12-03 corridor; evidence archived |
+| 2026-12-03_11-13_bind-e2e-fixed | ARCHIVE | 36 f-items done/routed; the SystemNix lock claims corrected inline in a/10 + g/1 |
+| 2026-12-03_11-55_dprint-offline-config-design | ARCHIVE | 34 f-items: superseded by the 16-58 report (designed -> shipped) |
+| 2026-12-03_15-50_ci-read-flood-second-observation | ARCHIVE | 26 f-items done/routed; CI run 47183870003 proves the fixes |
+| 2026-12-03_16-33_flood-root-cause | ARCHIVE | the superseded statements carry inline Superseded markers (20-32 a/2 + a/3 + a/6 are current); f/b/c/g verdicted |
+| 2026-12-03_16-58_dprint-fix-deployed | ARCHIVE | 34 f-items: BuildFlow lanes named; the nix-email halves routed to the new rows; doctor EXIT 0 |
+| 2026-12-03_20-32_full-status-self-review | ARCHIVE | 45 f-items + b/c/g verdicts; CI-proven (47183870003 on 84e1cc6); archived by the pass that executed its f/9-f/12 |
