@@ -137,32 +137,32 @@ what the buildflow output exposed. N is 24, not 50: padding the list
 would be ROADMAP noise, and the user scoped this report to what the
 session touched.
 
-| #   | Task                                                                                                                   | Impact   | Effort | Category   |
-| --- | ---------------------------------------------------------------------------------------------------------------------- | -------- | ------ | ---------- |
-| 1   | Read all 25 nix-checker findings (`buildflow -s nix-checker --format finding`) and classify each as noise or real     | Medium   | S      | Quality    |
-| 2   | Read all 5 shellcheck findings; fix the real SC2046 at scripts/check-vm-pipe-assertions.sh:65 if filenames cannot contain spaces (quote via `read -ra` or keep with a `# shellcheck` rationale) | Low      | S      | Quality    |
-| 3   | Decide on the 3 vulture findings in modules/deliverability-probe.py (signal-handler args `frame`/`signum` at :116, `SKIP` at :62): rename to `_`-prefixed or add a targeted ignore | Low      | S      | Quality    |
-| 4   | Dedup the jscpd clone between scripts/host-parse-fixture.py:50-75 and scripts/host-parsedmarc-ipdb-cache.py:69-93 into one helper | Low      | M      | Cleanup    |
-| 5   | Disable the FlakeHub attempt in the magic-nix-cache step so green logs carry no `##[error]` line                        | Low      | S      | Cleanup    |
-| 6   | Look at the `httpBind` evaluation warning ("0.0.0.0:8080 is not a loopback address: the Stalwart ...") and decide: expected for the demo VM, or a real posture finding to document | Medium   | S      | Quality    |
-| 7   | Sweep the 58 bandit findings once; confirm all are B101 in assert-based scripts and nothing is B3xx/B6xx                    | Low      | S      | Quality    |
-| 8   | Trim the TODO_LIST "ruff gate residue" row: the CI-green half is done, keep only the BuildFlow binary-rebuild and VACUUM remainder | Low      | S      | Documentation |
-| 9   | Rebuild the BuildFlow binary in its repo (478945b lags a8bb5df) so the freshness warning stops firing (repo: BuildFlow) | Low      | S      | Cleanup    |
-| 10  | VACUUM the 1.25 GB buildflow state DB with no BuildFlow process running (repo: BuildFlow; BuildFlow owns the recipe) | Low      | S      | Cleanup    |
-| 11  | Mark the cargoHash nix-checker line as expected in `.buildflow.yml` so it stops counting as a warning                   | Low      | S      | Cleanup    |
-| 12  | Check whether the CI `concurrency` cancel cost (two ~8 min VM jobs cancelled in 14 min) is worth a `cancel-in-progress: false` or a push debounce on the daemon | Low      | M      | Quality    |
-| 13  | Confirm the latest CI run's "Run nix flake check" step duration against the TODO budget; a green run that keeps getting superseded never proves the VM battery | Medium   | S      | Quality    |
-| 14  | Add one line to AGENTS.md Working rules: a harness "CI is failing" banner can point at a CANCELLED run; always `gh run list --limit 3` before triaging | Low      | S      | Documentation |
-| 15  | HARVEST this section into TODO_LIST.md (items 1-8) and ROADMAP.md (item 12 if deferred)                                 | Medium   | S      | Documentation |
-| 16  | Remove the stale `demo.qcow2`, `result`, and `result-1` from the repo root view if they are untracked build artifacts (confirm `git check-ignore` first; AGENTS.md puts the demo disk at ~/.cache/nix-email-demo/) | Low      | S      | Cleanup    |
-| 17  | After items 1-7 land, re-run `buildflow --fix --build-mode=full` and confirm the finding count drops from 22                          | Low      | S      | Quality    |
-| 18  | Re-run the full `nix flake check` locally only if CI cannot be trusted; otherwise rely on run 47532680322 and say so   | Low      | S      | Quality    |
-| 19  | Verify the 2026-12-04 07-41 status report's dprint fix did not eat a table row (AGENTS.md: annotated reports are formatter-fragile) | Medium   | S      | Documentation |
-| 20  | Verify the TODO_LIST.md dprint fix likewise kept every table row intact                                                | Medium   | S      | Documentation |
-| 21  | Run `python3 -m py_compile` on scripts/host-parse-fixture.py and scripts/host-parsedmarc-ipdb-cache.py after the dedup in item 4 | Low      | S      | Quality    |
-| 22  | Check whether `scripts/check-vm-pipe-assertions.sh` has a hermetic flake check (`vm-test-lint`) that pins its shellcheck state; if not, note it in CONTRIBUTING "Text gates" | Low      | S      | Documentation |
-| 23  | Update this report's status line in docs/status once items 1-3 are done (ANNOTATE, never rewrite)                         | Low      | S      | Documentation |
-| 24  | Ask BuildFlow for a `--format finding --all` path so "plus 20 more" never hides findings from a summary again         | Low      | M      | Quality    |
+| #  | Task                                                                                                                                                                                                               | Impact | Effort | Category      |
+| -- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ | ------ | ------------- |
+| 1  | Read all 25 nix-checker findings (`buildflow -s nix-checker --format finding`) and classify each as noise or real                                                                                                  | Medium | S      | Quality       |
+| 2  | Read all 5 shellcheck findings; fix the real SC2046 at scripts/check-vm-pipe-assertions.sh:65 if filenames cannot contain spaces (quote via `read -ra` or keep with a `# shellcheck` rationale)                    | Low    | S      | Quality       |
+| 3  | Decide on the 3 vulture findings in modules/deliverability-probe.py (signal-handler args `frame`/`signum` at :116, `SKIP` at :62): rename to `_`-prefixed or add a targeted ignore                                 | Low    | S      | Quality       |
+| 4  | Dedup the jscpd clone between scripts/host-parse-fixture.py:50-75 and scripts/host-parsedmarc-ipdb-cache.py:69-93 into one helper                                                                                  | Low    | M      | Cleanup       |
+| 5  | Disable the FlakeHub attempt in the magic-nix-cache step so green logs carry no `##[error]` line                                                                                                                   | Low    | S      | Cleanup       |
+| 6  | Look at the `httpBind` evaluation warning ("0.0.0.0:8080 is not a loopback address: the Stalwart ...") and decide: expected for the demo VM, or a real posture finding to document                                 | Medium | S      | Quality       |
+| 7  | Sweep the 58 bandit findings once; confirm all are B101 in assert-based scripts and nothing is B3xx/B6xx                                                                                                           | Low    | S      | Quality       |
+| 8  | Trim the TODO_LIST "ruff gate residue" row: the CI-green half is done, keep only the BuildFlow binary-rebuild and VACUUM remainder                                                                                 | Low    | S      | Documentation |
+| 9  | Rebuild the BuildFlow binary in its repo (478945b lags a8bb5df) so the freshness warning stops firing (repo: BuildFlow)                                                                                            | Low    | S      | Cleanup       |
+| 10 | VACUUM the 1.25 GB buildflow state DB with no BuildFlow process running (repo: BuildFlow; BuildFlow owns the recipe)                                                                                               | Low    | S      | Cleanup       |
+| 11 | Mark the cargoHash nix-checker line as expected in `.buildflow.yml` so it stops counting as a warning                                                                                                              | Low    | S      | Cleanup       |
+| 12 | Check whether the CI `concurrency` cancel cost (two ~8 min VM jobs cancelled in 14 min) is worth a `cancel-in-progress: false` or a push debounce on the daemon                                                    | Low    | M      | Quality       |
+| 13 | Confirm the latest CI run's "Run nix flake check" step duration against the TODO budget; a green run that keeps getting superseded never proves the VM battery                                                     | Medium | S      | Quality       |
+| 14 | Add one line to AGENTS.md Working rules: a harness "CI is failing" banner can point at a CANCELLED run; always `gh run list --limit 3` before triaging                                                             | Low    | S      | Documentation |
+| 15 | HARVEST this section into TODO_LIST.md (items 1-8) and ROADMAP.md (item 12 if deferred)                                                                                                                            | Medium | S      | Documentation |
+| 16 | Remove the stale `demo.qcow2`, `result`, and `result-1` from the repo root view if they are untracked build artifacts (confirm `git check-ignore` first; AGENTS.md puts the demo disk at ~/.cache/nix-email-demo/) | Low    | S      | Cleanup       |
+| 17 | After items 1-7 land, re-run `buildflow --fix --build-mode=full` and confirm the finding count drops from 22                                                                                                       | Low    | S      | Quality       |
+| 18 | Re-run the full `nix flake check` locally only if CI cannot be trusted; otherwise rely on run 47532680322 and say so                                                                                               | Low    | S      | Quality       |
+| 19 | Verify the 2026-12-04 07-41 status report's dprint fix did not eat a table row (AGENTS.md: annotated reports are formatter-fragile)                                                                                | Medium | S      | Documentation |
+| 20 | Verify the TODO_LIST.md dprint fix likewise kept every table row intact                                                                                                                                            | Medium | S      | Documentation |
+| 21 | Run `python3 -m py_compile` on scripts/host-parse-fixture.py and scripts/host-parsedmarc-ipdb-cache.py after the dedup in item 4                                                                                   | Low    | S      | Quality       |
+| 22 | Check whether `scripts/check-vm-pipe-assertions.sh` has a hermetic flake check (`vm-test-lint`) that pins its shellcheck state; if not, note it in CONTRIBUTING "Text gates"                                       | Low    | S      | Documentation |
+| 23 | Update this report's status line in docs/status once items 1-3 are done (ANNOTATE, never rewrite)                                                                                                                  | Low    | S      | Documentation |
+| 24 | Ask BuildFlow for a `--format finding --all` path so "plus 20 more" never hides findings from a summary again                                                                                                      | Low    | M      | Quality       |
 
 ## g) Questions
 
