@@ -42,7 +42,7 @@ jobs:
             allow-import-from-derivation = true
 
       - name: Cache Nix store
-        uses: DeterminateSystems/flakehub-cache-action@599f4b231216aed692532bc717021b9b0aafb35d # v3.24.3 (SHA resolved via git ref tags/v1)
+        uses: DeterminateSystems/flakehub-cache-action@208b5513a5ebfdf1a10edbd6024fab3b403b66da # v3.24.5 (SHA resolved via git ref tags/v1)
 
       - name: Parse all Nix files
         run: |
