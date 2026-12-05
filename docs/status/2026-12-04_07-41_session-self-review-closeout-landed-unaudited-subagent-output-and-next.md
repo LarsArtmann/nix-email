@@ -111,7 +111,7 @@ commit ahead of `origin/master`, nothing pushed by this session).
 
 ## f) Next (ranked, bounded)
 
-1. Push decision for the 1 unpushed commit, then read its CI run (owner).
+~~1. Push decision for the 1 unpushed commit, then read its CI run (owner).~~ done — pushed without a session push: `git rev-list --left-right --count origin/master...HEAD` = `0 0` on 2026-12-05 (`08cf4e9` and HEAD `adde3fd` are on `origin/master`); CI run `47517277305` on `adde3fd` SUCCESS (`nix flake check` green), read 2026-12-05
 2. Content-audit the demo-VM lane: open `docs/probes/2026-12-03-demo-smoke-1.2.2/README.md`,
    confirm the 5/5, 17/18 and T04.5 claims against the trimmed logs.
 3. Read the TELEMETRY/MONITORING 2026-12-03 notes and confirm each added/
@@ -121,7 +121,7 @@ commit ahead of `origin/master`, nothing pushed by this session).
 5. Open `git diff afde00e 08cf4e9 -- README.md` and read every hunk.
 6. Sample 10 archived verdicts across old reports; confirm each strike
    cites a real hash/path and the item is really done.
-7. TODO_LIST closeout: tick the rows this session finished (list in b/2).
+7. TODO_LIST closeout: tick the rows this session finished (list in b/2). **→ routed to TODO_LIST Low Impact (hygiene) 2026-12-04 closeout residue (TODO closeout + archive + sibling-session check) row - OPEN: the nine §b/2 rows are still open in TODO_LIST (L126-L136, untouched since `c777d36`); `result`/`result-1` still sit in the repo root while README L847 already carries the `CacheDirectory` note - tick each with evidence**
 8. CHANGELOG: add entries for the dmarc-eval assertion fix and the
    migrate-1x role assertions if missing; check the host script entry's
    section.
@@ -131,7 +131,7 @@ commit ahead of `origin/master`, nothing pushed by this session).
     restatements on the AGENTS side only.
 11. Add a `## Contents`-style section map to `CONTRIBUTING.md` (anchors
     lint covers it).
-12. Harvest + archive the 06-25 closeout report and this one.
+12. Harvest + archive the 06-25 closeout report and this one. **→ routed to TODO_LIST Low Impact (hygiene) 2026-12-04 closeout residue (TODO closeout + archive + sibling-session check) row - OPEN: the 06-25 and 07-41 reports are both still live under `docs/status/`; archive only after item 7 closes (`check-rows --strict` + `bare-rows` before `git mv`)**
 13. Online parsedmarc VM leg: a two-node test with a local HTTPS IP-DB
     server, or mark WONT-DO with the host proof as the accepted evidence.
 14. `SpamFilterMaintenance`: check whether the wrapper should set
@@ -154,7 +154,7 @@ commit ahead of `origin/master`, nothing pushed by this session).
     1.2.2 re-verification in one sentence and shrink "NOT re-verified".
 22. `demo.qcow2` in the repo root: confirm it is gitignored and document
     where the demo disk is expected (README says `~/.cache/nix-email-demo/`).
-23. Two Crush instances: confirm the sibling is stopped before the next
+23. Two Crush instances: confirm the sibling is stopped before the next **→ routed to TODO_LIST Low Impact (hygiene) 2026-12-04 closeout residue (TODO closeout + archive + sibling-session check) row - OPEN (owner): `pgrep -af 'crush -y'` listed 33 processes on 2026-12-05, so sibling instances were NOT confirmed stopped**
     multi-lane session (owner).
 24. CI cache-throttle policy: decide whether `nix flake check` keeps the
     GitHub cache substituter (owner).
