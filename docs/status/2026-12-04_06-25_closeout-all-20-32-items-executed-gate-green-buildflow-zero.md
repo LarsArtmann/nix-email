@@ -82,7 +82,7 @@ gate. Baseline: HEAD `afde00e`. Nothing was pushed by this session.
    exits (work was complete at 23:00). Stopped by hand. Lesson: a subagent
    must never block on a shell ID that owns a long-running VM.
 3. README carried two "space stripped around inline code" findings
-   (`reconcile`d, `|| true`s) that only `docs-gates annotate` sees; fixed.
+   (`reconcile` in backticks, `|| true` with a plural s) that only `docs-gates annotate` sees; fixed.
 
 ## d) Open (routed)
 
