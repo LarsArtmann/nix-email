@@ -154,8 +154,8 @@ commit ahead of `origin/master`, nothing pushed by this session).
     1.2.2 re-verification in one sentence and shrink "NOT re-verified".
 22. `demo.qcow2` in the repo root: confirm it is gitignored and document
     where the demo disk is expected (README says `~/.cache/nix-email-demo/`).
-23. Two Crush instances: confirm the sibling is stopped before the next **→ routed to TODO_LIST Low Impact (hygiene) 2026-12-04 closeout residue (TODO closeout + archive + sibling-session check) row - OPEN (owner): `pgrep -af 'crush -y'` listed 33 processes on 2026-12-05, so sibling instances were NOT confirmed stopped**
-    multi-lane session (owner).
+23. Two Crush instances: confirm the sibling is stopped before the next
+    multi-lane session (owner). **→ routed to TODO_LIST Low Impact (hygiene) 2026-12-04 closeout residue (TODO closeout + archive + sibling-session check) row - OPEN (owner): `pgrep -af 'crush -y'` listed 33 processes on 2026-12-05, so sibling instances were NOT confirmed stopped**
 24. CI cache-throttle policy: decide whether `nix flake check` keeps the
     GitHub cache substituter (owner).
 25. `renovate.json` install-or-drop (owner).
