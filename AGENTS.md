@@ -33,7 +33,13 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   "VM debug loops" - consult BEFORE rerunning a failed VM test.
 - `nix run .#vm` (x86_64) - throwaway demo VM; ports/credentials live in
   the README (single source); demo disk at ~/.cache/nix-email-demo/
-  (app pins NIX_DISK_IMAGE).
+  (app pins NIX_DISK_IMAGE). The disk is stamped with the Stalwart MAJOR
+  version (`stalwart-major` beside it): a disk from another series is
+  moved aside at the next boot, because a 1.x server refuses a pre-1.0
+  store and `stalwart-provision` then times out in SILENCE (2026-12-04;
+  the "boot anomaly" in the 2026-12-03 probe README was this). Any
+  script that execs `run-demo-vm` directly MUST first run
+  `nix run .#demo-disk-prepare` (prints the disk path).
 - The text gates (markdown pipes/list/anchors/drift + the VM-test lints)
   run HERMETICALLY as the `text-gates`/`vm-test-lint` flake checks; raw
   scripts for the dev loop; CONTRIBUTING "Text gates" owns the
