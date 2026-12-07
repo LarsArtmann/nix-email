@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `stalwart-migrate-1x-e2e` asserts the migrated roles (2026-12-04):
+  the rehearsal dumps `query Role`, `query SpamFilterMaintenance` and
+  the two `describe` outputs on the migrated store and requires
+  `System Administrator`, `Tenant Administrator`, `Group` and `User` in
+  the role dump (two green runs). `SpamFilterMaintenance` stays a dump
+  without an assertion: cli 2.0.1 answers `unknown object`, and 1.2.2
+  schedules the task at boot only when no `SpamRule` objects exist and
+  no `spam_filter_rules_url` is set.
 - Host-side DynamicUser cache proof (2026-12-03):
   `scripts/host-parsedmarc-ipdb-cache.py` reproduces the parsedmarc
   IP-database cache trap on the HOST: the vendored 11.3.0
@@ -330,6 +338,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Docs pass (2026-12-03/04): `AGENTS.md` trimmed from 479 to 219 lines -
+  the long-form rules (wrapper-change rules, the DynamicUser/XDG trap,
+  VM debug loops incl. a host sandbox probe recipe, gate mechanics,
+  formatting and text-gate traps) moved to `CONTRIBUTING.md` with
+  one-line pointers left behind. `docs/THREAT_MODEL.md` records the
+  parsedmarc cache dir as a new writable path for the unit, and the
+  README dmarc-monitor section documents `CacheDirectory` beside
+  `StateDirectory`.
 - CI workflow token is read-only (`permissions: contents: read` in
   ci.yml, 2026-12-03): the workflow never publishes; satisfies the fleet
   CI policy schema (BuildFlow `cue-vet`).
@@ -464,6 +480,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- `tests/dmarc-eval.nix` cache pins could not fail with their own
+  message (2026-12-04): the two 2026-12-03 assertions read
+  `unit.Environment` and `unit.CacheDirectory` strictly, so deleting
+  either line died with `attribute 'Environment' missing` before the
+  assertion could speak. Both read through `or` defaults now and the
+  assertions own the throw; the negative proof (remove one line in a
+  scratch eval, expect the assertion message) was run for each.
+- `buildflow --fix` reformatted 22 frozen reports (2026-12-03): the
+  archive freeze is `dprint.json` `excludes` only, and BuildFlow's
+  `dprint-format` step handed dprint a RELOCATED copy of the config
+  (under `~/.cache/buildflow/`), where dprint resolves `excludes`
+  against the config file's directory - they were dead (BuildFlow
+  gotcha #320). Contained by skipping the step in `.buildflow.yml`, the
+  22 files restored byte-identical from the commit before the reformat,
+  the step re-enabled once BuildFlow `6f8356a6` ran the repository
+  config IN PLACE (only the plugin list overridden; differential proof
+  on a scratch clone: the old binary reports the 22 files, the fixed
+  one passes with `git status` clean). The contain-first recipe lives
+  in CONTRIBUTING "Formatting gate".
 - `nix run .#vm` dead on every boot when the demo disk held a Stalwart
   pre-1.0 store (2026-12-04, guest-journal root cause): the 1.x server
   refuses such a store and `stalwart-provision` timed out after 3 minutes
