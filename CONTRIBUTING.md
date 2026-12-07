@@ -249,7 +249,11 @@ its FLUSH time and output arrives in batches, so a batch that did not
 stream in real time cannot be mapped onto the wall clock - anchor on a
 line whose stamp is trustworthy (a VM's `[0.01s] ... starting vm`) and
 check that the batch's stamp delta matches its driver-time delta before
-quoting a clock time. `vm-test-run-stalwart-e2e>` prefixes BOTH
+quoting a clock time. A `cancelled` run was superseded by a newer push
+(the workflow's `concurrency` block cancels in progress), not broken: a
+harness banner that calls the latest run "failing" can point at one, so
+name the newest run first (`gh run list --limit 3`; 2026-12-05 and
+2026-12-07). `vm-test-run-stalwart-e2e>` prefixes BOTH
 `stalwart-e2e` and `stalwart-e2e-v1`; the two interleave under one prefix
 (`docs/probes/2026-12-03/README.md`). Known infra noise: GitHub cache-API
 `ResourceExhausted ... rate limit exceeded` kills `nix flake check` mid
