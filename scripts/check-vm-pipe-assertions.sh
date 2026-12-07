@@ -62,7 +62,14 @@ case "${1:-}" in
 esac
 
 if [ "$#" -lt 1 ]; then
-	set -- $(git ls-files -- 'tests/*.nix')
+	# One path per line into the positional params: `read -r` keeps
+	# spaces, unlike an unquoted command substitution.
+	while IFS= read -r path; do
+		[ -n "$path" ] || continue
+		set -- "$@" "$path"
+	done <<EOF
+$(git ls-files -- 'tests/*.nix')
+EOF
 	[ "$#" -ge 1 ] || {
 		echo "no tests/*.nix tracked - nothing to check"
 		exit 0
