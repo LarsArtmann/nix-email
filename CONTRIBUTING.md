@@ -222,7 +222,11 @@ buildflow reports must state the binary sha they ran against
 (`buildflow version`, for example 478945b). The installed binary can lag
 its source repo: `buildflow doctor` warned on 2026-12-04 that HEAD was
 a8bb5df in the BuildFlow repo, so commits after the build were not in the
-binary. Quote the summary's findings section, not only the exit code.
+binary. Quote the summary's findings section, not only the exit code. A
+"gate green" claim must also say whether it could be a replay: buildflow
+does not expose a per-step cache-hit flag, so run
+`BUILDFLOW_NO_RESULT_CACHE=1 buildflow ...` whenever a step's verdict
+matters (the 2026-12-04 ruff regression above rode a replayed pass).
 
 Workflow edits need a LOCAL actionlint WITH shellcheck (devShell or the
 pre-push `nix shell` fallback - bare `nix run nixpkgs#actionlint` is
@@ -560,9 +564,11 @@ drops the excludes (dprint resolves them against the config file's
 directory). BuildFlow did exactly that until 2026-12-03 (gotcha #320)
 and `buildflow --fix` reformatted 22 frozen reports; fixed binary =
 `buildflow --version` 6f8356a6 or newer. If frozen files ever show up
-reformatted: contain via `.buildflow.yml` `skip_steps`, restore from the
-commit BEFORE the reformat, then check the binary version before
-anything else.
+reformatted, CONTAIN FIRST - within minutes, before any root-causing
+(the 2026-12-03 session spent about 75 minutes on the autopsy while the
+archive stayed exposed): skip the step via `.buildflow.yml` `skip_steps`,
+restore from the commit BEFORE the reformat, THEN check the binary
+version.
 
 ## Probe scripts (docs/probes)
 
