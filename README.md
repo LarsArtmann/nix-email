@@ -61,11 +61,11 @@ host: [SystemNix integration](#systemnix-integration).
 > (unchanged, additive `mdn`/`metadata`/`webpush-vapid` URNs) are in
 > `docs/probes/2026-12-03-demo-smoke-1.2.2/`. NOT
 > re-verified: the migration-path sweep of 2026-11-02,
-> the Hetzner port-block policy (2026-09-14). KNOWN BREAK: SystemNix's
-> `nix-email-contract` is RED against this tree - its test asserts the
-> pre-1.2.2 flat relay auth fields (ledger "Stalwart 1.x", TODO_LIST).
-> Its lock (`d24a356`) already points at a nix-email rev that carries the
-> change, so its gate is red at its OWN lock, not only against this tree.
+> the Hetzner port-block policy (2026-09-14). RESOLVED 2026-12-07:
+> SystemNix's `nix-email-contract` is GREEN against this tree again
+> (override input; `all eval assertions passed`) - its test asserts the
+> nested `relay.auth."@type"` shape since their commit `c8fe7a846`
+> (ledger "Stalwart 1.x", relay-auth bullet).
 
 > **Verified 2026-11-02** against that tree and the `fe132422` pin: every
 > option name in the module sections, the migration script's
@@ -1208,10 +1208,12 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   no `auth` key at all (server default = None). VM-proven on 1.2.2 by
   `stalwart-relay-e2e`. CONSUMER FALLOUT: any consumer test that
   asserts `relay.authUsername` / `relay.authSecret` breaks on the
-  switch - SystemNix's `tests/test-nix-email.nix` does (its gate is red
-  at its own lock `d24a356`, which already carries this change); the fix
-  is a version-aware mirror like its `host`/`address` branch (TODO_LIST,
-  `repo: SystemNix`).
+  switch - SystemNix's `tests/test-nix-email.nix` did; since their
+  commit `c8fe7a846` it carries the version-aware mirror
+  (`relay.auth."@type" == "Basic"`, like its `host`/`address` branch)
+  and its `nix-email-contract` is green against this tree again
+  (2026-12-07, `--override-input nix-email`, all eval assertions
+  passed).
 - **stalwart-cli 2.0.1 prints sentence-case result lines** (VM
   transcript 2026-12-03): `✓ Upserted|Updated|Reconciled|Created|Removed
   <Type> (N object[s])` and a `Done: 3 destroyed, 7 updated, 6 created`
