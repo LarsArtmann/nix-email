@@ -329,10 +329,12 @@
         # 0.16 -> 1.x migration REHEARSAL (the gold-standard gate before
         # any live 1.x flip): a REAL 0.16 store (0.16.27 at the c555305
         # pin; schema 6, the tool's exact-match gate) with a delivered
-        # needle mail is migrated OFFLINE by the pin's stalwart-migrate
-        # (v1.0.9, OSS build; a vendor copy rode v1.0.6 until the
-        # 2026-12-02 pin advance) into a fresh v1 store, and the vendored
-        # 1.2.2 package then serves it: the 0.16 password and the mail
+        # needle mail is migrated OFFLINE by the vendored stalwart-migrate
+        # (pkgs/stalwart-migrate, v1.1.0 since 2026-12-13 - the tool that
+        # writes stores for the deployed server line; the pin's 1.0.9
+        # and a v1.0.6 vendor copy served earlier trains; OSS build) into
+        # a fresh v1 store, and the vendored
+        # 1.2.4 package then serves it: the 0.16 password and the mail
         # both survive the id-space renumbering. prepare runs through a
         # pty answering every question with the recommended default.
         stalwart-migrate-1x-e2e = import ../tests/stalwart-migrate-1x-e2e.nix {inherit pkgs;};

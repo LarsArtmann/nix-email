@@ -7,9 +7,11 @@
 # The boundary under test is HARDER than 0.15 -> 0.16: Stalwart 1.0.0
 # redesigned the database layout and renumbered every numeric id space
 # (stalwartlabs/stalwart-migrate SCHEMA_CHANGES.md), so RAW store copies
-# are unsafe - only the official stalwart-migrate tool (the pin's
-# pkgs.stalwart-migrate, v1.0.9 since the 2026-12-02 pin advance; a
-# vendor copy rode v1.0.6 until then) may produce a v1 store. Verified facts
+# are unsafe - only the official stalwart-migrate tool may produce a v1
+# store: the vendored pkgs/stalwart-migrate, v1.1.0 since 2026-12-13 (the
+# tool that writes stores for the server line this flake deploys; the
+# pin's 1.0.9 and a v1.0.6 vendor copy served the earlier trains).
+# Verified facts
 # this test is built on:
 #   - the tool's exact-match schema gate (source-v016/adapter/mod.rs)
 #     reads the store's DATABASE_SCHEMA_VERSION; 0.16.26 and 0.16.27 BOTH
@@ -44,7 +46,7 @@
 {
   pkgs,
   package ? (pkgs.callPackage ../pkgs/stalwart_1/package.nix {}),
-  migrate ? pkgs.stalwart-migrate,
+  migrate ? (pkgs.callPackage ../pkgs/stalwart-migrate/package.nix {}),
 }: let
   common = import ./common.nix;
   testPass = "testpass-x7Kk-9mQw";

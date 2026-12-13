@@ -1,9 +1,7 @@
 # VENDORED from NixOS/nixpkgs pkgs/by-name/st/stalwart_1/package.nix at
 # rev c555305170f8bdcc9d420912c04cdf3d6d61d08c (this flake's own nixpkgs
 # pin, 2026-12-01; packaged there as `stalwart_1` 1.2.0 with NO NixOS
-# module). Local deltas ONLY: version 1.2.0 -> 1.2.2 (upstream latest,
-# 2026-11-30), the update-script machinery and the maintainers list
-# dropped (vendored files do not self-update), and provenance comments.
+
 # The expression is otherwise verbatim and the output attr carries
 # nixpkgs' own name (flake `packages.stalwart_1`), so a future pin that
 # ships stalwart_1 >= this version TOGETHER WITH a 1.x NixOS module can
@@ -24,8 +22,9 @@
 # 2026-11-15 (modules/mail-server.nix callPackages it). 1.x is a hard
 # store boundary: Stalwart 1.0.0 redesigned the database layout and
 # renumbered every numeric id space; a 1.x binary CANNOT run against a
-# 0.16 store - migrate offline with stalwart-migrate (the pin's
-# pkgs.stalwart-migrate) FIRST, or pin services.stalwart.package =
+# 0.16 store - migrate offline with stalwart-migrate (the vendored
+# pkgs/stalwart-migrate since 2026-12-13, v1.1.0) FIRST, or pin
+# services.stalwart.package =
 # pkgs.stalwart_0_16 (README ledger "Stalwart 1.x").
 {
   lib,
@@ -46,7 +45,7 @@
 in
   rustPlatform.buildRustPackage (finalAttrs: {
     pname = "stalwart" + (lib.optionalString stalwartEnterprise "-enterprise");
-    version = "1.2.2";
+    version = "1.2.4";
 
     __structuredAttrs = true;
 
@@ -54,10 +53,10 @@ in
       owner = "stalwartlabs";
       repo = "stalwart";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-FVIOEftgj4lLESkYRrcEqFTkPUZAgGU8jD8D6itPFZg=";
+      hash = "sha256-bppWkXSE4sbDEcv5iOP/MJfov0PP3QLcKF+wxk1sf0c=";
     };
 
-    cargoHash = "sha256-OtyYiYoRRyxQ1zuWei0ELlaprg+QfQtEUGEB9tcKhqo=";
+    cargoHash = "sha256-gLD4CWx53wsktQVZ9eZ1S8XeW9CwDSXWvRkbO9J+Kck=";
 
     env =
       {

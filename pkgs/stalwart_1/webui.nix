@@ -1,7 +1,9 @@
 # VENDORED from NixOS/nixpkgs pkgs/by-name/st/stalwart_1/webui.nix at
 # rev c555305170f8bdcc9d420912c04cdf3d6d61d08c (packaged there as webui
-# 2.1.1). Local deltas ONLY: version 2.1.1 -> 2.1.2 (upstream latest,
-# 2026-11-29), the `stalwart_1` meta-maintainers argument, the
+# 2.1.1). Local deltas ONLY: version 2.1.1 -> 2.2.0 (upstream latest,
+# 2026-12-07 - REQUIRED by server 1.2.4 for the branding settings; src +
+# npmDepsHash are nixpkgs master's own committed 2.2.0 values, commit
+# 340739dc), the `stalwart_1` meta-maintainers argument, the
 # update-script machinery, and provenance comments. First vendored
 # 2026-11-05 from nixpkgs master (fb5c4451) at 2.0.0 -> 2.0.5; re-based
 # on the pin's expression at the 2026-12-02 pin advance.
@@ -13,16 +15,16 @@
 }:
 buildNpmPackage (finalAttrs: {
   pname = "webui";
-  version = "2.1.2";
+  version = "2.2.0";
 
   src = fetchFromGitHub {
     owner = "stalwartlabs";
     repo = "webui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/vsRBPPOMVkmAnR410OqBHcT7E9b33Q65aqyf+qr34E=";
+    hash = "sha256-UfEFU37BGCzpN8nnGrMebjHPmKIFsiYbZXhzErqb6lE=";
   };
 
-  npmDepsHash = "sha256-Xu2H0isueMvLcEAYakmLvR9mef36La+gNaNyafQimrE=";
+  npmDepsHash = "sha256-GRWQDcd/5t5oUasnDTaEQ7KMSKZVfcS9mRa4EDc0uAY=";
   __structuredAttrs = true;
 
   env = {
