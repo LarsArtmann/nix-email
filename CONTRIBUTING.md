@@ -112,7 +112,13 @@ test comments) is load-bearing. Discoverability instead rests on the
   `(repo: <name>)`, not an edit in their tree.
 - STALWART SURFACE: the wrapper VENDORS the 0.16 module
   (`modules/stalwart-module/`, nixpkgs PR #552103; `pkgs.stalwart`
-  remains the 0.15.5 line); the pre-1.0 binary = the pin's
+  remains the 0.15.5 line) pinned to the PR's ORIGINAL head `9b15e1f`
+  (still reachable on `0x57e11a/nixpkgs`); the PR was REWRITTEN on
+  2026-11-30 (head `08a36c1`: `provision.url` -> `provision.urls`, a
+  rewritten validator and provision unit) and a re-vendor is a
+  deliberate merge with a consumer-breaking rename - the TODO_LIST
+  drift row owns it, never re-vendor as a side effect of a bump; the
+  pre-1.0 binary = the pin's
   `stalwart_0_16`. x86-64-v2 is absorbed in VMs by tests/common.nix
   `v2CpuPatches` (`-cpu max`, TCG-safe), applied at TEST level via
   `defaults = common.v2CpuPatches;` in every runNixOSTest so a node
@@ -128,7 +134,10 @@ test comments) is load-bearing. Discoverability instead rests on the
   server + webui + spam-filter are vendored in `pkgs/stalwart_1/` (the
   retired `stalwart_1_0`/`stalwart-cli-1_0` names must not come back);
   the provisioning CLI is the pin's `stalwart-cli` (floor-asserted),
-  `packages.stalwart-migrate` re-exports the pin's and MUST build
+  `packages.stalwart-migrate` is the VENDORED `pkgs/stalwart-migrate/`
+  (v1.1.0, re-vendored 2026-12-13 while the pin still ships 1.0.9 - the
+  tool must match the deployed server line; it rode the pin only while
+  the pin was ahead) and MUST build
   WITHOUT its default `enterprise` feature. The module DEFAULT is the
   1.x line since the owner flip of 2026-11-15; 1.0.0 is a hard store
   boundary: a pre-1.0 store runs the migration
