@@ -38,9 +38,15 @@ has to wade through linting jargon.
   editing the consumer's tree.
 - **Vendor train** - the packages this repo vendors AHEAD of the pin
   under the all-latest doctrine (`pkgs/stalwart_1`,
-  `pkgs/parsedmarc`): the wrapper DEFAULTS, newer than the pin's own
-  attrs with the same names. Current numbers live in the README status
-  blockquote and ledger only.
+  `pkgs/parsedmarc`, and `pkgs/stalwart-migrate` while the pin's
+  migration tool lags the deployed server line): the wrapper DEFAULTS,
+  newer than the pin's own attrs with the same names. Current numbers
+  live in the README status blockquote and ledger only.
+- **Re-vendor** - the deliberate merge of an upstream module copy
+  (the vendored module, a vendored package expression) onto a newer
+  upstream head. It is never a side effect of a version bump: the
+  local deltas (`VENDOR PATCH` / `LOCAL DELTA` in-file) are re-applied
+  one by one and the consumer contract runs first.
 - **Upstream-flake pattern** - SystemNix floats this repo's `master`
   input (`nixpkgs.follows`), so a commit here reaches the fleet at
   THEIR next build; the operative compat contract is the follow, not a
