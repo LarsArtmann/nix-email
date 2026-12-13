@@ -63,7 +63,10 @@ has to wade through linting jargon.
   `python3Packages`; wrap `getFlake` in parentheses).
 - **Vendored module** - `modules/stalwart-module/`, the nixpkgs
   Stalwart 0.16 provisioning module copied in-tree while upstream PR
-  #552103 is open. Retires (with a checklist in its header) when the PR
+  #552103 is open, pinned to the PR's ORIGINAL head `9b15e1f`. The PR
+  was rewritten on 2026-11-30 (new head `08a36c1`, consumer-breaking
+  `provision.url` -> `provision.urls`), so moving to it is a re-vendor,
+  not a bump. Retires (with a checklist in its header) when the PR
   merges into the pinned rev.
 - **Datastore descriptor** - `services.stalwart.settings`, the rendered
   `config.json`: ONLY the store backend descriptor on 0.16. It is NOT a
