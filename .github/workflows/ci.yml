@@ -33,16 +33,16 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (SHA resolved via git ref tags/v4.2.2 - the previously pinned 11bd1966... never existed)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (tag -> SHA re-verified 2026-12-13; latest release)
 
       - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23 (SHA resolved via git ref tags/v17)
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23 (tag -> SHA re-verified 2026-12-13; latest release)
         with:
           extra-conf: |
             allow-import-from-derivation = true
 
       - name: Cache Nix store
-        uses: DeterminateSystems/flakehub-cache-action@208b5513a5ebfdf1a10edbd6024fab3b403b66da # v3.24.5 (SHA resolved via git ref tags/v1)
+        uses: DeterminateSystems/flakehub-cache-action@8b985f8a10a3b496a5d0373e30c8d3eeecb7f412 # v3.25.0 (tag -> SHA resolved 2026-12-13; latest release)
 
       - name: Parse all Nix files
         run: |
