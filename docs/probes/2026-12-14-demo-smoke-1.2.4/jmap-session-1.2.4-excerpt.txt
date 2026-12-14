@@ -1,0 +1,14 @@
+# GET /.well-known/jmap (307 -> /jmap/session), demo@mail.demo.test, stalwart 1.2.4, 2026-12-14
+# source: python3 docs/probes/2026-12-14-demo-smoke-1.2.4/jmap_session_excerpt.py (exit 0), demo VM via scripts/demo-console.sh
+# PASS well-known redirect: HTTP 307 -> /jmap/session
+# PASS authenticated session: HTTP 200
+primaryAccounts keys: ['urn:ietf:params:jmap:blob', 'urn:ietf:params:jmap:calendars', 'urn:ietf:params:jmap:calendars:parse', 'urn:ietf:params:jmap:contacts', 'urn:ietf:params:jmap:contacts:parse', 'urn:ietf:params:jmap:emailpush', 'urn:ietf:params:jmap:filenode', 'urn:ietf:params:jmap:mail', 'urn:ietf:params:jmap:mail:share', 'urn:ietf:params:jmap:mdn', 'urn:ietf:params:jmap:metadata', 'urn:ietf:params:jmap:principals', 'urn:ietf:params:jmap:principals:availability', 'urn:ietf:params:jmap:quota', 'urn:ietf:params:jmap:sieve', 'urn:ietf:params:jmap:submission', 'urn:ietf:params:jmap:vacationresponse', 'urn:ietf:params:jmap:websocket', 'urn:stalwart:jmap']
+primaryAccounts account id: ['c']
+server capabilities: ['urn:ietf:params:jmap:blob', 'urn:ietf:params:jmap:calendars', 'urn:ietf:params:jmap:calendars:parse', 'urn:ietf:params:jmap:contacts', 'urn:ietf:params:jmap:contacts:parse', 'urn:ietf:params:jmap:core', 'urn:ietf:params:jmap:emailpush', 'urn:ietf:params:jmap:filenode', 'urn:ietf:params:jmap:mail', 'urn:ietf:params:jmap:mail:share', 'urn:ietf:params:jmap:mdn', 'urn:ietf:params:jmap:metadata', 'urn:ietf:params:jmap:principals', 'urn:ietf:params:jmap:principals:availability', 'urn:ietf:params:jmap:quota', 'urn:ietf:params:jmap:sieve', 'urn:ietf:params:jmap:submission', 'urn:ietf:params:jmap:vacationresponse', 'urn:ietf:params:jmap:webpush-vapid', 'urn:ietf:params:jmap:websocket']
+core limits: {'maxSizeUpload': 50000000, 'maxConcurrentUpload': 4, 'maxSizeRequest': 10000000, 'maxConcurrentRequests': 4, 'maxCallsInRequest': 16, 'maxObjectsInGet': 500, 'maxObjectsInSet': 500, 'collationAlgorithms': ['i;ascii-numeric', 'i;ascii-casemap', 'i;unicode-casemap']}
+apiUrl: https://mail.demo.test/jmap/
+eventSourceUrl: https://mail.demo.test/jmap/eventsource/?types={types}&closeafter={closeafter}&ping={ping}
+# PASS one account, mail present: 1 account id(s), mail capability present, 8 core limit(s)
+# PASS anonymous session: (after -L) HTTP 200, primaryAccounts {}, accounts {}
+# PASS Mailbox/query + Email/query: POST /jmap/: HTTP 200, Mailbox/query accountId 'c', queryState present, canCalculateChanges True; Email/query accountId 'c', queryState present, canCalculateChanges True
+# 5/5 shape checks passed
