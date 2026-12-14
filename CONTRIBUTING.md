@@ -339,7 +339,7 @@ raw scripts remain the nix-free dev loop.
 | Script                                | Owns            | Fails on                                                                                                                          |
 | ------------------------------------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | `scripts/check-md-table-pipes.sh`     | table integrity | an unescaped pipe character inside a cell (GFM splits the row and silently drops columns)                                         |
-| `scripts/check-md-list-markers.sh`    | list integrity  | a `-`/`*` marker that starts a line because a prose line wrapped                                                                  |
+| `scripts/check-md-list-markers.sh`    | list integrity  | a `-`/`*` marker that starts a line because a prose line wrapped; an indented line that starts with `>`/`>=` (dprint reads it as a blockquote) |
 | `scripts/check-check-set-drift.sh`    | count rot       | a numeric check-set claim ("the 7 checks") in `README.md`/`AGENTS.md`                                                             |
 | `scripts/check-md-anchors.py`         | front door      | an in-file anchor with no heading; a level-2 heading missing from or duplicated in `## Contents`                                  |
 | `scripts/check-readme-versions.py`    | version truth   | the README status block naming a Stalwart/parsedmarc version the flake does not build (a flake check, not a CI step)              |
@@ -555,7 +555,9 @@ never dismissed as "the known one" without reading the failing step name.
 Markdown writing rules (dprint-formatted; plugin pinned 0.28.2 after
 <=0.22.1 silently DROPPED overflow table cells): escape a literal `|` in
 a table cell as `\|` (GFM splits on raw pipes anyway - the pipe lint
-catches it), and never let a mid-sentence `-`/`+` start a line - run
+catches it), and never let a mid-sentence `-`/`+`/`>` start a line (a
+wrap that opens with `>=` becomes a blockquote under dprint - the list
+lint catches both shapes) - run
 `git diff` after every dprint pass over prose. Two excludes are
 deliberate, do NOT remove: `docs/{status,planning}/archived/**` (frozen
 snapshots; the pipe lint still covers them) and `.config/metadata.yaml`

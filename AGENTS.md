@@ -48,7 +48,7 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   `scripts/check-vm-pipe-assertions.sh` (`# vm-pipe-ok:` exemptions),
   NOT inline in ci.yml.
 - Markdown is dprint-formatted: escape a literal `|` in a cell as `\|`;
-  never let a mid-sentence `-`/`+` start a line; `git diff` after every
+  never let a mid-sentence `-`/`+`/`>` start a line; `git diff` after every
   dprint pass over prose (CONTRIBUTING "Formatting gate").
 - A red CI run is NEVER "the known one" without reading the failing STEP
   name (cache-API rate-limit noise: CONTRIBUTING "Reading a CI log"). A
