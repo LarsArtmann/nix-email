@@ -9,6 +9,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `stalwart-migrate-1x-e2e` pins its own claim to the transcript and
+  proves the 1.2.4 upgrade step (2026-12-14): a `versions` subtest
+  asserts that the in-guest `stalwart --version` and
+  `stalwart-migrate --version` dumps equal the versions the flake
+  builds, and a `post-upgrade one-shot` subtest restarts the 1.x server
+  ONCE with `STALWART_UPDATE_ROLE_PERMISSIONS=true` (a runtime drop-in
+  under `/run/systemd/system/stalwart.service.d/`) on the store the
+  tool just wrote: `System Administrator` goes from 435 to 437 enabled
+  permissions - exactly `sysBrandingGet` + `sysBrandingUpdate` added,
+  the other three default roles unchanged. `sysMessagingGateway*` (also
+  named by the 1.2.4 instruction) is Enterprise-only in the schema, so
+  it never applies to the OSS server. Dumps via
+  `stalwart-cli query Role --json --fields description,enabledPermissions`
+  (transcript: `docs/probes/2026-12-14-migrate-1x-rehearsal-1.2.4/`).
+- `docs/probes/2026-12-14-demo-smoke-1.2.4/jmap_session_excerpt.py`: a
+  one-command re-check of the InboxClean JMAP session shape against the
+  demo VM (redirect chain, authenticated and anonymous session, core
+  limits, `Mailbox/query` + `Email/query` shape); asserts the stable
+  part, prints additive capabilities.
+
 - `stalwart-migrate-1x-e2e` asserts the migrated roles (2026-12-04):
   the rehearsal dumps `query Role`, `query SpamFilterMaintenance` and
   the two `describe` outputs on the migrated store and requires
@@ -338,6 +358,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Vendor-train advance (2026-12-13/14), nixpkgs pin unchanged
+  (`c555305`, pairing doctrine with SystemNix's lock): `packages.stalwart_1`
+  moves from server **1.2.2** + webui **2.1.2** to server **1.2.4** +
+  webui **2.2.0** (nixpkgs master's own hashes; spam-filter stays
+  **3.0.5**, the provisioning CLI stays the pin's `stalwart-cli` 2.0.1,
+  parsedmarc 11.3.0 / mailsuite 2.3.7 and flake-parts were already at
+  their latest). 1.2.4 REQUIRES webui 2.2.0. `packages.stalwart-migrate`
+  is VENDORED again at **1.1.0** (`pkgs/stalwart-migrate/`, nixpkgs
+  master's expression with the `passthru` self-reference dropped): 1.1.0
+  "writes stores for Stalwart v1.2.3, which it now requires", and it is
+  the tool that matches the server train (the pin still ships 1.0.9).
+  What changes for a consumer: nothing in the rendered plan
+  (`MtaRouteRelay` is identical between the v1.2.2 and v1.2.4 tags; the
+  renamed properties are outside the wrapper's vocabulary), plus ONE
+  post-upgrade action for every store created by an earlier version -
+  restart once with `STALWART_UPDATE_ROLE_PERMISSIONS=true` so the
+  default Administrator role gains `sysBrandingGet` and
+  `sysBrandingUpdate` (435 -> 437 enabled permissions, VM-proven;
+  `sysMessagingGateway*`, also named by the upstream instruction, is
+  Enterprise-only and never applies to the OSS server - README ledger
+  "1.2.2 -> 1.2.4 delta").
+  Verified: this tree's eval checks, SystemNix's `nix-email-contract`
+  and pbx-artmann's four `nix-email-contract*` checks green against
+  this tree (override input); the VM battery 8/8 on 1.2.4 (the first
+  `stalwart-relay-e2e` run timed out in `stalwart-provision` during a
+  host IO-storm trip of the memory guard - guest stalls of 35-45 s
+  between unit start and first log line - and was green on the re-run
+  with the identical closure); demo smoke (5/5), CardDAV probe (17/18,
+  baseline), telemetry inventory (41 series, no diff) and JMAP session
+  shape (5/5) re-taken
+  (`docs/probes/2026-12-14-demo-smoke-1.2.4/`); the 0.16 -> 1.2.4
+  migration rehearsal with the vendored tool 1.1.0, including the
+  role-permission one-shot
+  (`docs/probes/2026-12-14-migrate-1x-rehearsal-1.2.4/`). NOT
+  re-vendored: the Stalwart module (nixpkgs PR #552103 was rewritten on
+  2026-11-30 with a consumer-breaking `provision.url` -> `urls` rename;
+  owner decision, TODO_LIST drift row). CI: `flakehub-cache-action`
+  v3.24.5 -> v3.25.0 (tag -> SHA re-verified 2026-12-13).
 - Docs pass (2026-12-03/04): `AGENTS.md` trimmed from 479 to 219 lines -
   the long-form rules (wrapper-change rules, the DynamicUser/XDG trap,
   VM debug loops incl. a host sandbox probe recipe, gate mechanics,
@@ -480,6 +538,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- `scripts/demo-console.sh` idled to its timeout after a guest
+  `poweroff` (2026-12-14): QEMU and `run-demo-vm` exit, but the `cat`
+  feeder stays blocked on the FIFO while the holder keeps it open, so
+  the session never ended by itself - and a session that idled to its
+  deadline ran the orphan sweep, whose `pkill` could kill the NEXT
+  session's VM. The wait loop now drops the holder once QEMU has been
+  seen and is gone (live-tested: the session ended 15 s after
+  `poweroff`, rc 0).
 - `tests/dmarc-eval.nix` cache pins could not fail with their own
   message (2026-12-04): the two 2026-12-03 assertions read
   `unit.Environment` and `unit.CacheDirectory` strictly, so deleting
