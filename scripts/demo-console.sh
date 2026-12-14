@@ -15,7 +15,8 @@
 # Interact from OTHER terminals (the script's own stdin is unused):
 #   echo 'root' > "$FIFO"        # send a console line
 #   tail -f "$LOG"               # read the serial console
-# Stop the VM: echo 'poweroff' > "$FIFO" (or wait for the timeout).
+# Stop the VM: echo 'poweroff' > "$FIFO" (or wait for the timeout); the
+# session ends by itself once QEMU is gone.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
@@ -81,8 +82,21 @@ RC=0
 setsid sh -c "cat '$FIFO' | '$VM/bin/run-demo-vm' >'$LOG' 2>&1" &
 VM_JOB=$!
 SECONDS=0
+QEMU_SEEN=0
 while kill -0 "$VM_JOB" 2>/dev/null && [ "$SECONDS" -lt "$TIMEOUT" ]; do
 	sleep 5
+	# A `poweroff` ends QEMU and run-demo-vm but NOT the pipeline: `cat`
+	# stays blocked on the FIFO while the holder keeps it open, so the
+	# session used to idle to its timeout (and that late timeout's orphan
+	# sweep could kill the NEXT session's VM, 2026-12-14). Once QEMU has
+	# been seen and is gone again, drop the holder: `cat` sees EOF and the
+	# pipeline ends.
+	if pgrep -f 'qemu.*nix-email-demo' >/dev/null 2>&1; then
+		QEMU_SEEN=1
+	elif [ "$QEMU_SEEN" = 1 ]; then
+		kill "$HOLDER_PID" 2>/dev/null || true
+		HOLDER_PID=""
+	fi
 done
 if kill -0 "$VM_JOB" 2>/dev/null; then
 	echo ">>> timeout after ${TIMEOUT}s - killing the VM (log kept: $LOG)" >&2
