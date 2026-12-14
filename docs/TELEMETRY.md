@@ -33,6 +33,12 @@ fit together, and a recommended baseline that avoids the known footguns.
 > expect the missing-series shape on both counts. Full diff in
 > docs/MONITORING.md section 5.5.
 >
+> **VERSION NOTE 2026-12-14:** the vendored train advanced to server
+> 1.2.4 (pin unchanged) and the series inventory was re-dumped on
+> 1.2.4 the same day: 41 HELP series, names identical to the 1.2.2
+> dump, so nothing below changes
+> (`docs/probes/2026-12-14-demo-smoke-1.2.4/`).
+>
 > **OPERATIVE TRUTH - VERDICT 2026-10-31 (0.16.26 binary + live dump,
 > plan task D8; supersedes every earlier caveat in this doc):**
 >

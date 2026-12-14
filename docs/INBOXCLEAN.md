@@ -34,6 +34,15 @@ that touches Stalwart re-runs the probe (see "Re-verification" below).
 > 201 still true; the T04.5 single-hit readout is the async-ingestion
 > race, not a query change).
 
+> **1.x RE-CHECK 2026-12-14 (demo VM, Stalwart 1.2.4; transcript
+> `docs/probes/2026-12-14-demo-smoke-1.2.4/`)**: the shape above is
+> UNCHANGED on 1.2.4 - all five asserted shape checks pass (redirect,
+> authenticated session, account id `"c"` + mail capability + core
+> limits, anonymous session, `Mailbox/query`/`Email/query`), and the
+> `primaryAccounts` keys, server capabilities and both URLs are
+> line-identical to the 1.2.2 excerpt. One-command re-check:
+> `jmap_session_excerpt.py` in that directory.
+
 > **0.16 RE-VERIFIED (2026-10-18, demo VM on the pin, Stalwart 0.16.22;**
 > transcripts: `docs/probes/2026-10-18-demo-smoke-backup/`): the wire
 > contract SURVIVES 0.16 with these deltas — `/.well-known/jmap` 307 →

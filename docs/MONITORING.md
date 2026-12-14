@@ -27,6 +27,12 @@
 > was dumped 2026-12-03; the dated diff sits at the top of §5.5 - use it
 > for 1.x alert expressions (TODO_LIST).
 
+> **VERSION NOTE 2026-12-14:** the vendor train advanced 1.2.2 -> 1.2.4
+> (server 1.2.4 on the unchanged pin `c555305`). Re-dumped on 1.2.4:
+> 41 HELP series with names identical to the 1.2.2 inventory, so the
+> §5.5 diff is still the operative 1.x mapping (transcript
+> `docs/probes/2026-12-14-demo-smoke-1.2.4/telemetry-1.2.4-series.txt`).
+
 ## 1. Severity taxonomy
 
 | Severity | Meaning                                                                                                            | Reaction | Channel              |
@@ -153,6 +159,12 @@ Quarantine review in the 0.15.5 reality = inspect queued messages +
 (ROADMAP Q6) means there is no separate quarantine folder to review.
 
 ### 5.5 Prometheus series inventory (0.16.22, transcript-pinned 2026-10-19, amended 2026-10-26; 1.2.2 diff 2026-12-03)
+
+> **1.2.4 RE-DUMP (2026-12-14, vendor train 1.2.2 -> 1.2.4, pin unchanged;
+> transcript `docs/probes/2026-12-14-demo-smoke-1.2.4/telemetry-1.2.4-series.txt`):**
+> 41 HELP series, names identical to the 1.2.2 dump below, the six
+> recorded HELP texts unchanged - the 1.2.2 diff stays the operative
+> 1.x mapping.
 
 > **1.2.2 DIFF (dumped 2026-12-03, fresh `stalwart-e2e-v1` metrics
 > subtest run, EXIT 0; transcript `docs/probes/2026-12-03-demo-smoke-1.2.2/telemetry-1.2.2-series.txt`):**
