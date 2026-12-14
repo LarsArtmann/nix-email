@@ -169,15 +169,19 @@ was edited or opened beyond their contract checks.
    mechanize it before the push. Nothing is pushed, so nothing is broken
    today.
 2. **Two quality gates disagree.** `nix flake check` and every BuildFlow
-   step are green; `buildflow` exits 69 because `docs-gates` reports
-   `freshness` red (3 unharvested items in the 2026-12-07 report) and
-   `audit-all` red (15 historical items whose loose routes fail the
-   arrow check that docs-gates landed on 2026-12-11). This is older
-   than the upgrade: the pre-upgrade tree `5d6a911` shows the same
-   findings (4 and 16). The battery read zero on 2026-12-05. CI's step
-   list in FEATURES.md names no docs-gates step, so CI can be green
-   while BuildFlow is red. Severity: medium (it masks new drift).
-   Mitigation: a TODO row owns it.
+   step are green; at the last BuildFlow run `buildflow` exited 69
+   because `docs-gates` reported `freshness` red (3 unharvested items in
+   the 2026-12-07 report) and `audit-all` red (15 historical items whose
+   loose routes fail the arrow check that docs-gates landed on
+   2026-12-11). This is older than the upgrade: the pre-upgrade tree
+   `5d6a911` shows both gates red with 4 and 16 items (3 and 15 before
+   this report; the item sets differ, see item 5). The battery read zero
+   on 2026-12-05. After this report and its harvest the battery
+   (`docs-gates run .`) reads freshness, annotate, routing and cadence
+   PASS and audit-all FAIL with 15 historical items, so one gate is red
+   instead of two. CI's step list in FEATURES.md names no docs-gates
+   step, so CI can be green while BuildFlow is red. Severity: medium (it
+   masks new drift). Mitigation: a TODO row owns the annotation pass.
 3. **The dev host is saturated.** Load 100 to 140, the memory-emergency
    guard at trip 16246, IO pressure near 90 percent with
    `llama-chat.service` reading 202 MB/s. One VM test timed out purely
@@ -188,12 +192,15 @@ was edited or opened beyond their contract checks.
    are; the core-limits line also prints `collationAlgorithms`, which
    the 1.2.2 excerpt did not record. The probe README states it
    correctly. Severity: low.
-5. **My docs-gates TODO row produced a coincidental harvest.** The row
-   quotes the words of the 2026-12-07 items it describes, so the gate
-   now counts one of them (the dmarc-monitor live IMAP run) as
-   harvested: 3 instead of 4. That is the false-harvest class the
-   docs-health skill warns about. Severity: low. Fix: route that item
-   with a quoted row title in the annotation pass.
+5. **Word-matching harvests are unreliable, and my TODO edits prove
+   it.** Against the pre-upgrade baseline, today's audit-all set lost
+   three old items and gained two. Lost: the docs-gates row I added
+   quotes the words of the items it describes, so three old items count
+   as harvested without a real route. Gained: two 2026-10-19 items (cut
+   `v0.5.0`, SystemNix pin advance) lost the word-matches my row
+   rewrites removed. The net 16 to 15 says nothing about real progress.
+   Severity: low. Fix: the annotation pass routes every open item with a
+   quoted row title.
 6. **Two junk commits in history.** A failed debug command (an awk
    program with a nested quote) left an empty file in the repo root; the
    auto-commit daemon committed it (`3a6797b`) and then its deletion.
