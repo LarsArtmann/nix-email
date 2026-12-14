@@ -62,9 +62,10 @@ MAIL_SERVER_BODY = """
 NixOS wrapper module (`services.mail-server`) around the vendored Stalwart
 module (`modules/stalwart-module/`, from nixpkgs PR #552103). The wrapper
 default is the vendored Stalwart **1.x** line since 2026-11-15 (server
-1.2.2 on the 2026-12-03 train, nixpkgs pin `c555305`); the pin's own
+1.2.4 on the 2026-12-14 train, nixpkgs pin `c555305`); the pin's own
 `stalwart_0_16` (0.16.27) stays selectable, and a pre-1.0 store must run
-`stalwart-migrate` before switching. Sections below that name 0.16
+`stalwart-migrate` (the vendored 1.1.0) before switching. Sections below
+that name 0.16
 describe that line; the 1.x deltas live in the README ledger "Stalwart
 1.x". The
 wrapper owns NixOS wiring only - systemd credentials, firewall, provision
