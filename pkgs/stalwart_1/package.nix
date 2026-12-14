@@ -1,7 +1,12 @@
 # VENDORED from NixOS/nixpkgs pkgs/by-name/st/stalwart_1/package.nix at
 # rev c555305170f8bdcc9d420912c04cdf3d6d61d08c (this flake's own nixpkgs
 # pin, 2026-12-01; packaged there as `stalwart_1` 1.2.0 with NO NixOS
-
+# module). Local deltas ONLY: version 1.2.0 -> 1.2.4 (upstream latest,
+# 2026-12-07; advanced 2026-12-13 from the 1.2.2 copy - src and
+# cargoHash are nixpkgs master's own committed 1.2.4 values), the
+# update-script machinery and the maintainers list dropped (vendored
+# files do not self-update), and provenance comments.
+#
 # The expression is otherwise verbatim and the output attr carries
 # nixpkgs' own name (flake `packages.stalwart_1`), so a future pin that
 # ships stalwart_1 >= this version TOGETHER WITH a 1.x NixOS module can
