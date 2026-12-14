@@ -37,17 +37,14 @@
   fetchFromGitHub,
   rustPlatform,
   versionCheckHook,
-
   aws-lc,
   pkg-config,
   cacert,
   sqlite,
   zstd,
-
   withEnterprise ? false,
   withTests ? false,
-}:
-let
+}: let
   variant = lib.optionalString withEnterprise "enterprise";
 in
   rustPlatform.buildRustPackage (finalAttrs: {
@@ -125,13 +122,18 @@ in
         "Tool to assist with migration from v0.16.27 to v1"
         + lib.optionalString (variant != "") " (${variant})";
 
-      longDescription = ''
-        `stalwart-migrate` moves the data of a Stalwart Mail and Collaboration Server v0.16.27 deployment
-        to Stalwart v1, and can move it back again if the upgrade has to be reverted.
+      longDescription =
+        ''
+          `stalwart-migrate` moves the data of a Stalwart Mail and Collaboration Server v0.16.27 deployment
+          to Stalwart v1, and can move it back again if the upgrade has to be reverted.
 
-        `${if variant == "" then "oss" else variant}` variant is built with the following features:
-      ''
-      + lib.strings.concatMapStrings (feat: "* " + feat + "\n") finalAttrs.buildFeatures;
+          `${
+            if variant == ""
+            then "oss"
+            else variant
+          }` variant is built with the following features:
+        ''
+        + lib.strings.concatMapStrings (feat: "* " + feat + "\n") finalAttrs.buildFeatures;
       homepage = "https://github.com/stalwartlabs/stalwart-migrate";
       changelog = "https://github.com/stalwartlabs/stalwart-migrate/releases/tag/${finalAttrs.src.tag}";
       license =
