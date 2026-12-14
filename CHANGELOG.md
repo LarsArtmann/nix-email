@@ -538,6 +538,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Two README ledger bullets rendered as a nested blockquote (2026-12-14):
+  "The vendored train" and the parsedmarc pin-advance note each carried a
+  wrapped line that began with `>=`, which dprint reads as a blockquote
+  and answers by prefixing the rest of the item with `> ` (in the tree
+  since before 2026-12-07). Both bullets are re-wrapped with the
+  comparison inside the line, `scripts/check-md-list-markers.sh` now
+  fails on an indented line that starts with `>`/`>=` (two planted
+  defects in `scripts/selftest-docs-gates.sh`; it reports 11 offenders
+  on the pre-fix README and 0 on the fixed one), and the prose-wrap
+  rules in CONTRIBUTING and AGENTS name the `>` shape.
 - `scripts/demo-console.sh` idled to its timeout after a guest
   `poweroff` (2026-12-14): QEMU and `run-demo-vm` exit, but the `cat`
   feeder stays blocked on the FIFO while the holder keeps it open, so
