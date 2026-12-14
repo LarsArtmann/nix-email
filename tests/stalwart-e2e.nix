@@ -1045,7 +1045,8 @@ in
           # never blind-rerun (a rerun destroys the bucket state).
           flood.wait_for_unit("stalwart.service", timeout=180)
           flood.wait_for_open_port(25, timeout=60)
-          # CLOCK-ALIGNED WINDOW (source-proven at 1.2.2:
+          # CLOCK-ALIGNED WINDOW (source-proven at 1.2.2, unchanged at
+          # 1.2.4:
           # crates/store/src/dispatch/lookup.rs RateWindow::new - the
           # bucket key carries `now / period`, so a 1m bucket refills at
           # every wall-clock :00, NOT 60 s after the first hit). A burst

@@ -39,7 +39,13 @@
 #      all-recommended), run --final --yes --owner <stalwart uid:gid>
 #   5. cutover: the 1.x binary boots on the migrated store; user1's 0.16 password
 #      authenticates over IMAP and the needle mail survived
-#   6. orphan purge + plan apply: the migrated Tracer row rides a NEW
+#   6. versions: the in-guest `stalwart --version` / `stalwart-migrate
+#      --version` dumps equal the versions this flake builds (transcript
+#      names both ends of the "tool X -> server Y" claim)
+#   7. post-upgrade one-shot: ONE restart with
+#      STALWART_UPDATE_ROLE_PERMISSIONS=true (runtime unit drop-in) adds
+#      the permissions 1.2.4 introduced to the migrated default roles
+#   8. orphan purge + plan apply: the migrated Tracer row rides a NEW
 #      opaque id (id spaces renumbered) and 1.x allows exactly ONE
 #      journal tracer - the runbook deletes provisioned Tracers via the
 #      CLI, then the declarative plan applies clean
@@ -300,6 +306,28 @@ in
           # id-space renumbering: login + needle fetch over IMAP.
           mig1x.succeed("imap-wait user1@migrate1x.test '${testPass}' ${needle}")
 
+      with subtest("versions: the store was written by the tool under test"):
+          # TRANSCRIPT-FIRST version pin (2026-12-14): the rehearsal's
+          # claim "tool X -> server Y" rested on evaluation alone - name
+          # both binaries in the transcript and assert the versions the
+          # flake builds, so a bump that silently kept an old closure
+          # cannot pass. File dumps, never a pipe (CONTRIBUTING "The gate").
+          mig1x.succeed(
+              "${package}/bin/stalwart --version > /tmp/server-version.dump"
+          )
+          mig1x.succeed(
+              "${migrate}/bin/stalwart-migrate --version > /tmp/migrate-version.dump"
+          )
+          mig1x.succeed(
+              "cat /tmp/server-version.dump /tmp/migrate-version.dump >&2"
+          )
+          mig1x.succeed(
+              "grep -qx '${package.version}' /tmp/server-version.dump"
+          )
+          mig1x.succeed(
+              "grep -qx 'stalwart-migrate ${migrate.version}' /tmp/migrate-version.dump"
+          )
+
       with subtest("post-upgrade: default roles in the migrated store"):
           # 1.2.x post-upgrade VM-check (TODO_LIST "MIGRATED stores" row,
           # question (a)): whether a store written by stalwart-migrate
@@ -333,12 +361,61 @@ in
           # NO assertion on /tmp/sfm.dump: the SpamFilterMaintenance
           # update task (TODO row (b)) is NOT CLI-queryable - cli 2.0.1
           # answers `error: unknown object: SpamFilterMaintenance`
-          # (run-1 transcript; the 1.2.2 source schedules it into the
+          # (run-1 transcript; the 1.2.x source - checked at 1.2.2 and
+          # 1.2.4 - schedules it into the
           # task queue at BOOT only when no SpamRule objects exist and
           # no spam_filter_rules_url is set, crates/common/src/manager/
           # defaults.rs, and TaskStatus::now() dequeues it right after).
           # No grounded stable observable for "singleton present" - the
           # dump stays transcript-only for the runbook question.
+
+      with subtest(
+          "post-upgrade one-shot: STALWART_UPDATE_ROLE_PERMISSIONS adds the 1.2.4 permissions"
+      ):
+          # The 1.2.4 upgrade instruction, proven on a MIGRATED store
+          # (2026-12-14): default roles created by an earlier version
+          # lack the branding and messaging-gateway permissions; ONE
+          # restart with STALWART_UPDATE_ROLE_PERMISSIONS=true adds them
+          # (crates/common/src/manager/defaults.rs: every default
+          # permission newer than V1_0_0_LAST_PERMISSION that a default
+          # role neither enables nor disables). TRANSCRIPT-FIRST: the
+          # before-dump is evidence only (this flake does not shape the
+          # migrated roles); the after-dump MUST carry the permission
+          # the changelog names. The unit env goes in through a RUNTIME
+          # drop-in under /run: the wrapper's only static env surface is
+          # services.stalwart.environmentFile.
+          mig1x.succeed(
+              "sh -c 'PW=$(cat /etc/test-admin-secret); "
+              "${cli}/bin/stalwart-cli --url http://127.0.0.1:8080 "
+              "--user admin --password \"$PW\" query Role --json "
+              "--fields description,enabledPermissions "
+              "> /tmp/role-perms-before.dump 2>&1'"
+          )
+          mig1x.succeed("mkdir -p /run/systemd/system/stalwart.service.d")
+          mig1x.succeed(
+              "sh -c 'echo \"[Service]\"; "
+              "echo \"Environment=STALWART_UPDATE_ROLE_PERMISSIONS=true\"' "
+              "> /run/systemd/system/stalwart.service.d/90-update-role-permissions.conf"
+          )
+          mig1x.succeed(
+              "systemctl daemon-reload && systemctl restart stalwart.service"
+          )
+          mig1x.wait_for_open_port(8080, timeout=180)
+          mig1x.succeed(
+              "sh -c 'PW=$(cat /etc/test-admin-secret); "
+              "${cli}/bin/stalwart-cli --url http://127.0.0.1:8080 "
+              "--user admin --password \"$PW\" query Role --json "
+              "--fields description,enabledPermissions "
+              "> /tmp/role-perms-after.dump 2>&1'"
+          )
+          mig1x.succeed(
+              "rm /run/systemd/system/stalwart.service.d/90-update-role-permissions.conf"
+          )
+          mig1x.succeed("systemctl daemon-reload")
+          mig1x.succeed(
+              "cat /tmp/role-perms-before.dump /tmp/role-perms-after.dump >&2"
+          )
+          mig1x.succeed("grep -q sysBrandingGet /tmp/role-perms-after.dump")
 
       with subtest("orphan purge: journal tracers the migration brought over"):
           # stalwart-migrate carries the 0.16-era Tracer row into the v1

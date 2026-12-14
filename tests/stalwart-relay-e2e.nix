@@ -70,7 +70,8 @@
     tlsImplicit = true;
   };
 
-  # The SASL shape, version-aware (source-diffed v1.2.1 -> v1.2.2,
+  # The SASL shape, version-aware (source-diffed v1.2.1 -> v1.2.2 and
+  # again v1.2.2 -> v1.2.4, where the struct is IDENTICAL -
   # crates/registry/src/schema/structs.rs MtaRouteRelay): before 1.2.2 the
   # flat `authUsername` + `authSecret` {File, filePath} pair, from 1.2.2
   # the tagged `auth` object (MtaRelayAuth::Basic). The credential path
