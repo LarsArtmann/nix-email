@@ -76,6 +76,12 @@ check_list() {
 	must_fail "list (marker directly after prose)" bash "$repo/scripts/check-md-list-markers.sh" "$f"
 	printf 'prose\n\n- item\n  - nested\n- sibling after wrap\n  continues\n' >"$f"
 	must_pass "list (deliberate list shape)" bash "$repo/scripts/check-md-list-markers.sh" "$f"
+	printf '%s\n' '- item with a floor that wraps' '  >= 1.0.14: the wrap began with the comparison' >"$f"
+	must_fail "list (indented line starting with >=)" bash "$repo/scripts/check-md-list-markers.sh" "$f"
+	printf '%s\n' '- item that dprint already mangled' '  > = 1.0.14: older CLIs cannot parse the schema' '  > variant sieve apply failure class)' >"$f"
+	must_fail "list (indented blockquote marker from a mangled wrap)" bash "$repo/scripts/check-md-list-markers.sh" "$f"
+	printf '%s\n' 'prose' '' '> a column-0 quote' '> its continuation' '' '```yaml' '  expr: rate(x[5m])' '    > 2' '```' >"$f"
+	must_pass "list (column-0 quote and fenced indented >)" bash "$repo/scripts/check-md-list-markers.sh" "$f"
 }
 
 check_drift() {
