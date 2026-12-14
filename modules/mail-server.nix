@@ -1075,7 +1075,7 @@ in {
 
       services.stalwart = {
         enable = true;
-        # The vendored Stalwart 1.2.2 line (pkgs/stalwart_1/, ahead of
+        # The vendored Stalwart 1.2.4 line (pkgs/stalwart_1/, ahead of
         # the pin's stalwart_1 1.2.0) - the DEFAULT since the owner flip
         # of 2026-11-15 ("update to latest stalwart"), VM-proven as the
         # stalwart-e2e-v1 battery and rehearsal-proven across the
