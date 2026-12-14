@@ -354,7 +354,9 @@ are batched in `docs/planning/decision-batch.md` (2026-09-22) - answer there.
    hard-coded move. 1.x UPDATE 2026-12-03: the e2e GTUBE subtest runs on
    BOTH lines (`stalwart-e2e` on 0.16.27, `stalwart-e2e-v1` on 1.2.2,
    green): a GTUBE message gets `X-Spam-Status` and is NOT auto-filed to
-   Junk on either.
+   Junk on either. Re-confirmed 2026-12-14 on the 1.2.4 train: the
+   wrapper default is the 1.x line now, so `stalwart-e2e` and
+   `stalwart-e2e-v1` both ran on 1.2.4 and both stayed green.
 7. ~~**Demo VM boundary (2026-09-17 flake-parts session):** a runnable
    throwaway mail VM in THIS repo (`nix run .#vm`, telephony's `apps.vm`
    pattern), or does "boot the stack" belong to the consumer layer
