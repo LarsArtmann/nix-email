@@ -1169,19 +1169,18 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   IDENTICAL to the pin's, only version and hashes differ; the
   `stalwart_1_0` and `stalwart-cli-1_0` vendor copies are retired), the
   provisioning CLI is the pin's `stalwart-cli` **2.0.1** (floor-asserted
-  > = 1.0.14: older CLIs cannot parse the 1.x schema - the "unknown
-  > variant `sieve`" apply failure class), and `packages.stalwart-migrate`
-  > is the vendored **1.1.0** ([pkgs/stalwart-migrate](pkgs/stalwart-migrate/),
-  > re-vendored 2026-12-13 from nixpkgs master's expression: 1.1.0 writes
-  > stores for the v1.2.3 schema and REQUIRES a 1.2.3+ target server,
-  > while the pin still ships 1.0.9; earlier trains used the pin's
-  > **1.0.9**). The
-  > module default IS `pkgs/stalwart_1` since the owner flip of
-  > 2026-11-15: 1.0.0 is a HARD store-migration boundary (new DB layout,
-  > renumbered ids) - a 1.x binary on a pre-1.0 store is the same poison
-  > class as 0.16-on-0.15, so a pre-1.0 store migrates BEFORE switching
-  > (or pins `stalwart_0_16`; the migrate e2es pin their 0.16 seeding
-  > nodes).
+  at >= 1.0.14: older CLIs cannot parse the 1.x schema - the "unknown
+  variant `sieve`" apply failure class), and `packages.stalwart-migrate`
+  is the vendored **1.1.0** ([pkgs/stalwart-migrate](pkgs/stalwart-migrate/),
+  re-vendored 2026-12-13 from nixpkgs master's expression: 1.1.0 writes
+  stores for the v1.2.3 schema and REQUIRES a 1.2.3+ target server,
+  while the pin still ships 1.0.9; earlier trains used the pin's
+  **1.0.9**). The module default IS `pkgs/stalwart_1` since the owner
+  flip of 2026-11-15: 1.0.0 is a HARD store-migration boundary (new DB
+  layout, renumbered ids) - a 1.x binary on a pre-1.0 store is the same
+  poison class as 0.16-on-0.15, so a pre-1.0 store migrates BEFORE
+  switching (or pins `stalwart_0_16`; the migrate e2es pin their 0.16
+  seeding nodes).
 - **1.0 dialect renames (VM-proven by `stalwart-e2e-v1`, the full battery
   on 1.0.3, again on 1.2.2 in 2026-12-03 and on 1.2.4 in 2026-12-14)**: listener/relay plan key `tlsImplicit` -> `implicitTls`
   (three render sites in `modules/mail-server.nix` + the
@@ -1365,8 +1364,8 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   module has NO package option and hardcodes
   `ExecStart = ${lib.getExe pkgs.parsedmarc}`, so the wrapper renders
   ExecStart with `mkForce` from its own option. A pin advance that ships
-  > = 11.3.0 deletes the whole vendor tree wholesale (attr names match
-  > nixpkgs by design).
+  parsedmarc >= 11.3.0 deletes the whole vendor tree wholesale (attr
+  names match nixpkgs by design).
 - **mailsuite 2.3.3+ no longer bootstraps a bare Maildir** (VM-proven,
   parsedmarc-e2e round 1): `MaildirConnection.__init__` stats `cur/` and
   dies `FileNotFoundError` on a bare root dir - the wrapper's tmpfiles
