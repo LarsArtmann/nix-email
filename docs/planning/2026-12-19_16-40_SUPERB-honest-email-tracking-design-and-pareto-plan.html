@@ -1,0 +1,3076 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Honest e-mail tracking: a fact ladder, not an open rate (nix-email design and plan)</title>
+    <style>
+      /* =========================================================================
+         BAUHAUS DARK — Dashboard template
+         Design language: form follows function. Primary colors on graphite.
+         Zero external dependencies: system fonts, no CDN, no build step.
+         Token architecture: see references/bauhaus-tokens.md
+         ========================================================================= */
+
+      :root {
+        /* --- Primitive palette (Bauhaus Dark) --- */
+        --color-graphite: #0e0e10;
+        --color-graphite-2: #18181d;
+        --color-graphite-3: #16161a;
+        --color-bone: #f4f4f0;
+        --color-red: #ff6b6b;
+        --color-blue: #6eb5ff;
+        --color-yellow: #f4d35e;
+        --color-amber: #ffb347;
+        --color-hairline: rgba(244, 244, 240, 0.12);
+        --color-hairline-strong: rgba(244, 244, 240, 0.25);
+
+        /* --- Semantic layer (shared vocabulary with editorial template) --- */
+        --surface: var(--color-graphite);
+        --surface-raised: var(--color-graphite-2);
+        --surface-sunken: var(--color-graphite-3);
+        --text: var(--color-bone);
+        --text-muted: rgba(244, 244, 240, 0.72);
+        --text-faint: rgba(244, 244, 240, 0.45);
+        --border: var(--color-hairline);
+        --border-strong: var(--color-hairline-strong);
+        --accent: var(--color-amber);
+        --problem: var(--color-red);
+        --solution: var(--color-blue);
+        --warning: var(--color-yellow);
+
+        /* --- Backward-compatible aliases (do not break consumer skills) --- */
+        --bg: var(--surface);
+        --bg-elevated: var(--surface-raised);
+        --bg-sunken: var(--surface-sunken);
+        --bg-card: var(--surface-raised);
+        --bg-code: var(--surface-sunken);
+        --ink: var(--text);
+        --ink-secondary: var(--text-muted);
+        --ink-muted: var(--text-faint);
+        --rose: var(--problem);
+        --rose-glow: color-mix(in srgb, var(--problem) 15%, transparent);
+        --emerald: var(--solution);
+        --emerald-glow: color-mix(in srgb, var(--solution) 15%, transparent);
+        --amber-glow: color-mix(in srgb, var(--warning) 15%, transparent);
+        --coral: var(--problem);
+        --coral-light: color-mix(in srgb, var(--problem) 15%, transparent);
+        --teal: var(--solution);
+        --teal-light: color-mix(in srgb, var(--solution) 15%, transparent);
+        --amber-light: color-mix(in srgb, var(--warning) 20%, transparent);
+
+        /* --- Shape --- */
+        --radius: 0px; /* Bauhaus default: sharp corners */
+        --radius-sm: 0px;
+
+        /* --- Type stacks (system only — zero external fonts) --- */
+        --font-heading:
+          ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        --font-body:
+          ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        --font-mono:
+          ui-monospace, "Cascadia Code", "Source Code Pro", "JetBrains Mono",
+          Menlo, Consolas, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+      /* Sticky-header offset for anchor jumps */
+      section[id],
+      [id] {
+        scroll-margin-top: 60px;
+      }
+
+      body {
+        background: var(--surface);
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 15px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* --- Accessibility: keyboard focus --- */
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      a:focus-visible {
+        outline-offset: -1px;
+      }
+
+      /* --- Full-bleed top bar --- */
+      .top-bar {
+        background: var(--text);
+        color: var(--surface);
+        padding: 0.6rem 2rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      /* --- Layout: optional sticky sidebar TOC --- */
+      .layout {
+        display: flex;
+        gap: 2.5rem;
+        padding: 2rem;
+      }
+      .sidebar {
+        width: 220px;
+        flex-shrink: 0;
+        position: sticky;
+        top: 1rem;
+        align-self: flex-start;
+        height: calc(100vh - 2rem);
+        overflow-y: auto;
+        display: none;
+      }
+      .sidebar nav {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .sidebar .label {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--accent);
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.4rem;
+        border-bottom: 2px solid var(--border-strong);
+      }
+      .sidebar a {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        text-decoration: none;
+        padding: 0.45rem 0.75rem;
+        border-left: 2px solid transparent;
+        transition: all 0.15s ease;
+        line-height: 1.4;
+        font-weight: 500;
+      }
+      .sidebar a:hover,
+      .sidebar a.active {
+        color: var(--accent);
+        border-left-color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 8%, transparent);
+      }
+      .main {
+        flex: 1;
+        min-width: 0;
+      }
+
+      /* --- Headings --- */
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-heading);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      h1 {
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        line-height: 1.1;
+        margin: 0 0 0.6rem;
+      }
+      h2 {
+        font-size: 1.4rem;
+        margin: 2.5rem 0 1rem;
+        padding-bottom: 0.4rem;
+        border-bottom: 2px solid var(--border-strong);
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+      }
+      h2 .num {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--accent);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+      }
+      h3 {
+        font-size: 1.1rem;
+        margin: 0 0 0.4rem;
+        font-weight: 700;
+      }
+      h4 {
+        font-size: 0.98rem;
+        margin: 0 0 0.3rem;
+        font-weight: 700;
+      }
+      p {
+        margin: 0 0 1rem;
+      }
+
+      /* --- Hero --- */
+      .hero {
+        padding: 1.5rem 0 1.5rem;
+        margin-bottom: 1.5rem;
+        border-bottom: 2px solid var(--border-strong);
+      }
+      .hero-badge {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--surface);
+        background: var(--accent);
+        padding: 0.3rem 0.7rem;
+        margin-bottom: 0.9rem;
+      }
+      .hero-subtitle {
+        font-size: 1.05rem;
+        color: var(--text-muted);
+        max-width: 70ch;
+        margin: 0;
+      }
+
+      /* Bauhaus signature: geometric shape cluster (optional) */
+      .hero-shapes {
+        position: relative;
+        height: 80px;
+        margin-bottom: 1rem;
+      }
+      .hero-shapes .circle {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 56px;
+        height: 56px;
+        background: var(--problem);
+        border-radius: 50%;
+      }
+      .hero-shapes .square {
+        position: absolute;
+        top: 24px;
+        left: 72px;
+        width: 48px;
+        height: 48px;
+        background: var(--solution);
+      }
+      .hero-shapes .tri {
+        position: absolute;
+        top: 8px;
+        left: 140px;
+        width: 0;
+        height: 0;
+        border-left: 28px solid transparent;
+        border-right: 28px solid transparent;
+        border-bottom: 48px solid var(--warning);
+      }
+
+      /* --- General cards --- */
+      .card {
+        background: var(--surface-raised);
+        border: 1px solid var(--border);
+        padding: 1.1rem 1.3rem;
+        margin-bottom: 1rem;
+        border-left: 4px solid var(--border-strong);
+      }
+      .card-problem {
+        border-left-color: var(--problem);
+        background: color-mix(
+          in srgb,
+          var(--problem) 8%,
+          var(--surface-raised)
+        );
+      }
+      .card-solution {
+        border-left-color: var(--solution);
+        background: color-mix(
+          in srgb,
+          var(--solution) 8%,
+          var(--surface-raised)
+        );
+      }
+      .card-warning {
+        border-left-color: var(--warning);
+        background: color-mix(
+          in srgb,
+          var(--warning) 8%,
+          var(--surface-raised)
+        );
+      }
+
+      /* --- Issue cards --- */
+      .issue {
+        background: var(--surface-raised);
+        border: 1px solid var(--border);
+        padding: 1.1rem 1.3rem;
+        margin-bottom: 1rem;
+        border-left: 4px solid var(--border-strong);
+      }
+      .issue-critical {
+        border-left-color: var(--problem);
+        background: color-mix(
+          in srgb,
+          var(--problem) 8%,
+          var(--surface-raised)
+        );
+      }
+      .issue-important {
+        border-left-color: var(--warning);
+        background: color-mix(
+          in srgb,
+          var(--warning) 8%,
+          var(--surface-raised)
+        );
+      }
+      .issue-nice {
+        border-left-color: var(--solution);
+        background: color-mix(
+          in srgb,
+          var(--solution) 8%,
+          var(--surface-raised)
+        );
+      }
+      .issue h3 {
+        margin-bottom: 0.3rem;
+      }
+      .issue .where {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--text-faint);
+        margin: 0.2rem 0 0.6rem;
+      }
+      .issue p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* --- Severity badges (used inside issue cards) --- */
+      .severity {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.2rem 0.55rem;
+        margin-bottom: 0.6rem;
+        color: var(--surface);
+      }
+      .severity-critical {
+        background: var(--problem);
+      }
+      .severity-important {
+        background: var(--warning);
+      }
+      .severity-nice {
+        background: var(--solution);
+      }
+
+      /* --- Inline badges (used in tables) --- */
+      .badge {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 0.18rem 0.5rem;
+        border: 1px solid var(--border-strong);
+        color: var(--text-muted);
+      }
+      .badge-critical {
+        color: var(--problem);
+        border-color: var(--problem);
+      }
+      .badge-high {
+        color: var(--warning);
+        border-color: var(--warning);
+      }
+      .badge-medium {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      .badge-low {
+        color: var(--text-muted);
+      }
+      .badge-fixed {
+        color: var(--solution);
+        border-color: var(--solution);
+      }
+
+      /* --- Callouts (used inside issues or standalone) --- */
+      .callout {
+        margin: 0.8rem 0 0;
+        padding: 0.7rem 0.9rem;
+        border-left: 3px solid var(--border-strong);
+        background: color-mix(in srgb, var(--text) 5%, transparent);
+        font-size: 0.9rem;
+      }
+      .callout strong {
+        display: inline-block;
+        margin-right: 0.4rem;
+      }
+      .callout-solution {
+        border-left-color: var(--solution);
+        background: color-mix(in srgb, var(--solution) 10%, transparent);
+      }
+      .callout-warning {
+        border-left-color: var(--warning);
+        background: color-mix(in srgb, var(--warning) 10%, transparent);
+      }
+
+      /* --- Stat cards / scorecards (aliased vocabulary) --- */
+      .stat-grid,
+      .scorecard {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 0.75rem;
+        margin: 1rem 0 1.5rem;
+      }
+      .stat-card,
+      .score-card {
+        background: var(--surface-raised);
+        border: 1px solid var(--border);
+        padding: 1.1rem 1rem;
+        position: relative;
+      }
+      .stat-card::before,
+      .score-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--border-strong);
+      }
+      .stat-bad,
+      .score-bad {
+        /* default top bar already set */
+      }
+      .stat-bad::before,
+      .score-bad::before {
+        background: var(--problem);
+      }
+      .stat-good::before,
+      .score-good::before {
+        background: var(--solution);
+      }
+      .stat-warn::before,
+      .score-warn::before {
+        background: var(--warning);
+      }
+      .stat-value,
+      .score {
+        font-family: var(--font-heading);
+        font-size: 2rem;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: var(--text);
+      }
+      .stat-bad .stat-value,
+      .score-bad .score {
+        color: var(--problem);
+      }
+      .stat-good .stat-value,
+      .score-good .score {
+        color: var(--solution);
+      }
+      .stat-warn .stat-value,
+      .score-warn .score {
+        color: var(--warning);
+      }
+      .stat-label,
+      .score-card .label {
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-faint);
+        margin-top: 0.5rem;
+      }
+
+      /* --- Strengths list --- */
+      .strengths {
+        display: grid;
+        gap: 0.5rem;
+        margin: 1rem 0 1.5rem;
+      }
+      .strength {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.8rem;
+        padding: 0.7rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .strength .check {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        color: var(--solution);
+        font-size: 1.1rem;
+        line-height: 1.4;
+      }
+      .strength .text strong {
+        display: block;
+        margin-bottom: 0.15rem;
+      }
+      .strength .text span {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      /* --- Tables --- */
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.5rem;
+        font-size: 0.9rem;
+      }
+      th {
+        text-align: left;
+        padding: 0.6rem 0.9rem;
+        background: var(--surface-raised);
+        color: var(--text-faint);
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border-bottom: 1px solid var(--border-strong);
+      }
+      td {
+        padding: 0.6rem 0.9rem;
+        border-bottom: 1px solid var(--border);
+      }
+      tr:hover td {
+        background: var(--surface-raised);
+      }
+
+      /* --- Before/After comparison --- */
+      .compare-header {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        margin: 1rem 0 0.5rem;
+      }
+      .compare-before,
+      .compare-after {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 0.4rem 0.7rem;
+        color: var(--surface);
+      }
+      .compare-before {
+        background: var(--problem);
+      }
+      .compare-after {
+        background: var(--solution);
+      }
+      .compare-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
+      .compare-row pre {
+        margin: 0;
+      }
+
+      /* --- Code blocks + syntax highlighting --- */
+      pre {
+        background: var(--surface-sunken);
+        border: 1px solid var(--border);
+        padding: 1rem 1.2rem;
+        margin: 1rem 0;
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        line-height: 1.65;
+        overflow-x: auto;
+      }
+      code {
+        font-family: var(--font-mono);
+      }
+      p code,
+      li code,
+      td code {
+        font-size: 0.88em;
+        background: var(--surface-sunken);
+        padding: 0.1rem 0.35rem;
+      }
+      .tok-keyword {
+        color: var(--accent);
+      } /* func, type, struct, if, return */
+      .tok-type {
+        color: var(--warning);
+      } /* int, string, bool, error */
+      .tok-string {
+        color: var(--solution);
+      } /* "quoted strings" */
+      .tok-comment {
+        color: var(--text-faint);
+        font-style: italic;
+      }
+      .tok-func {
+        color: #74a9ff;
+      } /* function names */
+      .tok-number {
+        color: var(--accent);
+      } /* 42, 3.14 */
+      .tok-generic {
+        color: var(--problem);
+      } /* T, ID in generics */
+      .tok-builtin {
+        color: #4dd9ff;
+      } /* make, len, append */
+      .tok-punct {
+        color: var(--text-muted);
+      } /* { } ( ) ; = : */
+      .tok-attr {
+        color: var(--accent);
+      } /* Nix attribute names */
+
+      /* --- Dependency tree / ASCII diagrams --- */
+      .dep-tree {
+        background: var(--surface-sunken);
+        border: 1px solid var(--border);
+        padding: 1rem 1.2rem;
+        margin: 1rem 0;
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        line-height: 1.7;
+        white-space: pre;
+        overflow-x: auto;
+      }
+      .dep-tree .root {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .dep-tree .ok {
+        color: var(--solution);
+      }
+      .dep-tree .unwanted {
+        color: var(--problem);
+      }
+
+      /* --- Inline node-and-arrow diagrams --- */
+      .diagram {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 1rem;
+        margin: 1rem 0;
+        background: var(--surface-raised);
+        border: 1px solid var(--border);
+      }
+      .node {
+        display: inline-block;
+        padding: 0.35rem 0.7rem;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 600;
+        background: var(--surface-sunken);
+        border: 1px solid var(--border-strong);
+      }
+      .node-core {
+        background: var(--accent);
+        color: var(--surface);
+        border-color: var(--accent);
+      }
+      .node-problem {
+        background: var(--problem);
+        color: var(--surface);
+        border-color: var(--problem);
+      }
+      .node-good {
+        background: var(--solution);
+        color: var(--surface);
+        border-color: var(--solution);
+      }
+      .arrow {
+        color: var(--text-faint);
+        font-family: var(--font-mono);
+      }
+
+      /* --- Grids (responsive) --- */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin: 1rem 0;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin: 1rem 0;
+      }
+
+      /* --- Inline TOC (alternative to sidebar) --- */
+      .toc {
+        background: var(--surface-raised);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        padding: 1rem 1.3rem;
+        margin: 1rem 0 1.5rem;
+      }
+      .toc h3 {
+        margin-bottom: 0.5rem;
+      }
+      .toc ul {
+        list-style: none;
+        padding: 0;
+      }
+      .toc li {
+        margin: 0.25rem 0;
+      }
+      .toc a {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .toc a:hover {
+        color: var(--accent);
+      }
+
+      /* --- Migration / numbered steps --- */
+      .migration-step {
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        gap: 1rem;
+        margin: 1rem 0;
+        padding: 1rem;
+        background: var(--surface-raised);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+      }
+      .migration-num {
+        font-family: var(--font-mono);
+        font-weight: 800;
+        font-size: 1.5rem;
+        color: var(--accent);
+        line-height: 1;
+      }
+      .migration-content h4 {
+        margin-bottom: 0.2rem;
+      }
+      .migration-content p {
+        margin-bottom: 0;
+        color: var(--text-muted);
+        font-size: 0.92rem;
+      }
+
+      /* --- Footer --- */
+      .footer {
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.8rem;
+        color: var(--text-faint);
+        font-family: var(--font-mono);
+      }
+
+      /* --- Responsive --- */
+      @media (min-width: 1024px) {
+        .sidebar {
+          display: block;
+        }
+      }
+      @media (max-width: 768px) {
+        .layout {
+          flex-direction: column;
+          padding: 1rem;
+        }
+        .top-bar {
+          padding: 0.6rem 1rem;
+          flex-wrap: wrap;
+          gap: 0.3rem;
+        }
+        .grid-2,
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+        .compare-header,
+        .compare-row {
+          grid-template-columns: 1fr;
+        }
+        .stat-grid,
+        .scorecard {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .migration-step {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Full-bleed top bar (optional — remove for quieter reports) -->
+    <div class="top-bar">
+      <span>Design proposal + Pareto plan</span>
+      <span>2026-12-19</span>
+      <span>nix-email / Stalwart 1.2.4</span>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar" data-nav>
+        <nav>
+          <div class="label">Contents</div>
+          <a href="#verdict">Verdict</a>
+          <a href="#pillars">Three pillars, sixteen requirements</a>
+          <a href="#ladder">The fact ladder</a>
+          <a href="#questions">The four questions</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#identity">Join keys and state</a>
+          <a href="#reliable">Reliability design</a>
+          <a href="#honest">Honesty design</a>
+          <a href="#spec">Link and pixel spec</a>
+          <a href="#ledger">Verification ledger</a>
+          <a href="#plan">Pareto plan</a>
+          <a href="#decisions">Decisions for the owner</a>
+          <a href="#ideas">Idea backlog</a>
+          <a href="#sources">Sources</a>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <div class="hero">
+          <div class="hero-shapes">
+            <div class="circle"></div>
+            <div class="square"></div>
+            <div class="tri"></div>
+          </div>
+          <div class="hero-badge">Design + plan, not a status report</div>
+          <h1>Honest e-mail tracking: a fact ladder, not an open rate</h1>
+          <p class="hero-subtitle">
+            What we can know about a sent message, what we can only infer, and
+            the plan for a tracker that never confuses the two - built on the
+            Stalwart 1.2.4 stack this flake already runs.
+          </p>
+        </div>
+
+        <div class="callout callout-warning">
+          <strong>Read this first</strong>
+          Everything marked <code>[SOURCE v1.2.4]</code> was read in the
+          vendored Stalwart source in the nix store on 2026-12-19. Per repo
+          doctrine those wire claims stay source-level until a demo-VM
+          transcript exists under <code>docs/probes/</code>. Nothing in this
+          document is built or deployed: every module, option and endpoint
+          named here is PROPOSED.
+        </div>
+
+        <h2 id="verdict"><span class="num">00</span>Verdict</h2>
+
+        <div class="stat-grid">
+          <div class="stat-card stat-good">
+            <div class="stat-value">9</div>
+            <div class="stat-label">FACT signals, no recipient cooperation needed</div>
+          </div>
+          <div class="stat-card stat-warn">
+            <div class="stat-value">2</div>
+            <div class="stat-label">INFERRED signals (link followed, pixel fetched)</div>
+          </div>
+          <div class="stat-card stat-bad">
+            <div class="stat-value">1</div>
+            <div class="stat-label">WEAK signal (read receipt)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">32</div>
+            <div class="stat-label">Stalwart claims read at v1.2.4, none pinned on the webhook path yet</div>
+          </div>
+          <div class="stat-card stat-warn">
+            <div class="stat-value">5</div>
+            <div class="stat-label">ways the webhook path can lose events</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">28</div>
+            <div class="stat-label">tasks in five phases</div>
+          </div>
+        </div>
+
+        <div class="strengths">
+          <div class="strength">
+            <div class="check">1</div>
+            <div class="text">
+              <strong>Server acceptance is a hard fact, and Stalwart already emits it.</strong>
+              <span
+                >The telemetry event <code>delivery.delivered</code> carries the
+                recipient MX hostname, the SMTP code and the response text
+                <code>[SOURCE v1.2.4]</code>. This flake already provisions a
+                Journal tracer for it, but journald drops the structured fields,
+                so today the trail cannot be keyed per message
+                <code>[TRANSCRIPT]</code>. A webhook tracer plus a small local
+                receiver closes that gap.</span
+              >
+            </div>
+          </div>
+          <div class="strength">
+            <div class="check">2</div>
+            <div class="text">
+              <strong>An "open" is not "a person opened it".</strong>
+              <span
+                >Apple's own documentation says Mail downloads remote content in
+                the background "regardless of whether you engage with the
+                email" <code>[WEB]</code>. The tracking pixel is a weak,
+                cohort-level inference. Use it only with consent and
+                disclosure, never as a per-person fact, never for personal
+                mail.</span
+              >
+            </div>
+          </div>
+          <div class="strength">
+            <div class="check">3</div>
+            <div class="text">
+              <strong>A click is stronger than an open and still an inference.</strong>
+              <span
+                >Microsoft documents that URLs "that don't have a valid
+                reputation are detonated asynchronously in the background"
+                <code>[WEB]</code>, and mail gateways rewrite links before
+                delivery. Classify every hit (human, known bot, unknown) and
+                say "link followed", not "clicked by".</span
+              >
+            </div>
+          </div>
+          <div class="strength">
+            <div class="check">4</div>
+            <div class="text">
+              <strong>Custom URLs are exactly how everyone does it.</strong>
+              <span
+                >Every link in the HTML body is rewritten to a tracker URL that
+                logs and redirects, and a 1x1 GIF is inserted once per
+                recipient. Both need a unique message per recipient (tokens
+                plus <code>Message-ID</code>). That is the composing layer's
+                job, so the plan adds a <code>services.mail-tracker</code>
+                module next to Stalwart rather than configuring Stalwart
+                itself.</span
+              >
+            </div>
+          </div>
+          <div class="strength">
+            <div class="check">5</div>
+            <div class="text">
+              <strong>Reliability is the hard part, and it is solvable.</strong>
+              <span
+                >Stalwart's webhook queue lives in memory and is lost on
+                restart; a failing receiver blocks the queue, and events age
+                out after <code>discardAfter</code> <code>[SOURCE v1.2.4]</code>.
+                The design therefore has four independent gap detectors and an
+                honest <code>unknown</code> state instead of a silent
+                "delivered".</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-solution">
+          <strong>Recommendation</strong>
+          Build in this order: transport facts (phase 1), loss detection
+          (phase 2), async feedback (phase 3), engagement (phase 4), relay leg
+          and polish (phase 5). Phase 0 pins every source-level claim on the
+          demo VM before any module is written. Phases 1 to 3 need no consent
+          and no public endpoint. Engagement tracking waits for the owner
+          decision D1.
+        </div>
+
+        <h2 id="pillars"><span class="num">01</span>Three pillars, sixteen requirements</h2>
+
+        <p>
+          RELIABLE, HONEST and FUNCTIONAL are not adjectives here. Each one
+          becomes a numbered requirement with a mechanism and a test, so a
+          reviewer can ask "which requirement does this code serve?".
+        </p>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="pillars">
+          <table>
+            <thead>
+              <tr>
+                <th>Id</th>
+                <th>Pillar</th>
+                <th>Requirement</th>
+                <th>Mechanism</th>
+                <th>Proof</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>R1</td>
+                <td>Reliable</td>
+                <td>No silent loss</td>
+                <td>Four independent gap detectors (counter check, age without fate, journal lines, pipeline canary)</td>
+                <td>VM test: stop the receiver, restart Stalwart, strand a message; each raises an <code>unknown</code> or an alert</td>
+              </tr>
+              <tr>
+                <td>R2</td>
+                <td>Reliable</td>
+                <td>At-least-once is assumed</td>
+                <td>Append-only write-ahead log of raw bodies; fold is idempotent on the event id</td>
+                <td>Feed the same signed batch twice; state and metrics unchanged</td>
+              </tr>
+              <tr>
+                <td>R3</td>
+                <td>Reliable</td>
+                <td>Persist before ack</td>
+                <td>Receiver appends to the log, flushes, then answers 2xx</td>
+                <td>Kill the tracker right after the 2xx; the event still folds after restart</td>
+              </tr>
+              <tr>
+                <td>R4</td>
+                <td>Reliable</td>
+                <td>Ordering is not assumed</td>
+                <td>Facts are a set per delivery; status is a pure function of that set (timestamps have one-second resolution)</td>
+                <td>Unit test folds shuffled and late events into the same status</td>
+              </tr>
+              <tr>
+                <td>R5</td>
+                <td>Reliable</td>
+                <td>Every gap is visible</td>
+                <td><code>unknown</code> is a first-class status that pages; nothing ever defaults to "delivered"</td>
+                <td>A queue entry vanishes without a terminal fact: status becomes <code>unknown</code></td>
+              </tr>
+              <tr>
+                <td>R6</td>
+                <td>Reliable</td>
+                <td>Rebuildable</td>
+                <td>SQLite event table is the source of truth; projections can be dropped and rebuilt</td>
+                <td>Rebuild from events equals the live projection</td>
+              </tr>
+              <tr>
+                <td>H1</td>
+                <td>Honest</td>
+                <td>Wording is bound to evidence</td>
+                <td>The vocabulary table in the fact ladder is the only allowed status text</td>
+                <td>API returns <code>tier</code> and <code>evidence</code> beside every status</td>
+              </tr>
+              <tr>
+                <td>H2</td>
+                <td>Honest</td>
+                <td>A tier on every signal</td>
+                <td>Typed enum <code>fact | inferred | weak | unknown</code> in the API and the UI</td>
+                <td>Schema test: a status without a tier does not validate</td>
+              </tr>
+              <tr>
+                <td>H3</td>
+                <td>Honest</td>
+                <td>No signal laundering</td>
+                <td>Fact metrics are never computed from inferred events; hit counts live in their own panel with their distortion note</td>
+                <td>Metric names carry the tier (<code>_fact_</code> vs <code>_inferred_</code>)</td>
+              </tr>
+              <tr>
+                <td>H4</td>
+                <td>Honest</td>
+                <td>Distortion is measured, not assumed</td>
+                <td>Seed-mailbox calibration ledger; estimated human hits shown beside raw hits</td>
+                <td>Seed test script writes per-provider false-hit rates</td>
+              </tr>
+              <tr>
+                <td>H5</td>
+                <td>Honest</td>
+                <td>Transparent to the recipient</td>
+                <td>Footer disclosure; the Send API refuses link or pixel tracking without a declared basis; Global Privacy Control honored</td>
+                <td>API test: tracking mode without basis is rejected</td>
+              </tr>
+              <tr>
+                <td>H6</td>
+                <td>Honest</td>
+                <td>Honest about itself</td>
+                <td>Coverage metrics: share of sends with a recorded queue id and with a terminal fact</td>
+                <td>Textfile exposes both; alert when coverage drops</td>
+              </tr>
+              <tr>
+                <td>F1</td>
+                <td>Functional</td>
+                <td>Send, get an id, ask for status</td>
+                <td><code>POST /v1/send</code> returns one <code>delivery_id</code> per recipient; <code>GET /v1/deliveries/{id}</code> returns the timeline with tiers</td>
+                <td>API round-trip test on the demo VM</td>
+              </tr>
+              <tr>
+                <td>F2</td>
+                <td>Functional</td>
+                <td>Facts flow to where they are used</td>
+                <td>Signed fan-out webhooks, EventCatalog events, Prometheus textfile</td>
+                <td>Exporter selftest plus a consumer receiving one event</td>
+              </tr>
+              <tr>
+                <td>F3</td>
+                <td>Functional</td>
+                <td>Outcomes, not just data</td>
+                <td>Suppression list on hard bounce or complaint; bounce-reason taxonomy; alerts on rejection bursts</td>
+                <td>Hard bounce adds a suppression; the next send to that address is refused</td>
+              </tr>
+              <tr>
+                <td>F4</td>
+                <td>Functional</td>
+                <td>One call for apps, zero change for untracked mail</td>
+                <td>Tracked mail goes through the Send API; plain SMTP submission keeps working untouched</td>
+                <td>Existing submission e2e stays green</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="ladder"><span class="num">02</span>The fact ladder</h2>
+
+        <p>
+          A sent message passes through many hands, and each hand leaves a
+          different quality of evidence. The ladder ranks every signal by what
+          it actually proves. The unit of tracking is the
+          <strong>delivery</strong>: one message for one recipient. A message
+          sent to three recipients has three independent fates, and Stalwart's
+          queue tracks them per recipient too.
+        </p>
+
+        <p>
+          Tiers used from here on:
+          <span class="badge badge-fixed">FACT</span> a server observed it;
+          <span class="badge badge-high">INFERRED</span> an observation that
+          needs interpretation;
+          <span class="badge badge-medium">WEAK</span> opt-in, rare and
+          forgeable.
+        </p>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="ladder">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Signal</th>
+                <th>Where it comes from</th>
+                <th>What it proves</th>
+                <th>Tier</th>
+                <th>First seen</th>
+                <th>How it is lost or distorted</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Queued by our server</td>
+                <td>The SMTP reply to the submission: <code>250 2.0.0 Message queued with id &lt;hex&gt;.</code></td>
+                <td>Our MTA accepted the message and gave it a queue id, the join key for everything below</td>
+                <td><span class="badge badge-fixed">FACT</span></td>
+                <td>Synchronous</td>
+                <td>A bare <code>250 ... Message queued for delivery.</code> has no id and does NOT mean queued: the same text is returned when a report is consumed or the message is discarded by the spam filter or a Sieve script <code>[SOURCE v1.2.4]</code></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Recipient MX accepted</td>
+                <td>Telemetry event <code>delivery.delivered</code>, emitted only when the data-phase reply code is 250, with hostname, code and text</td>
+                <td>The receiving MTA took the message for that recipient. It does not prove inbox placement</td>
+                <td><span class="badge badge-fixed">FACT</span></td>
+                <td>Seconds</td>
+                <td>Webhook loss (five modes, see reliability design)</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Deferred</td>
+                <td><code>queue.rescheduled</code> (next retry, expiry) and <code>delivery.dsn-temp-fail</code></td>
+                <td>A temporary failure happened and a retry is scheduled</td>
+                <td><span class="badge badge-fixed">FACT</span></td>
+                <td>Seconds</td>
+                <td>Webhook loss, but the queue still holds the message, so the reconciler can recover it</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Rejected</td>
+                <td><code>delivery.rcpt-to-rejected</code> and <code>delivery.message-rejected</code>, with code and text</td>
+                <td>The remote MTA refused the recipient or the message</td>
+                <td><span class="badge badge-fixed">FACT</span></td>
+                <td>Seconds</td>
+                <td>Webhook loss; the reconciler sees the queue entry</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Gave up</td>
+                <td><code>delivery.failed</code>: a temporary failure or an untried recipient reached its expiry time</td>
+                <td>The retry window elapsed; the delivery is over</td>
+                <td><span class="badge badge-fixed">FACT</span></td>
+                <td>Up to the queue expiry (days)</td>
+                <td>Webhook loss</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>Queue entry closed</td>
+                <td><code>delivery.completed</code></td>
+                <td>Bookkeeping: the queue entry was removed. This also happens when recipients expired</td>
+                <td><span class="badge badge-fixed">FACT</span></td>
+                <td>With the last recipient</td>
+                <td>Debug-level on 1.x: a webhook at <code>level: info</code> never receives it <code>[SOURCE v1.2.4]</code></td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>Late bounce</td>
+                <td>An inbound delivery status notification (<code>message/delivery-status</code>, RFC 3464) parsed from the feedback mailbox</td>
+                <td>The far side accepted first, then rejected. The only signal for post-acceptance failure</td>
+                <td><span class="badge badge-fixed">FACT</span></td>
+                <td>Minutes to days</td>
+                <td>Needs a join key back to the send; Stalwart has no parser for foreign reports at v1.2.4 <code>[SOURCE v1.2.4]</code></td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td>Complaint</td>
+                <td>An inbound abuse report (<code>message/feedback-report</code>, RFC 5965)</td>
+                <td>A provider sent a report claiming the recipient flagged the message</td>
+                <td><span class="badge badge-fixed">FACT</span></td>
+                <td>Hours to days</td>
+                <td>Only some providers send them; it is a fact about the report, not about intent</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td>Reply</td>
+                <td>An inbound message whose <code>In-Reply-To</code> or <code>References</code> names our <code>Message-ID</code></td>
+                <td>A human, or their automaton, replied. The strongest human signal there is</td>
+                <td><span class="badge badge-fixed">FACT</span></td>
+                <td>Any time</td>
+                <td>Needs a per-recipient <code>Message-ID</code>; auto-replies must be filtered</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td>Link followed</td>
+                <td><code>GET /c/&lt;token&gt;</code> answered with a redirect</td>
+                <td>Something holding the token navigated toward the destination</td>
+                <td><span class="badge badge-high">INFERRED</span></td>
+                <td>Instant</td>
+                <td>Scanners, link rewriting, prefetch, forwarding (the token travels with the message)</td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td>Pixel fetched</td>
+                <td><code>GET /o/&lt;token&gt;.gif</code> answered with the image</td>
+                <td>Something loaded the image</td>
+                <td><span class="badge badge-high">INFERRED</span></td>
+                <td>Instant</td>
+                <td>Background downloads regardless of engagement, image proxies, scanners; image blocking under-counts</td>
+              </tr>
+              <tr>
+                <td>12</td>
+                <td>Read receipt</td>
+                <td>An inbound disposition notification (<code>message/disposition-notification</code>, RFC 3798)</td>
+                <td>The recipient's client reported the message as displayed</td>
+                <td><span class="badge badge-medium">WEAK</span></td>
+                <td>Any time</td>
+                <td>The recipient must allow it, most never send one, and it can be forged</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card card-problem">
+          <h4>Not provable by anyone</h4>
+          <p>
+            Whether the message landed in the inbox or the junk folder, whether
+            a human read it, and who forwarded it. No tool on the market can
+            prove these from the sender's side. The UI says so once, in plain
+            words, instead of implying otherwise with a green "delivered".
+          </p>
+        </div>
+
+        <h3>The vocabulary: the only status text the tracker may produce</h3>
+
+        <p>
+          Requirement H1 made concrete. The API value is stable for machines,
+          the UI text is the whole truth, and the last column is the wording
+          that is forbidden because it claims more than the evidence.
+        </p>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Status vocabulary">
+          <table>
+            <thead>
+              <tr>
+                <th>API status</th>
+                <th>Tier</th>
+                <th>UI text</th>
+                <th>Never say</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>queued</code></td>
+                <td><span class="badge badge-fixed">FACT</span></td>
+                <td>Queued on our server (queue id <code>1a2b</code>)</td>
+                <td>"Sent"</td>
+              </tr>
+              <tr>
+                <td><code>accepted</code></td>
+                <td><span class="badge badge-fixed">FACT</span></td>
+                <td>Accepted by <code>mx1.example.net</code> (250) at 10:02:11. Inbox placement is unknown</td>
+                <td>"Delivered", "In the inbox"</td>
+              </tr>
+              <tr>
+                <td><code>handed_to_relay</code></td>
+                <td><span class="badge badge-fixed">FACT</span></td>
+                <td>Handed to the relay (<code>smtp.resend.com</code>) at 10:02:11. The last hop is not observed by us</td>
+                <td>"Delivered"</td>
+              </tr>
+              <tr>
+                <td><code>deferred</code></td>
+                <td><span class="badge badge-fixed">FACT</span></td>
+                <td>Deferred by <code>mx1.example.net</code> (421), retry due 10:32</td>
+                <td>"Failed"</td>
+              </tr>
+              <tr>
+                <td><code>rejected</code></td>
+                <td><span class="badge badge-fixed">FACT</span></td>
+                <td>Rejected by <code>mx1.example.net</code>: 550 5.1.1 User unknown</td>
+                <td>"Bounced" (a bounce is a report, see next row)</td>
+              </tr>
+              <tr>
+                <td><code>expired</code></td>
+                <td><span class="badge badge-fixed">FACT</span></td>
+                <td>Gave up after 3 days; last error 451 4.7.0 Greylisted</td>
+                <td>"Delivered"</td>
+              </tr>
+              <tr>
+                <td><code>bounced</code></td>
+                <td><span class="badge badge-fixed">FACT</span></td>
+                <td>Bounced after acceptance (delivery status 5.2.2, mailbox full)</td>
+                <td>Anything about the person's intent</td>
+              </tr>
+              <tr>
+                <td><code>complained</code></td>
+                <td><span class="badge badge-fixed">FACT</span></td>
+                <td>Abuse report received for this message</td>
+                <td>"Marked as spam by the user"</td>
+              </tr>
+              <tr>
+                <td><code>unknown</code></td>
+                <td><span class="badge badge-low">UNKNOWN</span></td>
+                <td>No fate recorded. The event may be lost or the message discarded; the queue has been checked</td>
+                <td>Any other status</td>
+              </tr>
+              <tr>
+                <td><code>inferred.link_followed</code></td>
+                <td><span class="badge badge-high">INFERRED</span></td>
+                <td>Link followed at 11:40 (inferred; classified as human, could still be a scanner)</td>
+                <td>"Clicked", "Visited"</td>
+              </tr>
+              <tr>
+                <td><code>inferred.pixel_fetched</code></td>
+                <td><span class="badge badge-high">INFERRED</span></td>
+                <td>Tracking image loaded at 10:03 (inferred; may be a background download)</td>
+                <td>"Opened", "Read", "Seen"</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="questions"><span class="num">03</span>The four questions</h2>
+
+        <div class="card card-solution">
+          <h4>1. Can we track that the server accepted it?</h4>
+          <p>
+            Yes, and this is the only hard end-to-end fact available without
+            the recipient's cooperation. Stalwart 1.2.4 emits
+            <code>delivery.delivered</code> with the MX hostname, the code and
+            the response text <code>[SOURCE v1.2.4]</code>. Two honest limits
+            apply:
+          </p>
+          <ul>
+            <li>
+              "Accepted" means the receiving MTA said 250. It can still bounce
+              later (ladder row 7) or file the message as junk (not provable).
+            </li>
+            <li>
+              With <code>services.mail-server.relay</code> set, the accepting
+              host is the smarthost, not the recipient. The tracker must label
+              that <code>handed_to_relay</code>. The last hop is then only
+              observable through the relay's own webhooks; Resend documents
+              delivery, bounce, complaint, open and click events, but no page
+              found states whether they fire for SMTP-sent mail
+              <code>[WEB]</code> <code>[UNVERIFIED]</code>.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card card-warning">
+          <h4>2. Should we track that a person opened it?</h4>
+          <p>
+            Not as a fact, because it is not one. Apple's legal page states
+            that Protect Mail Activity "downloads remote content in the
+            background by default - regardless of whether you engage with the
+            email", and routes it through two relays so the sender sees no
+            usable IP address <code>[WEB, fetched 2026-12-19]</code>. Resend's
+            own tracking documentation warns that other inboxes open mail
+            before delivering it to scan for malware <code>[WEB, quoted via
+            search, not re-fetched]</code>. Gmail serves images through its
+            own proxy <code>[WEB, via search]</code>; that it fetches them
+            before an open is reported by deliverability vendors only
+            <code>[UNVERIFIED]</code>. Image blocking cuts the other way: a
+            real open with no pixel hit.
+          </p>
+          <p>
+            So the pixel is wrong in both directions and cannot be corrected
+            per message. It is still usable as a cohort-level trend for
+            broadcast mail, with consent and disclosure. Decision rule:
+          </p>
+          <ul>
+            <li>Personal and correspondence mail: no pixel, no tracked links.</li>
+            <li>Transactional mail: links untracked unless a product reason exists; no pixel.</li>
+            <li>Marketing and broadcast mail with consent: allowed, shown as "image loaded (inferred)".</li>
+          </ul>
+        </div>
+
+        <div class="card card-solution">
+          <h4>3. Should we track link clicks?</h4>
+          <p>
+            Yes, as the stronger of the two inferences. A click is a
+            navigation toward a destination the sender chose, so it carries
+            more intent than an image load, and it survives image blocking.
+            The distorters are real, though. Microsoft documents that Safe
+            Links rewrites URLs during mail flow and that URLs without a valid
+            reputation "are detonated asynchronously in the background"
+            <code>[WEB, fetched 2026-12-19]</code>. That detonation registers
+            a hit on the sender's link is an inference, not a Microsoft
+            statement <code>[UNVERIFIED]</code>. The tracker therefore
+            classifies each hit (human, known bot, unknown), ignores prefetch
+            hints and HEAD requests, and stores the raw and the filtered count
+            side by side.
+          </p>
+        </div>
+
+        <div class="card">
+          <h4>4. Do most tracking tools use custom URLs?</h4>
+          <p>
+            Yes, two mechanisms, and the design uses the same ones. Every
+            <code>href</code> in the HTML part is rewritten to a tracker URL
+            that logs the hit and redirects to the stored destination, and a
+            1x1 transparent GIF is inserted once per recipient. Resend
+            documents exactly this: tracking is off by default per domain, and
+            once enabled "all tracked links in your emails will use your
+            tracking subdomain" <code>[WEB, fetched 2026-12-19]</code>. Both
+            mechanisms need a unique message per recipient, because the token
+            identifies the recipient. That is the composing layer's job, which
+            is why the plan adds a <code>services.mail-tracker</code> module
+            rather than a Stalwart setting.
+          </p>
+        </div>
+
+        <h2 id="architecture"><span class="num">04</span>Architecture</h2>
+
+        <p>
+          The design keeps Stalwart as the only MTA and adds one service beside
+          it. Stalwart pushes transport facts; the tracker also pulls queue
+          truth and reads the feedback mailbox; two public endpoints record
+          engagement hits. Every module, option and endpoint on this page is
+          PROPOSED.
+        </p>
+
+        <div class="card">
+          <h4>Figure 1. Five lanes</h4>
+          <p>
+            <span class="badge badge-fixed">FACT</span> lanes carry
+            server-side observations.
+            <span class="badge badge-high">INFERRED</span> lanes carry hits
+            that need interpretation. The full overview is committed as
+            <code>docs/architecture-understanding/2026-12-19_16-40-nix-email-tracking-proposed.svg</code>
+            with its D2 source beside it.
+          </p>
+          <p><strong>Transport facts, pushed by Stalwart</strong></p>
+          <div class="diagram">
+            <span class="node">Stalwart queue</span>
+            <span class="arrow">→</span>
+            <span class="node node-problem">WebHook tracer, in-memory queue</span>
+            <span class="arrow">→</span>
+            <span class="node">Hook receiver: verify HMAC, append to log</span>
+            <span class="arrow">→</span>
+            <span class="node node-core">Fold into SQLite</span>
+          </div>
+          <p><strong>Queue truth, pulled by the tracker</strong></p>
+          <div class="diagram">
+            <span class="node">Queue query</span>
+            <span class="arrow">→</span>
+            <span class="node">Reconciler</span>
+            <span class="arrow">→</span>
+            <span class="node node-core">SQLite, or an <code>unknown</code> flag</span>
+            <span class="node">Prometheus counters</span>
+            <span class="arrow">→</span>
+            <span class="node">Counter check</span>
+          </div>
+          <p><strong>Feedback, read from a mailbox</strong></p>
+          <div class="diagram">
+            <span class="node"><code>bounce@</code> mailbox over IMAP</span>
+            <span class="arrow">→</span>
+            <span class="node">DSN, ARF and MDN parser</span>
+            <span class="arrow">→</span>
+            <span class="node node-core">SQLite</span>
+          </div>
+          <p><strong>Engagement hits, public endpoints</strong></p>
+          <div class="diagram">
+            <span class="node">Recipient mail client</span>
+            <span class="arrow">→</span>
+            <span class="node node-problem"><code>/c/</code> redirect, <code>/o/</code> pixel</span>
+            <span class="arrow">→</span>
+            <span class="node">Hit classification</span>
+            <span class="arrow">→</span>
+            <span class="node node-core">SQLite, tier inferred</span>
+          </div>
+          <p><strong>Out</strong></p>
+          <div class="diagram">
+            <span class="node node-core">SQLite</span>
+            <span class="arrow">→</span>
+            <span class="node">Query API</span>
+            <span class="arrow">→</span>
+            <span class="node">Apps</span>
+            <span class="node">InboxClean</span>
+            <span class="node">EventCatalog</span>
+            <span class="node">Textfile metrics</span>
+            <span class="arrow">→</span>
+            <span class="node">Prometheus</span>
+          </div>
+        </div>
+
+        <h3>Components</h3>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Components">
+          <table>
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Where</th>
+                <th>Status</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>WebHook tracer object</td>
+                <td>New option <code>services.mail-server.deliveryTracking.webhook</code>, rendered as a second entry in the existing tracer list</td>
+                <td><span class="badge badge-medium">PROPOSED</span></td>
+                <td>One object of the 1.x <code>WebHook</code> registry type. Applied as an upsert on a fixed id, never as a scoped reconcile: a scope of <code>@type = WebHook</code> would delete a consumer's own SIEM webhook</td>
+              </tr>
+              <tr>
+                <td>Journal include set, two lines</td>
+                <td><code>modules/mail-server.nix</code>, the existing tracer's event list</td>
+                <td><span class="badge badge-medium">PROPOSED</span></td>
+                <td>Adds <code>telemetry.webhook-error</code> and <code>telemetry.events-dropped</code> (both Warn) so a failing webhook is visible in the journal, which a webhook can never report about itself</td>
+              </tr>
+              <tr>
+                <td>Tracker service</td>
+                <td>New module <code>services.mail-tracker</code>, one systemd unit</td>
+                <td><span class="badge badge-medium">PROPOSED</span></td>
+                <td>Hook receiver, fold, Send API, Query API, public endpoints, feedback monitor, reconciler, metrics. Python 3 standard library in the repo's <code>writers</code> idiom, state in <code>/var/lib/mail-tracker</code></td>
+              </tr>
+              <tr>
+                <td>Feedback mailbox</td>
+                <td>An account provisioned by the wrapper, polled over IMAPS</td>
+                <td><span class="badge badge-medium">PROPOSED</span></td>
+                <td>Copies the <code>dmarc-monitor</code> idiom (local mailbox, IMAP poll, cache and <code>ReadWritePaths</code> traps handled the same way)</td>
+              </tr>
+              <tr>
+                <td>Consumer layers</td>
+                <td>SystemNix</td>
+                <td><span class="badge badge-medium">PROPOSED</span></td>
+                <td>sops secrets (signature key, API tokens, mailbox password), DNS and TLS for the tracking host, reverse proxy with rate limits on the two public paths, Prometheus scrape, alert routing, backup of the state directory</td>
+              </tr>
+              <tr>
+                <td>Catalog events</td>
+                <td><code>scripts/export-catalog.py</code> data</td>
+                <td><span class="badge badge-medium">PROPOSED</span></td>
+                <td>A <code>Mail Tracker</code> service whose inferred events carry <code>tier: inferred</code> in the payload. The exporter's pins apply unchanged (version lockstep, no badges, resolving <code>appliesTo</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>The webhook tracer object</h3>
+
+        <p>
+          Shape of the proposed object in the plan dialect. The keys are the
+          fields of the 1.x <code>WebHook</code> registry struct
+          <code>[SOURCE v1.2.4]</code>; three of the nineteen events are
+          shown.
+        </p>
+
+        <pre><code>{
+  "@type": "WebHook",
+  "enable": true,
+  "url": "http://127.0.0.1:8098/hooks/stalwart",
+  "level": "debug",
+  "lossy": false,
+  "throttle": 1000,
+  "discardAfter": 600000,
+  "timeout": 5000,
+  "eventsPolicy": "include",
+  "events": {
+    "queue.authenticated-message-queued": true,
+    "delivery.delivered": true,
+    "delivery.completed": true
+  },
+  "signatureKey": { "@type": "File", "filePath": "&lt;systemd credential&gt;" }
+}</code></pre>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Webhook include set">
+          <table>
+            <thead>
+              <tr>
+                <th>Group</th>
+                <th>Events</th>
+                <th>Count</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Queue</td>
+                <td><code>queue.message-queued</code>, <code>queue.authenticated-message-queued</code>, <code>queue.dsn-queued</code>, <code>queue.rescheduled</code></td>
+                <td>4</td>
+              </tr>
+              <tr>
+                <td>Delivery</td>
+                <td><code>delivery.attempt-start</code>, <code>delivery.delivered</code>, <code>delivery.completed</code>, <code>delivery.failed</code>, <code>delivery.rcpt-to-rejected</code>, <code>delivery.rcpt-to-failed</code>, <code>delivery.message-rejected</code>, <code>delivery.dsn-success</code>, <code>delivery.dsn-temp-fail</code>, <code>delivery.dsn-perm-fail</code>, <code>delivery.double-bounce</code></td>
+                <td>11</td>
+              </tr>
+              <tr>
+                <td>Ingest</td>
+                <td><code>message-ingest.ham</code>, <code>message-ingest.spam</code>, <code>message-ingest.error</code>, <code>message-ingest.duplicate</code></td>
+                <td>4</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Differences from the Journal tracer's include set
+          (<code>modules/mail-server.nix:1369</code>): the five overload
+          events stay out, because they describe the server and not a
+          message, and two delivery events come in.
+          <code>delivery.attempt-start</code> is the only event that ties a
+          delivery attempt's <code>spanId</code> to a <code>queueId</code>, and
+          every other <code>delivery.*</code> event carries only the span.
+          <code>delivery.rcpt-to-failed</code> records a transport error at
+          recipient time, which is a deferral rather than a rejection.
+        </p>
+
+        <p>
+          One body as the receiver will see it. The shape is source-read: the
+          event <code>id</code> joins the decimal timestamp, a per-process
+          counter and the numeric event type, <code>createdAt</code> is RFC
+          3339 to the second, <code>data</code> holds the event's keys
+          <code>[SOURCE v1.2.4]</code>. The values are invented; the first
+          demo-VM capture (task T01) replaces this block.
+        </p>
+
+        <pre><code>POST /hooks/stalwart HTTP/1.1
+Content-Type: application/json
+X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
+
+{
+  "events": [
+    {
+      "id": "17661529371279",
+      "createdAt": "2026-12-19T15:22:17Z",
+      "type": "delivery.delivered",
+      "data": {
+        "spanId": 84213,
+        "hostname": "mx1.example.net",
+        "to": "reader@example.net",
+        "code": 250,
+        "details": "2.0.0 OK: queued as 4812",
+        "elapsed": 184
+      }
+    }
+  ]
+}</code></pre>
+
+        <h2 id="identity"><span class="num">05</span>Join keys and state</h2>
+
+        <p>
+          A tracking system is only as good as its join keys. Each one below
+          ties one observation to one delivery.
+        </p>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="identity">
+          <table>
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Minted by</th>
+                <th>Lives in</th>
+                <th>Joins</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>delivery_id</code></td>
+                <td>Tracker, at send time</td>
+                <td>Database and API</td>
+                <td>The unit itself: one message for one recipient</td>
+                <td>Opaque, not guessable, never derived from the address</td>
+              </tr>
+              <tr>
+                <td><code>queue_id</code></td>
+                <td>Stalwart</td>
+                <td>The SMTP reply (hex) and the <code>queueId</code> key of queue events and <code>delivery.attempt-start</code></td>
+                <td>Tracker to Stalwart's events</td>
+                <td>Decimal in the JSON payloads, hex in the reply <code>[SOURCE v1.2.4]</code></td>
+              </tr>
+              <tr>
+                <td>Attempt <code>spanId</code></td>
+                <td>Stalwart, per delivery attempt</td>
+                <td>Every <code>delivery.*</code> event</td>
+                <td>Outcome events to the <code>queueId</code>, learned from <code>delivery.attempt-start</code></td>
+                <td>Why that Debug-level event has to be in the set</td>
+              </tr>
+              <tr>
+                <td><code>Message-ID</code></td>
+                <td>Tracker, per recipient</td>
+                <td>The message header</td>
+                <td>Replies, read receipts (<code>Original-Message-Id</code>), delivery notifications (<code>Original-Message-ID</code>)</td>
+                <td>One id per recipient is what makes engagement signals attributable</td>
+              </tr>
+              <tr>
+                <td>Open and click tokens</td>
+                <td>Tracker, 128 random bits each</td>
+                <td>URL paths only</td>
+                <td>A hit to a delivery</td>
+                <td>No personal data in a URL; the mapping exists only in the database</td>
+              </tr>
+              <tr>
+                <td>Return path</td>
+                <td>Tracker, at <code>MAIL FROM</code></td>
+                <td>The envelope</td>
+                <td>Asynchronous reports to a delivery without parsing their body</td>
+                <td>Variable-envelope return path, optional. Whether Stalwart accepts such a sender on an authenticated submission is <code>[UNVERIFIED]</code> (probe T04)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>State is a function of facts</h3>
+
+        <p>
+          The fold never stores a status. It stores the set of facts observed
+          for a delivery; the status is computed when someone asks. This is
+          what makes ordering irrelevant (requirement R4): a bounce arriving
+          after an acceptance simply adds a fact, and any two fold orders
+          produce the same set.
+        </p>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Fold rules">
+          <table>
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Keys used</th>
+                <th>Effect on the fact set</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>queue.authenticated-message-queued</code>, <code>queue.message-queued</code></td>
+                <td><code>queueId</code>, <code>to[]</code>, <code>expires</code></td>
+                <td>Binds the queue id to the prepared deliveries; an unknown queue id creates untracked delivery rows</td>
+              </tr>
+              <tr>
+                <td><code>delivery.attempt-start</code></td>
+                <td><code>spanId</code>, <code>queueId</code>, <code>to[]</code></td>
+                <td>Records the span to queue mapping for the events that carry only a span</td>
+              </tr>
+              <tr>
+                <td><code>delivery.delivered</code></td>
+                <td><code>spanId</code>, <code>to</code>, <code>hostname</code>, <code>code</code>, <code>details</code></td>
+                <td>Adds the acceptance fact for that recipient</td>
+              </tr>
+              <tr>
+                <td><code>delivery.rcpt-to-rejected</code>, <code>delivery.message-rejected</code></td>
+                <td><code>code</code>, <code>details</code>, <code>hostname</code></td>
+                <td>Adds a rejection fact for a 5xx code, a deferral fact for a 4xx code</td>
+              </tr>
+              <tr>
+                <td><code>delivery.rcpt-to-failed</code></td>
+                <td><code>causedBy</code>, <code>hostname</code>, <code>to</code></td>
+                <td>Adds a deferral fact: the connection failed, the attempt is retried</td>
+              </tr>
+              <tr>
+                <td><code>queue.rescheduled</code>, <code>delivery.dsn-temp-fail</code>, <code>delivery.dsn-perm-fail</code></td>
+                <td><code>spanId</code>, <code>nextRetry</code>, <code>expires</code>, <code>details</code>, <code>total</code></td>
+                <td>Adds or refreshes the deferral or failure detail with the next retry time and the retry count</td>
+              </tr>
+              <tr>
+                <td><code>delivery.failed</code></td>
+                <td><code>queueId</code>, <code>to</code>, <code>reason</code></td>
+                <td>Adds the expiry fact: the delivery is over</td>
+              </tr>
+              <tr>
+                <td><code>delivery.completed</code></td>
+                <td><code>spanId</code></td>
+                <td>Bookkeeping only. A recipient without an outcome at this point is flagged <code>unknown</code></td>
+              </tr>
+              <tr>
+                <td>Inbound report, reply or receipt</td>
+                <td>Envelope recipient, <code>In-Reply-To</code>, <code>Original-Message-ID</code></td>
+                <td>Adds the bounce, complaint or reply fact to the matching delivery</td>
+              </tr>
+              <tr>
+                <td><code>/c/</code> or <code>/o/</code> hit</td>
+                <td>Token</td>
+                <td>Adds an inferred hit with its classification, never a fact</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="reliable"><span class="num">06</span>Reliability design</h2>
+
+        <p>
+          Stalwart delivers webhook events at least once, from memory, on a
+          best-effort schedule. That is fine for dashboards and not fine for a
+          system whose job is to say "we lost this". So the receiver is built
+          for duplicates, and the tracker has four independent ways to notice a
+          loss. What the source says about the webhook path at v1.2.4:
+        </p>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="reliable">
+          <table>
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>What 1.2.4 does</th>
+                <th>Consequence</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Durability</td>
+                <td>Pending events live in a vector inside the tracer task; the loop ends without a flush when its channel closes</td>
+                <td>A Stalwart restart, or a tracer re-created by a reload, loses whatever was pending</td>
+                <td><code>crates/common/src/telemetry/webhooks/mod.rs:38-44</code>, <code>:76</code></td>
+              </tr>
+              <tr>
+                <td>Capacity</td>
+                <td>At most 65,536 pending events; beyond that they are counted and dropped</td>
+                <td>A burst larger than the cap while the receiver is slow is lost</td>
+                <td><code>crates/common/src/telemetry/webhooks/mod.rs:34</code>, <code>:66-72</code>, <code>:134-139</code></td>
+              </tr>
+              <tr>
+                <td>Age-out</td>
+                <td>Events older than <code>discardAfter</code> (default 300,000 ms) are dropped on arrival and before a retry</td>
+                <td>A receiver outage longer than the window loses events even after recovery</td>
+                <td><code>crates/common/src/telemetry/webhooks/mod.rs:42</code>, <code>:66</code>, <code>:112</code>, <code>:153-157</code>; <code>crates/registry/src/schema/structs_impl.rs:88808</code></td>
+              </tr>
+              <tr>
+                <td>Retry</td>
+                <td>One POST in flight; a failed payload is retried after <code>throttle</code> (default 1,000 ms) until it ages out; any 2xx is success</td>
+                <td>At-least-once with duplicates, and a failing payload blocks newer events behind it</td>
+                <td><code>crates/common/src/telemetry/webhooks/mod.rs:110-114</code>, <code>:144</code>, <code>:266</code></td>
+              </tr>
+              <tr>
+                <td>Sender failure</td>
+                <td>A failed delivery task discards its batch and reports it</td>
+                <td>Rare, but a whole batch at once</td>
+                <td><code>crates/common/src/telemetry/webhooks/mod.rs:161-176</code></td>
+              </tr>
+              <tr>
+                <td>Signature</td>
+                <td>HMAC-SHA256 over the raw body with <code>signatureKey</code>, base64 in <code>X-Signature</code>; no header when the key is empty</td>
+                <td>Always set a key and verify it in constant time</td>
+                <td><code>crates/common/src/telemetry/webhooks/mod.rs:238-245</code>, <code>:254</code></td>
+              </tr>
+              <tr>
+                <td>Subscription filter</td>
+                <td>A listed event is enabled only if the webhook <code>level</code> also admits the event's own level; <code>telemetry.webhook-error</code> can never be delivered to a webhook; a webhook with no enabled event gets a config warning and no events</td>
+                <td><code>level</code> must be <code>debug</code> on 1.x; the webhook's own failure is visible only in the journal</td>
+                <td><code>crates/common/src/config/telemetry.rs:646-658</code>, <code>:662-666</code></td>
+              </tr>
+              <tr>
+                <td>Upstream channel</td>
+                <td>Each subscriber has a channel of 8,192 batches; when it is full, a lossy subscriber keeps only Error-level events beyond 32,768 per batch, a non-lossy one truncates at 524,288</td>
+                <td>Keep <code>lossy</code> false; drops surface as <code>telemetry.events-dropped</code></td>
+                <td><code>crates/trc/src/ipc/subscriber.rs:22-23</code>, <code>:59-72</code>, <code>:114</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card card-problem">
+          <h4>The five ways an event can go missing</h4>
+          <ol>
+            <li>Stalwart restarts, or a reload re-creates the tracer.</li>
+            <li>The receiver is down longer than <code>discardAfter</code>.</li>
+            <li>More than 65,536 events pile up behind a slow receiver.</li>
+            <li>The delivery task fails and discards its batch.</li>
+            <li>The tracer's <code>level</code> is too low, so an event was never subscribed at all.</li>
+          </ol>
+        </div>
+
+        <h3>Four independent gap detectors</h3>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Gap detectors">
+          <table>
+            <thead>
+              <tr>
+                <th>Detector</th>
+                <th>How it works</th>
+                <th>Catches</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Counter check</td>
+                <td>Stalwart counts every event of a type in a per-event counter that it exports as a Prometheus series <code>[SOURCE v1.2.4]</code>, and the demo-VM transcript lists the series for queued messages, delivery attempts, completed entries and DSN successes <code>[TRANSCRIPT]</code>. Per Stalwart process incarnation, the tracker compares each counter's delta with the number of matching events it ingested</td>
+                <td>Modes 1 to 4, including a loss the queue no longer remembers</td>
+              </tr>
+              <tr>
+                <td>Age without fate</td>
+                <td>A delivery still <code>queued</code> after 30 minutes triggers a queue query: present means <code>deferred</code> with its retry time, absent without a terminal fact means <code>unknown</code></td>
+                <td>Modes 1 to 4 for messages still in or recently out of the queue</td>
+              </tr>
+              <tr>
+                <td>Journal lines</td>
+                <td><code>telemetry.webhook-error</code> lands in the journal once the include set gains it; "Resumed webhook deliveries" closes the incident</td>
+                <td>Modes 2 to 4, as they happen</td>
+              </tr>
+              <tr>
+                <td>Pipeline canary</td>
+                <td>The tracker sends itself one message an hour and requires an <code>accepted</code> fact within 15 minutes</td>
+                <td>Anything that breaks the whole path, including mode 5 and its own bugs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Storage</h3>
+
+        <ul>
+          <li>
+            <strong>Write-ahead log first.</strong> The receiver verifies the
+            signature, appends the raw body with a monotonically increasing
+            sequence number, flushes, and only then answers 2xx (R3).
+          </li>
+          <li>
+            <strong>Idempotent fold.</strong> Each event is inserted with
+            <code>INSERT OR IGNORE</code> on (<code>id</code>,
+            <code>createdAt</code>), because the counter in the id restarts
+            with the process (R2).
+          </li>
+          <li>
+            <strong>Rebuildable.</strong> The event table is the source of
+            truth; the delivery projection can be dropped and rebuilt from it
+            (R6). Raw bodies are kept for seven days for replay.
+          </li>
+          <li>
+            <strong>Hardened unit.</strong> The same systemd hardening as
+            <code>dmarc-monitor</code>; the state directory is created through
+            tmpfiles at boot, never through a dash-prefixed
+            <code>ReadWritePaths</code> (AGENTS.md, systemd namespace traps).
+          </li>
+        </ul>
+
+        <div class="issue issue-critical">
+          <span class="severity severity-critical">Blocking for honesty</span>
+          <h3>A webhook alone would silently under-report</h3>
+          <div class="where">crates/common/src/telemetry/webhooks/mod.rs:38-44</div>
+          <p>
+            A tracker built on the webhook alone would call a delivery
+            "unknown" only when someone looked, and nothing would ever say
+            that events had been lost. The four detectors and the
+            <code>unknown</code> status are not polish; they are what makes
+            the word "accepted" mean something.
+          </p>
+        </div>
+
+        <div class="issue issue-important">
+          <span class="severity severity-important">Important</span>
+          <h3>A misleveled webhook is subscribed to nothing, quietly</h3>
+          <div class="where">crates/common/src/config/telemetry.rs:646-666</div>
+          <p>
+            At <code>level: info</code> the Debug-level fate events
+            (<code>delivery.completed</code>, <code>delivery.attempt-start</code>,
+            <code>delivery.dsn-success</code>) never reach the webhook, and a
+            webhook whose listed events are all filtered out only raises a
+            config warning. The eval contract therefore pins
+            <code>level = "debug"</code> together with the include list.
+          </p>
+        </div>
+
+        <h2 id="honest"><span class="num">07</span>Honesty design</h2>
+
+        <h3>Consent gating by construction</h3>
+
+        <p>
+          The Send API cannot express "track this person" without saying why.
+          A request that asks for tracked links or a pixel must carry a basis
+          and a disclosure version; without them the tracker refuses with a
+          422 and records the attempt. The basis is stored with the delivery,
+          so every inferred hit has an audit trail.
+        </p>
+
+        <pre><code>POST /v1/send
+{
+  "from": "no-reply@example.org",
+  "to": ["reader@example.net"],
+  "subject": "Friday digest",
+  "html": "&lt;p&gt;Hello, &lt;a href=\"https://example.org/post/1\"&gt;read more&lt;/a&gt;&lt;/p&gt;",
+  "text": "Hello, read more: https://example.org/post/1",
+  "category": "broadcast",
+  "tracking": { "mode": "links_and_pixel", "basis": "consent", "disclosure": "v1" }
+}
+
+200 OK
+{ "deliveries": [ { "delivery_id": "d_7Kq2", "to": "reader@example.net", "queue_id": "0x1a2b" } ] }</code></pre>
+
+        <p>
+          PROPOSED API, illustrative values. The status answer carries the tier
+          and the evidence beside the status:
+        </p>
+
+        <pre><code>GET /v1/deliveries/d_7Kq2
+
+{
+  "delivery_id": "d_7Kq2",
+  "to": "reader@example.net",
+  "status": "accepted",
+  "tier": "fact",
+  "evidence": { "hostname": "mx1.example.net", "code": 250, "at": "2026-12-19T15:22:17Z" },
+  "timeline": [
+    { "at": "2026-12-19T15:22:16Z", "type": "queued", "tier": "fact" },
+    { "at": "2026-12-19T15:22:17Z", "type": "accepted", "tier": "fact", "code": 250 }
+  ]
+}</code></pre>
+
+        <h3>The distortion ledger</h3>
+
+        <p>
+          Every known way an engagement hit lies, with the evidence class of
+          each row. Rows marked <code>[UNVERIFIED]</code> are exactly what the
+          seed test measures.
+        </p>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Distortion ledger">
+          <table>
+            <thead>
+              <tr>
+                <th>Distorter</th>
+                <th>Effect</th>
+                <th>Mechanism</th>
+                <th>Evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Apple Mail Privacy Protection</td>
+                <td>Opens: false positives</td>
+                <td>Remote content is downloaded in the background regardless of engagement, through two relays that hide the recipient's address</td>
+                <td>Apple legal page, fetched 2026-12-19 <code>[WEB]</code></td>
+              </tr>
+              <tr>
+                <td>Gmail image proxy</td>
+                <td>Opens: distorted</td>
+                <td>Images are served through Google's proxy when the user opens a message; that they are fetched before an open is vendor lore</td>
+                <td>Google Workspace admin help, via search only <code>[WEB]</code>; pre-fetch <code>[UNVERIFIED]</code></td>
+              </tr>
+              <tr>
+                <td>Microsoft Safe Links</td>
+                <td>Clicks: false positives</td>
+                <td>URLs are rewritten during mail flow and unknown-reputation URLs are detonated in the background</td>
+                <td>Microsoft Learn, fetched 2026-12-19 <code>[WEB]</code>; that detonation reaches the sender's link is an inference</td>
+              </tr>
+              <tr>
+                <td>Mail gateways and antivirus scanners</td>
+                <td>Opens and clicks: false positives</td>
+                <td>Every URL and image is fetched before delivery</td>
+                <td>Resend documents the false open, via search only <code>[WEB]</code>; rate <code>[UNVERIFIED]</code></td>
+              </tr>
+              <tr>
+                <td>Image blocking</td>
+                <td>Opens: false negatives</td>
+                <td>Text-only clients and privacy settings never fetch the pixel</td>
+                <td>Mechanism <code>[UNVERIFIED rate]</code></td>
+              </tr>
+              <tr>
+                <td>Forwarding</td>
+                <td>Opens and clicks: false attribution</td>
+                <td>The token travels with the forwarded message</td>
+                <td>Mechanism <code>[UNVERIFIED rate]</code></td>
+              </tr>
+              <tr>
+                <td>Prefetch and link previews</td>
+                <td>Clicks: false positives</td>
+                <td>Browsers and clients follow links ahead of the user</td>
+                <td>Mechanism <code>[UNVERIFIED rate]</code>; prefetch hints are filterable</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          <strong>Calibration protocol.</strong> Once per quarter the tracker
+          sends 20 messages to each of five seed mailboxes (Apple Mail with
+          protection on, Gmail web, Outlook with Safe Links, ProtonMail,
+          Thunderbird with defaults) and opens none of them. Hits within 24
+          hours are the false-hit rate per provider. The rates are stored as a
+          ledger, and the hit panel shows raw hits and estimated human hits
+          side by side.
+        </p>
+
+        <h3>Hit classification</h3>
+
+        <ul>
+          <li>Count only <code>GET</code> requests; a <code>HEAD</code> is recorded and excluded.</li>
+          <li>Ignore requests that announce themselves: <code>Sec-Purpose: prefetch</code>, <code>Purpose: prefetch</code>, <code>X-Purpose: preview</code>.</li>
+          <li>Classify the user agent into human, known bot or unknown, and store the class beside the hit.</li>
+          <li>Honor <code>Sec-GPC: 1</code> and <code>DNT: 1</code>: the link still redirects, the hit is not recorded.</li>
+          <li>Report unique hits per token, network prefix and class within 30 minutes, and raw hits separately.</li>
+        </ul>
+
+        <h3>Data minimization</h3>
+
+        <ul>
+          <li>Addresses are stored as a /24 (IPv4) or /64 (IPv6) prefix; the full address is never written.</li>
+          <li>The user agent is reduced to a class and a family name.</li>
+          <li>No cookies, no fingerprinting, no third-party script, no storage of the destination page's content.</li>
+          <li>Hit events are deleted after 90 days; transport facts stay, because they are the operational record.</li>
+        </ul>
+
+        <div class="callout callout-warning">
+          <strong>Not legal advice</strong>
+          In the European Union, storing or accessing information on a
+          person's device generally needs informed consent under Article 5(3)
+          of the ePrivacy Directive, and pixels and redirect links are usually
+          read as such (Germany enforces this as section 25 TDDDG). Get a
+          review of the consent flow and the disclosure text before phase 4
+          is enabled for anyone but test accounts.
+        </div>
+
+        <h2 id="spec"><span class="num">08</span>Link and pixel spec</h2>
+
+        <h3>Link rewriting</h3>
+
+        <ul>
+          <li>Rewrite every absolute <code>http</code> and <code>https</code> <code>href</code> in the HTML part to <code>https://t.&lt;domain&gt;/c/&lt;token&gt;</code>, one token per link per recipient.</li>
+          <li>Answer with <code>302 Found</code> and the destination stored at send time. There is no other way to choose a destination, so the endpoint cannot be used as an open redirect.</li>
+          <li>Keep the plain-text alternative verbatim. Text-only readers are untracked, and saying so is cheaper than pretending.</li>
+        </ul>
+
+        <pre><code>HTTP/1.1 302 Found
+Location: https://example.org/post/1
+Cache-Control: no-store
+Referrer-Policy: no-referrer
+X-Robots-Tag: noindex, nofollow
+X-Content-Type-Options: nosniff
+Content-Length: 0</code></pre>
+
+        <div class="compare-header">
+          <div class="compare-before">Before</div>
+          <div class="compare-after">After</div>
+        </div>
+        <div class="compare-row">
+          <div><code>&lt;a href="https://example.org/post/1"&gt;read more&lt;/a&gt;</code></div>
+          <div><code>&lt;a href="https://t.example.org/c/k3Jd0QxP2aLm9RvT"&gt;read more&lt;/a&gt;</code></div>
+        </div>
+
+        <h3>The pixel</h3>
+
+        <ul>
+          <li>One <code>&lt;img&gt;</code> with a 1x1 size and an empty <code>alt</code>, pointing at <code>https://t.&lt;domain&gt;/o/&lt;token&gt;.gif</code>.</li>
+          <li>The response is a minimal transparent GIF with headers that forbid caching, so a cached image is never counted twice and a proxy never masks the fetch.</li>
+          <li>No pixel in the plain-text part, by definition; no pixel at all when the tracking mode does not include it.</li>
+        </ul>
+
+        <pre><code>HTTP/1.1 200 OK
+Content-Type: image/gif
+Cache-Control: no-store, no-cache, must-revalidate, max-age=0
+Pragma: no-cache
+Expires: 0
+X-Robots-Tag: noindex, nofollow</code></pre>
+
+        <div class="card card-problem">
+          <h4>Never track these</h4>
+          <ul>
+            <li><code>mailto:</code> links, anchors, relative URLs and form actions.</li>
+            <li>The <code>List-Unsubscribe</code> header and the unsubscribe link in the body.</li>
+            <li>Magic links, password resets, signed or token-bearing URLs and payment links: a tracked redirect would put the tracker in the authentication path.</li>
+            <li>Personal and correspondence mail, in any form.</li>
+          </ul>
+        </div>
+
+        <h2 id="ledger"><span class="num">09</span>Verification ledger</h2>
+
+        <p>
+          Every claim in this plan, with where it comes from and what would pin
+          it. Evidence classes: <code>[SOURCE v1.2.4]</code> read in the
+          vendored Stalwart source under
+          <code>/nix/store/wb1s39m4z66bym1iiky6dsl1g4zkg06d-source</code> on
+          2026-12-19; <code>[REPO]</code> read in this flake's tree;
+          <code>[TRANSCRIPT]</code> already pinned by a demo-VM transcript or a
+          VM test; <code>[WEB]</code> fetched from the named page;
+          <code>[UNVERIFIED]</code> believed but not checked.
+        </p>
+
+        <h3>Stalwart 1.2.4, source-read</h3>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Stalwart claims">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Claim</th>
+                <th>Where</th>
+                <th>Pinned by</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>The queued submission path answers <code>250 2.0.0 Message queued with id &lt;hex&gt;.</code></td>
+                <td><code>crates/smtp/src/inbound/data.rs:944</code></td>
+                <td>T03</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>A report sent to a configured report address is consumed by the analyzer and acknowledged with the bare <code>250 2.0.0 Message queued for delivery.</code></td>
+                <td><code>crates/smtp/src/inbound/data.rs:555-566</code></td>
+                <td>T03</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>The spam-filter discard path answers with the same bare 250</td>
+                <td><code>crates/smtp/src/inbound/data.rs:646</code></td>
+                <td>T03</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>The Sieve discard path answers with the same bare 250</td>
+                <td><code>crates/smtp/src/inbound/data.rs:808</code></td>
+                <td>T03</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><code>queue.authenticated-message-queued</code> carries spanId, queueId, from, to[], size, nextRetry, nextDsn, expires</td>
+                <td><code>crates/smtp/src/queue/spool.rs:745-767</code></td>
+                <td>T01</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td><code>delivery.attempt-start</code> gets a fresh span and carries the queueId</td>
+                <td><code>crates/smtp/src/outbound/delivery.rs:81-87</code></td>
+                <td>T01</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>The outbound session runs under that same span, so <code>delivery.delivered</code> (emitted only for reply code 250, with hostname, to, code, details, elapsed) joins the attempt</td>
+                <td><code>crates/smtp/src/outbound/delivery.rs:551</code>, <code>crates/smtp/src/outbound/session.rs:329-339</code></td>
+                <td>T01</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td><code>delivery.rcpt-to-rejected</code> carries code and details</td>
+                <td><code>crates/smtp/src/outbound/session.rs:249-258</code></td>
+                <td>T01</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td><code>delivery.rcpt-to-failed</code> is a transport error at recipient time, with a cause</td>
+                <td><code>crates/smtp/src/outbound/session.rs:277-284</code></td>
+                <td>T01</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td><code>queue.rescheduled</code> carries only the span, nextRetry, nextDsn and expires</td>
+                <td><code>crates/smtp/src/outbound/delivery.rs:1741-1750</code></td>
+                <td>T01</td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td><code>delivery.failed</code> carries queueId, to and reason, in both emission sites</td>
+                <td><code>crates/smtp/src/outbound/delivery.rs:1809-1822</code>, <code>crates/smtp/src/outbound/delivery.rs:1828-1841</code></td>
+                <td>T01</td>
+              </tr>
+              <tr>
+                <td>12</td>
+                <td><code>delivery.completed</code> carries only the span, in both emission sites</td>
+                <td><code>crates/smtp/src/outbound/delivery.rs:221-225</code>, <code>crates/smtp/src/outbound/delivery.rs:1774-1778</code></td>
+                <td>T01</td>
+              </tr>
+              <tr>
+                <td>13</td>
+                <td><code>delivery.dsn-temp-fail</code> and <code>delivery.dsn-perm-fail</code> carry to, hostname, details and the retry count</td>
+                <td><code>crates/smtp/src/queue/dsn.rs:139-160</code></td>
+                <td>T01</td>
+              </tr>
+              <tr>
+                <td>14</td>
+                <td><code>delivery.dsn-success</code> carries to, hostname, code and details</td>
+                <td><code>crates/smtp/src/queue/dsn.rs:129-136</code></td>
+                <td>T01</td>
+              </tr>
+              <tr>
+                <td>15</td>
+                <td>On 1.x <code>delivery.attempt-start</code>, <code>delivery.completed</code> and <code>delivery.dsn-success</code> fall to the Debug default, while delivered, failed, the rejections and the queue events are Info</td>
+                <td><code>crates/trc/src/event/enums_impl.rs:4248</code>, <code>crates/trc/src/event/enums_impl.rs:3903-3921</code>, <code>crates/trc/src/event/enums_impl.rs:3996-4001</code></td>
+                <td>T01</td>
+              </tr>
+              <tr>
+                <td>16</td>
+                <td>A webhook's <code>level</code> filters its listed events, <code>telemetry.webhook-error</code> can never reach a webhook, and a webhook with no enabled events only raises a config warning</td>
+                <td><code>crates/common/src/config/telemetry.rs:646-658</code>, <code>crates/common/src/config/telemetry.rs:662-666</code></td>
+                <td>T01, T07</td>
+              </tr>
+              <tr>
+                <td>17</td>
+                <td>The payload is an <code>events</code> array of <code>id</code>, <code>createdAt</code>, <code>type</code> and <code>data</code>; the id joins timestamp, process counter and numeric event type</td>
+                <td><code>crates/trc/src/serializers/json.rs:136-150</code>, <code>crates/trc/src/serializers/json.rs:265-271</code></td>
+                <td>T01</td>
+              </tr>
+              <tr>
+                <td>18</td>
+                <td>The signature is HMAC-SHA256 over the raw body, base64, in <code>X-Signature</code>; absent when the key is empty</td>
+                <td><code>crates/common/src/telemetry/webhooks/mod.rs:238-245</code>, <code>crates/common/src/telemetry/webhooks/mod.rs:254</code></td>
+                <td>T01</td>
+              </tr>
+              <tr>
+                <td>19</td>
+                <td>Pending events live in memory, and the loop ends without a flush when its channel closes</td>
+                <td><code>crates/common/src/telemetry/webhooks/mod.rs:38-44</code>, <code>crates/common/src/telemetry/webhooks/mod.rs:76</code></td>
+                <td>T17</td>
+              </tr>
+              <tr>
+                <td>20</td>
+                <td>The pending queue holds 65,536 events; overflow is counted and reported</td>
+                <td><code>crates/common/src/telemetry/webhooks/mod.rs:34</code>, <code>crates/common/src/telemetry/webhooks/mod.rs:66-72</code>, <code>crates/common/src/telemetry/webhooks/mod.rs:134-139</code></td>
+                <td>T17</td>
+              </tr>
+              <tr>
+                <td>21</td>
+                <td>Events older than <code>discardAfter</code> (default 300,000 ms) are dropped on arrival and before a retry</td>
+                <td><code>crates/common/src/telemetry/webhooks/mod.rs:66</code>, <code>crates/common/src/telemetry/webhooks/mod.rs:112</code>, <code>crates/common/src/telemetry/webhooks/mod.rs:153-157</code>, <code>crates/registry/src/schema/structs_impl.rs:88808</code></td>
+                <td>T17</td>
+              </tr>
+              <tr>
+                <td>22</td>
+                <td>One POST is in flight, a failed payload is retried after <code>throttle</code>, and any 2xx is success</td>
+                <td><code>crates/common/src/telemetry/webhooks/mod.rs:110-114</code>, <code>crates/common/src/telemetry/webhooks/mod.rs:144</code>, <code>crates/common/src/telemetry/webhooks/mod.rs:266</code></td>
+                <td>T17</td>
+              </tr>
+              <tr>
+                <td>23</td>
+                <td>A failed delivery task discards its batch and reports it</td>
+                <td><code>crates/common/src/telemetry/webhooks/mod.rs:161-176</code></td>
+                <td>Documented only</td>
+              </tr>
+              <tr>
+                <td>24</td>
+                <td>The <code>WebHook</code> object's fields and defaults: level info, lossy false, throttle 1,000 ms, discardAfter 300,000 ms, timeout 30,000 ms, eventsPolicy exclude</td>
+                <td><code>crates/registry/src/schema/structs.rs:7798-7818</code>, <code>crates/registry/src/schema/structs_impl.rs:88800-88816</code></td>
+                <td>T07</td>
+              </tr>
+              <tr>
+                <td>25</td>
+                <td>Each subscriber has a channel of 8,192 batches; truncation sizes are 32,768 for a lossy subscriber and 524,288 otherwise</td>
+                <td><code>crates/trc/src/ipc/subscriber.rs:22-23</code>, <code>crates/trc/src/ipc/subscriber.rs:59-72</code>, <code>crates/trc/src/ipc/subscriber.rs:114</code></td>
+                <td>Documented only</td>
+              </tr>
+              <tr>
+                <td>26</td>
+                <td>Every counted event increments a per-event counter that is exported as a Prometheus series</td>
+                <td><code>crates/trc/src/ipc/metrics.rs:115-119</code></td>
+                <td>T15</td>
+              </tr>
+              <tr>
+                <td>27</td>
+                <td>The registry holds a <code>QueuedMessage</code> with per-recipient status, retry and notification times</td>
+                <td><code>crates/registry/src/schema/structs.rs:5672-5712</code></td>
+                <td>T02</td>
+              </tr>
+              <tr>
+                <td>28</td>
+                <td>A live-delivery API route exists with its own permission grant</td>
+                <td><code>crates/http/src/api/mod.rs:318-319</code></td>
+                <td>T02</td>
+              </tr>
+              <tr>
+                <td>29</td>
+                <td>Envelope id and original recipient are parsed and kept on the queue entry</td>
+                <td><code>crates/smtp/src/inbound/rcpt.rs:69</code>, <code>crates/smtp/src/inbound/rcpt.rs:101</code>, <code>crates/smtp/src/queue/mod.rs:95</code></td>
+                <td>T04</td>
+              </tr>
+              <tr>
+                <td>30</td>
+                <td>Stalwart parses inbound abuse reports on the report-address path and emits <code>incoming-report.abuse-report</code> with reported domains, URIs and source IP, but no recipient</td>
+                <td><code>crates/smtp/src/reporting/analysis.rs:262</code>, <code>crates/smtp/src/reporting/inbound.rs:188-226</code></td>
+                <td>T21</td>
+              </tr>
+              <tr>
+                <td>31</td>
+                <td>There is no parser for inbound delivery-status notifications or read receipts; the media types appear only in the catalogue</td>
+                <td><code>crates/types/src/media_type/catalogue.rs:2397-2401</code></td>
+                <td>Documented only (an absence)</td>
+              </tr>
+              <tr>
+                <td>32</td>
+                <td>Sieve rules can match the non-delivery-report and read-receipt kinds</td>
+                <td><code>crates/email/src/sieve/rules/emit.rs:696-697</code></td>
+                <td>T19</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>This repo, the web, and what is not verified</h3>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Repo, web and unverified claims">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Claim</th>
+                <th>Evidence</th>
+                <th>Pinned by</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>33</td>
+                <td>The Journal tracer's include set and its debug level on 1.x</td>
+                <td><code>[REPO]</code> <code>modules/mail-server.nix:1340-1391</code></td>
+                <td>Done</td>
+              </tr>
+              <tr>
+                <td>34</td>
+                <td>journald drops the tracer's mixed-case fields</td>
+                <td><code>[TRANSCRIPT]</code> <code>README.md:633</code></td>
+                <td>Done</td>
+              </tr>
+              <tr>
+                <td>35</td>
+                <td>The demo transcript lists the Prometheus series for queued messages, delivery attempts, completed entries and DSN successes</td>
+                <td><code>[TRANSCRIPT]</code> <code>docs/probes/2026-12-14-demo-smoke-1.2.4/telemetry-1.2.4-series.txt:8-24</code></td>
+                <td>Done</td>
+              </tr>
+              <tr>
+                <td>36</td>
+                <td>The relay test pins the journal fate lines</td>
+                <td><code>[TRANSCRIPT]</code> <code>tests/stalwart-relay-e2e.nix:443-456</code></td>
+                <td>Done</td>
+              </tr>
+              <tr>
+                <td>37</td>
+                <td>Apple Mail downloads remote content in the background regardless of engagement</td>
+                <td><code>[WEB]</code> Apple legal page, fetched 2026-12-19</td>
+                <td>Not needed</td>
+              </tr>
+              <tr>
+                <td>38</td>
+                <td>Safe Links rewrites URLs during mail flow and detonates unknown-reputation URLs in the background</td>
+                <td><code>[WEB]</code> Microsoft Learn, fetched 2026-12-19</td>
+                <td>Not needed</td>
+              </tr>
+              <tr>
+                <td>39</td>
+                <td>Resend: tracking is off by default per domain and uses a tracking subdomain</td>
+                <td><code>[WEB]</code> Resend docs, fetched 2026-12-19; the false-open sentence came through search only</td>
+                <td>Not needed</td>
+              </tr>
+              <tr>
+                <td>40</td>
+                <td>Gmail serves images through its own proxy when the user opens a message</td>
+                <td><code>[WEB]</code> Google Workspace admin help, through search only, not re-fetched</td>
+                <td>Optional</td>
+              </tr>
+              <tr>
+                <td>41</td>
+                <td>Gmail fetches images before the user opens the message</td>
+                <td><code>[UNVERIFIED]</code> third-party posts only</td>
+                <td>Seed test (T28)</td>
+              </tr>
+              <tr>
+                <td>42</td>
+                <td>Resend webhooks fire for mail sent over SMTP</td>
+                <td><code>[UNVERIFIED]</code> not documented either way</td>
+                <td>T18</td>
+              </tr>
+              <tr>
+                <td>43</td>
+                <td>Stalwart accepts a variable return path on an authenticated submission</td>
+                <td><code>[UNVERIFIED]</code></td>
+                <td>T04</td>
+              </tr>
+              <tr>
+                <td>44</td>
+                <td>A service account may submit on behalf of the applications' sender addresses</td>
+                <td><code>[UNVERIFIED]</code></td>
+                <td>T04</td>
+              </tr>
+              <tr>
+                <td>45</td>
+                <td>For local recipients, an ingest event can be tied back to a queue id</td>
+                <td><code>[UNVERIFIED]</code></td>
+                <td>T02</td>
+              </tr>
+              <tr>
+                <td>46</td>
+                <td>A tracer re-created by a config reload drops its pending queue</td>
+                <td>Loop exit <code>[SOURCE v1.2.4]</code> (row 19); that a reload closes the channel is <code>[UNVERIFIED]</code></td>
+                <td>T17</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="plan"><span class="num">10</span>Pareto plan</h2>
+
+        <div class="stat-grid">
+          <div class="stat-card stat-good">
+            <div class="stat-value">8</div>
+            <div class="stat-label">tasks in the 1% that yields 51% (phase 1)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">18</div>
+            <div class="stat-label">tasks through the 4% that yields 64% (phases 0 to 2)</div>
+          </div>
+          <div class="stat-card stat-warn">
+            <div class="stat-value">24</div>
+            <div class="stat-label">tasks through the 20% that yields 80% (phases 0 to 3)</div>
+          </div>
+          <div class="stat-card stat-bad">
+            <div class="stat-value">28</div>
+            <div class="stat-label">tasks in the whole plan (phase 4 is the long tail)</div>
+          </div>
+        </div>
+
+        <div class="migration-step">
+          <div class="migration-num">1</div>
+          <div class="migration-content">
+            <h4>The 1% that yields 51%: phase 1, the facts pipeline</h4>
+            <p>
+              Webhook tracer, receiver, fold and a status API. After this a
+              send can be followed to "accepted by the recipient's server, or
+              we say unknown". Nothing else in the plan is worth anything
+              without it.
+            </p>
+          </div>
+        </div>
+
+        <div class="migration-step">
+          <div class="migration-num">4</div>
+          <div class="migration-content">
+            <h4>The 4% that yields 64%: phase 0 and phase 2, no silent loss</h4>
+            <p>
+              Four probes pin every source claim, then the Send API captures
+              the queue id, the reconciler and the counter check close the
+              webhook's gaps, and a VM test proves each loss mode is caught.
+            </p>
+          </div>
+        </div>
+
+        <div class="migration-step">
+          <div class="migration-num">20</div>
+          <div class="migration-content">
+            <h4>The 20% that yields 80%: phase 3, feedback and outcomes</h4>
+            <p>
+              Late bounces, complaints and replies become facts, the
+              suppression list turns them into action, and the facts reach
+              EventCatalog and the apps. This is the phase that protects
+              sender reputation.
+            </p>
+          </div>
+        </div>
+
+        <div class="migration-step">
+          <div class="migration-num">80</div>
+          <div class="migration-content">
+            <h4>The remaining 80% for the last 20%: phase 4, engagement</h4>
+            <p>
+              Tracked links, the pixel, consent gating and hit classification.
+              Gated on decision D1. Each task is small, but the review,
+              calibration and disclosure around them are not.
+            </p>
+          </div>
+        </div>
+
+        <h3>Comprehensive plan</h3>
+
+        <p>
+          Twenty-eight tasks of 30 to 100 minutes, in dependency order. Every
+          task ends with a verification; none ends with "works on my machine".
+          Adding the VM check touches two sites
+          (<code>tests/check-expected.json</code> and the README list), per
+          AGENTS.md.
+        </p>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Tasks">
+          <table>
+            <thead>
+              <tr>
+                <th>Id</th>
+                <th>Phase</th>
+                <th>Task</th>
+                <th>Effort</th>
+                <th>Depends on</th>
+                <th>Verification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>T01</td>
+                <td>0 Pins</td>
+                <td>Demo-VM capture of one webhook batch at <code>level: debug</code> with the nineteen-event include set, across an accepted, a deferred and a rejected send</td>
+                <td>90m</td>
+                <td>-</td>
+                <td>Transcript under <code>docs/probes/&lt;date&gt;-tracker/</code>; payload and <code>X-Signature</code> re-verified with a Python HMAC</td>
+              </tr>
+              <tr>
+                <td>T02</td>
+                <td>0 Pins</td>
+                <td>Find and transcript the queue query (registry <code>QueuedMessage</code> and the live-delivery route); check whether an ingest event reaches a queue id</td>
+                <td>60m</td>
+                <td>-</td>
+                <td>Probe README with the route, the fields and the answer to ledger rows 27, 28 and 45</td>
+              </tr>
+              <tr>
+                <td>T03</td>
+                <td>0 Pins</td>
+                <td>Transcript the four submission replies: the id form and the three bare-250 forms</td>
+                <td>45m</td>
+                <td>-</td>
+                <td>Journal and SMTP transcript in the probe directory</td>
+              </tr>
+              <tr>
+                <td>T04</td>
+                <td>0 Pins</td>
+                <td>Probe a variable return path, a service account sending as application addresses, and envelope ids on submission</td>
+                <td>60m</td>
+                <td>-</td>
+                <td>Answers to ledger rows 29, 43 and 44</td>
+              </tr>
+              <tr>
+                <td>T05</td>
+                <td>1 Facts</td>
+                <td>Wrapper option <code>services.mail-server.deliveryTracking.webhook</code>, rendered as an upsert on a fixed id with the key from a systemd credential</td>
+                <td>90m</td>
+                <td>T01</td>
+                <td><code>nix eval</code> of the plan shows the object; a consumer-added webhook survives</td>
+              </tr>
+              <tr>
+                <td>T06</td>
+                <td>1 Facts</td>
+                <td>Add <code>telemetry.webhook-error</code> and <code>telemetry.events-dropped</code> to the Journal tracer's include set</td>
+                <td>15m</td>
+                <td>-</td>
+                <td>Eval assertion on the list</td>
+              </tr>
+              <tr>
+                <td>T07</td>
+                <td>1 Facts</td>
+                <td>Eval contract in <code>tests/provision-plan-eval.nix</code>: object shape, event list, <code>level = "debug"</code>, <code>lossy = false</code>, no secret inline</td>
+                <td>60m</td>
+                <td>T05, T06</td>
+                <td><code>nix build .#checks.x86_64-linux.provision-plan-eval</code> is green, and red for a planted <code>info</code></td>
+              </tr>
+              <tr>
+                <td>T08</td>
+                <td>1 Facts</td>
+                <td>Tracker module skeleton: options, unit, state directory through tmpfiles, the <code>dmarc-monitor</code> hardening</td>
+                <td>90m</td>
+                <td>-</td>
+                <td>Module evals; unit starts on the demo VM</td>
+              </tr>
+              <tr>
+                <td>T09</td>
+                <td>1 Facts</td>
+                <td>Hook receiver: HMAC verify in constant time, append to the write-ahead log, flush, 2xx; 401 on a bad signature</td>
+                <td>90m</td>
+                <td>T08</td>
+                <td>Unit tests for the reject paths; a replayed capture from T01 folds</td>
+              </tr>
+              <tr>
+                <td>T10</td>
+                <td>1 Facts</td>
+                <td>Fold worker and schema v1: dedupe on the event id, span to queue map, fact set per delivery</td>
+                <td>100m</td>
+                <td>T09</td>
+                <td>Shuffled and late events fold to the same status</td>
+              </tr>
+              <tr>
+                <td>T11</td>
+                <td>1 Facts</td>
+                <td>Query API: status as a function of the fact set, timeline with tiers, list endpoint</td>
+                <td>60m</td>
+                <td>T10</td>
+                <td>API round-trip returns the vocabulary values only</td>
+              </tr>
+              <tr>
+                <td>T12</td>
+                <td>1 Facts</td>
+                <td>Prometheus textfile with a last-event timestamp and coverage gauges</td>
+                <td>30m</td>
+                <td>T10</td>
+                <td><code>promtool check metrics</code> passes</td>
+              </tr>
+              <tr>
+                <td>T13</td>
+                <td>2 No silent loss</td>
+                <td>Send API: one MIME per recipient, per-recipient <code>Message-ID</code>, submit, parse the queue id, bind it</td>
+                <td>100m</td>
+                <td>T04, T10</td>
+                <td>A bare 250 yields <code>unknown</code>, never <code>queued</code></td>
+              </tr>
+              <tr>
+                <td>T14</td>
+                <td>2 No silent loss</td>
+                <td>Reconciler: queue query on a schedule and after a Stalwart restart; age without fate</td>
+                <td>90m</td>
+                <td>T02, T13</td>
+                <td>A stuck message becomes <code>deferred</code> with its retry time; a vanished one becomes <code>unknown</code></td>
+              </tr>
+              <tr>
+                <td>T15</td>
+                <td>2 No silent loss</td>
+                <td>Counter check per process incarnation and the hourly pipeline canary</td>
+                <td>90m</td>
+                <td>T12, T13</td>
+                <td>Dropping the receiver for a minute raises a counter mismatch alert</td>
+              </tr>
+              <tr>
+                <td>T16</td>
+                <td>2 No silent loss</td>
+                <td>VM test, part one: accepted path, bad signature, idempotent replay</td>
+                <td>100m</td>
+                <td>T11, T13</td>
+                <td>Green on <code>nix build .#checks.x86_64-linux.tracker-e2e</code></td>
+              </tr>
+              <tr>
+                <td>T17</td>
+                <td>2 No silent loss</td>
+                <td>VM test, part two: receiver down past <code>discardAfter</code>, Stalwart restart mid-flight, reload; register the check at both sites</td>
+                <td>100m</td>
+                <td>T14, T15, T16</td>
+                <td>Journal shows "Discarded stale events"; every delivery ends <code>unknown</code> or correct, never silently accepted</td>
+              </tr>
+              <tr>
+                <td>T18</td>
+                <td>2 No silent loss</td>
+                <td>Label the relay leg <code>handed_to_relay</code>; run the consumer contract against SystemNix and pbx read-only; check whether Resend webhooks fire for SMTP</td>
+                <td>60m</td>
+                <td>T10</td>
+                <td>Consumer checks green; ledger rows 42 and 46 answered</td>
+              </tr>
+              <tr>
+                <td>T19</td>
+                <td>3 Feedback</td>
+                <td>Feedback mailbox: wrapper option for the account, credentials for the poller; compare a Sieve report-kind rule as a router</td>
+                <td>60m</td>
+                <td>T08</td>
+                <td>A report mailed to the box is visible over IMAP on the demo VM</td>
+              </tr>
+              <tr>
+                <td>T20</td>
+                <td>3 Feedback</td>
+                <td>Delivery status notification parser with fixtures, and a host-side dry-run script</td>
+                <td>100m</td>
+                <td>T19</td>
+                <td>Fixture corpus parses; the dry run is in the pre-VM checklist like <code>host-parse-fixture.py</code></td>
+              </tr>
+              <tr>
+                <td>T21</td>
+                <td>3 Feedback</td>
+                <td>Abuse reports, read receipts and replies: evaluate the <code>incoming-report.abuse-report</code> event first, then correlate by token, envelope and <code>Message-ID</code></td>
+                <td>90m</td>
+                <td>T20</td>
+                <td>One complaint and one reply land on the right delivery</td>
+              </tr>
+              <tr>
+                <td>T22</td>
+                <td>3 Feedback</td>
+                <td>Bounce taxonomy and suppression list: reason classes from status codes, refusal of later sends</td>
+                <td>90m</td>
+                <td>T20, T21</td>
+                <td>A hard bounce adds a suppression; the next send to that address is refused</td>
+              </tr>
+              <tr>
+                <td>T23</td>
+                <td>3 Feedback</td>
+                <td>Signed fan-out webhooks and the EventCatalog service with tiered events</td>
+                <td>90m</td>
+                <td>T11</td>
+                <td><code>export-catalog.py</code> selftest green; a test consumer receives one event</td>
+              </tr>
+              <tr>
+                <td>T24</td>
+                <td>3 Feedback</td>
+                <td>Docs: the new facts in the README ledger, the check list, <code>docs/MONITORING.md</code> rows and alert wording</td>
+                <td>60m</td>
+                <td>T17, T23</td>
+                <td><code>nix flake check</code> text gates green</td>
+              </tr>
+              <tr>
+                <td>T25</td>
+                <td>4 Engagement</td>
+                <td>Link rewriting and the <code>/c/</code> redirect: stored destinations only, the never-track list, response headers</td>
+                <td>90m</td>
+                <td>D1, T13</td>
+                <td>A rewritten link redirects; an unknown token is a 404; an unsubscribe link stays untouched</td>
+              </tr>
+              <tr>
+                <td>T26</td>
+                <td>4 Engagement</td>
+                <td>The pixel and the <code>/o/</code> endpoint with no-cache headers; Global Privacy Control honored</td>
+                <td>60m</td>
+                <td>T25</td>
+                <td>Headers asserted in the VM; a <code>Sec-GPC: 1</code> request is not recorded</td>
+              </tr>
+              <tr>
+                <td>T27</td>
+                <td>4 Engagement</td>
+                <td>Consent gating in the Send API and the footer disclosure</td>
+                <td>60m</td>
+                <td>D1, D7, T25</td>
+                <td>A tracking mode without a basis is refused with a 422 and logged</td>
+              </tr>
+              <tr>
+                <td>T28</td>
+                <td>4 Engagement</td>
+                <td>Hit classification, dedupe, the seed test and the calibration ledger</td>
+                <td>100m</td>
+                <td>T26</td>
+                <td>A seeded scanner hit is classed as bot; the ledger has one false-hit rate per provider</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Fine breakdown of the next executable work</h3>
+
+        <p>
+          Phases 0 and 1 only, forty steps of at most 15 minutes. The later
+          phases get their fine breakdown once the probes have answered; a
+          step list written against an unverified queue route would be a guess
+          with a number on it.
+        </p>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Fine breakdown">
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Task</th>
+                <th>What</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>0.1</td><td>T01</td><td>Add a capture listener (a 20-line Python HTTP server that writes each body to a file) to a scratch demo-VM config</td><td>15m</td></tr>
+              <tr><td>0.2</td><td>T01</td><td>Add a hand-written WebHook tracer object to that config: <code>level: debug</code>, the nineteen events, a known key</td><td>15m</td></tr>
+              <tr><td>0.3</td><td>T01</td><td>Send three messages: one accepted, one to an unreachable MX, one to an unknown recipient</td><td>15m</td></tr>
+              <tr><td>0.4</td><td>T01</td><td>Copy the captures and the journal to the host, into <code>docs/probes/&lt;date&gt;-tracker/</code>, with a README</td><td>15m</td></tr>
+              <tr><td>0.5</td><td>T01</td><td>Re-verify each capture's <code>X-Signature</code> in Python; note the id shape and the key set per event type</td><td>15m</td></tr>
+              <tr><td>0.6</td><td>T02</td><td>List the management routes from the source that read the queue</td><td>15m</td></tr>
+              <tr><td>0.7</td><td>T02</td><td>Query the queue on the demo VM with the admin token while a message is deferred; save the transcript</td><td>15m</td></tr>
+              <tr><td>0.8</td><td>T02</td><td>Record the returned fields against ledger row 27; test whether an ingest event carries a queue id (row 45)</td><td>15m</td></tr>
+              <tr><td>0.9</td><td>T03</td><td>Transcript the queued reply and its hex id from a real submission</td><td>15m</td></tr>
+              <tr><td>0.10</td><td>T03</td><td>Transcript the bare 250 on the Sieve-discard path and on the report-consumed path</td><td>15m</td></tr>
+              <tr><td>0.11</td><td>T04</td><td>Submit with a variable return path; record accept or reject</td><td>15m</td></tr>
+              <tr><td>0.12</td><td>T04</td><td>Submit from a service account with another sender address; record the identity policy</td><td>15m</td></tr>
+              <tr><td>0.13</td><td>T04</td><td>Submit with an envelope id and read it back from the queue entry</td><td>15m</td></tr>
+              <tr><td>1.1</td><td>T05</td><td>Option submodule: enable, port, key credential, level, discardAfter</td><td>15m</td></tr>
+              <tr><td>1.2</td><td>T05</td><td>Render the upsert object beside the Journal tracer entry</td><td>15m</td></tr>
+              <tr><td>1.3</td><td>T05</td><td>Wire the credential with the relay secret's <code>File</code> pattern</td><td>15m</td></tr>
+              <tr><td>1.4</td><td>T06</td><td>Two lines in the include list, with the reason in the comment</td><td>5m</td></tr>
+              <tr><td>1.5</td><td>T07</td><td>Eval assertion for the object's shape and the fixed id</td><td>15m</td></tr>
+              <tr><td>1.6</td><td>T07</td><td>Lockstep check: the include list equals one shared Nix list; plant an <code>info</code> and see it fail</td><td>15m</td></tr>
+              <tr><td>1.7</td><td>T08</td><td>Module file with options and an <code>enable</code> flag</td><td>15m</td></tr>
+              <tr><td>1.8</td><td>T08</td><td>Unit plus state directory through tmpfiles</td><td>15m</td></tr>
+              <tr><td>1.9</td><td>T08</td><td>Hardening attributes copied from the <code>dmarc-monitor</code> unit</td><td>15m</td></tr>
+              <tr><td>2.1</td><td>T09</td><td>Receiver loop on the standard library's HTTP server</td><td>15m</td></tr>
+              <tr><td>2.2</td><td>T09</td><td>HMAC verification with a constant-time compare</td><td>15m</td></tr>
+              <tr><td>2.3</td><td>T09</td><td>Append to the write-ahead log, flush, answer 2xx</td><td>15m</td></tr>
+              <tr><td>2.4</td><td>T09</td><td>Unit tests for the bad-signature, oversize-body and unordered-batch paths</td><td>15m</td></tr>
+              <tr><td>2.5</td><td>T10</td><td>Schema v1 and the migration runner</td><td>15m</td></tr>
+              <tr><td>2.6</td><td>T10</td><td>Log reader with dedupe on the event id</td><td>15m</td></tr>
+              <tr><td>2.7</td><td>T10</td><td>Span to queue map from <code>delivery.attempt-start</code></td><td>15m</td></tr>
+              <tr><td>2.8</td><td>T10</td><td>Fold rules for queued, delivered and rejected</td><td>15m</td></tr>
+              <tr><td>2.9</td><td>T10</td><td>Fold rules for rescheduled, failed and completed</td><td>15m</td></tr>
+              <tr><td>2.10</td><td>T10</td><td>Test: shuffled, late and duplicated events give the same fact set</td><td>15m</td></tr>
+              <tr><td>2.11</td><td>T11</td><td>Status as a pure function of the fact set, in the vocabulary</td><td>15m</td></tr>
+              <tr><td>2.12</td><td>T11</td><td>The single-delivery endpoint with the timeline</td><td>15m</td></tr>
+              <tr><td>2.13</td><td>T11</td><td>The list endpoint with status and time filters</td><td>15m</td></tr>
+              <tr><td>2.14</td><td>T12</td><td>Textfile writer</td><td>15m</td></tr>
+              <tr><td>2.15</td><td>T12</td><td>Last-event timestamp and the two coverage gauges</td><td>15m</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warning">
+          <strong>Errata and adjacency</strong>
+          No backlog row was found stale. Four existing rows touch this plan
+          and were left as they are: the trail-based log alert rules
+          (<code>TODO_LIST.md</code>, served by T06 and T24), the InboxClean
+          per-message delivery trail idea (<code>ROADMAP.md</code>, fed by the
+          Query API of T11), the webhook-tracer fan-out idea in the same file
+          (this design; the tracer targets a loopback receiver, so the
+          emission-only doctrine holds), and the Resend SASL verification row
+          (T18). The new work is registered in <code>TODO_LIST.md</code> as
+          phase rows that point here.
+        </div>
+
+        <h2 id="decisions"><span class="num">11</span>Decisions for the owner</h2>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="decisions">
+          <table>
+            <thead>
+              <tr>
+                <th>Id</th>
+                <th>Decision</th>
+                <th>Recommendation</th>
+                <th>Blocks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>D1</td>
+                <td>Is engagement tracking allowed, and for which mail categories?</td>
+                <td>Tracked links for consented broadcast mail only; pixel off by default; never for personal or correspondence mail</td>
+                <td>Phase 4</td>
+              </tr>
+              <tr>
+                <td>D2</td>
+                <td>Language of the tracker</td>
+                <td>Python 3 standard library in the repo's <code>writers</code> idiom, as the deliverability probe does. Move to Go only if hit traffic outgrows it</td>
+                <td>T08</td>
+              </tr>
+              <tr>
+                <td>D3</td>
+                <td>How applications hand mail to the tracker</td>
+                <td>A loopback Send API that submits and captures the queue id in one call. An in-app library would be re-implemented per app and lose the join key</td>
+                <td>T13</td>
+              </tr>
+              <tr>
+                <td>D4</td>
+                <td>The relay leg</td>
+                <td>Keep the <code>handed_to_relay</code> label until Resend webhooks are proven for SMTP; or send tracked mail direct-to-MX</td>
+                <td>T18</td>
+              </tr>
+              <tr>
+                <td>D5</td>
+                <td>Ownership of the tracer object</td>
+                <td>Upsert on a fixed id. A scoped reconcile on the webhook type would delete consumer webhooks</td>
+                <td>T05</td>
+              </tr>
+              <tr>
+                <td>D6</td>
+                <td>Public tracking host</td>
+                <td>A subdomain of the sending domain, reverse-proxied and rate-limited on the consumer host</td>
+                <td>T25</td>
+              </tr>
+              <tr>
+                <td>D7</td>
+                <td>Consent flow and disclosure text</td>
+                <td>A legal review before phase 4 is enabled for anyone but test accounts</td>
+                <td>T27</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="ideas"><span class="num">12</span>Idea backlog</h2>
+
+        <p>
+          Worth having, none of it on the critical path. The first four are
+          cheap once the Query API exists.
+        </p>
+
+        <ul>
+          <li><strong>Sentence generator.</strong> For each delivery, one plain sentence built from the vocabulary ("Accepted by mx1 at 10:02; inbox placement unknown"), for support replies and for InboxClean.</li>
+          <li><strong>Public tracking policy.</strong> A page on the tracking host that says what the links are, what is stored and for how long.</li>
+          <li><strong>Time-to-accept by provider.</strong> A latency panel per receiving domain, the kind of number that shows a greylisting problem before users complain.</li>
+          <li><strong>Rejection-burst alerts.</strong> A spike in 5.7.1 rejections from one provider pages once, with the top response texts.</li>
+          <li><strong>Postmaster reputation.</strong> Google Postmaster and Microsoft SNDS as domain-level context beside the per-message facts.</li>
+          <li><strong>Seed inbox-placement tests.</strong> Extends the calibration seed to "where did it land", which stays a sample, never a per-message fact.</li>
+          <li><strong>Relay webhooks as a second fact source.</strong> If ledger row 42 turns out true, the Resend events close the last hop.</li>
+          <li><strong>Digest mode.</strong> One daily summary per application instead of per-event webhooks.</li>
+          <li><strong>Retention policies per category.</strong> Facts for operational mail kept longer than for broadcasts.</li>
+          <li><strong>Read-receipt sending for local users.</strong> Out of scope while no local client asks for it.</li>
+        </ul>
+
+        <h2 id="sources"><span class="num">13</span>Sources</h2>
+
+        <ul>
+          <li>Stalwart v1.2.4 source, vendored ahead of the pin: <code>/nix/store/wb1s39m4z66bym1iiky6dsl1g4zkg06d-source</code>, cited by path and line in the ledger.</li>
+          <li>This repo: <code>README.md</code> (verified-facts ledger), <code>docs/TELEMETRY.md</code>, <code>docs/MONITORING.md</code>, <code>docs/INBOXCLEAN.md</code>, <code>FEATURES.md</code>, <code>TODO_LIST.md</code>, <code>ROADMAP.md</code>, <code>CONTRIBUTING.md</code>, <code>modules/mail-server.nix</code>, <code>tests/stalwart-relay-e2e.nix</code>, <code>docs/probes/2026-12-14-demo-smoke-1.2.4/</code>.</li>
+          <li>Apple, "Mail Privacy Protection": <code>https://www.apple.com/legal/privacy/data/en/mail-privacy-protection/</code>, fetched 2026-12-19.</li>
+          <li>Microsoft Learn, "Safe Links in Microsoft Defender for Office 365": <code>https://learn.microsoft.com/en-us/defender-office-365/safe-links-about</code>, fetched 2026-12-19.</li>
+          <li>Resend, "Open and Click Tracking": <code>https://resend.com/docs/dashboard/domains/tracking</code>, fetched 2026-12-19.</li>
+          <li>Google Workspace Admin Help, "Set up an image URL proxy allowlist", and third-party posts on Gmail pre-fetch (Litmus, Bird, MailTester): through a search subagent, not re-fetched.</li>
+          <li>RFC 3461 (SMTP service extension for DSNs), RFC 3464 (delivery status notifications), RFC 3798 (message disposition notifications), RFC 5965 (abuse reporting format). Not fetched; named for the implementer.</li>
+          <li>Directive 2002/58/EC (ePrivacy), Article 5(3). Not fetched; named for the legal review.</li>
+        </ul>
+
+        <footer class="footer">
+          Generated 2026-12-19 &middot; Stalwart facts read at v1.2.4 in the
+          vendored source; repo facts at the tree of the same day &middot;
+          First HTML report in this series: dark dashboard variant, per the
+          pareto-planning assignment
+        </footer>
+      </main>
+    </div>
+
+    <!-- Progressive-enhancement scrollspy. Nav still works without JS via anchor links. -->
+    <script>
+      (function () {
+        if (!("IntersectionObserver" in window)) return;
+        var nav = document.querySelector("[data-nav]");
+        if (!nav) return;
+        var links = nav.querySelectorAll('a[href^="#"]');
+        var ids = Array.from(links).map(function (l) {
+          return l.getAttribute("href").slice(1);
+        });
+        var sections = ids
+          .map(function (id) {
+            return document.getElementById(id);
+          })
+          .filter(Boolean);
+        if (!sections.length) return;
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                links.forEach(function (link) {
+                  link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === "#" + entry.target.id,
+                  );
+                });
+              }
+            });
+          },
+          { rootMargin: "-80px 0px -60% 0px", threshold: 0 },
+        );
+        sections.forEach(function (s) {
+          observer.observe(s);
+        });
+      })();
+    </script>
+  </body>
+</html>
