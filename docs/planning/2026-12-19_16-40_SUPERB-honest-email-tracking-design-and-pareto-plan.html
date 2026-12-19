@@ -2051,7 +2051,7 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
         <div class="issue issue-critical">
           <span class="severity severity-critical">Blocking for honesty</span>
           <h3>A webhook alone would silently under-report</h3>
-          <div class="where">crates/common/src/telemetry/webhooks/mod.rs:38-44</div>
+          <div class="where">crates/<wbr>common/<wbr>src/<wbr>telemetry/<wbr>webhooks/<wbr>mod.rs:38-44</div>
           <p>
             A tracker built on the webhook alone would call a delivery
             "unknown" only when someone looked, and nothing would ever say
@@ -2064,7 +2064,7 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
         <div class="issue issue-important">
           <span class="severity severity-important">Important</span>
           <h3>A misleveled webhook is subscribed to nothing, quietly</h3>
-          <div class="where">crates/common/src/config/telemetry.rs:646-666</div>
+          <div class="where">crates/<wbr>common/<wbr>src/<wbr>config/<wbr>telemetry.rs:646-666</div>
           <p>
             At <code>level: info</code> the Debug-level fate events
             (<code>delivery.completed</code>, <code>delivery.attempt-start</code>,
