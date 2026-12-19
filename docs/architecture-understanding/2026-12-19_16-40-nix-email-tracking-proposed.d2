@@ -1,0 +1,115 @@
+# Proposed architecture: honest e-mail tracking on the nix-email stack.
+# DESIGN SNAPSHOT (2026-12-19), not the deployed system: the current-state
+# and improved-system diagrams are the 2026-09-15 pair beside this file.
+# Companion plan: docs/planning/2026-12-19_16-40_SUPERB-*.html
+#
+# Source of truth is this .d2 file; regenerate the SVG after edits (CONTRIBUTING
+# "Architecture diagrams"):
+#   nix run nixpkgs#d2 -- --layout=elk docs/architecture-understanding/<file>.d2 \
+#     docs/architecture-understanding/<file>.svg
+#
+# Solid edges carry FACTS (server-side observations); dashed edges carry
+# INFERENCES (engagement hits) or UNVERIFIED legs. Every Stalwart claim here is
+# source-read at v1.2.4 and transcript-pending; see the plan's ledger.
+
+direction: down
+
+vars: {
+  d2-config: {
+    sketch: false
+    theme-id: 0
+  }
+}
+
+apps: Sending apps (HTTP clients) {shape: person}
+
+tracker: "services.mail-tracker (PROPOSED - new module in this flake)" {
+  send: |md
+    Send API (loopback HTTP)
+    personalize per recipient
+    Message-ID + open/click tokens
+  |
+  hooks: |md
+    Hook receiver
+    HMAC `X-Signature` verify
+    append-only WAL, then 2xx
+  |
+  fold: |md
+    Fold worker
+    idempotent by event id
+    SQLite: events + deliveries
+  |
+  feedback: |md
+    Feedback monitor
+    IMAP poll: DSN / ARF / MDN
+  |
+  reconcile: |md
+    Reconciler
+    queue query on restart + every 5 min
+  |
+  public: |md
+    Public endpoints on t.<domain>
+    /c/<token> 302 - /o/<token>.gif
+  |
+  api: Query API /v1 + signed fan-out
+  metrics: Prometheus textfile
+}
+
+stalwart: "Stalwart 1.2.4 (services.mail-server)" {
+  submit: |md
+    Submission 587
+    `250 ... queued with id <hex>`
+  |
+  queue: Queue (one queueId, N recipients)
+  hook: |md
+    WebHook tracer
+    IN-MEMORY queue, at-least-once
+    level=debug needed on 1.x
+  |
+  journal: |md
+    Journal tracer (shipped today)
+    fate lines, journald drops fields
+  |
+}
+
+mx: Recipient MX {shape: cloud}
+relay: |md
+  Smarthost (Resend)
+  + its webhooks (to verify)
+| {shape: cloud}
+mailbox: |md
+  feedback mailbox
+  bounce@ (VERP)
+| {shape: cylinder}
+client: Recipient mail client {shape: person}
+
+consumers: Consumers {
+  status: Apps (status per send)
+  inboxclean: InboxClean
+  catalog: EventCatalog (catalog.home.lan)
+  prom: Prometheus + alert rules (consumer host)
+}
+
+apps -> tracker.send: 1 prepare + submit
+tracker.send -> stalwart.submit: 2 MIME per recipient
+stalwart.submit -> tracker.send: 3 queueId (hex)
+stalwart.queue -> mx: direct-to-MX
+stalwart.queue -> relay: only when relay is set
+stalwart.queue -> stalwart.hook: telemetry events
+stalwart.queue -> stalwart.journal: telemetry events
+stalwart.hook -> tracker.hooks: |md
+  4 POST events[]
+  X-Signature
+|
+tracker.hooks -> tracker.fold: 5 WAL, dedupe
+tracker.feedback -> mailbox: 6 IMAP
+mailbox -> tracker.feedback: DSN / ARF / MDN
+tracker.reconcile -> stalwart.queue: 7 queue query
+tracker.reconcile -> tracker.fold: UNKNOWN flags
+client -> tracker.public: {style.stroke-dash: 3}
+tracker.public -> tracker.fold: {style.stroke-dash: 3}
+tracker.fold -> tracker.api
+tracker.api -> consumers.status
+tracker.api -> consumers.inboxclean
+tracker.api -> consumers.catalog
+tracker.metrics -> consumers.prom
