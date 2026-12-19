@@ -1418,7 +1418,7 @@
           <p>
             Not as a fact, because it is not one. Apple's legal page states
             that Protect Mail Activity "downloads remote content in the
-            background by default - regardless of whether you engage with the
+            background by default — regardless of whether you engage with the
             email", and routes it through two relays so the sender sees no
             usable IP address <code>[WEB, fetched 2026-12-19]</code>. Resend's
             own tracking documentation warns that other inboxes open mail
@@ -1609,7 +1609,9 @@
           Shape of the proposed object in the plan dialect. The keys are the
           fields of the 1.x <code>WebHook</code> registry struct
           <code>[SOURCE v1.2.4]</code>; three of the nineteen events are
-          shown.
+          shown. Durations are in milliseconds, as
+          <code>docs/TELEMETRY.md</code> gives the defaults; the hand-written
+          object in T01 confirms the spelling before the wrapper renders it.
         </p>
 
         <pre><code>{
@@ -2727,7 +2729,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>Prometheus textfile with a last-event timestamp and coverage gauges</td>
                 <td>30m</td>
                 <td>T10</td>
-                <td><code>promtool check metrics</code> passes</td>
+                <td>A Prometheus scrape on the demo VM returns the series</td>
               </tr>
               <tr>
                 <td>T13</td>
@@ -2864,7 +2866,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
         <h3>Fine breakdown of the next executable work</h3>
 
         <p>
-          Phases 0 and 1 only, forty steps of at most 15 minutes. The later
+          Phases 0 and 1 only, thirty-seven steps of at most 15 minutes. The later
           phases get their fine breakdown once the probes have answered; a
           step list written against an unverified queue route would be a guess
           with a number on it.
