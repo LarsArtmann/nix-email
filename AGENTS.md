@@ -171,7 +171,13 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
 - Source-assessment discipline: ground "pinned version" claims in
   flake.lock (`nix eval github:NixOS/nixpkgs/<rev>#<pkg>.version`, not
   bare `nix eval nixpkgs#...` = the REGISTRY); wire-claims stay
-  source-level until a demo-VM transcript exists under docs/probes/.
+  source-level until a demo-VM transcript exists under docs/probes/. The
+  vendored crate tree (its store hash is per build, never copy a path
+  from an older report): `nix-store -q "/nix/store/$(nix derivation show
+  /nix/store/*-stalwart-<version>.drv | jq -r
+  '.derivations[].inputs.drvs | keys[]' | grep -m1 -- '-source.drv')"`.
+  Re-print cited lines and re-fetch quoted web pages before writing a
+  claim down (a search summary stays `[UNVERIFIED]`).
 - Reload-action egress: an Oidc Directory in a provision plan turns the
   trailing reload into a NETWORK fetch - no Oidc objects in nix-sandbox
   VM tests (stub pattern: CONTRIBUTING "VM debug loops").
