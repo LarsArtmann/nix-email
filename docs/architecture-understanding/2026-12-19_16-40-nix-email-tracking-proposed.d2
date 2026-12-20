@@ -19,7 +19,7 @@ direction: down
 
 apps: "Sending apps\n(HTTP clients)" {shape: person}
 
-tracker: "services.mail-tracker (PROPOSED - new module in this flake)" {
+tracker: "mail-tracker service (PROPOSED - own repository\nits NixOS module lives in nix-email)" {
   send: "Send API (loopback HTTP)\npersonalize per recipient\nMessage-ID + open/click tokens"
   hooks: "Hook receiver\nHMAC X-Signature verify\nappend-only WAL, then 2xx"
   fold: "Fold worker\nidempotent by event id\nSQLite: events + deliveries"
