@@ -1180,11 +1180,13 @@
           <div class="strength">
             <div class="check" aria-hidden="true">4</div>
             <div class="text">
-              <strong>Custom URLs are exactly how everyone does it.</strong>
+              <strong>Custom URLs are how the major tools do it.</strong>
               <span
                 >Every link in the HTML body is rewritten to a tracker URL that
                 logs and redirects, and a 1x1 GIF is inserted once per
-                recipient. Both need a unique message per recipient (tokens
+                recipient. Resend, SendGrid, Mailchimp and Postmark document
+                exactly these two mechanisms. Both need a unique message per
+                recipient (tokens
                 plus <code>Message-ID</code>). That is the composing layer's
                 job, so the plan adds a <code>services.mail-tracker</code>
                 module next to Stalwart rather than configuring Stalwart
@@ -1279,6 +1281,13 @@
                 <td>Rebuildable</td>
                 <td>SQLite event table is the source of truth; projections can be dropped and rebuilt</td>
                 <td>Rebuild from events equals the live projection</td>
+              </tr>
+              <tr>
+                <td>R7</td>
+                <td>Reliable</td>
+                <td>Switch-off is clean</td>
+                <td>The tracer object is always rendered; <code>enable = false</code> leaves it provisioned but disabled, the idiom of the wrapper's <code>deliveryTracking</code> switch, so no live webhook is stranded</td>
+                <td>Eval: with <code>enable = false</code> the plan still carries the object, with <code>enable: false</code></td>
               </tr>
               <tr>
                 <td>H1</td>
@@ -1685,13 +1694,15 @@
             background by default — regardless of whether you engage with the
             email", and routes it through two relays so the sender sees no
             usable IP address <code>[WEB, fetched 2026-12-19]</code>. Resend's
-            own tracking documentation warns that other inboxes open mail
-            before delivering it to scan for malware <code>[WEB, quoted via
-            search, not re-fetched]</code>. Gmail serves images through its
-            own proxy <code>[WEB, via search]</code>; that it fetches them
-            before an open is reported by deliverability vendors only
-            <code>[UNVERIFIED]</code>. Image blocking cuts the other way: a
-            real open with no pixel hit.
+            own tracking documentation warns that "Other inboxes open the
+            email prior to delivering to scan for malware or to protect user
+            privacy" <code>[WEB, fetched 2026-12-19 and 2026-12-20]</code>.
+            Gmail "uses Google's secure proxy servers to serve images" when a
+            user opens a message and says it "scans images for signs of
+            suspicious content before you receive them"
+            <code>[WEB, fetched 2026-12-20]</code>; that such a fetch counts
+            as an open is vendor lore only <code>[UNVERIFIED]</code>. Image
+            blocking cuts the other way: a real open with no pixel hit.
           </p>
           <p>
             So the pixel is wrong in both directions and cannot be corrected
@@ -1714,12 +1725,14 @@
             The distorters are real, though. Microsoft documents that Safe
             Links rewrites URLs during mail flow and that URLs without a valid
             reputation "are detonated asynchronously in the background"
-            <code>[WEB, fetched 2026-12-19]</code>. That detonation registers
-            a hit on the sender's link is an inference, not a Microsoft
-            statement <code>[UNVERIFIED]</code>. The tracker therefore
-            classifies each hit (human, known bot, unknown), ignores prefetch
-            hints and HEAD requests, and stores the raw and the filtered count
-            side by side.
+            <code>[WEB, fetched 2026-12-19]</code>. Whether that detonation
+            reaches the sender's link is not a Microsoft statement
+            <code>[UNVERIFIED]</code>. Mailchimp tells its senders the same
+            about bots: "Bot activity can falsely inflate open and click
+            metrics" <code>[WEB, fetched 2026-12-20]</code>. The tracker
+            therefore classifies each hit (human, known bot, unknown), ignores
+            prefetch hints and HEAD requests, and stores the raw and the
+            filtered count side by side.
           </p>
         </div>
 
@@ -1729,12 +1742,23 @@
             Yes, two mechanisms, and the design uses the same ones. Every
             <code>href</code> in the HTML part is rewritten to a tracker URL
             that logs the hit and redirects to the stored destination, and a
-            1x1 transparent GIF is inserted once per recipient. Resend
-            documents exactly this: tracking is off by default per domain, and
-            once enabled "all tracked links in your emails will use your
-            tracking subdomain" <code>[WEB, fetched 2026-12-19]</code>. Both
-            mechanisms need a unique message per recipient, because the token
-            identifies the recipient. That is the composing layer's job, which
+            1x1 transparent GIF is inserted once per recipient. Four vendors'
+            own pages describe exactly this. Resend: tracking is off by
+            default per domain, and once enabled "all tracked links in your
+            emails will use your tracking subdomain"
+            <code>[WEB, fetched 2026-12-19]</code>. SendGrid: "Click tracking
+            rewrites all the links and URLs in your emails" and "Open tracking
+            embeds a transparent image in the emails you send". Mailchimp:
+            "the original URL has to be replaced with one that points to our
+            servers and redirects to the destination URL". Postmark: "links in
+            your messages will be replaced with new links that route through
+            Postmark servers", and those links "do not expire"
+            <code>[WEB, fetched 2026-12-20]</code>. Two of those details went
+            into the plan: only <code>http</code> and <code>https</code> links
+            are rewritten, and a redirect token outlives the delivery facts.
+            Both mechanisms need a unique message per recipient, because the
+            token identifies the recipient. That is the composing layer's
+            job, which
             is why the plan adds a <code>services.mail-tracker</code> module
             rather than a Stalwart setting.
           </p>
@@ -1852,7 +1876,7 @@
                 <td>WebHook tracer object</td>
                 <td>New option <code>services.mail-server.deliveryTracking.webhook</code>, rendered as a second entry in the existing tracer list</td>
                 <td><span class="badge badge-medium">PROPOSED</span></td>
-                <td>One object of the 1.x <code>WebHook</code> registry type. Applied as an upsert on a fixed id, never as a scoped reconcile: a scope of <code>@type = WebHook</code> would delete a consumer's own SIEM webhook</td>
+                <td>One object of the 1.x <code>WebHook</code> registry type. Applied as an upsert on a fixed id, never as a scoped reconcile: a scope of <code>@type = WebHook</code> would delete a consumer's own SIEM webhook. Always rendered, because <code>enable = false</code> disables it in place (ledger row 24), the idiom of the wrapper's own <code>deliveryTracking</code> switch</td>
               </tr>
               <tr>
                 <td>Journal include set, two lines</td>
@@ -1864,7 +1888,7 @@
                 <td>Tracker service</td>
                 <td>New module <code>services.mail-tracker</code>, one systemd unit</td>
                 <td><span class="badge badge-medium">PROPOSED</span></td>
-                <td>Hook receiver, fold, Send API, Query API, public endpoints, feedback monitor, reconciler, metrics. Python 3 standard library in the repo's <code>writers</code> idiom, state in <code>/var/lib/mail-tracker</code></td>
+                <td>Hook receiver, fold, Send API, Query API, public endpoints, feedback monitor, reconciler, metrics. Language and foundation are decision D2; state in <code>/var/lib/mail-tracker</code></td>
               </tr>
               <tr>
                 <td>Feedback mailbox</td>
@@ -2375,8 +2399,8 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
               <tr>
                 <td>Gmail image proxy</td>
                 <td>Opens: distorted</td>
-                <td>Images are served through Google's proxy when the user opens a message; that they are fetched before an open is vendor lore</td>
-                <td>Google Workspace admin help, via search only <code>[WEB]</code>; pre-fetch <code>[UNVERIFIED]</code></td>
+                <td>Images are served through Google's proxy when the user opens a message, and Google scans them before the user receives them; whether that fetch counts as an open is vendor lore</td>
+                <td>Google Workspace Admin Help and Gmail Help, fetched 2026-12-20 <code>[WEB]</code>; pre-fetch counted as an open <code>[UNVERIFIED]</code></td>
               </tr>
               <tr>
                 <td>Microsoft Safe Links</td>
@@ -2388,7 +2412,7 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
                 <td>Mail gateways and antivirus scanners</td>
                 <td>Opens and clicks: false positives</td>
                 <td>Every URL and image is fetched before delivery</td>
-                <td>Resend documents the false open, via search only <code>[WEB]</code>; rate <code>[UNVERIFIED]</code></td>
+                <td>Resend documents the false open, fetched 2026-12-19 and 2026-12-20; Mailchimp documents inflated counts from bots, fetched 2026-12-20 <code>[WEB]</code>; rate <code>[UNVERIFIED]</code></td>
               </tr>
               <tr>
                 <td>Image blocking</td>
@@ -2670,9 +2694,9 @@ X-Robots-Tag: noindex, nofollow</code></pre>
               </tr>
               <tr>
                 <td>24</td>
-                <td>The <code>WebHook</code> object's fields and defaults: level info, lossy false, throttle 1,000 ms, discardAfter 300,000 ms, timeout 30,000 ms, eventsPolicy exclude</td>
-                <td><code>crates/registry/src/schema/structs.rs:7798-7818</code>, <code>crates/registry/src/schema/structs_impl.rs:88800-88816</code></td>
-                <td>T06</td>
+                <td>The <code>WebHook</code> object's fields and defaults: level info, lossy false, throttle 1,000 ms, discardAfter 300,000 ms, timeout 30,000 ms, eventsPolicy exclude; a webhook with <code>enable: false</code> is skipped when tracers are built, so a disabled tracer posts nothing</td>
+                <td><code>crates/registry/src/schema/structs.rs:7798-7818</code>, <code>crates/registry/src/schema/structs_impl.rs:88800-88816</code>, <code>crates/common/src/config/telemetry.rs:599-601</code></td>
+                <td>T05, T06</td>
               </tr>
               <tr>
                 <td>25</td>
@@ -2777,20 +2801,20 @@ X-Robots-Tag: noindex, nofollow</code></pre>
               </tr>
               <tr>
                 <td>39</td>
-                <td>Resend: tracking is off by default per domain and uses a tracking subdomain</td>
-                <td><code>[WEB]</code> Resend docs, fetched 2026-12-19; the false-open sentence came through search only</td>
+                <td>Resend: tracking is off by default per domain and uses a tracking subdomain; other inboxes open mail before delivering it</td>
+                <td><code>[WEB]</code> Resend docs, fetched 2026-12-19 and 2026-12-20</td>
                 <td>Not needed</td>
               </tr>
               <tr>
                 <td>40</td>
-                <td>Gmail serves images through its own proxy when the user opens a message</td>
-                <td><code>[WEB]</code> Google Workspace admin help, through search only, not re-fetched</td>
+                <td>Gmail serves images through its own proxy when the user opens a message, and scans images before the user receives them</td>
+                <td><code>[WEB]</code> Google Workspace Admin Help and Gmail Help, fetched 2026-12-20</td>
                 <td>Optional</td>
               </tr>
               <tr>
                 <td>41</td>
-                <td>Gmail fetches images before the user opens the message</td>
-                <td><code>[UNVERIFIED]</code> third-party posts only</td>
+                <td>Gmail fetches images before the user opens the message, in a way that tracking tools count as an open</td>
+                <td><code>[UNVERIFIED]</code> Google's pages do not say so; third-party posts only</td>
                 <td>Seed test (T27)</td>
               </tr>
               <tr>
@@ -2823,6 +2847,36 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>Loop exit <code>[SOURCE v1.2.4]</code> (row 19); that a reload closes the channel is <code>[UNVERIFIED]</code></td>
                 <td>T16</td>
               </tr>
+              <tr>
+                <td>47</td>
+                <td>SendGrid, Mailchimp and Postmark track the same two ways: rewritten links that redirect, and a 1x1 image</td>
+                <td><code>[WEB]</code> SendGrid, Mailchimp and Postmark docs, fetched 2026-12-20</td>
+                <td>Not needed</td>
+              </tr>
+              <tr>
+                <td>48</td>
+                <td>Postmark rewrites only <code>http</code> and <code>https</code> links, tracks nothing by default, and says its tracked links do not expire</td>
+                <td><code>[WEB]</code> Postmark docs, fetched 2026-12-20</td>
+                <td>T24</td>
+              </tr>
+              <tr>
+                <td>49</td>
+                <td>Vendors tell senders that bots inflate opens and clicks, and that privacy laws treat the pixel as tracking that needs consent</td>
+                <td><code>[WEB]</code> Mailchimp and SendGrid docs, fetched 2026-12-20</td>
+                <td>T27; decision D1</td>
+              </tr>
+              <tr>
+                <td>50</td>
+                <td>The wrapper's <code>deliveryTracking</code> switch always renders its tracer and sets <code>enable</code> from the option, so nothing is stranded when it is off</td>
+                <td><code>[REPO]</code> <code>modules/mail-server.nix:1310-1316</code></td>
+                <td>T05</td>
+              </tr>
+              <tr>
+                <td>51</td>
+                <td>A new Go HTTP service or daemon starts on the go-appkit preset, and declining that default needs a written fit/doctrine reason in a <code>STACK.md</code></td>
+                <td>Owner ruling of 2026-11-21, quoted in the <code>stack-selection</code> skill</td>
+                <td>T08</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -2832,21 +2886,32 @@ X-Robots-Tag: noindex, nofollow</code></pre>
         <div class="stat-grid">
           <div class="stat-card stat-good">
             <div class="stat-value">7</div>
-            <div class="stat-label">tasks in the 1% that yields 51% (phase 1)</div>
+            <div class="stat-label">tasks in the 1% tier, phase 1 (28% of the hours)</div>
           </div>
           <div class="stat-card">
             <div class="stat-value">17</div>
-            <div class="stat-label">tasks through the 4% that yields 64% (phases 0 to 2)</div>
+            <div class="stat-label">tasks through the 4% tier, phases 0 to 2 (64% of the hours)</div>
           </div>
           <div class="stat-card stat-warn">
             <div class="stat-value">23</div>
-            <div class="stat-label">tasks through the 20% that yields 80% (phases 0 to 3)</div>
+            <div class="stat-label">tasks through the 20% tier, phases 0 to 3 (86% of the hours)</div>
           </div>
           <div class="stat-card stat-bad">
             <div class="stat-value">27</div>
-            <div class="stat-label">tasks in the whole plan (phase 4 is the long tail)</div>
+            <div class="stat-label">tasks in the whole plan, 36.8 hours (phase 4 is the long tail)</div>
           </div>
         </div>
+
+        <p>
+          The tier names are the method's (the 1%, the 4%, the 20%); the
+          effort shares are not. Phase 1 is 28% of the plan's hours, phases 0
+          to 2 are 64%, phases 0 to 3 are 86%. The yields (51%, 64%, 80%) are
+          judgement, not measurement: phase 1 produces the delivery fact,
+          which is the question asked first and the base of every later
+          phase, so its share of the result is large while its share of the
+          work is a quarter. The plan is Pareto-shaped in dependency, not in
+          hours.
+        </p>
 
         <div class="migration-step">
           <div class="migration-num" aria-hidden="true">1</div>
@@ -2956,10 +3021,10 @@ X-Robots-Tag: noindex, nofollow</code></pre>
               <tr>
                 <td>T05</td>
                 <td>1 Facts</td>
-                <td>Wrapper option <code>services.mail-server.deliveryTracking.webhook</code>, rendered as an upsert on a fixed id with the key from a systemd credential</td>
-                <td>90m</td>
+                <td>Wrapper option <code>services.mail-server.deliveryTracking.webhook</code>, rendered as an upsert on a fixed id with the key from a systemd credential; always rendered, so <code>enable = false</code> leaves the object in place, disabled</td>
+                <td>100m</td>
                 <td>T01</td>
-                <td><code>nix eval</code> of the plan shows the object; a consumer-added webhook survives</td>
+                <td><code>nix eval</code> of the plan shows the object; a consumer-added webhook survives; with <code>enable = false</code> the object is still there with <code>enable: false</code></td>
               </tr>
               <tr>
                 <td>T06</td>
@@ -2967,54 +3032,54 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>Eval contract for both tracers in <code>tests/provision-plan-eval.nix</code>: the Journal tracer's include set gains <code>telemetry.webhook-error</code> and <code>telemetry.events-dropped</code>; the webhook tracer is pinned by object shape, event list, fixed id, <code>level = "debug"</code>, <code>lossy = false</code>, no secret inline</td>
                 <td>75m</td>
                 <td>T05</td>
-                <td><code>nix build .#checks.x86_64-linux.provision-plan-eval</code> is green, and red for a planted <code>info</code></td>
+                <td><code>nix build .#checks.x86_64-linux.provision-plan-eval</code> is green, and red for a planted <code>info</code>; the disable case is pinned</td>
               </tr>
               <tr>
                 <td>T07</td>
                 <td>1 Facts</td>
-                <td>Tracker module skeleton: options, unit, state directory through tmpfiles, the <code>dmarc-monitor</code> hardening</td>
-                <td>90m</td>
+                <td>Foundation: a <code>STACK.md</code> through the <code>stack-selection</code> skill (fleet default first, decision D2), the service scaffold on the chosen foundation, and its Nix package</td>
+                <td>100m</td>
                 <td>-</td>
-                <td>Module evals; unit starts on the demo VM</td>
+                <td><code>stack-drift-check.sh</code> exits 0 on the Go route, or <code>STACK.md</code> carries the written reason to decline; <code>nix build</code> of the package succeeds</td>
               </tr>
               <tr>
                 <td>T08</td>
                 <td>1 Facts</td>
-                <td>Hook receiver: HMAC verify in constant time, append to the write-ahead log, flush, 2xx; 401 on a bad signature</td>
-                <td>90m</td>
+                <td>NixOS module <code>services.mail-tracker</code>: options, unit, state directory through tmpfiles, the <code>dmarc-monitor</code> hardening</td>
+                <td>60m</td>
                 <td>T07</td>
-                <td>Unit tests for the reject paths; a replayed capture from T01 folds</td>
+                <td>Module evals; unit starts on the demo VM</td>
               </tr>
               <tr>
                 <td>T09</td>
                 <td>1 Facts</td>
-                <td>Fold worker and schema v1: dedupe on the event id, span to queue map, fact set per delivery</td>
-                <td>100m</td>
+                <td>Hook receiver: HMAC verify in constant time, append to the write-ahead log, flush, 2xx; 401 on a bad signature</td>
+                <td>90m</td>
                 <td>T08</td>
-                <td>Shuffled and late events fold to the same status</td>
+                <td>Unit tests for the reject paths; a replayed capture from T01 folds</td>
               </tr>
               <tr>
                 <td>T10</td>
                 <td>1 Facts</td>
-                <td>Query API: status as a function of the fact set, timeline with tiers, list endpoint</td>
-                <td>60m</td>
+                <td>Fold worker and schema v1: dedupe on the event id, span to queue map, fact set per delivery</td>
+                <td>100m</td>
                 <td>T09</td>
-                <td>API round-trip returns the vocabulary values only</td>
+                <td>Shuffled and late events fold to the same status</td>
               </tr>
               <tr>
                 <td>T11</td>
                 <td>1 Facts</td>
-                <td>Prometheus textfile with a last-event timestamp and coverage gauges</td>
-                <td>30m</td>
-                <td>T09</td>
-                <td>A Prometheus scrape on the demo VM returns the series</td>
+                <td>Query API: status as a function of the fact set, timeline with tiers, list endpoint; and the Prometheus textfile with a last-event timestamp and coverage gauges</td>
+                <td>90m</td>
+                <td>T10</td>
+                <td>API round-trip returns the vocabulary values only; a Prometheus scrape on the demo VM returns the series</td>
               </tr>
               <tr>
                 <td>T12</td>
                 <td>2 No silent loss</td>
                 <td>Send API: one MIME per recipient, per-recipient <code>Message-ID</code>, submit, parse the queue id, bind it</td>
                 <td>100m</td>
-                <td>T04, T09</td>
+                <td>T04, T10</td>
                 <td>A bare 250 yields <code>unknown</code>, never <code>queued</code></td>
               </tr>
               <tr>
@@ -3038,7 +3103,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>2 No silent loss</td>
                 <td>VM test, part one: accepted path, bad signature, idempotent replay</td>
                 <td>100m</td>
-                <td>T10, T12</td>
+                <td>T11, T12</td>
                 <td>Green on <code>nix build .#checks.x86_64-linux.tracker-e2e</code></td>
               </tr>
               <tr>
@@ -3054,7 +3119,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>2 No silent loss</td>
                 <td>Label the relay leg <code>handed_to_relay</code>; run the consumer contract against SystemNix and pbx read-only; check whether Resend webhooks fire for SMTP</td>
                 <td>60m</td>
-                <td>T09</td>
+                <td>T10</td>
                 <td>Consumer checks green; ledger rows 42 and 46 answered</td>
               </tr>
               <tr>
@@ -3062,7 +3127,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>3 Feedback</td>
                 <td>Feedback mailbox: wrapper option for the account, credentials for the poller; compare a Sieve report-kind rule as a router</td>
                 <td>60m</td>
-                <td>T07</td>
+                <td>T08</td>
                 <td>A report mailed to the box is visible over IMAP on the demo VM</td>
               </tr>
               <tr>
@@ -3094,7 +3159,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>3 Feedback</td>
                 <td>Signed fan-out webhooks and the EventCatalog service with tiered events</td>
                 <td>90m</td>
-                <td>T10</td>
+                <td>T11</td>
                 <td><code>export-catalog.py</code> selftest green; a test consumer receives one event</td>
               </tr>
               <tr>
@@ -3108,7 +3173,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
               <tr>
                 <td>T24</td>
                 <td>4 Engagement</td>
-                <td>Link rewriting and the <code>/c/</code> redirect: stored destinations only, the never-track list, response headers</td>
+                <td>Link rewriting and the <code>/c/</code> redirect: stored destinations only, <code>http</code> and <code>https</code> links only, the never-track list, response headers, tokens that outlive the delivery facts</td>
                 <td>90m</td>
                 <td>D1, T12</td>
                 <td>A rewritten link redirects; an unknown token is a 404; an unsubscribe link stays untouched</td>
@@ -3144,10 +3209,14 @@ X-Robots-Tag: noindex, nofollow</code></pre>
         <h3>Fine breakdown of the next executable work</h3>
 
         <p>
-          The next executable work: thirty-seven steps of at most 15
-          minutes, covering every task of phases 0 and 1. The step number
-          counts execution batches, not plan phases; the task column is
-          the truth. The later phases get their fine breakdown once the
+          The next executable work: forty-three steps of at most 15
+          minutes, covering every task of phases 0 and 1. The steps are the
+          first executable slices of each task, not its whole budget; the
+          rest is integration, review and the task's own verification. The
+          step number counts execution batches, not plan phases; the task
+          column is the truth. Steps 1.8 to 1.12 are written for the Go
+          route of decision D2 and collapse into one launcher step on the
+          Python route. The later phases get their fine breakdown once the
           probes have answered; a step list written against an unverified
           queue route would be a guess with a number on it.
         </p>
@@ -3179,25 +3248,31 @@ X-Robots-Tag: noindex, nofollow</code></pre>
               <tr><td>1.1</td><td>T05</td><td>Option submodule: enable, port, key credential, level, discardAfter</td><td>15m</td></tr>
               <tr><td>1.2</td><td>T05</td><td>Render the upsert object beside the Journal tracer entry</td><td>15m</td></tr>
               <tr><td>1.3</td><td>T05</td><td>Wire the credential with the relay secret's <code>File</code> pattern</td><td>15m</td></tr>
-              <tr><td>1.4</td><td>T06</td><td>Two lines in the include list, with the reason in the comment</td><td>5m</td></tr>
-              <tr><td>1.5</td><td>T06</td><td>Eval assertion for the object's shape and the fixed id</td><td>15m</td></tr>
-              <tr><td>1.6</td><td>T06</td><td>Lockstep check: the include list equals one shared Nix list; plant an <code>info</code> and see it fail</td><td>15m</td></tr>
-              <tr><td>1.7</td><td>T07</td><td>Module file with options and an <code>enable</code> flag</td><td>15m</td></tr>
-              <tr><td>1.8</td><td>T07</td><td>Unit plus state directory through tmpfiles</td><td>15m</td></tr>
-              <tr><td>1.9</td><td>T07</td><td>Hardening attributes copied from the <code>dmarc-monitor</code> unit</td><td>15m</td></tr>
-              <tr><td>2.1</td><td>T08</td><td>Receiver loop on the standard library's HTTP server</td><td>15m</td></tr>
-              <tr><td>2.2</td><td>T08</td><td>HMAC verification with a constant-time compare</td><td>15m</td></tr>
-              <tr><td>2.3</td><td>T08</td><td>Append to the write-ahead log, flush, answer 2xx</td><td>15m</td></tr>
-              <tr><td>2.4</td><td>T08</td><td>Unit tests for the bad-signature, oversize-body and unordered-batch paths</td><td>15m</td></tr>
-              <tr><td>2.5</td><td>T09</td><td>Schema v1 and the migration runner</td><td>15m</td></tr>
-              <tr><td>2.6</td><td>T09</td><td>Log reader with dedupe on the event id</td><td>15m</td></tr>
-              <tr><td>2.7</td><td>T09</td><td>Span to queue map from <code>delivery.attempt-start</code></td><td>15m</td></tr>
-              <tr><td>2.8</td><td>T09</td><td>Fold rules for queued, delivered and rejected</td><td>15m</td></tr>
-              <tr><td>2.9</td><td>T09</td><td>Fold rules for rescheduled, failed and completed</td><td>15m</td></tr>
-              <tr><td>2.10</td><td>T09</td><td>Test: shuffled, late and duplicated events give the same fact set</td><td>15m</td></tr>
-              <tr><td>2.11</td><td>T10</td><td>Status as a pure function of the fact set, in the vocabulary</td><td>15m</td></tr>
-              <tr><td>2.12</td><td>T10</td><td>The single-delivery endpoint with the timeline</td><td>15m</td></tr>
-              <tr><td>2.13</td><td>T10</td><td>The list endpoint with status and time filters</td><td>15m</td></tr>
+              <tr><td>1.4</td><td>T05</td><td>Disable path: <code>enable = false</code> renders the same object with <code>enable: false</code>, the wrapper's <code>deliveryTracking</code> idiom</td><td>10m</td></tr>
+              <tr><td>1.5</td><td>T06</td><td>Two lines in the include list, with the reason in the comment</td><td>5m</td></tr>
+              <tr><td>1.6</td><td>T06</td><td>Eval assertion for the object's shape and the fixed id</td><td>15m</td></tr>
+              <tr><td>1.7</td><td>T06</td><td>Lockstep check: the include list equals one shared Nix list; plant an <code>info</code> and see it fail</td><td>15m</td></tr>
+              <tr><td>1.8</td><td>T07</td><td><code>STACK.md</code>: the profile and the first-party discovery (the <code>meta</code> inventory, adoption by <code>go.mod</code> count)</td><td>15m</td></tr>
+              <tr><td>1.9</td><td>T07</td><td><code>STACK.md</code>: decide per concern; the fleet default row, or the written reason to decline it</td><td>15m</td></tr>
+              <tr><td>1.10</td><td>T07</td><td>Scaffold the service from <code>go-service-template</code> and rename it</td><td>15m</td></tr>
+              <tr><td>1.11</td><td>T07</td><td>The package: <code>go-nix-helpers</code> with a <code>vendorHash.nix</code>, then <code>nix build</code></td><td>15m</td></tr>
+              <tr><td>1.12</td><td>T07</td><td><code>stack-drift-check.sh</code> green; register the project with <code>meta</code></td><td>10m</td></tr>
+              <tr><td>1.13</td><td>T08</td><td>Module file with options and an enable flag</td><td>15m</td></tr>
+              <tr><td>1.14</td><td>T08</td><td>Unit plus state directory through tmpfiles</td><td>15m</td></tr>
+              <tr><td>1.15</td><td>T08</td><td>Hardening attributes copied from the <code>dmarc-monitor</code> unit</td><td>15m</td></tr>
+              <tr><td>2.1</td><td>T09</td><td>Receiver loop on the service's HTTP stack</td><td>15m</td></tr>
+              <tr><td>2.2</td><td>T09</td><td>HMAC verification with a constant-time compare</td><td>15m</td></tr>
+              <tr><td>2.3</td><td>T09</td><td>Append to the write-ahead log, flush, answer 2xx</td><td>15m</td></tr>
+              <tr><td>2.4</td><td>T09</td><td>Unit tests for the bad-signature, oversize-body and unordered-batch paths</td><td>15m</td></tr>
+              <tr><td>2.5</td><td>T10</td><td>Schema v1 and the migration runner</td><td>15m</td></tr>
+              <tr><td>2.6</td><td>T10</td><td>Log reader with dedupe on the event id</td><td>15m</td></tr>
+              <tr><td>2.7</td><td>T10</td><td>Span-to-queue map from <code>delivery.attempt-start</code></td><td>15m</td></tr>
+              <tr><td>2.8</td><td>T10</td><td>Fold rules for queued, delivered and rejected</td><td>15m</td></tr>
+              <tr><td>2.9</td><td>T10</td><td>Fold rules for rescheduled, failed and completed</td><td>15m</td></tr>
+              <tr><td>2.10</td><td>T10</td><td>Test: shuffled, late and duplicated events give the same fact set</td><td>15m</td></tr>
+              <tr><td>2.11</td><td>T11</td><td>Status as a pure function of the fact set, in the vocabulary</td><td>15m</td></tr>
+              <tr><td>2.12</td><td>T11</td><td>The single-delivery endpoint with the timeline</td><td>15m</td></tr>
+              <tr><td>2.13</td><td>T11</td><td>The list endpoint with status and time filters</td><td>15m</td></tr>
               <tr><td>2.14</td><td>T11</td><td>Textfile writer</td><td>15m</td></tr>
               <tr><td>2.15</td><td>T11</td><td>Last-event timestamp and the two coverage gauges</td><td>15m</td></tr>
             </tbody>
@@ -3210,7 +3285,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           plan and were kept: the trail-based log alert rules
           (<code>TODO_LIST.md</code>, served by T06 and T23); the
           <code>ROADMAP.md</code> bullet that holds both the InboxClean
-          per-message delivery trail idea (fed by the Query API of T10)
+          per-message delivery trail idea (fed by the Query API of T11)
           and the webhook-tracer fan-out idea (this design; the tracer
           targets a loopback receiver, so the emission-only doctrine
           holds); and the Resend SASL verification row (T17). One pointer
@@ -3235,14 +3310,14 @@ X-Robots-Tag: noindex, nofollow</code></pre>
               <tr>
                 <td>D1</td>
                 <td>Is engagement tracking allowed, and for which mail categories?</td>
-                <td>Tracked links for consented broadcast mail only; pixel off by default; never for personal or correspondence mail</td>
+                <td>Tracked links for consented broadcast mail only; pixel off by default; never for personal or correspondence mail. SendGrid's documentation tells senders the same: privacy laws treat the pixel as a behavioral tracking mechanism that needs consent</td>
                 <td>Phase 4</td>
               </tr>
               <tr>
                 <td>D2</td>
-                <td>Language of the tracker</td>
-                <td>Python 3 standard library in the repo's <code>writers</code> idiom, as the deliverability probe does. Move to Go only if hit traffic outgrows it</td>
-                <td>T07</td>
+                <td>Language, foundation and placement of the tracker</td>
+                <td>Fleet default first (owner ruling 2026-11-21): a Go service on the go-appkit preset, scaffolded from go-service-template. Follow it; the comparison below gives the reasons and the one alternative, Python 3 standard library, which is allowed only with a written fit/doctrine reason in a <code>STACK.md</code></td>
+                <td>T08</td>
               </tr>
               <tr>
                 <td>D3</td>
@@ -3259,7 +3334,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
               <tr>
                 <td>D5</td>
                 <td>Ownership of the tracer object</td>
-                <td>Upsert on a fixed id. A scoped reconcile on the webhook type would delete consumer webhooks</td>
+                <td>Upsert on a fixed id, always rendered; <code>enable = false</code> disables the object in place, so switching tracking off never strands a live webhook. A scoped reconcile on the webhook type would delete consumer webhooks</td>
                 <td>T05</td>
               </tr>
               <tr>
@@ -3278,6 +3353,84 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           </table>
         </div>
 
+        <h3>D2 in detail: Go or Python</h3>
+
+        <p>
+          The first version of this plan recommended Python from this repo's
+          own evidence alone. That was the fastest answer, not the fleet's: a
+          new Go HTTP service or daemon starts on the go-appkit preset (owner
+          ruling 2026-11-21), and declining that default is a decision that
+          needs a written reason. The table gives both sides. The
+          recommendation is to follow the default.
+        </p>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Go and Python compared">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Concern</th>
+                <th scope="col">Go on the go-appkit preset (fleet default)</th>
+                <th scope="col">Python 3 standard library (declines the default)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Standing</td>
+                <td>The default for every new Go HTTP service or daemon since the owner ruling of 2026-11-21; choosing it needs no justification</td>
+                <td>Allowed, but only with a written fit/doctrine reason in a <code>STACK.md</code></td>
+              </tr>
+              <tr>
+                <td>Public endpoints</td>
+                <td><code>net/http</code> with the <code>httputil</code> middleware (recovery, request id, timeouts, body limits) in front of the consumer's reverse proxy</td>
+                <td><code>http.server</code>, of which Python's own documentation says "http.server is not recommended for production"; the proxy would have to carry all the hardening</td>
+              </tr>
+              <tr>
+                <td>Fact store and fold</td>
+                <td>go-cqrs-lite: an append-only event store, projections for the fold, queries for the status; the design is event-sourced by shape</td>
+                <td>A hand-written append-only log over the built-in <code>sqlite3</code>, with fold and status as plain functions</td>
+              </tr>
+              <tr>
+                <td>Mail-report parsing (DSN, ARF, MDN)</td>
+                <td><code>net/mail</code> and <code>mime/multipart</code>; more code</td>
+                <td>The <code>email</code> package; less code, and parsedmarc beside it is Python</td>
+              </tr>
+              <tr>
+                <td>Clients</td>
+                <td>No IMAP client in the standard library, so the poller takes a third-party library through the <code>how-to-golang</code> policy</td>
+                <td><code>imaplib</code> and <code>smtplib</code> are in the standard library</td>
+              </tr>
+              <tr>
+                <td>Nix build</td>
+                <td>The <code>go-nix-helpers</code> <code>go-standard</code> module, as <code>go-service-template</code> ships it; go-appkit and go-service-template are public and served by the Go module proxy (checked 2026-12-20)</td>
+                <td>A script behind a python3 launcher, the way <code>modules/deliverability-probe-bin.nix</code> ships the deliverability probe today</td>
+              </tr>
+              <tr>
+                <td>Adoption, counted 2026-12-20 as the <code>go.mod</code> files under <code>~/projects</code> that import the library</td>
+                <td>go-appkit 28, go-cqrs-lite 62, httputil 69</td>
+                <td>Two in-tree scripts and the VM-test helpers</td>
+              </tr>
+              <tr>
+                <td>Effort</td>
+                <td>Not re-estimated. The task estimates were made for the Python route; expect the Go route to add scaffolding and more code per component</td>
+                <td>The estimates in the plan</td>
+              </tr>
+              <tr>
+                <td>Verdict</td>
+                <td>Recommended: typed events, production-grade HTTP, one maintained spine</td>
+                <td>The fallback if a Go module is judged too heavy for this Nix-only flake; the reason then goes into <code>STACK.md</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Placement is a lean, not a ruling: one module in this tree, built
+          by a package expression under <code>pkgs/</code>, because this flake
+          is its only consumer and already owns the gate. A standalone
+          repository from the template is the step to take when a second
+          consumer appears.
+        </p>
+
         <h2 id="ideas" tabindex="-1"><span class="num" aria-hidden="true">12</span>Idea backlog</h2>
 
         <p>
@@ -3294,7 +3447,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           <li><strong>Seed inbox-placement tests.</strong> Extends the calibration seed to "where did it land", which stays a sample, never a per-message fact.</li>
           <li><strong>Relay webhooks as a second fact source.</strong> If ledger row 42 turns out true, the Resend events close the last hop.</li>
           <li><strong>Digest mode.</strong> One daily summary per application instead of per-event webhooks.</li>
-          <li><strong>Retention policies per category.</strong> Facts for operational mail kept longer than for broadcasts.</li>
+          <li><strong>Retention policies per category.</strong> Facts for operational mail kept longer than for broadcasts. Redirect tokens are the exception: Postmark says its tracked links do not expire, and mail is read years later.</li>
           <li><strong>Read-receipt sending for local users.</strong> Out of scope while no local client asks for it.</li>
         </ul>
 
@@ -3305,8 +3458,13 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           <li>This repo: <code>README.md</code> (verified-facts ledger), <code>docs/TELEMETRY.md</code>, <code>docs/MONITORING.md</code>, <code>docs/INBOXCLEAN.md</code>, <code>FEATURES.md</code>, <code>TODO_LIST.md</code>, <code>ROADMAP.md</code>, <code>CONTRIBUTING.md</code>, <code>modules/mail-server.nix</code>, <code>tests/stalwart-relay-e2e.nix</code>, <code>docs/probes/2026-12-14-demo-smoke-1.2.4/</code>.</li>
           <li>Apple, "Mail Privacy Protection": <code>https://<wbr>www.apple.com/<wbr>legal/<wbr>privacy/<wbr>data/<wbr>en/<wbr>mail-privacy-protection/</code>, fetched 2026-12-19.</li>
           <li>Microsoft Learn, "Safe Links in Microsoft Defender for Office 365": <code>https://<wbr>learn.microsoft.com/<wbr>en-us/<wbr>defender-office-365/<wbr>safe-links-about</code>, fetched 2026-12-19.</li>
-          <li>Resend, "Open and Click Tracking": <code>https://<wbr>resend.com/<wbr>docs/<wbr>dashboard/<wbr>domains/<wbr>tracking</code>, fetched 2026-12-19.</li>
-          <li>Google Workspace Admin Help, "Set up an image URL proxy allowlist", and third-party posts on Gmail pre-fetch (Litmus, Bird, MailTester): through a search subagent, not re-fetched.</li>
+          <li>Resend, "Open and Click Tracking": <code>https://<wbr>resend.com/<wbr>docs/<wbr>dashboard/<wbr>domains/<wbr>tracking</code>, fetched 2026-12-19 and 2026-12-20.</li>
+          <li>Google Workspace Admin Help, "Set up an image URL proxy allowlist": <code>https://<wbr>knowledge.workspace.google.com/<wbr>admin/<wbr>gmail/<wbr>advanced/<wbr>set-up-an-image-url-proxy-allowlist</code>, and Gmail Help, "Turn images on or off in Gmail": <code>https://<wbr>support.google.com/<wbr>mail/<wbr>answer/145919</code>, both fetched 2026-12-20. Neither page says Gmail fetches images before an open; the third-party posts on Gmail pre-fetch (Litmus, Bird, MailTester) were read through a search subagent only and stay unverified.</li>
+          <li>Twilio SendGrid, "Tracking settings": <code>https://<wbr>www.twilio.com/<wbr>docs/<wbr>sendgrid/<wbr>ui/<wbr>account-and-settings/<wbr>tracking</code>, and "Clicks and unique clicks": <code>https://<wbr>www.twilio.com/<wbr>docs/<wbr>sendgrid/<wbr>glossary/<wbr>clicks</code>, fetched 2026-12-20.</li>
+          <li>Mailchimp, "Use Click Tracking in Emails": <code>https://<wbr>mailchimp.com/<wbr>help/<wbr>enable-and-view-click-tracking/</code>, and "Use Open Tracking in Emails": <code>https://<wbr>mailchimp.com/<wbr>help/<wbr>about-open-tracking/</code>, fetched 2026-12-20.</li>
+          <li>Postmark, "Tracking links": <code>https://<wbr>postmarkapp.com/<wbr>developer/<wbr>user-guide/<wbr>tracking-links</code>, and "How does open tracking work?": <code>https://<wbr>postmarkapp.com/<wbr>support/<wbr>article/<wbr>782-how-does-open-tracking-work</code>, fetched 2026-12-20.</li>
+          <li>Python 3 documentation, "http.server": <code>https://<wbr>docs.python.org/<wbr>3/<wbr>library/<wbr>http.server.html</code>, fetched 2026-12-20.</li>
+          <li>The fleet default for a new Go service (owner ruling 2026-11-21) and the first-party library inventory: the <code>stack-selection</code> skill and its capability map. Adoption counted 2026-12-20 as the <code>go.mod</code> files under <code>~/projects</code> that import each library; <code>go-appkit</code> and <code>go-service-template</code> checked the same day as public GitHub repositories served by the Go module proxy.</li>
           <li>RFC 3461 (SMTP service extension for DSNs), RFC 3464 (delivery status notifications), RFC 3798 (message disposition notifications), RFC 5965 (abuse reporting format). Not fetched; named for the implementer.</li>
           <li>Directive 2002/58/EC (ePrivacy), Article 5(3). Not fetched; named for the legal review.</li>
         </ul>
@@ -3314,10 +3472,12 @@ X-Robots-Tag: noindex, nofollow</code></pre>
         <footer class="footer">
           Generated 2026-12-19, revised 2026-12-20 (plan cut from 28 to 27
           tasks, the full overview embedded, accessibility structure of the
-          kit) &middot; Stalwart facts read at v1.2.4 in the vendored source;
-          repo facts at the trees of 2026-12-19 and 2026-12-20 &middot; First
-          HTML report in this series: dark dashboard variant, per the
-          pareto-planning assignment
+          kit; second pass the same day: foundation decision D2 reworked
+          against the fleet default, the switch-off path added, four vendor
+          documentations fetched directly) &middot; Stalwart facts read at
+          v1.2.4 in the vendored source; repo facts at the trees of
+          2026-12-19 and 2026-12-20 &middot; First HTML report in this series:
+          dark dashboard variant, per the pareto-planning assignment
         </footer>
       </main>
     </div>
