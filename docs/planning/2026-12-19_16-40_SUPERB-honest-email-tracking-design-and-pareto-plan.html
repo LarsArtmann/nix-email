@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
     <title>Honest e-mail tracking: a fact ladder, not an open rate (nix-email design and plan)</title>
     <style>
       /* =========================================================================
@@ -13,6 +14,8 @@
          ========================================================================= */
 
       :root {
+        color-scheme: dark;
+
         /* --- Primitive palette (Bauhaus Dark) --- */
         --color-graphite: #0e0e10;
         --color-graphite-2: #18181d;
@@ -23,7 +26,7 @@
         --color-yellow: #f4d35e;
         --color-amber: #ffb347;
         --color-hairline: rgba(244, 244, 240, 0.12);
-        --color-hairline-strong: rgba(244, 244, 240, 0.25);
+        --color-hairline-strong: rgba(244, 244, 240, 0.38);
 
         /* --- Semantic layer (shared vocabulary with editorial template) --- */
         --surface: var(--color-graphite);
@@ -31,13 +34,35 @@
         --surface-sunken: var(--color-graphite-3);
         --text: var(--color-bone);
         --text-muted: rgba(244, 244, 240, 0.72);
-        --text-faint: rgba(244, 244, 240, 0.45);
+        --text-faint: rgba(244, 244, 240, 0.52);
         --border: var(--color-hairline);
         --border-strong: var(--color-hairline-strong);
         --accent: var(--color-amber);
         --problem: var(--color-red);
         --solution: var(--color-blue);
         --warning: var(--color-yellow);
+
+        /* --- Ink for saturated fills, and the ink the yellow needs as text or
+           as a line on this ground. Every rule that fills with a status
+           colour sets its --on-* text colour in the same block. --- */
+        --warning-ink: var(--warning);
+        --on-problem: var(--surface);
+        --on-solution: var(--surface);
+        --on-warning: var(--surface);
+        --on-accent: var(--surface);
+        --on-text: var(--surface);
+
+        /* --- Code palette (same in both templates: both code grounds are dark) --- */
+        --code-keyword: #c79bf5;
+        --code-type: #67d7f2;
+        --code-string: #9ece6a;
+        --code-comment: rgba(244, 244, 240, 0.6);
+        --code-func: #82aaff;
+        --code-number: #ff9e64;
+        --code-generic: #f7768e;
+        --code-builtin: #7fe3c4;
+        --code-punct: rgba(244, 244, 240, 0.75);
+        --code-attr: #f4d35e;
 
         /* --- Backward-compatible aliases (do not break consumer skills) --- */
         --bg: var(--surface);
@@ -58,6 +83,8 @@
         --teal: var(--solution);
         --teal-light: color-mix(in srgb, var(--solution) 15%, transparent);
         --amber-light: color-mix(in srgb, var(--warning) 20%, transparent);
+        --amber: var(--warning);
+        --hairline: var(--border);
 
         /* --- Shape --- */
         --radius: 0px; /* Bauhaus default: sharp corners */
@@ -104,7 +131,7 @@
         background: var(--surface);
         color: var(--text);
         font-family: var(--font-body);
-        font-size: 15px;
+        font-size: 0.9375rem;
         line-height: 1.6;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
@@ -118,11 +145,15 @@
       a:focus-visible {
         outline-offset: -1px;
       }
+      ::selection {
+        background: var(--accent);
+        color: var(--on-accent);
+      }
 
       /* --- Full-bleed top bar --- */
       .top-bar {
         background: var(--text);
-        color: var(--surface);
+        color: var(--on-text);
         padding: 0.6rem 2rem;
         font-family: var(--font-mono);
         font-size: 0.75rem;
@@ -157,7 +188,7 @@
       }
       .sidebar .label {
         font-family: var(--font-mono);
-        font-size: 0.68rem;
+        font-size: 0.7rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.14em;
@@ -176,8 +207,12 @@
         line-height: 1.4;
         font-weight: 500;
       }
-      .sidebar a:hover,
-      .sidebar a.active {
+      /* scroll-target-group lets Chromium (140+) track the scrolled-to section;
+         .active is the state the enhancement script sets everywhere else. */
+      [data-nav] {
+        scroll-target-group: auto;
+      }
+      .sidebar a:is(:hover, :target-current, .active) {
         color: var(--accent);
         border-left-color: var(--accent);
         background: color-mix(in srgb, var(--accent) 8%, transparent);
@@ -195,6 +230,7 @@
         font-family: var(--font-heading);
         font-weight: 800;
         letter-spacing: -0.02em;
+        text-wrap: balance;
       }
       h1 {
         font-size: clamp(1.8rem, 4vw, 2.6rem);
@@ -231,6 +267,58 @@
         margin: 0 0 1rem;
       }
 
+      /* --- Prose defaults: links, lists, quotes and images in report content.
+         Navigation rules come later and win on source order. --- */
+      .main a {
+        color: var(--accent);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+      }
+      .main a:hover {
+        text-decoration-thickness: 2px;
+      }
+      /* Links inside code sit on the near-black code ground of both templates,
+         where the accent does not carry in the light variant. */
+      .main pre a {
+        color: var(--warning);
+      }
+      .main ul,
+      .main ol {
+        margin: 0 0 1rem 1.4rem;
+      }
+      .main li {
+        margin: 0.25rem 0;
+      }
+      .main li::marker {
+        color: var(--text-muted);
+      }
+      .main blockquote {
+        margin: 1rem 0;
+        padding: 0.6rem 1rem;
+        border-left: 3px solid var(--border-strong);
+        color: var(--text-muted);
+      }
+      .main hr {
+        border: 0;
+        border-top: 2px solid var(--border-strong);
+        margin: 2rem 0;
+      }
+      .main img,
+      .main svg,
+      .main video {
+        max-width: 100%;
+        height: auto;
+      }
+      /* Measure cap: a text line past about 70 characters is hard to track.
+         Tables and code keep the full column. */
+      .main p,
+      .main li,
+      .main dd,
+      .main blockquote,
+      .main .callout {
+        max-width: 70ch;
+      }
+
       /* --- Hero --- */
       .hero {
         padding: 1.5rem 0 1.5rem;
@@ -244,7 +332,7 @@
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.14em;
-        color: var(--surface);
+        color: var(--on-accent);
         background: var(--accent);
         padding: 0.3rem 0.7rem;
         margin-bottom: 0.9rem;
@@ -315,7 +403,7 @@
         );
       }
       .card-warning {
-        border-left-color: var(--warning);
+        border-left-color: var(--warning-ink);
         background: color-mix(
           in srgb,
           var(--warning) 8%,
@@ -340,7 +428,7 @@
         );
       }
       .issue-important {
-        border-left-color: var(--warning);
+        border-left-color: var(--warning-ink);
         background: color-mix(
           in srgb,
           var(--warning) 8%,
@@ -372,29 +460,31 @@
       .severity {
         display: inline-block;
         font-family: var(--font-mono);
-        font-size: 0.62rem;
+        font-size: 0.75rem;
         font-weight: 700;
         letter-spacing: 0.1em;
         text-transform: uppercase;
         padding: 0.2rem 0.55rem;
         margin-bottom: 0.6rem;
-        color: var(--surface);
       }
       .severity-critical {
         background: var(--problem);
+        color: var(--on-problem);
       }
       .severity-important {
         background: var(--warning);
+        color: var(--on-warning);
       }
       .severity-nice {
         background: var(--solution);
+        color: var(--on-solution);
       }
 
       /* --- Inline badges (used in tables) --- */
       .badge {
         display: inline-block;
         font-family: var(--font-mono);
-        font-size: 0.62rem;
+        font-size: 0.75rem;
         font-weight: 700;
         letter-spacing: 0.06em;
         text-transform: uppercase;
@@ -407,8 +497,8 @@
         border-color: var(--problem);
       }
       .badge-high {
-        color: var(--warning);
-        border-color: var(--warning);
+        color: var(--warning-ink);
+        border-color: var(--warning-ink);
       }
       .badge-medium {
         color: var(--accent);
@@ -434,12 +524,14 @@
         display: inline-block;
         margin-right: 0.4rem;
       }
+      .callout-teal,
       .callout-solution {
         border-left-color: var(--solution);
         background: color-mix(in srgb, var(--solution) 10%, transparent);
       }
+      .callout-amber,
       .callout-warning {
-        border-left-color: var(--warning);
+        border-left-color: var(--warning-ink);
         background: color-mix(in srgb, var(--warning) 10%, transparent);
       }
 
@@ -508,7 +600,7 @@
       .stat-label,
       .score-card .label {
         font-family: var(--font-mono);
-        font-size: 0.65rem;
+        font-size: 0.75rem;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.1em;
@@ -561,7 +653,7 @@
         background: var(--surface-raised);
         color: var(--text-faint);
         font-family: var(--font-mono);
-        font-size: 0.66rem;
+        font-size: 0.7rem;
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
@@ -585,18 +677,19 @@
       .compare-before,
       .compare-after {
         font-family: var(--font-mono);
-        font-size: 0.7rem;
+        font-size: 0.75rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.1em;
         padding: 0.4rem 0.7rem;
-        color: var(--surface);
       }
       .compare-before {
         background: var(--problem);
+        color: var(--on-problem);
       }
       .compare-after {
         background: var(--solution);
+        color: var(--on-solution);
       }
       .compare-row {
         display: grid;
@@ -630,35 +723,35 @@
         padding: 0.1rem 0.35rem;
       }
       .tok-keyword {
-        color: var(--accent);
+        color: var(--code-keyword);
       } /* func, type, struct, if, return */
       .tok-type {
-        color: var(--warning);
+        color: var(--code-type);
       } /* int, string, bool, error */
       .tok-string {
-        color: var(--solution);
+        color: var(--code-string);
       } /* "quoted strings" */
       .tok-comment {
-        color: var(--text-faint);
+        color: var(--code-comment);
         font-style: italic;
       }
       .tok-func {
-        color: #74a9ff;
+        color: var(--code-func);
       } /* function names */
       .tok-number {
-        color: var(--accent);
+        color: var(--code-number);
       } /* 42, 3.14 */
       .tok-generic {
-        color: var(--problem);
+        color: var(--code-generic);
       } /* T, ID in generics */
       .tok-builtin {
-        color: #4dd9ff;
+        color: var(--code-builtin);
       } /* make, len, append */
       .tok-punct {
-        color: var(--text-muted);
+        color: var(--code-punct);
       } /* { } ( ) ; = : */
       .tok-attr {
-        color: var(--accent);
+        color: var(--code-attr);
       } /* Nix attribute names */
 
       /* --- Dependency tree / ASCII diagrams --- */
@@ -706,17 +799,17 @@
       }
       .node-core {
         background: var(--accent);
-        color: var(--surface);
+        color: var(--on-accent);
         border-color: var(--accent);
       }
       .node-problem {
         background: var(--problem);
-        color: var(--surface);
+        color: var(--on-problem);
         border-color: var(--problem);
       }
       .node-good {
         background: var(--solution);
-        color: var(--surface);
+        color: var(--on-solution);
         border-color: var(--solution);
       }
       .arrow {
@@ -746,11 +839,14 @@
         padding: 1rem 1.3rem;
         margin: 1rem 0 1.5rem;
       }
-      .toc h3 {
+      .toc-title {
+        font-size: 1rem;
+        font-weight: 700;
         margin-bottom: 0.5rem;
       }
       .toc ul {
         list-style: none;
+        margin: 0;
         padding: 0;
       }
       .toc li {
@@ -783,7 +879,7 @@
         color: var(--accent);
         line-height: 1;
       }
-      .migration-content h4 {
+      .migration-content :is(h3, h4) {
         margin-bottom: 0.2rem;
       }
       .migration-content p {
@@ -802,13 +898,13 @@
         font-family: var(--font-mono);
       }
 
-      /* --- Responsive --- */
-      @media (min-width: 1024px) {
+      /* --- Responsive (screen only: print keeps the base layout) --- */
+      @media screen and (min-width: 1024px) {
         .sidebar {
           display: block;
         }
       }
-      @media (max-width: 768px) {
+      @media screen and (max-width: 768px) {
         .layout {
           flex-direction: column;
           padding: 1rem;
@@ -834,10 +930,128 @@
           grid-template-columns: 1fr;
         }
       }
+
+      /* --- Print: both variants print as one light report without chrome.
+         Fills are not printed, so every inverted element flips via --on-*. --- */
+      @media print {
+        :root {
+          color-scheme: light;
+          --surface: #ffffff;
+          --surface-raised: #ffffff;
+          --surface-sunken: #f4f4f0;
+          --text: #111111;
+          --text-muted: #333333;
+          --text-faint: #555555;
+          --border: #cccccc;
+          --border-strong: #111111;
+          --accent: #c11f2c;
+          --problem: #c11f2c;
+          --solution: #1d3557;
+          --warning: #8a5a00;
+          --warning-ink: #8a5a00;
+          /* Fills are dropped below, so each fill ink becomes a text colour on
+             white. */
+          --on-problem: var(--problem);
+          --on-solution: var(--solution);
+          --on-warning: var(--warning-ink);
+          --on-accent: var(--accent);
+          --on-text: var(--text);
+          --code-keyword: var(--text);
+          --code-type: var(--text);
+          --code-string: var(--text);
+          --code-comment: #555555;
+          --code-func: var(--text);
+          --code-number: var(--text);
+          --code-generic: var(--text);
+          --code-builtin: var(--text);
+          --code-punct: #333333;
+          --code-attr: var(--text);
+        }
+        .top-bar,
+        .sidebar,
+        .hero-shapes {
+          display: none !important;
+        }
+        /* A reader may force background graphics; dropping the fills here keeps
+           every --on-* ink readable either way. */
+        .hero-badge,
+        .severity,
+        .severity-critical,
+        .severity-important,
+        .severity-nice,
+        .badge-critical,
+        .badge-high,
+        .badge-fixed,
+        .tag.amber,
+        .tag.teal,
+        .node-core,
+        .node-problem,
+        .node-good,
+        .compare-before,
+        .compare-after,
+        .score-good,
+        .score-warn,
+        .score-bad,
+        .stat-good,
+        .stat-warn,
+        .stat-bad,
+        th,
+        pre {
+          background: transparent;
+        }
+        .layout {
+          display: block;
+          padding: 0;
+        }
+        .main a {
+          color: var(--text);
+        }
+        .main a[href^="http"]::after {
+          content: " (" attr(href) ")";
+          font-size: 0.85em;
+          color: var(--text-muted);
+          overflow-wrap: anywhere;
+        }
+        pre,
+        .dep-tree {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        .table-wrap {
+          overflow: visible;
+        }
+        .badge,
+        .severity,
+        .tag,
+        .node,
+        .compare-before,
+        .compare-after,
+        .hero-badge {
+          border: 1px solid var(--text);
+        }
+        .card,
+        .issue,
+        .callout,
+        .stat-card,
+        .score-card,
+        .migration-step,
+        .strength,
+        tr,
+        pre {
+          break-inside: avoid;
+        }
+        h1,
+        h2,
+        h3,
+        h4 {
+          break-after: avoid;
+        }
+      }
     </style>
   </head>
   <body>
-    <!-- Full-bleed top bar (optional — remove for quieter reports) -->
+    <!-- Full-bleed top bar (optional — remove for quieter reports). A <header>
+         here is the page's banner landmark, so its text sits inside a landmark. -->
     <div class="top-bar">
       <span>Design proposal + Pareto plan</span>
       <span>2026-12-19</span>
@@ -997,11 +1211,11 @@
         <div class="callout callout-solution">
           <strong>Recommendation</strong>
           Build in this order: transport facts (phase 1), loss detection
-          (phase 2), async feedback (phase 3), engagement (phase 4), relay leg
-          and polish (phase 5). Phase 0 pins every source-level claim on the
-          demo VM before any module is written. Phases 1 to 3 need no consent
-          and no public endpoint. Engagement tracking waits for the owner
-          decision D1.
+          and the relay leg (phase 2), async feedback (phase 3),
+          engagement (phase 4). Phase 0 pins every source-level claim on
+          the demo VM before any module is written. Phases 1 to 3 need no
+          consent and no public endpoint. Engagement tracking waits for
+          the owner decision D1.
         </div>
 
         <h2 id="pillars"><span class="num">01</span>Three pillars, sixteen requirements</h2>
@@ -2285,7 +2499,8 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           <code>/nix/store/wb1s39m4z66bym1iiky6dsl1g4zkg06d-source</code> on
           2026-12-19; <code>[REPO]</code> read in this flake's tree;
           <code>[TRANSCRIPT]</code> already pinned by a demo-VM transcript or a
-          VM test; <code>[WEB]</code> fetched from the named page;
+          VM test; <code>[WEB]</code> quoted from the named page, fetched
+          directly unless the row says it came through a search summary;
           <code>[UNVERIFIED]</code> believed but not checked.
         </p>
 
@@ -2924,10 +3139,13 @@ X-Robots-Tag: noindex, nofollow</code></pre>
         <h3>Fine breakdown of the next executable work</h3>
 
         <p>
-          Phases 0 and 1 only, thirty-seven steps of at most 15 minutes. The later
-          phases get their fine breakdown once the probes have answered; a
-          step list written against an unverified queue route would be a guess
-          with a number on it.
+          The next executable work: thirty-seven steps of at most 15
+          minutes, covering every task of phases 0 and 1 and the first task
+          of phase 2 (T13, the reconciler). The step number counts
+          execution batches, not plan phases; the task column is the truth.
+          The later phases get their fine breakdown once the probes have
+          answered; a step list written against an unverified queue route
+          would be a guess with a number on it.
         </p>
 
         <div class="table-wrap" tabindex="0" role="region" aria-label="Fine breakdown">
@@ -2984,15 +3202,17 @@ X-Robots-Tag: noindex, nofollow</code></pre>
 
         <div class="callout callout-warning">
           <strong>Errata and adjacency</strong>
-          No backlog row was found stale. Four existing rows touch this plan
-          and were left as they are: the trail-based log alert rules
-          (<code>TODO_LIST.md</code>, served by T06 and T24), the InboxClean
-          per-message delivery trail idea (<code>ROADMAP.md</code>, fed by the
-          Query API of T11), the webhook-tracer fan-out idea in the same file
-          (this design; the tracer targets a loopback receiver, so the
-          emission-only doctrine holds), and the Resend SASL verification row
-          (T18). The new work is registered in <code>TODO_LIST.md</code> as
-          phase rows that point here.
+          No backlog row was found stale. Four existing places touch this
+          plan and were kept: the trail-based log alert rules
+          (<code>TODO_LIST.md</code>, served by T06 and T24); the
+          <code>ROADMAP.md</code> bullet that holds both the InboxClean
+          per-message delivery trail idea (fed by the Query API of T11)
+          and the webhook-tracer fan-out idea (this design; the tracer
+          targets a loopback receiver, so the emission-only doctrine
+          holds); and the Resend SASL verification row (T18). One pointer
+          was added: that <code>ROADMAP.md</code> bullet now names this
+          plan, and <code>TODO_LIST.md</code> carries five phase rows that
+          point here.
         </div>
 
         <h2 id="decisions"><span class="num">11</span>Decisions for the owner</h2>
@@ -3096,40 +3316,99 @@ X-Robots-Tag: noindex, nofollow</code></pre>
       </main>
     </div>
 
-    <!-- Progressive-enhancement scrollspy. Nav still works without JS via anchor links. -->
+    <!-- Progressive enhancement; safe to drop under a strict CSP, the anchor links
+         work without it. Mirrors the scrollspy state (Chromium tracks the section
+         natively via scroll-target-group) to aria-current, and makes overflowing
+         code, tables and diagrams keyboard-focusable with an accessible name. -->
     <script>
       (function () {
-        if (!("IntersectionObserver" in window)) return;
         var nav = document.querySelector("[data-nav]");
-        if (!nav) return;
-        var links = nav.querySelectorAll('a[href^="#"]');
-        var ids = Array.from(links).map(function (l) {
-          return l.getAttribute("href").slice(1);
-        });
-        var sections = ids
-          .map(function (id) {
-            return document.getElementById(id);
-          })
-          .filter(Boolean);
-        if (!sections.length) return;
-        var observer = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                links.forEach(function (link) {
-                  link.classList.toggle(
-                    "active",
-                    link.getAttribute("href") === "#" + entry.target.id,
-                  );
-                });
+        if (nav) {
+          var links = Array.prototype.slice.call(
+            nav.querySelectorAll('a[href^="#"]'),
+          );
+          var setCurrent = function (link) {
+            links.forEach(function (l) {
+              var active = l === link;
+              l.classList.toggle("active", active);
+              if (active) {
+                l.setAttribute("aria-current", "true");
+              } else {
+                l.removeAttribute("aria-current");
               }
             });
-          },
-          { rootMargin: "-80px 0px -60% 0px", threshold: 0 },
-        );
-        sections.forEach(function (s) {
-          observer.observe(s);
-        });
+          };
+          if (window.CSS && CSS.supports("scroll-target-group: auto")) {
+            /* The native state settles one frame after scrollend fires, hence
+               the second frame. */
+            var sync = function () {
+              window.requestAnimationFrame(function () {
+                window.requestAnimationFrame(function () {
+                  setCurrent(nav.querySelector("a:target-current"));
+                });
+              });
+            };
+            if (document.readyState === "complete") {
+              sync();
+            } else {
+              window.addEventListener("load", sync, { once: true });
+            }
+            document.addEventListener("scrollend", sync);
+          } else if ("IntersectionObserver" in window) {
+            var targets = links
+              .map(function (link) {
+                return [
+                  document.getElementById(link.getAttribute("href").slice(1)),
+                  link,
+                ];
+              })
+              .filter(function (pair) {
+                return pair[0];
+              });
+            var update = function () {
+              var current = null;
+              var midline = window.innerHeight / 2;
+              targets.forEach(function (pair) {
+                if (pair[0].getBoundingClientRect().top <= midline) {
+                  current = pair[1];
+                }
+              });
+              setCurrent(current);
+            };
+            var observer = new IntersectionObserver(update, {
+              rootMargin: "-50% 0px -50% 0px",
+              threshold: 0,
+            });
+            targets.forEach(function (pair) {
+              observer.observe(pair[0]);
+            });
+            window.addEventListener("resize", update);
+            update();
+          }
+        }
+        var scrollers = document.querySelectorAll("pre, .table-wrap, .dep-tree");
+        var labelScrollers = function () {
+          Array.prototype.forEach.call(scrollers, function (el) {
+            var scrolls = el.scrollWidth > el.clientWidth + 1;
+            if (!scrolls || el.hasAttribute("tabindex")) {
+              return;
+            }
+            el.tabIndex = 0;
+            el.setAttribute("role", "region");
+            var named =
+              el.getAttribute("aria-label") || el.getAttribute("aria-labelledby");
+            if (!named) {
+              var kind = el.tagName === "PRE"
+                ? "Code block"
+                : el.classList.contains("dep-tree")
+                  ? "Diagram"
+                  : "Table";
+              el.setAttribute("aria-label", kind);
+            }
+          });
+        };
+        labelScrollers();
+        window.addEventListener("resize", labelScrollers);
       })();
     </script>
   </body>
