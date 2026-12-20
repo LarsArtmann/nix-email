@@ -107,9 +107,16 @@ the verified-source work (what the wrapper OWNS) is done or specified in
   webmail boot-smoke script for app bumps, a read-only webmail-health
   leg for scripts/stalwart-review.sh, a locale-callback coupling gate
   in the pbx contract, and an IFD-free locale->callback count gate
-- Delivery-trail raw ideas (2026-11-10 harvest, unfiled): InboxClean
-  surfacing the per-message delivery trail (JMAP/journal view), and a
-  webhook-tracer SIEM fan-out (emission-only doctrine applies)
+- Delivery-trail raw ideas (2026-11-10 harvest; DESIGNED 2026-12-19,
+  unbuilt): InboxClean surfacing the per-message delivery trail
+  (JMAP/journal view), and a webhook-tracer SIEM fan-out (emission-only
+  doctrine applies). The design is the honest tracking plan
+  (`docs/planning/2026-12-19_16-40_SUPERB-honest-email-tracking-design-and-pareto-plan.html`):
+  a proposed `services.mail-tracker` module built on a fact ladder
+  (server-observed facts kept apart from inferred engagement hits), with
+  four independent gap detectors and a 28-task Pareto plan; transport
+  facts need no consent, engagement tracking waits on the owner decision
+  D1 of that plan (TODO_LIST rows)
 - Deliverability-probe parked follow-ons (2026-10-30 report f/36-50, raw
   ideas - revisit on demand): MTA-STS / TLS-RPT DNS record checks, a
   DNSSEC-posture option for the dig lookups, rate-limit documentation for
