@@ -1052,15 +1052,15 @@
   <body>
     <!-- Full-bleed top bar (optional — remove for quieter reports). A <header>
          here is the page's banner landmark, so its text sits inside a landmark. -->
-    <div class="top-bar">
+    <header class="top-bar">
       <span>Design proposal + Pareto plan</span>
       <span>2026-12-19</span>
       <span>nix-email / Stalwart 1.2.4</span>
-    </div>
+    </header>
 
     <div class="layout">
       <aside class="sidebar" data-nav>
-        <nav>
+        <nav aria-label="Sections">
           <div class="label">Contents</div>
           <a href="#verdict">Verdict</a>
           <a href="#pillars">Three pillars, sixteen requirements</a>
@@ -1081,7 +1081,7 @@
 
       <main class="main">
         <div class="hero">
-          <div class="hero-shapes">
+          <div class="hero-shapes" aria-hidden="true">
             <div class="circle"></div>
             <div class="square"></div>
             <div class="tri"></div>
@@ -1105,7 +1105,7 @@
           named here is PROPOSED.
         </div>
 
-        <h2 id="verdict"><span class="num">00</span>Verdict</h2>
+        <h2 id="verdict" tabindex="-1"><span class="num" aria-hidden="true">00</span>Verdict</h2>
 
         <div class="stat-grid">
           <div class="stat-card stat-good">
@@ -1136,7 +1136,7 @@
 
         <div class="strengths">
           <div class="strength">
-            <div class="check">1</div>
+            <div class="check" aria-hidden="true">1</div>
             <div class="text">
               <strong>Server acceptance is a hard fact, and Stalwart already emits it.</strong>
               <span
@@ -1151,7 +1151,7 @@
             </div>
           </div>
           <div class="strength">
-            <div class="check">2</div>
+            <div class="check" aria-hidden="true">2</div>
             <div class="text">
               <strong>An "open" is not "a person opened it".</strong>
               <span
@@ -1165,7 +1165,7 @@
             </div>
           </div>
           <div class="strength">
-            <div class="check">3</div>
+            <div class="check" aria-hidden="true">3</div>
             <div class="text">
               <strong>A click is stronger than an open and still an inference.</strong>
               <span
@@ -1178,7 +1178,7 @@
             </div>
           </div>
           <div class="strength">
-            <div class="check">4</div>
+            <div class="check" aria-hidden="true">4</div>
             <div class="text">
               <strong>Custom URLs are exactly how everyone does it.</strong>
               <span
@@ -1193,7 +1193,7 @@
             </div>
           </div>
           <div class="strength">
-            <div class="check">5</div>
+            <div class="check" aria-hidden="true">5</div>
             <div class="text">
               <strong>Reliability is the hard part, and it is solvable.</strong>
               <span
@@ -1218,7 +1218,7 @@
           the owner decision D1.
         </div>
 
-        <h2 id="pillars"><span class="num">01</span>Three pillars, sixteen requirements</h2>
+        <h2 id="pillars" tabindex="-1"><span class="num" aria-hidden="true">01</span>Three pillars, sixteen requirements</h2>
 
         <p>
           RELIABLE, HONEST and FUNCTIONAL are not adjectives here. Each one
@@ -1230,11 +1230,11 @@
           <table>
             <thead>
               <tr>
-                <th>Id</th>
-                <th>Pillar</th>
-                <th>Requirement</th>
-                <th>Mechanism</th>
-                <th>Proof</th>
+                <th scope="col">Id</th>
+                <th scope="col">Pillar</th>
+                <th scope="col">Requirement</th>
+                <th scope="col">Mechanism</th>
+                <th scope="col">Proof</th>
               </tr>
             </thead>
             <tbody>
@@ -1354,7 +1354,7 @@
           </table>
         </div>
 
-        <h2 id="ladder"><span class="num">02</span>The fact ladder</h2>
+        <h2 id="ladder" tabindex="-1"><span class="num" aria-hidden="true">02</span>The fact ladder</h2>
 
         <p>
           A sent message passes through many hands, and each hand leaves a
@@ -1378,12 +1378,12 @@
           <table>
             <thead>
               <tr>
-                <th>#</th>
-                <th>Signal</th>
-                <th>Where it comes from</th>
-                <th>What it proves</th>
-                <th>Tier</th>
-                <th>First seen</th>
+                <th scope="col">#</th>
+                <th scope="col">Signal</th>
+                <th scope="col">Where it comes from</th>
+                <th scope="col">What it proves</th>
+                <th scope="col">Tier</th>
+                <th scope="col">First seen</th>
               </tr>
             </thead>
             <tbody>
@@ -1493,8 +1493,8 @@
           <table>
             <thead>
               <tr>
-                <th>Signal</th>
-                <th>Loss or distortion</th>
+                <th scope="col">Signal</th>
+                <th scope="col">Loss or distortion</th>
               </tr>
             </thead>
             <tbody>
@@ -1572,10 +1572,10 @@
           <table>
             <thead>
               <tr>
-                <th>API status</th>
-                <th>Tier</th>
-                <th>UI text</th>
-                <th>Never say</th>
+                <th scope="col">API status</th>
+                <th scope="col">Tier</th>
+                <th scope="col">UI text</th>
+                <th scope="col">Never say</th>
               </tr>
             </thead>
             <tbody>
@@ -1649,10 +1649,10 @@
           </table>
         </div>
 
-        <h2 id="questions"><span class="num">03</span>The four questions</h2>
+        <h2 id="questions" tabindex="-1"><span class="num" aria-hidden="true">03</span>The four questions</h2>
 
         <div class="card card-solution">
-          <h4>1. Can we track that the server accepted it?</h4>
+          <h3>1. Can we track that the server accepted it?</h3>
           <p>
             Yes, and this is the only hard end-to-end fact available without
             the recipient's cooperation. Stalwart 1.2.4 emits
@@ -1678,7 +1678,7 @@
         </div>
 
         <div class="card card-warning">
-          <h4>2. Should we track that a person opened it?</h4>
+          <h3>2. Should we track that a person opened it?</h3>
           <p>
             Not as a fact, because it is not one. Apple's legal page states
             that Protect Mail Activity "downloads remote content in the
@@ -1706,7 +1706,7 @@
         </div>
 
         <div class="card card-solution">
-          <h4>3. Should we track link clicks?</h4>
+          <h3>3. Should we track link clicks?</h3>
           <p>
             Yes, as the stronger of the two inferences. A click is a
             navigation toward a destination the sender chose, so it carries
@@ -1724,7 +1724,7 @@
         </div>
 
         <div class="card">
-          <h4>4. Do most tracking tools use custom URLs?</h4>
+          <h3>4. Do most tracking tools use custom URLs?</h3>
           <p>
             Yes, two mechanisms, and the design uses the same ones. Every
             <code>href</code> in the HTML part is rewritten to a tracker URL
@@ -1740,7 +1740,7 @@
           </p>
         </div>
 
-        <h2 id="architecture"><span class="num">04</span>Architecture</h2>
+        <h2 id="architecture" tabindex="-1"><span class="num" aria-hidden="true">04</span>Architecture</h2>
 
         <p>
           The design keeps Stalwart as the only MTA and adds one service beside
@@ -1751,7 +1751,7 @@
         </p>
 
         <div class="card">
-          <h4>Figure 1. Five lanes</h4>
+          <h3>Figure 1. Five lanes</h3>
           <p>
             <span class="badge badge-fixed">FACT</span> lanes carry
             server-side observations.
@@ -1828,10 +1828,10 @@
           <table>
             <thead>
               <tr>
-                <th>Component</th>
-                <th>Where</th>
-                <th>Status</th>
-                <th>Notes</th>
+                <th scope="col">Component</th>
+                <th scope="col">Where</th>
+                <th scope="col">Status</th>
+                <th scope="col">Notes</th>
               </tr>
             </thead>
             <tbody>
@@ -1908,9 +1908,9 @@
           <table>
             <thead>
               <tr>
-                <th>Group</th>
-                <th>Events</th>
-                <th>Count</th>
+                <th scope="col">Group</th>
+                <th scope="col">Events</th>
+                <th scope="col">Count</th>
               </tr>
             </thead>
             <tbody>
@@ -1976,7 +1976,7 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
   ]
 }</code></pre>
 
-        <h2 id="identity"><span class="num">05</span>Join keys and state</h2>
+        <h2 id="identity" tabindex="-1"><span class="num" aria-hidden="true">05</span>Join keys and state</h2>
 
         <p>
           A tracking system is only as good as its join keys. Each one below
@@ -1987,11 +1987,11 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
           <table>
             <thead>
               <tr>
-                <th>Key</th>
-                <th>Minted by</th>
-                <th>Lives in</th>
-                <th>Joins</th>
-                <th>Notes</th>
+                <th scope="col">Key</th>
+                <th scope="col">Minted by</th>
+                <th scope="col">Lives in</th>
+                <th scope="col">Joins</th>
+                <th scope="col">Notes</th>
               </tr>
             </thead>
             <tbody>
@@ -2055,9 +2055,9 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
           <table>
             <thead>
               <tr>
-                <th>Event</th>
-                <th>Keys used</th>
-                <th>Effect on the fact set</th>
+                <th scope="col">Event</th>
+                <th scope="col">Keys used</th>
+                <th scope="col">Effect on the fact set</th>
               </tr>
             </thead>
             <tbody>
@@ -2115,7 +2115,7 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
           </table>
         </div>
 
-        <h2 id="reliable"><span class="num">06</span>Reliability design</h2>
+        <h2 id="reliable" tabindex="-1"><span class="num" aria-hidden="true">06</span>Reliability design</h2>
 
         <p>
           Stalwart delivers webhook events at least once, from memory, on a
@@ -2129,10 +2129,10 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
           <table>
             <thead>
               <tr>
-                <th>Property</th>
-                <th>What 1.2.4 does</th>
-                <th>Consequence</th>
-                <th>Source</th>
+                <th scope="col">Property</th>
+                <th scope="col">What 1.2.4 does</th>
+                <th scope="col">Consequence</th>
+                <th scope="col">Source</th>
               </tr>
             </thead>
             <tbody>
@@ -2189,7 +2189,7 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
         </div>
 
         <div class="card card-problem">
-          <h4>The five ways an event can go missing</h4>
+          <h3>The five ways an event can go missing</h3>
           <ol>
             <li>Stalwart restarts, or a reload re-creates the tracer.</li>
             <li>The receiver is down longer than <code>discardAfter</code>.</li>
@@ -2205,9 +2205,9 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
           <table>
             <thead>
               <tr>
-                <th>Detector</th>
-                <th>How it works</th>
-                <th>Catches</th>
+                <th scope="col">Detector</th>
+                <th scope="col">How it works</th>
+                <th scope="col">Catches</th>
               </tr>
             </thead>
             <tbody>
@@ -2289,7 +2289,7 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
           </p>
         </div>
 
-        <h2 id="honest"><span class="num">07</span>Honesty design</h2>
+        <h2 id="honest" tabindex="-1"><span class="num" aria-hidden="true">07</span>Honesty design</h2>
 
         <h3>Consent gating by construction</h3>
 
@@ -2346,10 +2346,10 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
           <table>
             <thead>
               <tr>
-                <th>Distorter</th>
-                <th>Effect</th>
-                <th>Mechanism</th>
-                <th>Evidence</th>
+                <th scope="col">Distorter</th>
+                <th scope="col">Effect</th>
+                <th scope="col">Mechanism</th>
+                <th scope="col">Evidence</th>
               </tr>
             </thead>
             <tbody>
@@ -2438,7 +2438,7 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
           is enabled for anyone but test accounts.
         </div>
 
-        <h2 id="spec"><span class="num">08</span>Link and pixel spec</h2>
+        <h2 id="spec" tabindex="-1"><span class="num" aria-hidden="true">08</span>Link and pixel spec</h2>
 
         <h3>Link rewriting</h3>
 
@@ -2490,7 +2490,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           </ul>
         </div>
 
-        <h2 id="ledger"><span class="num">09</span>Verification ledger</h2>
+        <h2 id="ledger" tabindex="-1"><span class="num" aria-hidden="true">09</span>Verification ledger</h2>
 
         <p>
           Every claim in this plan, with where it comes from and what would pin
@@ -2510,10 +2510,10 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           <table>
             <thead>
               <tr>
-                <th>#</th>
-                <th>Claim</th>
-                <th>Where</th>
-                <th>Pinned by</th>
+                <th scope="col">#</th>
+                <th scope="col">Claim</th>
+                <th scope="col">Where</th>
+                <th scope="col">Pinned by</th>
               </tr>
             </thead>
             <tbody>
@@ -2719,10 +2719,10 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           <table>
             <thead>
               <tr>
-                <th>#</th>
-                <th>Claim</th>
-                <th>Evidence</th>
-                <th>Pinned by</th>
+                <th scope="col">#</th>
+                <th scope="col">Claim</th>
+                <th scope="col">Evidence</th>
+                <th scope="col">Pinned by</th>
               </tr>
             </thead>
             <tbody>
@@ -2814,7 +2814,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           </table>
         </div>
 
-        <h2 id="plan"><span class="num">10</span>Pareto plan</h2>
+        <h2 id="plan" tabindex="-1"><span class="num" aria-hidden="true">10</span>Pareto plan</h2>
 
         <div class="stat-grid">
           <div class="stat-card stat-good">
@@ -2836,9 +2836,9 @@ X-Robots-Tag: noindex, nofollow</code></pre>
         </div>
 
         <div class="migration-step">
-          <div class="migration-num">1</div>
+          <div class="migration-num" aria-hidden="true">1</div>
           <div class="migration-content">
-            <h4>The 1% that yields 51%: phase 1, the facts pipeline</h4>
+            <h3>The 1% that yields 51%: phase 1, the facts pipeline</h3>
             <p>
               Webhook tracer, receiver, fold and a status API. After this a
               send can be followed to "accepted by the recipient's server, or
@@ -2849,9 +2849,9 @@ X-Robots-Tag: noindex, nofollow</code></pre>
         </div>
 
         <div class="migration-step">
-          <div class="migration-num">4</div>
+          <div class="migration-num" aria-hidden="true">4</div>
           <div class="migration-content">
-            <h4>The 4% that yields 64%: phase 0 and phase 2, no silent loss</h4>
+            <h3>The 4% that yields 64%: phase 0 and phase 2, no silent loss</h3>
             <p>
               Four probes pin every source claim, then the Send API captures
               the queue id, the reconciler and the counter check close the
@@ -2861,9 +2861,9 @@ X-Robots-Tag: noindex, nofollow</code></pre>
         </div>
 
         <div class="migration-step">
-          <div class="migration-num">20</div>
+          <div class="migration-num" aria-hidden="true">20</div>
           <div class="migration-content">
-            <h4>The 20% that yields 80%: phase 3, feedback and outcomes</h4>
+            <h3>The 20% that yields 80%: phase 3, feedback and outcomes</h3>
             <p>
               Late bounces, complaints and replies become facts, the
               suppression list turns them into action, and the facts reach
@@ -2874,9 +2874,9 @@ X-Robots-Tag: noindex, nofollow</code></pre>
         </div>
 
         <div class="migration-step">
-          <div class="migration-num">80</div>
+          <div class="migration-num" aria-hidden="true">80</div>
           <div class="migration-content">
-            <h4>The remaining 80% for the last 20%: phase 4, engagement</h4>
+            <h3>The remaining 80% for the last 20%: phase 4, engagement</h3>
             <p>
               Tracked links, the pixel, consent gating and hit classification.
               Gated on decision D1. Each task is small, but the review,
@@ -2899,12 +2899,12 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           <table>
             <thead>
               <tr>
-                <th>Id</th>
-                <th>Phase</th>
-                <th>Task</th>
-                <th>Effort</th>
-                <th>Depends on</th>
-                <th>Verification</th>
+                <th scope="col">Id</th>
+                <th scope="col">Phase</th>
+                <th scope="col">Task</th>
+                <th scope="col">Effort</th>
+                <th scope="col">Depends on</th>
+                <th scope="col">Verification</th>
               </tr>
             </thead>
             <tbody>
@@ -3152,10 +3152,10 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           <table>
             <thead>
               <tr>
-                <th>Step</th>
-                <th>Task</th>
-                <th>What</th>
-                <th>Time</th>
+                <th scope="col">Step</th>
+                <th scope="col">Task</th>
+                <th scope="col">What</th>
+                <th scope="col">Time</th>
               </tr>
             </thead>
             <tbody>
@@ -3215,16 +3215,16 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           point here.
         </div>
 
-        <h2 id="decisions"><span class="num">11</span>Decisions for the owner</h2>
+        <h2 id="decisions" tabindex="-1"><span class="num" aria-hidden="true">11</span>Decisions for the owner</h2>
 
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="decisions">
           <table>
             <thead>
               <tr>
-                <th>Id</th>
-                <th>Decision</th>
-                <th>Recommendation</th>
-                <th>Blocks</th>
+                <th scope="col">Id</th>
+                <th scope="col">Decision</th>
+                <th scope="col">Recommendation</th>
+                <th scope="col">Blocks</th>
               </tr>
             </thead>
             <tbody>
@@ -3274,7 +3274,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           </table>
         </div>
 
-        <h2 id="ideas"><span class="num">12</span>Idea backlog</h2>
+        <h2 id="ideas" tabindex="-1"><span class="num" aria-hidden="true">12</span>Idea backlog</h2>
 
         <p>
           Worth having, none of it on the critical path. The first four are
@@ -3294,7 +3294,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           <li><strong>Read-receipt sending for local users.</strong> Out of scope while no local client asks for it.</li>
         </ul>
 
-        <h2 id="sources"><span class="num">13</span>Sources</h2>
+        <h2 id="sources" tabindex="-1"><span class="num" aria-hidden="true">13</span>Sources</h2>
 
         <ul>
           <li>Stalwart v1.2.4 source, vendored ahead of the pin: <code>/nix/store/<wbr>wb1s39m4z66bym1iiky6dsl1g4zkg06d-source</code>, cited by path and line in the ledger.</li>
