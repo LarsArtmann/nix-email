@@ -112,7 +112,8 @@ the verified-source work (what the wrapper OWNS) is done or specified in
   (JMAP/journal view), and a webhook-tracer SIEM fan-out (emission-only
   doctrine applies). The design is the honest tracking plan
   (`docs/planning/2026-12-19_16-40_SUPERB-honest-email-tracking-design-and-pareto-plan.html`):
-  a proposed `services.mail-tracker` module built on a fact ladder
+  a proposed `services.mail-facts` module (the service lives in its own
+  repository, mail-facts) built on a fact ladder
   (server-observed facts kept apart from inferred engagement hits), with
   four independent gap detectors and a 27-task Pareto plan; transport
   facts need no consent, engagement tracking waits on the owner decision
