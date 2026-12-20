@@ -114,7 +114,7 @@ the verified-source work (what the wrapper OWNS) is done or specified in
   (`docs/planning/2026-12-19_16-40_SUPERB-honest-email-tracking-design-and-pareto-plan.html`):
   a proposed `services.mail-tracker` module built on a fact ladder
   (server-observed facts kept apart from inferred engagement hits), with
-  four independent gap detectors and a 28-task Pareto plan; transport
+  four independent gap detectors and a 27-task Pareto plan; transport
   facts need no consent, engagement tracking waits on the owner decision
   D1 of that plan (TODO_LIST rows)
 - Deliverability-probe parked follow-ons (2026-10-30 report f/36-50, raw
