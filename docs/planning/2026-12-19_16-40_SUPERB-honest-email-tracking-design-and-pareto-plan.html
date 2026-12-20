@@ -1129,7 +1129,7 @@
             <div class="stat-label">ways the webhook path can lose events</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value">28</div>
+            <div class="stat-value">27</div>
             <div class="stat-label">tasks in five phases</div>
           </div>
         </div>
@@ -2611,7 +2611,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>16</td>
                 <td>A webhook's <code>level</code> filters its listed events, <code>telemetry.webhook-error</code> can never reach a webhook, and a webhook with no enabled events only raises a config warning</td>
                 <td><code>crates/common/src/config/telemetry.rs:646-658</code>, <code>crates/common/src/config/telemetry.rs:662-666</code></td>
-                <td>T01, T07</td>
+                <td>T01, T06</td>
               </tr>
               <tr>
                 <td>17</td>
@@ -2629,25 +2629,25 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>19</td>
                 <td>Pending events live in memory, and the loop ends without a flush when its channel closes</td>
                 <td><code>crates/common/src/telemetry/webhooks/mod.rs:38-44</code>, <code>crates/common/src/telemetry/webhooks/mod.rs:76</code></td>
-                <td>T17</td>
+                <td>T16</td>
               </tr>
               <tr>
                 <td>20</td>
                 <td>The pending queue holds 65,536 events; overflow is counted and reported</td>
                 <td><code>crates/common/src/telemetry/webhooks/mod.rs:34</code>, <code>crates/common/src/telemetry/webhooks/mod.rs:66-72</code>, <code>crates/common/src/telemetry/webhooks/mod.rs:134-139</code></td>
-                <td>T17</td>
+                <td>T16</td>
               </tr>
               <tr>
                 <td>21</td>
                 <td>Events older than <code>discardAfter</code> (default 300,000 ms) are dropped on arrival and before a retry</td>
                 <td><code>crates/common/src/telemetry/webhooks/mod.rs:66</code>, <code>crates/common/src/telemetry/webhooks/mod.rs:112</code>, <code>crates/common/src/telemetry/webhooks/mod.rs:153-157</code>, <code>crates/registry/src/schema/structs_impl.rs:88808</code></td>
-                <td>T17</td>
+                <td>T16</td>
               </tr>
               <tr>
                 <td>22</td>
                 <td>One POST is in flight, a failed payload is retried after <code>throttle</code>, and any 2xx is success</td>
                 <td><code>crates/common/src/telemetry/webhooks/mod.rs:110-114</code>, <code>crates/common/src/telemetry/webhooks/mod.rs:144</code>, <code>crates/common/src/telemetry/webhooks/mod.rs:266</code></td>
-                <td>T17</td>
+                <td>T16</td>
               </tr>
               <tr>
                 <td>23</td>
@@ -2659,7 +2659,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>24</td>
                 <td>The <code>WebHook</code> object's fields and defaults: level info, lossy false, throttle 1,000 ms, discardAfter 300,000 ms, timeout 30,000 ms, eventsPolicy exclude</td>
                 <td><code>crates/registry/src/schema/structs.rs:7798-7818</code>, <code>crates/registry/src/schema/structs_impl.rs:88800-88816</code></td>
-                <td>T07</td>
+                <td>T06</td>
               </tr>
               <tr>
                 <td>25</td>
@@ -2671,7 +2671,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>26</td>
                 <td>Every counted event increments a per-event counter that is exported as a Prometheus series</td>
                 <td><code>crates/trc/src/ipc/metrics.rs:115-119</code></td>
-                <td>T15</td>
+                <td>T14</td>
               </tr>
               <tr>
                 <td>27</td>
@@ -2695,7 +2695,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>30</td>
                 <td>Stalwart parses inbound abuse reports on the report-address path and emits <code>incoming-report.abuse-report</code> with reported domains, URIs and source IP, but no recipient</td>
                 <td><code>crates/smtp/src/reporting/analysis.rs:262</code>, <code>crates/smtp/src/reporting/inbound.rs:188-226</code></td>
-                <td>T21</td>
+                <td>T20</td>
               </tr>
               <tr>
                 <td>31</td>
@@ -2707,7 +2707,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>32</td>
                 <td>Sieve rules can match the non-delivery-report and read-receipt kinds</td>
                 <td><code>crates/email/src/sieve/rules/emit.rs:696-697</code></td>
-                <td>T19</td>
+                <td>T18</td>
               </tr>
             </tbody>
           </table>
@@ -2778,13 +2778,13 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>41</td>
                 <td>Gmail fetches images before the user opens the message</td>
                 <td><code>[UNVERIFIED]</code> third-party posts only</td>
-                <td>Seed test (T28)</td>
+                <td>Seed test (T27)</td>
               </tr>
               <tr>
                 <td>42</td>
                 <td>Resend webhooks fire for mail sent over SMTP</td>
                 <td><code>[UNVERIFIED]</code> not documented either way</td>
-                <td>T18</td>
+                <td>T17</td>
               </tr>
               <tr>
                 <td>43</td>
@@ -2808,7 +2808,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>46</td>
                 <td>A tracer re-created by a config reload drops its pending queue</td>
                 <td>Loop exit <code>[SOURCE v1.2.4]</code> (row 19); that a reload closes the channel is <code>[UNVERIFIED]</code></td>
-                <td>T17</td>
+                <td>T16</td>
               </tr>
             </tbody>
           </table>
@@ -2818,19 +2818,19 @@ X-Robots-Tag: noindex, nofollow</code></pre>
 
         <div class="stat-grid">
           <div class="stat-card stat-good">
-            <div class="stat-value">8</div>
+            <div class="stat-value">7</div>
             <div class="stat-label">tasks in the 1% that yields 51% (phase 1)</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value">18</div>
+            <div class="stat-value">17</div>
             <div class="stat-label">tasks through the 4% that yields 64% (phases 0 to 2)</div>
           </div>
           <div class="stat-card stat-warn">
-            <div class="stat-value">24</div>
+            <div class="stat-value">23</div>
             <div class="stat-label">tasks through the 20% that yields 80% (phases 0 to 3)</div>
           </div>
           <div class="stat-card stat-bad">
-            <div class="stat-value">28</div>
+            <div class="stat-value">27</div>
             <div class="stat-label">tasks in the whole plan (phase 4 is the long tail)</div>
           </div>
         </div>
@@ -2888,7 +2888,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
         <h3>Comprehensive plan</h3>
 
         <p>
-          Twenty-eight tasks of 30 to 100 minutes, in dependency order. Every
+          Twenty-seven tasks of 30 to 100 minutes, in dependency order. Every
           task ends with a verification; none ends with "works on my machine".
           Adding the VM check touches two sites
           (<code>tests/check-expected.json</code> and the README list), per
@@ -2951,21 +2951,13 @@ X-Robots-Tag: noindex, nofollow</code></pre>
               <tr>
                 <td>T06</td>
                 <td>1 Facts</td>
-                <td>Add <code>telemetry.webhook-error</code> and <code>telemetry.events-dropped</code> to the Journal tracer's include set</td>
-                <td>15m</td>
-                <td>-</td>
-                <td>Eval assertion on the list</td>
-              </tr>
-              <tr>
-                <td>T07</td>
-                <td>1 Facts</td>
-                <td>Eval contract in <code>tests/provision-plan-eval.nix</code>: object shape, event list, <code>level = "debug"</code>, <code>lossy = false</code>, no secret inline</td>
-                <td>60m</td>
-                <td>T05, T06</td>
+                <td>Eval contract for both tracers in <code>tests/provision-plan-eval.nix</code>: the Journal tracer's include set gains <code>telemetry.webhook-error</code> and <code>telemetry.events-dropped</code>; the webhook tracer is pinned by object shape, event list, fixed id, <code>level = "debug"</code>, <code>lossy = false</code>, no secret inline</td>
+                <td>75m</td>
+                <td>T05</td>
                 <td><code>nix build .#checks.x86_64-linux.provision-plan-eval</code> is green, and red for a planted <code>info</code></td>
               </tr>
               <tr>
-                <td>T08</td>
+                <td>T07</td>
                 <td>1 Facts</td>
                 <td>Tracker module skeleton: options, unit, state directory through tmpfiles, the <code>dmarc-monitor</code> hardening</td>
                 <td>90m</td>
@@ -2973,163 +2965,163 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>Module evals; unit starts on the demo VM</td>
               </tr>
               <tr>
-                <td>T09</td>
+                <td>T08</td>
                 <td>1 Facts</td>
                 <td>Hook receiver: HMAC verify in constant time, append to the write-ahead log, flush, 2xx; 401 on a bad signature</td>
                 <td>90m</td>
-                <td>T08</td>
+                <td>T07</td>
                 <td>Unit tests for the reject paths; a replayed capture from T01 folds</td>
+              </tr>
+              <tr>
+                <td>T09</td>
+                <td>1 Facts</td>
+                <td>Fold worker and schema v1: dedupe on the event id, span to queue map, fact set per delivery</td>
+                <td>100m</td>
+                <td>T08</td>
+                <td>Shuffled and late events fold to the same status</td>
               </tr>
               <tr>
                 <td>T10</td>
                 <td>1 Facts</td>
-                <td>Fold worker and schema v1: dedupe on the event id, span to queue map, fact set per delivery</td>
-                <td>100m</td>
+                <td>Query API: status as a function of the fact set, timeline with tiers, list endpoint</td>
+                <td>60m</td>
                 <td>T09</td>
-                <td>Shuffled and late events fold to the same status</td>
+                <td>API round-trip returns the vocabulary values only</td>
               </tr>
               <tr>
                 <td>T11</td>
                 <td>1 Facts</td>
-                <td>Query API: status as a function of the fact set, timeline with tiers, list endpoint</td>
-                <td>60m</td>
-                <td>T10</td>
-                <td>API round-trip returns the vocabulary values only</td>
+                <td>Prometheus textfile with a last-event timestamp and coverage gauges</td>
+                <td>30m</td>
+                <td>T09</td>
+                <td>A Prometheus scrape on the demo VM returns the series</td>
               </tr>
               <tr>
                 <td>T12</td>
-                <td>1 Facts</td>
-                <td>Prometheus textfile with a last-event timestamp and coverage gauges</td>
-                <td>30m</td>
-                <td>T10</td>
-                <td>A Prometheus scrape on the demo VM returns the series</td>
+                <td>2 No silent loss</td>
+                <td>Send API: one MIME per recipient, per-recipient <code>Message-ID</code>, submit, parse the queue id, bind it</td>
+                <td>100m</td>
+                <td>T04, T09</td>
+                <td>A bare 250 yields <code>unknown</code>, never <code>queued</code></td>
               </tr>
               <tr>
                 <td>T13</td>
                 <td>2 No silent loss</td>
-                <td>Send API: one MIME per recipient, per-recipient <code>Message-ID</code>, submit, parse the queue id, bind it</td>
-                <td>100m</td>
-                <td>T04, T10</td>
-                <td>A bare 250 yields <code>unknown</code>, never <code>queued</code></td>
+                <td>Reconciler: queue query on a schedule and after a Stalwart restart; age without fate</td>
+                <td>90m</td>
+                <td>T02, T12</td>
+                <td>A stuck message becomes <code>deferred</code> with its retry time; a vanished one becomes <code>unknown</code></td>
               </tr>
               <tr>
                 <td>T14</td>
                 <td>2 No silent loss</td>
-                <td>Reconciler: queue query on a schedule and after a Stalwart restart; age without fate</td>
+                <td>Counter check per process incarnation and the hourly pipeline canary</td>
                 <td>90m</td>
-                <td>T02, T13</td>
-                <td>A stuck message becomes <code>deferred</code> with its retry time; a vanished one becomes <code>unknown</code></td>
+                <td>T11, T12</td>
+                <td>Dropping the receiver for a minute raises a counter mismatch alert</td>
               </tr>
               <tr>
                 <td>T15</td>
                 <td>2 No silent loss</td>
-                <td>Counter check per process incarnation and the hourly pipeline canary</td>
-                <td>90m</td>
-                <td>T12, T13</td>
-                <td>Dropping the receiver for a minute raises a counter mismatch alert</td>
+                <td>VM test, part one: accepted path, bad signature, idempotent replay</td>
+                <td>100m</td>
+                <td>T10, T12</td>
+                <td>Green on <code>nix build .#checks.x86_64-linux.tracker-e2e</code></td>
               </tr>
               <tr>
                 <td>T16</td>
                 <td>2 No silent loss</td>
-                <td>VM test, part one: accepted path, bad signature, idempotent replay</td>
+                <td>VM test, part two: receiver down past <code>discardAfter</code>, Stalwart restart mid-flight, reload; register the check at both sites</td>
                 <td>100m</td>
-                <td>T11, T13</td>
-                <td>Green on <code>nix build .#checks.x86_64-linux.tracker-e2e</code></td>
+                <td>T13, T14, T15</td>
+                <td>Journal shows "Discarded stale events"; every delivery ends <code>unknown</code> or correct, never silently accepted</td>
               </tr>
               <tr>
                 <td>T17</td>
                 <td>2 No silent loss</td>
-                <td>VM test, part two: receiver down past <code>discardAfter</code>, Stalwart restart mid-flight, reload; register the check at both sites</td>
-                <td>100m</td>
-                <td>T14, T15, T16</td>
-                <td>Journal shows "Discarded stale events"; every delivery ends <code>unknown</code> or correct, never silently accepted</td>
+                <td>Label the relay leg <code>handed_to_relay</code>; run the consumer contract against SystemNix and pbx read-only; check whether Resend webhooks fire for SMTP</td>
+                <td>60m</td>
+                <td>T09</td>
+                <td>Consumer checks green; ledger rows 42 and 46 answered</td>
               </tr>
               <tr>
                 <td>T18</td>
-                <td>2 No silent loss</td>
-                <td>Label the relay leg <code>handed_to_relay</code>; run the consumer contract against SystemNix and pbx read-only; check whether Resend webhooks fire for SMTP</td>
+                <td>3 Feedback</td>
+                <td>Feedback mailbox: wrapper option for the account, credentials for the poller; compare a Sieve report-kind rule as a router</td>
                 <td>60m</td>
-                <td>T10</td>
-                <td>Consumer checks green; ledger rows 42 and 46 answered</td>
+                <td>T07</td>
+                <td>A report mailed to the box is visible over IMAP on the demo VM</td>
               </tr>
               <tr>
                 <td>T19</td>
                 <td>3 Feedback</td>
-                <td>Feedback mailbox: wrapper option for the account, credentials for the poller; compare a Sieve report-kind rule as a router</td>
-                <td>60m</td>
-                <td>T08</td>
-                <td>A report mailed to the box is visible over IMAP on the demo VM</td>
+                <td>Delivery status notification parser with fixtures, and a host-side dry-run script</td>
+                <td>100m</td>
+                <td>T18</td>
+                <td>Fixture corpus parses; the dry run is in the pre-VM checklist like <code>host-parse-fixture.py</code></td>
               </tr>
               <tr>
                 <td>T20</td>
                 <td>3 Feedback</td>
-                <td>Delivery status notification parser with fixtures, and a host-side dry-run script</td>
-                <td>100m</td>
+                <td>Abuse reports, read receipts and replies: evaluate the <code>incoming-report.abuse-report</code> event first, then correlate by token, envelope and <code>Message-ID</code></td>
+                <td>90m</td>
                 <td>T19</td>
-                <td>Fixture corpus parses; the dry run is in the pre-VM checklist like <code>host-parse-fixture.py</code></td>
+                <td>One complaint and one reply land on the right delivery</td>
               </tr>
               <tr>
                 <td>T21</td>
                 <td>3 Feedback</td>
-                <td>Abuse reports, read receipts and replies: evaluate the <code>incoming-report.abuse-report</code> event first, then correlate by token, envelope and <code>Message-ID</code></td>
+                <td>Bounce taxonomy and suppression list: reason classes from status codes, refusal of later sends</td>
                 <td>90m</td>
-                <td>T20</td>
-                <td>One complaint and one reply land on the right delivery</td>
+                <td>T19, T20</td>
+                <td>A hard bounce adds a suppression; the next send to that address is refused</td>
               </tr>
               <tr>
                 <td>T22</td>
                 <td>3 Feedback</td>
-                <td>Bounce taxonomy and suppression list: reason classes from status codes, refusal of later sends</td>
+                <td>Signed fan-out webhooks and the EventCatalog service with tiered events</td>
                 <td>90m</td>
-                <td>T20, T21</td>
-                <td>A hard bounce adds a suppression; the next send to that address is refused</td>
+                <td>T10</td>
+                <td><code>export-catalog.py</code> selftest green; a test consumer receives one event</td>
               </tr>
               <tr>
                 <td>T23</td>
                 <td>3 Feedback</td>
-                <td>Signed fan-out webhooks and the EventCatalog service with tiered events</td>
-                <td>90m</td>
-                <td>T11</td>
-                <td><code>export-catalog.py</code> selftest green; a test consumer receives one event</td>
+                <td>Docs: the new facts in the README ledger, the check list, <code>docs/MONITORING.md</code> rows and alert wording</td>
+                <td>60m</td>
+                <td>T16, T22</td>
+                <td><code>nix flake check</code> text gates green</td>
               </tr>
               <tr>
                 <td>T24</td>
-                <td>3 Feedback</td>
-                <td>Docs: the new facts in the README ledger, the check list, <code>docs/MONITORING.md</code> rows and alert wording</td>
-                <td>60m</td>
-                <td>T17, T23</td>
-                <td><code>nix flake check</code> text gates green</td>
+                <td>4 Engagement</td>
+                <td>Link rewriting and the <code>/c/</code> redirect: stored destinations only, the never-track list, response headers</td>
+                <td>90m</td>
+                <td>D1, T12</td>
+                <td>A rewritten link redirects; an unknown token is a 404; an unsubscribe link stays untouched</td>
               </tr>
               <tr>
                 <td>T25</td>
                 <td>4 Engagement</td>
-                <td>Link rewriting and the <code>/c/</code> redirect: stored destinations only, the never-track list, response headers</td>
-                <td>90m</td>
-                <td>D1, T13</td>
-                <td>A rewritten link redirects; an unknown token is a 404; an unsubscribe link stays untouched</td>
+                <td>The pixel and the <code>/o/</code> endpoint with no-cache headers; Global Privacy Control honored</td>
+                <td>60m</td>
+                <td>T24</td>
+                <td>Headers asserted in the VM; a <code>Sec-GPC: 1</code> request is not recorded</td>
               </tr>
               <tr>
                 <td>T26</td>
                 <td>4 Engagement</td>
-                <td>The pixel and the <code>/o/</code> endpoint with no-cache headers; Global Privacy Control honored</td>
+                <td>Consent gating in the Send API and the footer disclosure</td>
                 <td>60m</td>
-                <td>T25</td>
-                <td>Headers asserted in the VM; a <code>Sec-GPC: 1</code> request is not recorded</td>
+                <td>D1, D7, T24</td>
+                <td>A tracking mode without a basis is refused with a 422 and logged</td>
               </tr>
               <tr>
                 <td>T27</td>
                 <td>4 Engagement</td>
-                <td>Consent gating in the Send API and the footer disclosure</td>
-                <td>60m</td>
-                <td>D1, D7, T25</td>
-                <td>A tracking mode without a basis is refused with a 422 and logged</td>
-              </tr>
-              <tr>
-                <td>T28</td>
-                <td>4 Engagement</td>
                 <td>Hit classification, dedupe, the seed test and the calibration ledger</td>
                 <td>100m</td>
-                <td>T26</td>
+                <td>T25</td>
                 <td>A seeded scanner hit is classed as bot; the ledger has one false-hit rate per provider</td>
               </tr>
             </tbody>
@@ -3140,12 +3132,11 @@ X-Robots-Tag: noindex, nofollow</code></pre>
 
         <p>
           The next executable work: thirty-seven steps of at most 15
-          minutes, covering every task of phases 0 and 1 and the first task
-          of phase 2 (T13, the reconciler). The step number counts
-          execution batches, not plan phases; the task column is the truth.
-          The later phases get their fine breakdown once the probes have
-          answered; a step list written against an unverified queue route
-          would be a guess with a number on it.
+          minutes, covering every task of phases 0 and 1. The step number
+          counts execution batches, not plan phases; the task column is
+          the truth. The later phases get their fine breakdown once the
+          probes have answered; a step list written against an unverified
+          queue route would be a guess with a number on it.
         </p>
 
         <div class="table-wrap" tabindex="0" role="region" aria-label="Fine breakdown">
@@ -3176,26 +3167,26 @@ X-Robots-Tag: noindex, nofollow</code></pre>
               <tr><td>1.2</td><td>T05</td><td>Render the upsert object beside the Journal tracer entry</td><td>15m</td></tr>
               <tr><td>1.3</td><td>T05</td><td>Wire the credential with the relay secret's <code>File</code> pattern</td><td>15m</td></tr>
               <tr><td>1.4</td><td>T06</td><td>Two lines in the include list, with the reason in the comment</td><td>5m</td></tr>
-              <tr><td>1.5</td><td>T07</td><td>Eval assertion for the object's shape and the fixed id</td><td>15m</td></tr>
-              <tr><td>1.6</td><td>T07</td><td>Lockstep check: the include list equals one shared Nix list; plant an <code>info</code> and see it fail</td><td>15m</td></tr>
-              <tr><td>1.7</td><td>T08</td><td>Module file with options and an <code>enable</code> flag</td><td>15m</td></tr>
-              <tr><td>1.8</td><td>T08</td><td>Unit plus state directory through tmpfiles</td><td>15m</td></tr>
-              <tr><td>1.9</td><td>T08</td><td>Hardening attributes copied from the <code>dmarc-monitor</code> unit</td><td>15m</td></tr>
-              <tr><td>2.1</td><td>T09</td><td>Receiver loop on the standard library's HTTP server</td><td>15m</td></tr>
-              <tr><td>2.2</td><td>T09</td><td>HMAC verification with a constant-time compare</td><td>15m</td></tr>
-              <tr><td>2.3</td><td>T09</td><td>Append to the write-ahead log, flush, answer 2xx</td><td>15m</td></tr>
-              <tr><td>2.4</td><td>T09</td><td>Unit tests for the bad-signature, oversize-body and unordered-batch paths</td><td>15m</td></tr>
-              <tr><td>2.5</td><td>T10</td><td>Schema v1 and the migration runner</td><td>15m</td></tr>
-              <tr><td>2.6</td><td>T10</td><td>Log reader with dedupe on the event id</td><td>15m</td></tr>
-              <tr><td>2.7</td><td>T10</td><td>Span to queue map from <code>delivery.attempt-start</code></td><td>15m</td></tr>
-              <tr><td>2.8</td><td>T10</td><td>Fold rules for queued, delivered and rejected</td><td>15m</td></tr>
-              <tr><td>2.9</td><td>T10</td><td>Fold rules for rescheduled, failed and completed</td><td>15m</td></tr>
-              <tr><td>2.10</td><td>T10</td><td>Test: shuffled, late and duplicated events give the same fact set</td><td>15m</td></tr>
-              <tr><td>2.11</td><td>T11</td><td>Status as a pure function of the fact set, in the vocabulary</td><td>15m</td></tr>
-              <tr><td>2.12</td><td>T11</td><td>The single-delivery endpoint with the timeline</td><td>15m</td></tr>
-              <tr><td>2.13</td><td>T11</td><td>The list endpoint with status and time filters</td><td>15m</td></tr>
-              <tr><td>2.14</td><td>T12</td><td>Textfile writer</td><td>15m</td></tr>
-              <tr><td>2.15</td><td>T12</td><td>Last-event timestamp and the two coverage gauges</td><td>15m</td></tr>
+              <tr><td>1.5</td><td>T06</td><td>Eval assertion for the object's shape and the fixed id</td><td>15m</td></tr>
+              <tr><td>1.6</td><td>T06</td><td>Lockstep check: the include list equals one shared Nix list; plant an <code>info</code> and see it fail</td><td>15m</td></tr>
+              <tr><td>1.7</td><td>T07</td><td>Module file with options and an <code>enable</code> flag</td><td>15m</td></tr>
+              <tr><td>1.8</td><td>T07</td><td>Unit plus state directory through tmpfiles</td><td>15m</td></tr>
+              <tr><td>1.9</td><td>T07</td><td>Hardening attributes copied from the <code>dmarc-monitor</code> unit</td><td>15m</td></tr>
+              <tr><td>2.1</td><td>T08</td><td>Receiver loop on the standard library's HTTP server</td><td>15m</td></tr>
+              <tr><td>2.2</td><td>T08</td><td>HMAC verification with a constant-time compare</td><td>15m</td></tr>
+              <tr><td>2.3</td><td>T08</td><td>Append to the write-ahead log, flush, answer 2xx</td><td>15m</td></tr>
+              <tr><td>2.4</td><td>T08</td><td>Unit tests for the bad-signature, oversize-body and unordered-batch paths</td><td>15m</td></tr>
+              <tr><td>2.5</td><td>T09</td><td>Schema v1 and the migration runner</td><td>15m</td></tr>
+              <tr><td>2.6</td><td>T09</td><td>Log reader with dedupe on the event id</td><td>15m</td></tr>
+              <tr><td>2.7</td><td>T09</td><td>Span to queue map from <code>delivery.attempt-start</code></td><td>15m</td></tr>
+              <tr><td>2.8</td><td>T09</td><td>Fold rules for queued, delivered and rejected</td><td>15m</td></tr>
+              <tr><td>2.9</td><td>T09</td><td>Fold rules for rescheduled, failed and completed</td><td>15m</td></tr>
+              <tr><td>2.10</td><td>T09</td><td>Test: shuffled, late and duplicated events give the same fact set</td><td>15m</td></tr>
+              <tr><td>2.11</td><td>T10</td><td>Status as a pure function of the fact set, in the vocabulary</td><td>15m</td></tr>
+              <tr><td>2.12</td><td>T10</td><td>The single-delivery endpoint with the timeline</td><td>15m</td></tr>
+              <tr><td>2.13</td><td>T10</td><td>The list endpoint with status and time filters</td><td>15m</td></tr>
+              <tr><td>2.14</td><td>T11</td><td>Textfile writer</td><td>15m</td></tr>
+              <tr><td>2.15</td><td>T11</td><td>Last-event timestamp and the two coverage gauges</td><td>15m</td></tr>
             </tbody>
           </table>
         </div>
@@ -3204,12 +3195,12 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           <strong>Errata and adjacency</strong>
           No backlog row was found stale. Four existing places touch this
           plan and were kept: the trail-based log alert rules
-          (<code>TODO_LIST.md</code>, served by T06 and T24); the
+          (<code>TODO_LIST.md</code>, served by T06 and T23); the
           <code>ROADMAP.md</code> bullet that holds both the InboxClean
-          per-message delivery trail idea (fed by the Query API of T11)
+          per-message delivery trail idea (fed by the Query API of T10)
           and the webhook-tracer fan-out idea (this design; the tracer
           targets a loopback receiver, so the emission-only doctrine
-          holds); and the Resend SASL verification row (T18). One pointer
+          holds); and the Resend SASL verification row (T17). One pointer
           was added: that <code>ROADMAP.md</code> bullet now names this
           plan, and <code>TODO_LIST.md</code> carries five phase rows that
           point here.
@@ -3238,19 +3229,19 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>D2</td>
                 <td>Language of the tracker</td>
                 <td>Python 3 standard library in the repo's <code>writers</code> idiom, as the deliverability probe does. Move to Go only if hit traffic outgrows it</td>
-                <td>T08</td>
+                <td>T07</td>
               </tr>
               <tr>
                 <td>D3</td>
                 <td>How applications hand mail to the tracker</td>
                 <td>A loopback Send API that submits and captures the queue id in one call. An in-app library would be re-implemented per app and lose the join key</td>
-                <td>T13</td>
+                <td>T12</td>
               </tr>
               <tr>
                 <td>D4</td>
                 <td>The relay leg</td>
                 <td>Keep the <code>handed_to_relay</code> label until Resend webhooks are proven for SMTP; or send tracked mail direct-to-MX</td>
-                <td>T18</td>
+                <td>T17</td>
               </tr>
               <tr>
                 <td>D5</td>
@@ -3262,13 +3253,13 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>D6</td>
                 <td>Public tracking host</td>
                 <td>A subdomain of the sending domain, reverse-proxied and rate-limited on the consumer host</td>
-                <td>T25</td>
+                <td>T24</td>
               </tr>
               <tr>
                 <td>D7</td>
                 <td>Consent flow and disclosure text</td>
                 <td>A legal review before phase 4 is enabled for anyone but test accounts</td>
-                <td>T27</td>
+                <td>T26</td>
               </tr>
             </tbody>
           </table>
