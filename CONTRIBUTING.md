@@ -399,6 +399,18 @@ post-bump smoke against the forwarded ports ships as
 service -> guest loopback -> HOST port; "connects but never answers"
 behind a port forward is a FIREWALL signature (ledger (k)).
 
+QEMU that dies BEFORE the first `pgrep` sample (2026-12-21): a shell that
+exports `LD_LIBRARY_PATH` with a pipewire `-jack` lib makes the pinned
+QEMU 11.1.2 load the host's `libjack.so.0`, which wants a newer
+libpipewire: `symbol lookup error: ...pipewire-1.6.12-jack/lib/libjack.so.0:
+undefined symbol: pw_thread_loop_set_thread_utils`, printed once on the
+serial console. QEMU exits at once, `pgrep` never sees it, so
+`demo-console.sh` keeps its FIFO holder and idles to its timeout. Boot
+with `env -u LD_LIBRARY_PATH bash scripts/demo-console.sh` (verified: the
+forwarded ports answered about seven minutes later under load 100); when
+a boot prints nothing on the forwarded ports, grep the console log for
+`symbol lookup error` FIRST.
+
 Host-side loops are fine for client-side forensics only - a host binary
 spike is a DEAD END for Stalwart (listeners never bind on the host):
 swaks + a python SMTP sink works, and swaks attachments take `@path`,
