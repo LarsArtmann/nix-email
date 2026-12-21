@@ -1203,7 +1203,7 @@
                 restart; a failing receiver blocks the queue, and events age
                 out after <code>discardAfter</code> <code>[SOURCE v1.2.4]</code>.
                 The design therefore has four independent gap detectors and an
-                honest <code>unknown</code> state instead of a silent
+                honest <code>fate_unknown</code> state instead of a silent
                 "delivered".</span
               >
             </div>
@@ -1216,8 +1216,8 @@
           and the relay leg (phase 2), async feedback (phase 3),
           engagement (phase 4). Phase 0 pins every source-level claim on
           the demo VM before any module is written. Phases 1 to 3 need no
-          consent and no public endpoint. Engagement tracking waits for
-          the owner decision D1.
+          consent and no public endpoint. Engagement tracking is allowed
+          (owner decision D1, 2026-12-20) and keeps its place at the end.
         </div>
 
         <h2 id="pillars" tabindex="-1"><span class="num" aria-hidden="true">01</span>Three pillars, sixteen requirements</h2>
@@ -1245,7 +1245,7 @@
                 <td>Reliable</td>
                 <td>No silent loss</td>
                 <td>Four independent gap detectors (counter check, age without fate, journal lines, pipeline canary)</td>
-                <td>VM test: stop the receiver, restart Stalwart, strand a message; each raises an <code>unknown</code> or an alert</td>
+                <td>VM test: stop the receiver, restart Stalwart, strand a message; each raises an <code>fate_unknown</code> or an alert</td>
               </tr>
               <tr>
                 <td>R2</td>
@@ -1272,8 +1272,8 @@
                 <td>R5</td>
                 <td>Reliable</td>
                 <td>Every gap is visible</td>
-                <td><code>unknown</code> is a first-class status that pages; nothing ever defaults to "delivered"</td>
-                <td>A queue entry vanishes without a terminal fact: status becomes <code>unknown</code></td>
+                <td><code>fate_unknown</code> is a first-class status that pages; nothing ever defaults to "delivered"</td>
+                <td>A queue entry vanishes without a terminal fact: status becomes <code>fate_unknown</code></td>
               </tr>
               <tr>
                 <td>R6</td>
@@ -1595,7 +1595,7 @@
                 <td>"Sent"</td>
               </tr>
               <tr>
-                <td><code>accepted</code></td>
+                <td><code>accepted_by_mx</code></td>
                 <td><span class="badge badge-fixed">FACT</span></td>
                 <td>Accepted by <code>mx1.example.net</code> (250) at 10:02:11. Inbox placement is unknown</td>
                 <td>"Delivered", "In the inbox"</td>
@@ -1607,19 +1607,19 @@
                 <td>"Delivered"</td>
               </tr>
               <tr>
-                <td><code>deferred</code></td>
+                <td><code>deferred_by_mx</code></td>
                 <td><span class="badge badge-fixed">FACT</span></td>
                 <td>Deferred by <code>mx1.example.net</code> (421), retry due 10:32</td>
                 <td>"Failed"</td>
               </tr>
               <tr>
-                <td><code>rejected</code></td>
+                <td><code>rejected_by_mx</code></td>
                 <td><span class="badge badge-fixed">FACT</span></td>
                 <td>Rejected by <code>mx1.example.net</code>: 550 5.1.1 User unknown</td>
                 <td>"Bounced" (a bounce is a report, see next row)</td>
               </tr>
               <tr>
-                <td><code>expired</code></td>
+                <td><code>retries_exhausted</code></td>
                 <td><span class="badge badge-fixed">FACT</span></td>
                 <td>Gave up after 3 days; last error 451 4.7.0 Greylisted</td>
                 <td>"Delivered"</td>
@@ -1631,13 +1631,13 @@
                 <td>Anything about the person's intent</td>
               </tr>
               <tr>
-                <td><code>complained</code></td>
+                <td><code>abuse_reported</code></td>
                 <td><span class="badge badge-fixed">FACT</span></td>
                 <td>Abuse report received for this message</td>
                 <td>"Marked as spam by the user"</td>
               </tr>
               <tr>
-                <td><code>unknown</code></td>
+                <td><code>fate_unknown</code></td>
                 <td><span class="badge badge-low">UNKNOWN</span></td>
                 <td>No fate recorded. The event may be lost or the message discarded; the queue has been checked</td>
                 <td>Any other status</td>
@@ -1653,6 +1653,218 @@
                 <td><span class="badge badge-high">INFERRED</span></td>
                 <td>Tracking image loaded at 10:03 (inferred; may be a background download)</td>
                 <td>"Opened", "Read", "Seen"</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Stages, gaps and actions: the model, kept real</h3>
+
+        <p>
+          Four rules, from the owner's direction of 2026-12-20 to keep every
+          stage and action as real and descriptive as the domain allows. A
+          stage is something that happened to the message and names who did
+          what; a stage without a witness is not recorded. An inference is
+          never a stage, so link and pixel hits carry the word
+          <code>inferred</code> in their name. A gap is a fact about our
+          knowledge, not about the mail: it has its own name and yields
+          <code>fate_unknown</code> with the gap attached. A status is
+          derived from the latest stage or gap; no code writes one.
+        </p>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Stages">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Stage (domain event)</th>
+                <th scope="col">What happened in the real world</th>
+                <th scope="col">Witness</th>
+                <th scope="col">API status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>MessageSubmitted</td>
+                <td>An application hands one message for one recipient to mail-facts</td>
+                <td>The Send API call</td>
+                <td>none yet</td>
+              </tr>
+              <tr>
+                <td>MessageQueued</td>
+                <td>Our server took the message into its queue</td>
+                <td>The submission reply with its queue id</td>
+                <td><code>queued</code></td>
+              </tr>
+              <tr>
+                <td>DeliveryAttemptStarted</td>
+                <td>Our server began one delivery attempt</td>
+                <td>A webhook event; its exact name is pinned by phase 0</td>
+                <td><code>queued</code></td>
+              </tr>
+              <tr>
+                <td>RecipientMxAccepted</td>
+                <td>The receiving server answered 250</td>
+                <td>The webhook event <code>delivery.delivered</code></td>
+                <td><code>accepted_by_mx</code></td>
+              </tr>
+              <tr>
+                <td>RecipientMxDeferred</td>
+                <td>The receiving server answered 4xx and invited a retry</td>
+                <td>A webhook event; pinned by phase 0</td>
+                <td><code>deferred_by_mx</code></td>
+              </tr>
+              <tr>
+                <td>RecipientMxRejected</td>
+                <td>The receiving server refused with 5xx</td>
+                <td>A webhook event; pinned by phase 0</td>
+                <td><code>rejected_by_mx</code></td>
+              </tr>
+              <tr>
+                <td>RetriesExhausted</td>
+                <td>Our server gave up</td>
+                <td>A webhook event or the queue entry; pinned by phase 0</td>
+                <td><code>retries_exhausted</code></td>
+              </tr>
+              <tr>
+                <td>RelayAccepted</td>
+                <td>The smarthost answered 250; the last hop is not ours to see</td>
+                <td>A webhook event on the relay route</td>
+                <td><code>handed_to_relay</code></td>
+              </tr>
+              <tr>
+                <td>DiscardedBySieve</td>
+                <td>Our server dropped the message in a Sieve rule</td>
+                <td>Proposed; the witness is pinned by phase 0 (T03)</td>
+                <td><code>fate_unknown</code> today, <code>discarded</code> once T03 pins it</td>
+              </tr>
+              <tr>
+                <td>ConsumedAsReport</td>
+                <td>Our server consumed the message as a report</td>
+                <td>Proposed; the witness is pinned by phase 0 (T03)</td>
+                <td><code>fate_unknown</code> today, <code>discarded</code> once T03 pins it</td>
+              </tr>
+              <tr>
+                <td>BounceReported</td>
+                <td>A delivery status notification arrived after acceptance</td>
+                <td>The feedback mailbox (DSN)</td>
+                <td><code>bounced</code></td>
+              </tr>
+              <tr>
+                <td>AbuseReported</td>
+                <td>An abuse report arrived for this message</td>
+                <td>The feedback mailbox (ARF)</td>
+                <td><code>abuse_reported</code></td>
+              </tr>
+              <tr>
+                <td>ReadReceiptReported</td>
+                <td>A read receipt arrived; it is the recipient's software's claim</td>
+                <td>The feedback mailbox (MDN)</td>
+                <td>None; T20 evaluates whether it earns one</td>
+              </tr>
+              <tr>
+                <td>LinkFollowed</td>
+                <td>A tracker URL was requested</td>
+                <td>The public endpoint, with its hit classification</td>
+                <td><code>inferred.link_followed</code></td>
+              </tr>
+              <tr>
+                <td>PixelFetched</td>
+                <td>The tracking image was requested</td>
+                <td>The public endpoint, with its hit classification</td>
+                <td><code>inferred.pixel_fetched</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Observation gaps">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Gap</th>
+                <th scope="col">What we noticed</th>
+                <th scope="col">Detector</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>UnboundDelivery</td>
+                <td>The submission reply carried no queue id, so the message cannot be followed</td>
+                <td>The binding rule (T12)</td>
+              </tr>
+              <tr>
+                <td>EventsDropped</td>
+                <td>Stalwart's per-event counter rose further than the events received</td>
+                <td>The counter check (T14)</td>
+              </tr>
+              <tr>
+                <td>ReceiverBehind</td>
+                <td>Events wait in Stalwart's memory because mail-facts did not answer</td>
+                <td>The receiver's health (T09)</td>
+              </tr>
+              <tr>
+                <td>TracerReplaced</td>
+                <td>A reload or restart rebuilt the tracer and its pending queue was lost</td>
+                <td>The restart detector (T16)</td>
+              </tr>
+              <tr>
+                <td>QueueEntryVanished</td>
+                <td>The queue no longer lists a delivery that has no terminal stage</td>
+                <td>The reconciler (T13)</td>
+              </tr>
+              <tr>
+                <td>NoStageAfterAge</td>
+                <td>A delivery has no terminal stage after a set age</td>
+                <td>The age rule (T13)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Actions">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Action</th>
+                <th scope="col">Actor</th>
+                <th scope="col">What it changes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>SubmitMessage</td>
+                <td>An application</td>
+                <td>Creates one delivery per recipient and hands the MIME message to Stalwart</td>
+              </tr>
+              <tr>
+                <td>IngestWebhookBatch</td>
+                <td>The hook receiver</td>
+                <td>Appends the batch to the write-ahead log, then acknowledges it</td>
+              </tr>
+              <tr>
+                <td>FoldEvents</td>
+                <td>The fold worker</td>
+                <td>Turns stored events into stages, idempotent by event id</td>
+              </tr>
+              <tr>
+                <td>ReconcileQueue</td>
+                <td>The reconciler</td>
+                <td>Reads the queue and records stages or gaps</td>
+              </tr>
+              <tr>
+                <td>RecordFeedbackReport</td>
+                <td>The feedback monitor</td>
+                <td>Turns a DSN, an ARF or an MDN into a stage</td>
+              </tr>
+              <tr>
+                <td>RecordEngagementHit</td>
+                <td>The public endpoints</td>
+                <td>Records a LinkFollowed or PixelFetched inference with its classification</td>
+              </tr>
+              <tr>
+                <td>QueryDelivery, ListDeliveries</td>
+                <td>An application</td>
+                <td>Reads status and timeline; changes nothing</td>
               </tr>
             </tbody>
           </table>
@@ -1798,7 +2010,7 @@
             <span class="arrow">→</span>
             <span class="node">Reconciler</span>
             <span class="arrow">→</span>
-            <span class="node node-core">SQLite, or an <code>unknown</code> flag</span>
+            <span class="node node-core">SQLite, or an <code>fate_unknown</code> flag</span>
           </div>
           <div class="diagram">
             <span class="node">Prometheus counters</span>
@@ -2136,7 +2348,7 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
               <tr>
                 <td><code>delivery.completed</code></td>
                 <td><code>spanId</code></td>
-                <td>Bookkeeping only. A recipient without an outcome at this point is flagged <code>unknown</code></td>
+                <td>Bookkeeping only. A recipient without an outcome at this point is flagged <code>fate_unknown</code></td>
               </tr>
               <tr>
                 <td>Inbound report, reply or receipt</td>
@@ -2255,7 +2467,7 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
               </tr>
               <tr>
                 <td>Age without fate</td>
-                <td>A delivery still <code>queued</code> after 30 minutes triggers a queue query: present means <code>deferred</code> with its retry time, absent without a terminal fact means <code>unknown</code></td>
+                <td>A delivery still <code>queued</code> after 30 minutes triggers a queue query: present means <code>deferred_by_mx</code> with its retry time, absent without a terminal fact means <code>fate_unknown</code></td>
                 <td>Modes 1 to 4 for messages still in or recently out of the queue</td>
               </tr>
               <tr>
@@ -2265,7 +2477,7 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
               </tr>
               <tr>
                 <td>Pipeline canary</td>
-                <td>Mail-facts sends itself one message an hour and requires an <code>accepted</code> fact within 15 minutes</td>
+                <td>Mail-facts sends itself one message an hour and requires an <code>accepted_by_mx</code> fact within 15 minutes</td>
                 <td>Anything that breaks the whole path, including mode 5 and its own bugs</td>
               </tr>
             </tbody>
@@ -2307,7 +2519,7 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
             A service built on the webhook alone would call a delivery
             "unknown" only when someone looked, and nothing would ever say
             that events had been lost. The four detectors and the
-            <code>unknown</code> status are not polish; they are what makes
+            <code>fate_unknown</code> status are not polish; they are what makes
             the word "accepted" mean something.
           </p>
         </div>
@@ -2362,7 +2574,7 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
 {
   "delivery_id": "d_7Kq2",
   "to": "reader@example.net",
-  "status": "accepted",
+  "status": "accepted_by_mx",
   "tier": "fact",
   "evidence": { "hostname": "mx1.example.net", "code": 250, "at": "2026-12-19T15:22:17Z" },
   "timeline": [
@@ -2883,6 +3095,18 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td><code>[REPO]</code> SystemNix <code>flake.nix</code> inputs (dnsblockd, pim-sync, audiblesync, InboxClean, monitor365), read 2026-12-20; the <code>collector-extraction</code> skill's recorded ruling, applied here by analogy</td>
                 <td>T07</td>
               </tr>
+              <tr>
+                <td>53</td>
+                <td>Evaluating a flake fetches every input: a flake with an input that cannot be fetched fails before any output, so a private input would make this public flake unbuildable without a token</td>
+                <td>Scratch-flake experiment, 2026-12-20 (<code>nix eval</code> of one output with <code>github:LarsArtmann/mail-facts</code> as a second input answered a GitHub 404 before the output); the <code>nix-private-go-repos</code> skill's rule that private inputs need <code>access-tokens</code> on every building machine</td>
+                <td>T08</td>
+              </tr>
+              <tr>
+                <td>54</td>
+                <td>pbx-artmann sends direct-to-MX with one scoped relay route for the sender domain larsartmann.cloud, has nginx vhosts with ACME and its DNS in the domains repository, and has no inbound MX</td>
+                <td><code>[REPO]</code> pbx-artmann <code>hosts/pbx/mail.nix:13-16,82-91,185-195</code> and <code>domains/artmann.tech.tf</code>, read 2026-12-20</td>
+                <td>T17; decisions D4, D6</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -2963,7 +3187,9 @@ X-Robots-Tag: noindex, nofollow</code></pre>
             <h3>The remaining 80% for the last 20%: phase 4, engagement</h3>
             <p>
               Tracked links, the pixel, consent gating and hit classification.
-              Gated on decision D1. Each task is small, but the review,
+              Allowed since 2026-12-20 (decision D1). No consumer has a public
+              tracking host yet (decision D6), so the phase ships behind the
+              public-host option. Each task is small, but the review,
               calibration and disclosure around them are not.
             </p>
           </div>
@@ -2974,6 +3200,8 @@ X-Robots-Tag: noindex, nofollow</code></pre>
         <p>
           Twenty-seven tasks of 30 to 100 minutes, in dependency order. Every
           task ends with a verification; none ends with "works on my machine".
+          Phase 0 is next and is running: started 2026-12-20 by a subagent,
+          transcripts land under <code>docs/probes/&lt;date&gt;-mail-facts/</code>.
           Adding the VM check touches two sites
           (<code>tests/check-expected.json</code> and the README list), per
           AGENTS.md.
@@ -3051,10 +3279,10 @@ X-Robots-Tag: noindex, nofollow</code></pre>
               <tr>
                 <td>T08</td>
                 <td>1 Facts</td>
-                <td>This flake's side: a pinned package expression under <code>pkgs/</code>, and the NixOS module <code>services.mail-facts</code> (options, unit, state directory through tmpfiles, the <code>dmarc-monitor</code> hardening)</td>
+                <td>This flake's side: the NixOS module <code>services.mail-facts</code> (options, unit, state directory through tmpfiles, the <code>dmarc-monitor</code> hardening) with a <code>package</code> option the consumer supplies, because the repository is private and this flake is public; a stub receiver for the VM test</td>
                 <td>60m</td>
                 <td>T07</td>
-                <td>The pinned package builds here; the module evals; the unit starts on the demo VM</td>
+                <td>The module evals with a consumer-supplied package; the unit starts on the demo VM against the stub; nothing in this flake fetches the private repository</td>
               </tr>
               <tr>
                 <td>T09</td>
@@ -3086,7 +3314,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>Send API: one MIME per recipient, per-recipient <code>Message-ID</code>, submit, parse the queue id, bind it</td>
                 <td>100m</td>
                 <td>T04, T10</td>
-                <td>A bare 250 yields <code>unknown</code>, never <code>queued</code></td>
+                <td>A bare 250 yields <code>fate_unknown</code>, never <code>queued</code></td>
               </tr>
               <tr>
                 <td>T13</td>
@@ -3094,7 +3322,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>Reconciler: queue query on a schedule and after a Stalwart restart; age without fate</td>
                 <td>90m</td>
                 <td>T02, T12</td>
-                <td>A stuck message becomes <code>deferred</code> with its retry time; a vanished one becomes <code>unknown</code></td>
+                <td>A stuck message becomes <code>deferred_by_mx</code> with its retry time; a vanished one becomes <code>fate_unknown</code></td>
               </tr>
               <tr>
                 <td>T14</td>
@@ -3118,7 +3346,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>VM test, part two: receiver down past <code>discardAfter</code>, Stalwart restart mid-flight, reload; register the check at both sites</td>
                 <td>100m</td>
                 <td>T13, T14, T15</td>
-                <td>Journal shows "Discarded stale events"; every delivery ends <code>unknown</code> or correct, never silently accepted</td>
+                <td>Journal shows "Discarded stale events"; every delivery ends <code>fate_unknown</code> or correct, never silently accepted</td>
               </tr>
               <tr>
                 <td>T17</td>
@@ -3179,7 +3407,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
               <tr>
                 <td>T24</td>
                 <td>4 Engagement</td>
-                <td>Link rewriting and the <code>/c/</code> redirect: stored destinations only, <code>http</code> and <code>https</code> links only, the never-track list, response headers, tokens that outlive the delivery facts</td>
+                <td>Link rewriting and the <code>/c/</code> redirect: stored destinations only, <code>http</code> and <code>https</code> links only, the never-track list, response headers, tokens that are kept forever (decision D8); enabled only where the consumer sets a public host</td>
                 <td>90m</td>
                 <td>D1, T12</td>
                 <td>A rewritten link redirects; an unknown token is a 404; an unsubscribe link stays untouched</td>
@@ -3197,7 +3425,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>4 Engagement</td>
                 <td>Consent gating in the Send API and the footer disclosure</td>
                 <td>60m</td>
-                <td>D1, D7, T24</td>
+                <td>D1, T24</td>
                 <td>A tracking mode without a basis is refused with a 422 and logged</td>
               </tr>
               <tr>
@@ -3263,7 +3491,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
               <tr><td>1.10</td><td>T07</td><td>Create the mail-facts repository from <code>go-service-template</code> and rename it</td><td>15m</td></tr>
               <tr><td>1.11</td><td>T07</td><td>The package there: <code>go-nix-helpers</code> with a <code>vendorHash.nix</code>; <code>nix build</code> green</td><td>15m</td></tr>
               <tr><td>1.12</td><td>T07</td><td><code>stack-drift-check.sh</code> green; register the repository with <code>meta</code></td><td>10m</td></tr>
-              <tr><td>1.13</td><td>T08</td><td>The pinned package expression under <code>pkgs/</code>: revision and hash, the Stalwart idiom</td><td>15m</td></tr>
+              <tr><td>1.13</td><td>T08</td><td>The <code>package</code> option with a clear error when it is unset; the stub receiver for the VM test</td><td>15m</td></tr>
               <tr><td>1.14</td><td>T08</td><td>Module file with options and an enable flag</td><td>15m</td></tr>
               <tr><td>1.15</td><td>T08</td><td>Unit plus state directory through tmpfiles</td><td>15m</td></tr>
               <tr><td>1.16</td><td>T08</td><td>Hardening attributes copied from the <code>dmarc-monitor</code> unit</td><td>15m</td></tr>
@@ -3317,14 +3545,14 @@ X-Robots-Tag: noindex, nofollow</code></pre>
               <tr>
                 <td>D1</td>
                 <td>Is engagement tracking allowed, and for which mail categories?</td>
-                <td>Tracked links for consented broadcast mail only; pixel off by default; never for personal or correspondence mail. SendGrid's documentation tells senders the same: privacy laws treat the pixel as a behavioral tracking mechanism that needs consent</td>
+                <td>Decided 2026-12-20: yes. Tracked links for consented broadcast mail only; pixel off by default; never for personal or correspondence mail. SendGrid's documentation tells senders the same: privacy laws treat the pixel as a behavioral tracking mechanism that needs consent</td>
                 <td>Phase 4</td>
               </tr>
               <tr>
                 <td>D2</td>
                 <td>Language, foundation and placement of mail-facts</td>
-                <td>Fleet default first (owner ruling 2026-11-21): a Go service on the go-appkit preset, in its own repository, mail-facts, created from go-service-template; this flake keeps the NixOS module. Follow it; the comparison below gives the reasons and the one alternative, Python 3 standard library, which is allowed only with a written fit/doctrine reason in a <code>STACK.md</code></td>
-                <td>T08</td>
+                <td>Decided 2026-12-20: a Go service on the go-appkit preset, in its own repository, mail-facts, created from go-service-template; private for now, canonical on the home Forgejo (forgejo.home.lan) with GitHub as the mirror. This flake keeps the NixOS module and takes the package from the consumer. The comparison below gives the reasons and the one alternative, Python 3 standard library, which would have needed a written fit/doctrine reason in a <code>STACK.md</code></td>
+                <td>T07</td>
               </tr>
               <tr>
                 <td>D3</td>
@@ -3335,7 +3563,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
               <tr>
                 <td>D4</td>
                 <td>The relay leg</td>
-                <td>Keep the <code>handed_to_relay</code> label until Resend webhooks are proven for SMTP; or send tracked mail direct-to-MX</td>
+                <td>Open (owner, 2026-12-20: not known yet). The model keeps it honest meanwhile: <code>RelayAccepted</code> is a real, witnessed stage, and what the relay did afterwards is an observation gap, never a delivery. Phase 0 probes the relay webhooks question (T04); pbx-artmann already sends one sender domain through Resend, so T17 names the stage there and runs the consumer contract</td>
                 <td>T17</td>
               </tr>
               <tr>
@@ -3347,14 +3575,20 @@ X-Robots-Tag: noindex, nofollow</code></pre>
               <tr>
                 <td>D6</td>
                 <td>Public tracking host</td>
-                <td>A subdomain of the sending domain, reverse-proxied and rate-limited on the consumer host</td>
+                <td>Decided 2026-12-20 for the current consumers: none on SystemNix; on pbx-artmann not needed today, because it sends transactional mail, which the rule in question 2 leaves untracked. pbx-artmann could host one later: an nginx vhost like its admin vhost plus a record in the domains repository. Until a consumer sets the public host, a tracked send is refused with a clear error</td>
                 <td>T24</td>
               </tr>
               <tr>
                 <td>D7</td>
                 <td>Consent flow and disclosure text</td>
-                <td>A legal review before phase 4 is enabled for anyone but test accounts</td>
-                <td>T26</td>
+                <td>Decided 2026-12-20: no legal review. The disclosure text is written in T26, and phase 4 is enabled with the consent gate only</td>
+                <td>None</td>
+              </tr>
+              <tr>
+                <td>D8</td>
+                <td>Retention</td>
+                <td>Decided 2026-12-20: forever. Facts, tokens and hit records are never deleted. The store therefore grows with the mail volume: its size is a metric, and it belongs in the consumer's backup set</td>
+                <td>T10</td>
               </tr>
             </tbody>
           </table>
@@ -3413,7 +3647,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
               </tr>
               <tr>
                 <td>Placement</td>
-                <td>A repository of its own, as the first-party daemons in SystemNix have; this flake builds it through a pinned package expression under <code>pkgs/</code> (the idiom of <code>pkgs/stalwart_1/package.nix</code>) and keeps the NixOS module</td>
+                <td>A repository of its own, as the first-party daemons in SystemNix have; the consumer supplies the package while the repository is private, and this flake keeps the NixOS module</td>
                 <td>In this tree as a script behind a launcher; a repository of its own would carry a lone script</td>
               </tr>
               <tr>
@@ -3450,17 +3684,26 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           VM test.
         </p>
         <p>
-          The cost of the split is real. A mail-facts change reaches this
-          flake's VM test only after a pin bump, so its own tests
-          run on captured webhook batches, and a Stalwart telemetry change
-          shows up here as a red check instead of a silent drift. How this
-          flake takes the package is a lean: a pinned expression under
-          <code>pkgs/</code>, fetched by revision and hash, the way
-          <code>pkgs/stalwart_1/package.nix</code> takes Stalwart. It adds
-          no flake input, so neither consumer lock moves, and a bump is one
-          commit. A flake input is the alternative; it needs the
-          <code>nixpkgs.follows</code> discipline and a lock update in
-          SystemNix and pbx-artmann.
+          The cost of the split is real. A mail-facts change reaches a
+          test with the real service only after the consumer moves its pin,
+          so mail-facts' own tests run on captured webhook batches, and a
+          Stalwart telemetry change shows up as a red check instead of a
+          silent drift.
+        </p>
+        <p>
+          How this flake gets the package is settled by the repository
+          being private for now: this public flake must not fetch it.
+          Evaluating a flake fetches every input, so a private input would
+          make nix-email unbuildable for anyone without a token; a scratch
+          flake showed the same day that one missing input fails the
+          evaluation before any output is produced. The module therefore
+          takes the package from the consumer, which holds the token, and
+          this flake's VM test runs against a stub receiver; the test with
+          the real service belongs to the consumer's checks. When the
+          repository becomes public, a pinned expression under
+          <code>pkgs/</code>, fetched by revision and hash the way
+          <code>pkgs/stalwart_1/package.nix</code> takes Stalwart, becomes
+          possible.
         </p>
 
         <h2 id="ideas" tabindex="-1"><span class="num" aria-hidden="true">12</span>Idea backlog</h2>
@@ -3479,7 +3722,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           <li><strong>Seed inbox-placement tests.</strong> Extends the calibration seed to "where did it land", which stays a sample, never a per-message fact.</li>
           <li><strong>Relay webhooks as a second fact source.</strong> If ledger row 42 turns out true, the Resend events close the last hop.</li>
           <li><strong>Digest mode.</strong> One daily summary per application instead of per-event webhooks.</li>
-          <li><strong>Retention policies per category.</strong> Facts for operational mail kept longer than for broadcasts. Redirect tokens are the exception: Postmark says its tracked links do not expire, and mail is read years later.</li>
+          <li><strong>Retention.</strong> Decided 2026-12-20, decision D8: everything is kept forever, so there is no policy to design, only a size metric and a backup row.</li>
           <li><strong>Read-receipt sending for local users.</strong> Out of scope while no local client asks for it.</li>
         </ul>
 
@@ -3507,8 +3750,9 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           kit; second pass the same day: foundation decision D2 reworked
           against the fleet default, the switch-off path added, four vendor
           documentations fetched directly; then the service placed in a
-          repository of its own, mail-facts, per the fleet's precedent)
-          &middot; Stalwart facts read at
+          repository of its own, mail-facts, per the fleet's precedent;
+          fifth pass: the owner's decisions of 2026-12-20 folded in and the
+          model named as stages, gaps and actions) &middot; Stalwart facts read at
           v1.2.4 in the vendored source; repo facts at the trees of
           2026-12-19 and 2026-12-20 &middot; First HTML report in this series:
           dark dashboard variant, per the pareto-planning assignment
