@@ -49,11 +49,11 @@ HOLDER_PID=""
 VM_JOB=""
 # shellcheck disable=SC2329  # invoked via the EXIT/INT/TERM trap below
 cleanup() {
-	# Holder first: closing the FIFO's last writer lets cat drain and
-	# exit instead of blocking forever.
+	# Holder first: closing the FIFO's last writer lets a reader still
+	# blocked on it see EOF.
 	[ -n "$HOLDER_PID" ] && kill "$HOLDER_PID" 2>/dev/null || true
-	# The VM pipeline runs under setsid, so -$VM_JOB is its process
-	# group: one kill takes cat + run-demo-vm + QEMU.
+	# The VM runner runs under setsid, so -$VM_JOB is its process group:
+	# one kill takes run-demo-vm + QEMU.
 	if [ -n "$VM_JOB" ]; then
 		kill -- "-$VM_JOB" 2>/dev/null || true
 		sleep 2
@@ -79,24 +79,16 @@ echo ">>> read the console:    tail -f $LOG"
 echo ">>> stop the VM:         echo 'poweroff' > $FIFO   (timeout ${TIMEOUT}s)"
 
 RC=0
-setsid sh -c "cat '$FIFO' | '$VM/bin/run-demo-vm' >'$LOG' 2>&1" &
+# The runner reads the console straight from the FIFO, so its exit is
+# the end of the session. The former `cat "$FIFO" | run-demo-vm`
+# pipeline outlived the VM (`cat` stays blocked while the holder holds
+# the FIFO): a `poweroff` idled to the timeout (2026-12-14) and so did
+# a QEMU that died before the first `pgrep` sample (2026-12-21).
+setsid sh -c "'$VM/bin/run-demo-vm' >'$LOG' 2>&1 <'$FIFO'" &
 VM_JOB=$!
 SECONDS=0
-QEMU_SEEN=0
 while kill -0 "$VM_JOB" 2>/dev/null && [ "$SECONDS" -lt "$TIMEOUT" ]; do
 	sleep 5
-	# A `poweroff` ends QEMU and run-demo-vm but NOT the pipeline: `cat`
-	# stays blocked on the FIFO while the holder keeps it open, so the
-	# session used to idle to its timeout (and that late timeout's orphan
-	# sweep could kill the NEXT session's VM, 2026-12-14). Once QEMU has
-	# been seen and is gone again, drop the holder: `cat` sees EOF and the
-	# pipeline ends.
-	if pgrep -f 'qemu.*nix-email-demo' >/dev/null 2>&1; then
-		QEMU_SEEN=1
-	elif [ "$QEMU_SEEN" = 1 ]; then
-		kill "$HOLDER_PID" 2>/dev/null || true
-		HOLDER_PID=""
-	fi
 done
 if kill -0 "$VM_JOB" 2>/dev/null; then
 	echo ">>> timeout after ${TIMEOUT}s - killing the VM (log kept: $LOG)" >&2
