@@ -482,7 +482,12 @@ getent exit 0; the demo's 2026-10-18 boot race was the 0.16 reload
 validation resolving via the system resolver - the demo pins
 DnsResolver = Cloudflare); (g)
 serialize heavy VM builds ACROSS repos (concurrent builds OOM-killed a run
-once).
+once); (h) a demo VM on a STARVED host is slow, not broken (2026-12-21):
+at load 150 to 195 on 32 cores QEMU got 3.6 % of one core, the guest clock
+lost most of an hour, `stalwart-provision` did not finish in 10 to 25
+minutes (no stop at all, or a stop that never completed) and a console
+command answered minutes late; the same disk booted in about two minutes
+at load 50. Read `uptime` before diagnosing a stalled demo boot.
 
 Host sandbox probe: a unit's systemd sandbox can be reproduced on the
 HOST in seconds, without a VM, by running the binary under the same
