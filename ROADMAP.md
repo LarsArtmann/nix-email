@@ -116,8 +116,9 @@ the verified-source work (what the wrapper OWNS) is done or specified in
   repository, mail-facts) built on a fact ladder
   (server-observed facts kept apart from inferred engagement hits), with
   four independent gap detectors and a 27-task Pareto plan; transport
-  facts need no consent, engagement tracking waits on the owner decision
-  D1 of that plan (TODO_LIST rows)
+  facts need no consent; engagement tracking is allowed by the owner
+  decision of 2026-12-20 (D1 of that plan) but has no public host on
+  either consumer yet (TODO_LIST rows)
 - Deliverability-probe parked follow-ons (2026-10-30 report f/36-50, raw
   ideas - revisit on demand): MTA-STS / TLS-RPT DNS record checks, a
   DNSSEC-posture option for the dig lookups, rate-limit documentation for
