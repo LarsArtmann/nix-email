@@ -12,19 +12,19 @@ README quickstart, credentials `demo@mail.demo.test` /
 
 ## Results
 
-| Claim                                                  | Verdict                      | Evidence (transcript)                                                                                                   |
-| ------------------------------------------------------ | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| S1 the queued reply carries an id                      | confirmed                    | `250 2.0.0 Message queued with id 4d1638613800000.` (`t03-t04/02-t03a-S1-smtp.txt`)                                     |
+| Claim                                                  | Verdict                      | Evidence (transcript)                                                                                                                                                                                                                                                                                                      |
+| ------------------------------------------------------ | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| S1 the queued reply carries an id                      | confirmed                    | `250 2.0.0 Message queued with id 4d1638613800000.` (`t03-t04/02-t03a-S1-smtp.txt`)                                                                                                                                                                                                                                        |
 | S2 a consumed report gets the bare reply               | confirmed, with a condition  | bare `250 2.0.0 Message queued for delivery.` only with the report address in `ReportSettings.inboundReportAddresses` AND `inboundReportForwarding=false` (`t03-t04/11b-`, `11c-`); with the demo defaults a report to `postmaster@` got the id reply and was still stored in `DmarcExternalReport` (`t03-t04/06-`, `10-`) |
-| S3 the spam-filter discard gets the bare reply         | not reproduced               | GTUBE: id reply `4d163e4bcc00e00`, journal `Possible spam message ingested` then `Delivery completed` (`t03-t04/12-`, `12b-`) |
-| S4 the Sieve discard gets the bare reply               | confirmed                    | bare reply with a `discard;` system script active (`t03-t04/04-t03b-S4-smtp.txt`)                                         |
-| S27 the queue entry has per-recipient status and times | confirmed                    | every `QueuedMessage` and `QueuedRecipient` field on the wire of `x:QueuedMessage/get` (`t02/04-raw/`)                   |
-| S28 a live-delivery route with its own grant           | confirmed, with a correction | `GET /api/token/delivery` and `GET /api/live/delivery/<target>`: admin 200, demo user 403, anonymous 401; the target is a domain or an address, a queue id gets 400 (`t02/05a-` to `05g-`) |
-| S29 envelope id and original recipient are kept        | confirmed                    | `"envId":"t04c-123"` and the recipient's `orcpt` on the queue entry (`t03-t04/16b-`, `t02/04-raw/`)                        |
-| W43 a variable return path is accepted                 | refuted                      | `501 5.5.4 You are not allowed to send from this address.` (`t03-t04/13-t04a-W43-smtp.txt`)                               |
-| W44 a service account may send as the applications     | refuted                      | the same 501 (`t03-t04/14-t04b-W44-smtp.txt`)                                                                             |
-| W45 a local ingest event carries the queue id          | confirmed                    | `message-ingest.ham` has `data.queueId` (`t01/captures/0002.body`, `0005.body`)                                            |
-| T01 the tracer posts signed batches                    | confirmed                    | 5 captures, 28 events, all 5 signatures verified (`t01/04-verify-hmac.txt`, `t01/captures/`)                              |
+| S3 the spam-filter discard gets the bare reply         | not reproduced               | GTUBE: id reply `4d163e4bcc00e00`, journal `Possible spam message ingested` then `Delivery completed` (`t03-t04/12-`, `12b-`)                                                                                                                                                                                              |
+| S4 the Sieve discard gets the bare reply               | confirmed                    | bare reply with a `discard;` system script active (`t03-t04/04-t03b-S4-smtp.txt`)                                                                                                                                                                                                                                          |
+| S27 the queue entry has per-recipient status and times | confirmed                    | every `QueuedMessage` and `QueuedRecipient` field on the wire of `x:QueuedMessage/get` (`t02/04-raw/`)                                                                                                                                                                                                                     |
+| S28 a live-delivery route with its own grant           | confirmed, with a correction | `GET /api/token/delivery` and `GET /api/live/delivery/<target>`: admin 200, demo user 403, anonymous 401; the target is a domain or an address, a queue id gets 400 (`t02/05a-` to `05g-`)                                                                                                                                 |
+| S29 envelope id and original recipient are kept        | confirmed                    | `"envId":"t04c-123"` and the recipient's `orcpt` on the queue entry (`t03-t04/16b-`, `t02/04-raw/`)                                                                                                                                                                                                                        |
+| W43 a variable return path is accepted                 | refuted                      | `501 5.5.4 You are not allowed to send from this address.` (`t03-t04/13-t04a-W43-smtp.txt`)                                                                                                                                                                                                                                |
+| W44 a service account may send as the applications     | refuted                      | the same 501 (`t03-t04/14-t04b-W44-smtp.txt`)                                                                                                                                                                                                                                                                              |
+| W45 a local ingest event carries the queue id          | confirmed                    | `message-ingest.ham` has `data.queueId` (`t01/captures/0002.body`, `0005.body`)                                                                                                                                                                                                                                            |
+| T01 the tracer posts signed batches                    | confirmed                    | 5 captures, 28 events, all 5 signatures verified (`t01/04-verify-hmac.txt`, `t01/captures/`)                                                                                                                                                                                                                               |
 
 ## One queue id, three spellings
 
@@ -61,18 +61,18 @@ several messages, so a receiver must split by `data.queueId`.
 
 `data` always has `spanId`, `queueId`, `from`, `to`, `size`; these add to it:
 
-| Event                               | Further keys                                              | `to`     | Seen when                              |
-| ----------------------------------- | --------------------------------------------------------- | -------- | -------------------------------------- |
-| `queue.authenticated-message-queued` | `expires`, `listenerId`, `localPort`, `nextDsn`, `nextRetry`, `remoteIp`, `remotePort` | array    | the DATA reply of a submission         |
-| `queue.rescheduled`                 | `expires`, `nextDsn`, `nextRetry`, `queueName`, `total`   | array    | a deferred attempt                     |
-| `queue.dsn-queued`                  | `expires`, `nextDsn`, `nextRetry`, `queueName`, `total`   | array    | a bounce is queued                     |
-| `delivery.attempt-start`            | `queueName`, `total`                                      | array    | every attempt                          |
-| `delivery.delivered`                | `code`, `details`, `elapsed`, `hostname`, `queueName`, `total` | string | a 2xx from the next hop, per recipient |
-| `delivery.rcpt-to-rejected`         | `code`, `details`, `elapsed`, `hostname`, `queueName`, `total` | string | a 5xx at RCPT, per recipient           |
-| `delivery.dsn-perm-fail`            | `details`, `hostname`, `queueName`, `total`               | string   | after a permanent failure               |
-| `delivery.dsn-success`              | `code`, `details`, `hostname`, `queueName`, `total`        | string   | a delivered DSN                         |
-| `delivery.completed`                | `elapsed`, `queueName`, `total`                           | array    | the last recipient is done             |
-| `message-ingest.ham`                | `accountId`, `blobId`, `changeId`, `documentId`, `elapsed`, `id`, `mailboxId`, `messageId`, `queueName`, `total` | array | a local delivery lands in a mailbox |
+| Event                                | Further keys                                                                                                     | `to`   | Seen when                              |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------- | ------ | -------------------------------------- |
+| `queue.authenticated-message-queued` | `expires`, `listenerId`, `localPort`, `nextDsn`, `nextRetry`, `remoteIp`, `remotePort`                           | array  | the DATA reply of a submission         |
+| `queue.rescheduled`                  | `expires`, `nextDsn`, `nextRetry`, `queueName`, `total`                                                          | array  | a deferred attempt                     |
+| `queue.dsn-queued`                   | `expires`, `nextDsn`, `nextRetry`, `queueName`, `total`                                                          | array  | a bounce is queued                     |
+| `delivery.attempt-start`             | `queueName`, `total`                                                                                             | array  | every attempt                          |
+| `delivery.delivered`                 | `code`, `details`, `elapsed`, `hostname`, `queueName`, `total`                                                   | string | a 2xx from the next hop, per recipient |
+| `delivery.rcpt-to-rejected`          | `code`, `details`, `elapsed`, `hostname`, `queueName`, `total`                                                   | string | a 5xx at RCPT, per recipient           |
+| `delivery.dsn-perm-fail`             | `details`, `hostname`, `queueName`, `total`                                                                      | string | after a permanent failure              |
+| `delivery.dsn-success`               | `code`, `details`, `hostname`, `queueName`, `total`                                                              | string | a delivered DSN                        |
+| `delivery.completed`                 | `elapsed`, `queueName`, `total`                                                                                  | array  | the last recipient is done             |
+| `message-ingest.ham`                 | `accountId`, `blobId`, `changeId`, `documentId`, `elapsed`, `id`, `mailboxId`, `messageId`, `queueName`, `total` | array  | a local delivery lands in a mailbox    |
 
 Three things the raw bodies show that the source reading did not:
 
@@ -96,12 +96,12 @@ Nine of the nineteen event types did not fire:
 
 ## The four submission replies
 
-| Path                     | Reply                                                 | Pinned by            |
-| ------------------------ | ----------------------------------------------------- | -------------------- |
-| queued                   | `250 2.0.0 Message queued with id <hex>.`             | `t03-t04/02-`        |
-| Sieve `discard`          | `250 2.0.0 Message queued for delivery.`              | `t03-t04/04-`        |
-| report consumed          | `250 2.0.0 Message queued for delivery.`              | `t03-t04/11b-`       |
-| spam filter discard      | not reproduced (GTUBE is classified and delivered)    | `t03-t04/12-`        |
+| Path                | Reply                                              | Pinned by      |
+| ------------------- | -------------------------------------------------- | -------------- |
+| queued              | `250 2.0.0 Message queued with id <hex>.`          | `t03-t04/02-`  |
+| Sieve `discard`     | `250 2.0.0 Message queued for delivery.`           | `t03-t04/04-`  |
+| report consumed     | `250 2.0.0 Message queued for delivery.`           | `t03-t04/11b-` |
+| spam filter discard | not reproduced (GTUBE is classified and delivered) | `t03-t04/12-`  |
 
 The two bare replies are textually identical, and neither names an id.
 The SMTP dialogue alone therefore cannot tell "consumed as a report"
@@ -230,8 +230,9 @@ library kills the pinned QEMU at start (`env -u LD_LIBRARY_PATH`), and a
 host at load 150 or more starves the guest so that provisioning does not
 finish in 25 minutes.
 
-Three traps of the toolkit itself: `guest_run.py` blocks forever when no
-VM holds the FIFO (it opens the FIFO for writing without a timeout); a
+Three traps of the toolkit itself: opening the console FIFO for writing
+blocks forever when no VM holds it (`guest_run.py` and a plain
+`echo > FIFO` alike); a
 "closed port" on the host may be open (port 8099 was, for an unrelated
 service, and the relay deferred anyway); and raw JSON transcripts carry a
 `.json.txt` suffix here so the repository formatter leaves them unedited.
