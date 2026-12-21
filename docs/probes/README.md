@@ -23,6 +23,11 @@ is a finding, not a convention.
 | `2026-10-31-demo-smoke-01626/`      | 2026-10-31 | 0.16.26 | Fresh demo-VM smoke: anonymous JMAP, submission to IMAPS round-trip, catch-all                  |
 | `2026-10-31-dnsmasq-forward/`       | 2026-10-31 | in-test | Why `10.0.2.3` is a blackhole in multi-node test VMs and a live forward in demos                |
 | `2026-11-01_demo-smoke-tooling/`    | 2026-11-01 | 0.16.26 | The one-command smoke (`demo-console.sh` + `demo-smoke.py`) and the FIFO console                |
+| `2026-12-03/`                       | 2026-12-03 | CI      | The flood-limiter minute boundary and the parsedmarc IP-database cache transcripts behind that day's fixes |
+| `2026-12-03-demo-smoke-1.2.2/`      | 2026-12-03 | 1.2.2   | First 1.x runtime evidence: five-leg smoke, CardDAV suite, telemetry series, JMAP session shape  |
+| `2026-12-14-demo-smoke-1.2.4/`      | 2026-12-14 | 1.2.4   | The human-facing contract re-taken on the advanced vendor train (CardDAV dialect unchanged, 41 series) |
+| `2026-12-14-migrate-1x-rehearsal-1.2.4/` | 2026-12-14 | 1.2.4 | The migration rehearsal with stalwart-migrate 1.1.0: tool and server pairing, role-permission one-shot on a migrated store |
+| `2026-12-21-mail-facts/`            | 2026-12-21 | 1.2.4   | What a message reports about itself: four submission replies, signed webhook batches, the queue read, the sender check, one queue id in three spellings |
 
 Adding a row here is cheap; a transcript whose verdict lives only in a
 status report is one archive move away from being unfindable.
