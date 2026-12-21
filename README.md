@@ -785,7 +785,7 @@ the design and plan are in
 and the demo-VM evidence it stands on in
 `docs/probes/2026-12-21-mail-facts/` (a `WebHook` tracer carries the
 fields journald drops, among them `queueId`; the ledger's "What a message
-reports about itself" row holds the facts).
+reports about itself" entry holds the facts).
 
 ## Migrating from 0.15 (the store guard + `stalwart-migrate-from-015`)
 
