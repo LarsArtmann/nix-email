@@ -1349,6 +1349,52 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   only under `#[cfg(feature = "enterprise")]`
   (`crates/registry/src/schema/enums.rs`); transcript
   `docs/probes/2026-12-14-migrate-1x-rehearsal-1.2.4/`).
+- **What a message reports about itself (demo-VM probes 2026-12-21, the
+  `mail-facts` phase 0; transcript
+  `docs/probes/2026-12-21-mail-facts/`)**: (a) ONE queue id, three
+  spellings: hex in the reply (`250 2.0.0 Message queued with id <hex>.`),
+  the decimal JSON integer `data.queueId` in every webhook event, and the
+  registry `id` of the queue entry, which is the base32 numeral of the
+  same number in the alphabet `abcdefghijklmnopqrstuvwxyz792013`
+  (encodify 1.0.3 `src/base32/alphabet.rs`; `Id` is `crates/types/src/id.rs`,
+  `QueueId` a `u64`); verified on two reply-and-entry pairs, helper
+  `scripts/queue-id-spellings.py` in the probe directory. The queue entry
+  has no field that names the number: its `id` is the number, spelled. (b)
+  The bare `250 2.0.0 Message queued for delivery.` is shared by the Sieve
+  `discard` path and the report-consumed path, and names no id; the
+  report path needs the address in `ReportSettings.inboundReportAddresses`
+  AND `inboundReportForwarding=false` (with forwarding on, the demo
+  default, the report is still stored in `DmarcExternalReport` and
+  answered with an id). The spam-filter discard reply was not reproduced:
+  GTUBE is classified and delivered. (c) `MtaStageAuth.mustMatchSender`
+  (demo default `{"match":{},"else":"true"}`) refuses, at MAIL FROM, every
+  envelope sender that is neither the authenticated account nor one of its
+  associated addresses, with `501 5.5.4 You are not allowed to send from
+  this address.` (seen for `bounce+tag@<own domain>` and for a foreign
+  domain) and prints no journal line at the default level. `ENVID` and
+  `ORCPT` survive as `envId` and the recipient's `orcpt` on the queue
+  entry. (d) A `WebHook` tracer (level `debug`, `eventsPolicy: include`)
+  posts `{"events":[...]}` batches with a lowercase `x-signature`
+  (HMAC-SHA256, base64, over the raw body). Every event is
+  `id, createdAt, type, data`; `data` always has `spanId`, `queueId`,
+  `from`, `to`, `size`. A batch mixes messages (20 events from several at
+  `throttle` 1000). Per-recipient events (`delivery.delivered`,
+  `delivery.rcpt-to-rejected`, `delivery.dsn-*`) carry `to` as a string,
+  message-level ones as an array; one submission with two local
+  recipients is ONE queue id. A rejection is `delivery.rcpt-to-rejected`,
+  `delivery.dsn-perm-fail` and `queue.dsn-queued`, and the bounce re-enters
+  as a NEW queue id and a local `message-ingest.ham` from the null sender.
+  A deferral is `queue.rescheduled` with the next retry. A local delivery
+  through the catch-all shows the catch-all account in `data.to`, not the
+  original recipient; local delivery drains the queue at once. (e) The
+  queue is read only through JMAP (`POST /jmap/`, `x:QueuedMessage/query`
+  then `/get`, `/set` destroys; permissions
+  `sysQueuedMessage{Query,Get,Update,Destroy}`; a plain user gets a JMAP
+  `forbidden`; `stalwart-cli query QueuedMessage` prints a projection,
+  `get` the full object). A 451 at RCPT retries at +120 s, then +300 s;
+  `nextNotify` is +24 h, the time to live 3 days. `GET /api/live/delivery/`
+  is a standalone diagnostic of a domain or address (a queue id gets 400)
+  that resolves DNS and ignores `MtaRoute`.
 
 ### parsedmarc / mailsuite (vendored 11.3.0 + 2.3.7 ahead of nixpkgs, 2026-11-06; advanced 2026-12-02)
 
