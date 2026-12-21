@@ -177,7 +177,7 @@ def main():
             if t_status == 200 and token:
                 target = quote(args.target, safe="")
                 path = (
-                    f"/api/live/delivery/{target}?token=[REDACTED] safe='')}"
+                    f"/api/live/delivery/{target}?token={quote(token, safe='')}"
                     f"&timeout={args.sse_timeout}"
                 )
                 d_status, _, d_body = c.request("GET", path, body=None)
