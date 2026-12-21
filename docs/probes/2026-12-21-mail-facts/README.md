@@ -108,7 +108,7 @@ The SMTP dialogue alone therefore cannot tell "consumed as a report"
 from "discarded by a rule", and a bare reply gives the sender no handle
 for a later lookup. The report path needs TWO settings: the address in
 `ReportSettings.inboundReportAddresses` and
-`inboundReportForwarding=false`; the demo default
+`inboundReportForwarding=false`; the demo default is
 `{"inboundReportAddresses":{"postmaster@*":true},"inboundReportForwarding":true}`
 and answers with an id while still storing the report. The demo VM has
 no `dmarc-monitor` service and no report account; the probe created
