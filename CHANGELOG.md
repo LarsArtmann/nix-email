@@ -9,6 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `docs/probes/2026-12-21-mail-facts/`: the phase 0 probes of the honest
+  e-mail tracking plan, run on the demo VM against stalwart 1.2.4
+  (2026-12-21). Four passes (webhook capture, queue read, submission
+  replies, sender questions) settle ten ledger rows of the plan: seven
+  confirmed, two refuted, one not reproduced. The facts the README
+  ledger now carries ("What a message reports about itself"): one queue
+  id in three spellings (hex in the reply, decimal `data.queueId` in
+  every webhook event, the base32 numeral as the queue entry's registry
+  `id`); signed webhook batches that mix messages; the bare
+  `250 2.0.0 Message queued for delivery.` shared by the Sieve discard
+  and the report-consumed path; `MtaStageAuth.mustMatchSender` refusing
+  a return-path variant and a foreign sender with `501 5.5.4`; the
+  queue read through JMAP `x:QueuedMessage`; retries at +120 s, then
+  +300 s. The plan under `docs/planning/` gains a phase 0 section, task
+  T28 (the sender allowance) and decision D9.
 - `stalwart-migrate-1x-e2e` pins its own claim to the transcript and
   proves the 1.2.4 upgrade step (2026-12-14): a `versions` subtest
   asserts that the in-guest `stalwart --version` and
@@ -538,6 +553,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- `scripts/demo-console.sh` ends with the VM runner instead of outliving
+  it (2026-12-21): the runner now reads the console FIFO directly, where
+  the former `cat fifo | runner` pipeline kept running while the holder
+  held the FIFO, so a `poweroff` idled to the timeout (2026-12-14) and a
+  QEMU that died at start did too. Verified live: a QEMU killed by the
+  host's `LD_LIBRARY_PATH` ends the session at once (rc 127), a normal
+  boot takes console input and ends on `poweroff` (rc 0), and the hard
+  timeout still kills the VM. The two host facts behind it (a pipewire
+  JACK library in `LD_LIBRARY_PATH`, a starved host) are in CONTRIBUTING
+  "VM debug loops".
 - Two README ledger bullets rendered as a nested blockquote (2026-12-14):
   "The vendored train" and the parsedmarc pin-advance note each carried a
   wrapped line that began with `>=`, which dprint reads as a blockquote
