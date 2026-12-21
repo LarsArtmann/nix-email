@@ -778,6 +778,15 @@ names (`queueId` et al.), so correlation is chronological. Metrics still
 own the backlog view (no queue-depth gauge exists; MONITORING.md row 2),
 and the canary owns the delivery SLO.
 
+Per-message facts for an application (a handle to hand back, a fate to
+read later) are the planned `mail-facts` service, a repository of its own:
+the design and plan are in
+`docs/planning/2026-12-19_16-40_SUPERB-honest-email-tracking-design-and-pareto-plan.html`,
+and the demo-VM evidence it stands on in
+`docs/probes/2026-12-21-mail-facts/` (a `WebHook` tracer carries the
+fields journald drops, among them `queueId`; the ledger's "What a message
+reports about itself" row holds the facts).
+
 ## Migrating from 0.15 (the store guard + `stalwart-migrate-from-015`)
 
 The 0.16 binary REFUSES to boot against a 0.15-era store (exit 101, panic
