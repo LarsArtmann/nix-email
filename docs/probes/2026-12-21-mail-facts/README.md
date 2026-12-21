@@ -248,7 +248,8 @@ the VM was powered off.
 ## Files
 
 - `reports/T01.md`, `reports/T02.md`, `reports/T03-T04.md`: the three
-  pass reports, as written against the running VM.
+  pass reports, as written against the running VM; the paths inside them
+  point at this directory's copies (they named a scratch directory).
 - `t01/`: the tracer apply, five SMTP dialogues, the captures with their
   index, the signature check, the journal, the restore.
 - `t02/`: the source excerpts, the deferral, the CLI and JMAP queue reads
