@@ -1054,7 +1054,7 @@
          here is the page's banner landmark, so its text sits inside a landmark. -->
     <header class="top-bar">
       <span>Design proposal + Pareto plan</span>
-      <span>2026-12-19</span>
+      <span>2026-12-19, revised 2026-12-21</span>
       <span>nix-email / Stalwart 1.2.4</span>
     </header>
 
@@ -1098,9 +1098,7 @@
         <div class="callout callout-warning">
           <strong>Read this first</strong>
           Everything marked <code>[SOURCE v1.2.4]</code> was read in the
-          vendored Stalwart source in the nix store on 2026-12-19. Per repo
-          doctrine those wire claims stay source-level until a demo-VM
-          transcript exists under <code>docs/probes/</code>. Nothing in this
+          vendored Stalwart source in the nix store on 2026-12-19. Per repo doctrine a wire claim stays source-level until a demo-VM transcript exists under <code>docs/probes/</code>; phase 0 produced one on 2026-12-21 (<code>docs/probes/2026-12-21-mail-facts/</code>), and every row it settles is marked <code>[TRANSCRIPT 2026-12-21]</code>. It refuted two assumptions (ledger rows 43 and 44). Nothing in this
           document is built or deployed: every module, option and endpoint
           named here is PROPOSED.
         </div>
@@ -1121,15 +1119,15 @@
             <div class="stat-label">WEAK signal (read receipt)</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value">32</div>
-            <div class="stat-label">Stalwart claims read at v1.2.4, none pinned on the webhook path yet</div>
+            <div class="stat-value">10 of 32</div>
+            <div class="stat-label">ledger claims settled on the demo VM on 2026-12-21: 7 confirmed, 2 refuted, 1 not reproduced</div>
           </div>
           <div class="stat-card stat-warn">
             <div class="stat-value">5</div>
             <div class="stat-label">ways the webhook path can lose events</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value">27</div>
+            <div class="stat-value">28</div>
             <div class="stat-label">tasks in five phases</div>
           </div>
         </div>
@@ -1145,8 +1143,7 @@
                 <code>[SOURCE v1.2.4]</code>. This flake already provisions a
                 Journal tracer for it, but journald drops the structured fields,
                 so today the trail cannot be keyed per message
-                <code>[TRANSCRIPT]</code>. A webhook tracer plus a small local
-                receiver closes that gap.</span
+                <code>[TRANSCRIPT]</code>. A webhook tracer plus a small local receiver closes that gap. Phase 0 confirmed it on the demo VM on 2026-12-21: signed batches, and <code>data.queueId</code> on every one of the ten event types seen <code>[TRANSCRIPT 2026-12-21]</code>.</span
               >
             </div>
           </div>
@@ -1214,8 +1211,7 @@
           <strong>Recommendation</strong>
           Build in this order: transport facts (phase 1), loss detection
           and the relay leg (phase 2), async feedback (phase 3),
-          engagement (phase 4). Phase 0 pins every source-level claim on
-          the demo VM before any module is written. Phases 1 to 3 need no
+          engagement (phase 4). Phase 0 is done (demo VM, 2026-12-21, <code>docs/probes/2026-12-21-mail-facts/</code>): the webhook path and the queue read are pinned, and two assumptions about senders were refuted, which adds task T28 and decision D9. Phases 1 to 3 need no
           consent and no public endpoint. Engagement tracking is allowed
           (owner decision D1, 2026-12-20) and keeps its place at the end.
         </div>
@@ -1695,54 +1691,14 @@
                 <td>The submission reply with its queue id</td>
                 <td><code>queued</code></td>
               </tr>
-              <tr>
-                <td>DeliveryAttemptStarted</td>
-                <td>Our server began one delivery attempt</td>
-                <td>A webhook event; its exact name is pinned by phase 0</td>
-                <td><code>queued</code></td>
-              </tr>
-              <tr>
-                <td>RecipientMxAccepted</td>
-                <td>The receiving server answered 250</td>
-                <td>The webhook event <code>delivery.delivered</code></td>
-                <td><code>accepted_by_mx</code></td>
-              </tr>
-              <tr>
-                <td>RecipientMxDeferred</td>
-                <td>The receiving server answered 4xx and invited a retry</td>
-                <td>A webhook event; pinned by phase 0</td>
-                <td><code>deferred_by_mx</code></td>
-              </tr>
-              <tr>
-                <td>RecipientMxRejected</td>
-                <td>The receiving server refused with 5xx</td>
-                <td>A webhook event; pinned by phase 0</td>
-                <td><code>rejected_by_mx</code></td>
-              </tr>
-              <tr>
-                <td>RetriesExhausted</td>
-                <td>Our server gave up</td>
-                <td>A webhook event or the queue entry; pinned by phase 0</td>
-                <td><code>retries_exhausted</code></td>
-              </tr>
-              <tr>
-                <td>RelayAccepted</td>
-                <td>The smarthost answered 250; the last hop is not ours to see</td>
-                <td>A webhook event on the relay route</td>
-                <td><code>handed_to_relay</code></td>
-              </tr>
-              <tr>
-                <td>DiscardedBySieve</td>
-                <td>Our server dropped the message in a Sieve rule</td>
-                <td>Proposed; the witness is pinned by phase 0 (T03)</td>
-                <td><code>fate_unknown</code> today, <code>discarded</code> once T03 pins it</td>
-              </tr>
-              <tr>
-                <td>ConsumedAsReport</td>
-                <td>Our server consumed the message as a report</td>
-                <td>Proposed; the witness is pinned by phase 0 (T03)</td>
-                <td><code>fate_unknown</code> today, <code>discarded</code> once T03 pins it</td>
-              </tr>
+              <tr><td>DeliveryAttemptStarted</td><td>Our server began one delivery attempt</td><td>The webhook event <code>delivery.attempt-start</code> <code>[TRANSCRIPT 2026-12-21]</code></td><td><code>queued</code></td></tr>
+              <tr><td>RecipientMxAccepted</td><td>The receiving server answered 250</td><td>The webhook event <code>delivery.delivered</code>, one per recipient, with the code and the response text <code>[TRANSCRIPT 2026-12-21]</code></td><td><code>accepted_by_mx</code></td></tr>
+              <tr><td>RecipientMxDeferred</td><td>The receiving server answered 4xx and invited a retry</td><td>The webhook event <code>queue.rescheduled</code> with <code>nextRetry</code>; the queue entry's status is <code>TemporaryFailure</code> with the last error <code>[TRANSCRIPT 2026-12-21]</code></td><td><code>deferred_by_mx</code></td></tr>
+              <tr><td>RecipientMxRejected</td><td>The receiving server refused with 5xx</td><td>The webhook events <code>delivery.rcpt-to-rejected</code> then <code>delivery.dsn-perm-fail</code> <code>[TRANSCRIPT 2026-12-21]</code></td><td><code>rejected_by_mx</code></td></tr>
+              <tr><td>RetriesExhausted</td><td>Our server gave up</td><td>Not seen on the demo VM: retries were watched for two rounds, never to their end. <code>delivery.failed</code> is the source-level candidate; the queue entry carries a time to live of three days <code>[SOURCE v1.2.4]</code>, <code>[TRANSCRIPT 2026-12-21]</code></td><td><code>retries_exhausted</code></td></tr>
+              <tr><td>RelayAccepted</td><td>The smarthost answered 250; the last hop is not ours to see</td><td>The same <code>delivery.delivered</code> as an MX acceptance; only the relay's hostname differs, so the relay leg is known from the consumer's routes, not from the event <code>[TRANSCRIPT 2026-12-21]</code></td><td><code>handed_to_relay</code> for a recipient the consumer routes through the relay</td></tr>
+              <tr><td>DiscardedBySieve</td><td>Our server dropped the message in a Sieve rule</td><td>The bare reply <code>250 2.0.0 Message queued for delivery.</code>, which names no id <code>[TRANSCRIPT 2026-12-21]</code></td><td><code>fate_unknown</code>: nothing can be keyed. <code>discarded</code> only for a send mail-facts made on purpose</td></tr>
+              <tr><td>ConsumedAsReport</td><td>Our server consumed the message as a report</td><td>The same bare reply, seen only with the report address configured and report forwarding off <code>[TRANSCRIPT 2026-12-21]</code></td><td><code>fate_unknown</code> for the same reason; mail-facts does not send reports</td></tr>
               <tr>
                 <td>BounceReported</td>
                 <td>A delivery status notification arrived after acceptance</td>
@@ -2131,8 +2087,7 @@
           fields of the 1.x <code>WebHook</code> registry struct
           <code>[SOURCE v1.2.4]</code>; three of the nineteen events are
           shown. Durations are in milliseconds, as
-          <code>docs/TELEMETRY.md</code> gives the defaults; the hand-written
-          object in T01 confirms the spelling before the wrapper renders it.
+          <code>docs/TELEMETRY.md</code> gives the defaults; the hand-written object of T01 applied as written on the demo VM on 2026-12-21 <code>[TRANSCRIPT 2026-12-21]</code> (the probe used a <code>signatureKey</code> of type <code>Value</code>; the wrapper will render <code>File</code>).
         </p>
 
         <pre><code>{
@@ -2187,39 +2142,53 @@
           (<code>modules/mail-server.nix:1369</code>): the five overload
           events stay out, because they describe the server and not a
           message, and two delivery events come in.
-          <code>delivery.attempt-start</code> is the only event that ties a
-          delivery attempt's <code>spanId</code> to a <code>queueId</code>, and
-          every other <code>delivery.*</code> event carries only the span.
+          <code>delivery.attempt-start</code> was read as the only event that ties a delivery attempt's <code>spanId</code> to a <code>queueId</code>; the capture shows that every event carries both, so the join needs no span lookup <code>[TRANSCRIPT 2026-12-21]</code>.
           <code>delivery.rcpt-to-failed</code> records a transport error at
           recipient time, which is a deferral rather than a rejection.
         </p>
 
-        <p>
-          One body as the receiver will see it. The shape is source-read: the
-          event <code>id</code> joins the decimal timestamp, a per-process
-          counter and the numeric event type, <code>createdAt</code> is RFC
-          3339 to the second, <code>data</code> holds the event's keys
-          <code>[SOURCE v1.2.4]</code>. The values are invented; the first
-          demo-VM capture (task T01) replaces this block.
-        </p>
-
-        <pre><code>POST /hooks/stalwart HTTP/1.1
-Content-Type: application/json
-X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
+        <p>One body as the receiver saw it on the demo VM on 2026-12-21: the first capture of task T01, two events of one submission to an accept sink, unedited except for line breaks (<code>docs/probes/2026-12-21-mail-facts/t01/captures/0001.request</code> and <code>0001.body</code>). The signature header arrives lowercase on the wire; the event <code>id</code> is a digit string whose first ten digits are the Unix time; <code>data</code> carries <code>spanId</code> and <code>queueId</code> on every event <code>[TRANSCRIPT 2026-12-21]</code>.</p>
+<pre><code>POST /hooks/stalwart HTTP/1.1
+content-type: application/json
+x-signature: Xt21H6b/Z2PybSTFdaa9qVo0usjGbIEzfjge4kxAPk4=
 
 {
   "events": [
     {
-      "id": "17661529371279",
-      "createdAt": "2026-12-19T15:22:17Z",
-      "type": "delivery.delivered",
+      "id": "1797823211072",
+      "createdAt": "2026-12-21T03:20:11Z",
+      "type": "delivery.attempt-start",
       "data": {
-        "spanId": 84213,
-        "hostname": "mx1.example.net",
-        "to": "reader@example.net",
-        "code": 250,
-        "details": "2.0.0 OK: queued as 4812",
-        "elapsed": 184
+        "spanId": 347169277912026624,
+        "queueId": 347169277907834368,
+        "queueName": "remote",
+        "from": "demo@mail.demo.test",
+        "to": [
+          "t01a@accept.route.test"
+        ],
+        "size": 155,
+        "total": 1
+      }
+    },
+    {
+      "id": "17978232111365",
+      "createdAt": "2026-12-21T03:20:11Z",
+      "type": "queue.authenticated-message-queued",
+      "data": {
+        "spanId": 347169277786299392,
+        "queueId": 347169277907834368,
+        "from": "demo@mail.demo.test",
+        "to": [
+          "t01a@accept.route.test"
+        ],
+        "size": 155,
+        "nextRetry": "2026-12-21T03:20:11Z",
+        "nextDsn": "2026-12-22T03:20:11Z",
+        "expires": "2026-12-24T03:20:11Z",
+        "listenerId": "submission",
+        "localPort": 587,
+        "remoteIp": "10.0.2.2",
+        "remotePort": 51746
       }
     }
   ]
@@ -2251,20 +2220,8 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
                 <td>The unit itself: one message for one recipient</td>
                 <td>Opaque, not guessable, never derived from the address</td>
               </tr>
-              <tr>
-                <td><code>queue_id</code></td>
-                <td>Stalwart</td>
-                <td>The SMTP reply (hex) and the <code>queueId</code> key of queue events and <code>delivery.attempt-start</code></td>
-                <td>mail-facts to Stalwart's events</td>
-                <td>Decimal in the JSON payloads, hex in the reply <code>[SOURCE v1.2.4]</code></td>
-              </tr>
-              <tr>
-                <td>Attempt <code>spanId</code></td>
-                <td>Stalwart, per delivery attempt</td>
-                <td>Every <code>delivery.*</code> event</td>
-                <td>Outcome events to the <code>queueId</code>, learned from <code>delivery.attempt-start</code></td>
-                <td>Why that Debug-level event has to be in the set</td>
-              </tr>
+              <tr><td><code>queue_id</code></td><td>Stalwart</td><td>The SMTP reply (hex), <code>data.queueId</code> of every event (decimal), and the queue entry's <code>id</code> (base32)</td><td>mail-facts to Stalwart's events and to the queue</td><td>Three spellings of one 60-bit number: hex in the reply, decimal in the JSON, and the base32 numeral in the alphabet <code>abcdefghijklmnopqrstuvwxyz792013</code> as the registry id of the queue entry (encodify 1.0.3, <code>src/base32/alphabet.rs</code>). Verified on two reply-and-entry pairs; no field of the entry names the number <code>[TRANSCRIPT 2026-12-21]</code>. Helper: <code>docs/probes/2026-12-21-mail-facts/scripts/queue-id-spellings.py</code></td></tr>
+              <tr><td>Attempt <code>spanId</code></td><td>Stalwart, per delivery attempt</td><td>Every event, beside <code>queueId</code></td><td>Groups the events of one attempt; not needed for the join</td><td>The capture shows every event carries both ids, so <code>delivery.attempt-start</code> is in the set for attempt counting only <code>[TRANSCRIPT 2026-12-21]</code></td></tr>
               <tr>
                 <td><code>Message-ID</code></td>
                 <td>mail-facts, per recipient</td>
@@ -2279,13 +2236,7 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
                 <td>A hit to a delivery</td>
                 <td>No personal data in a URL; the mapping exists only in the database</td>
               </tr>
-              <tr>
-                <td>Return path</td>
-                <td>mail-facts, at <code>MAIL FROM</code></td>
-                <td>The envelope</td>
-                <td>Asynchronous reports to a delivery without parsing their body</td>
-                <td>Variable-envelope return path, optional. Whether Stalwart accepts such a sender on an authenticated submission is <code>[UNVERIFIED]</code> (probe T04)</td>
-              </tr>
+              <tr><td>Return path</td><td>mail-facts, at <code>MAIL FROM</code></td><td>The envelope</td><td>Asynchronous reports to a delivery without parsing their body</td><td>Optional, and REFUTED as something the server accepts by default: with <code>MtaStageAuth.mustMatchSender</code> at its default the demo VM answered <code>501 5.5.4 You are not allowed to send from this address.</code> to <code>bounce+tag@&lt;own domain&gt;</code> <code>[TRANSCRIPT 2026-12-21]</code> (<code>docs/probes/2026-12-21-mail-facts/t03-t04/13-t04a-W43-smtp.txt</code>). It needs the sender allowance of task T28 and decision D9</td></tr>
             </tbody>
           </table>
         </div>
@@ -2320,41 +2271,19 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
                 <td><code>spanId</code>, <code>queueId</code>, <code>to[]</code></td>
                 <td>Records the span to queue mapping for the events that carry only a span</td>
               </tr>
-              <tr>
-                <td><code>delivery.delivered</code></td>
-                <td><code>spanId</code>, <code>to</code>, <code>hostname</code>, <code>code</code>, <code>details</code></td>
-                <td>Adds the acceptance fact for that recipient</td>
-              </tr>
-              <tr>
-                <td><code>delivery.rcpt-to-rejected</code>, <code>delivery.message-rejected</code></td>
-                <td><code>code</code>, <code>details</code>, <code>hostname</code></td>
-                <td>Adds a rejection fact for a 5xx code, a deferral fact for a 4xx code</td>
-              </tr>
+              <tr><td><code>delivery.delivered</code></td><td><code>queueId</code>, <code>spanId</code>, <code>to</code> (a string: one event per recipient), <code>hostname</code>, <code>code</code>, <code>details</code></td><td>Adds the acceptance fact for that recipient</td></tr>
+              <tr><td><code>delivery.rcpt-to-rejected</code>, <code>delivery.message-rejected</code></td><td><code>queueId</code>, <code>to</code> (a string), <code>code</code>, <code>details</code>, <code>hostname</code></td><td>Adds a rejection fact for a 5xx code, a deferral fact for a 4xx code</td></tr>
               <tr>
                 <td><code>delivery.rcpt-to-failed</code></td>
                 <td><code>causedBy</code>, <code>hostname</code>, <code>to</code></td>
                 <td>Adds a deferral fact: the connection failed, the attempt is retried</td>
               </tr>
-              <tr>
-                <td><code>queue.rescheduled</code>, <code>delivery.dsn-temp-fail</code>, <code>delivery.dsn-perm-fail</code></td>
-                <td><code>spanId</code>, <code>nextRetry</code>, <code>expires</code>, <code>details</code>, <code>total</code></td>
-                <td>Adds or refreshes the deferral or failure detail with the next retry time and the retry count</td>
-              </tr>
-              <tr>
-                <td><code>delivery.failed</code></td>
-                <td><code>queueId</code>, <code>to</code>, <code>reason</code></td>
-                <td>Adds the expiry fact: the delivery is over</td>
-              </tr>
-              <tr>
-                <td><code>delivery.completed</code></td>
-                <td><code>spanId</code></td>
-                <td>Bookkeeping only. A recipient without an outcome at this point is flagged <code>fate_unknown</code></td>
-              </tr>
-              <tr>
-                <td>Inbound report, reply or receipt</td>
-                <td>Envelope recipient, <code>In-Reply-To</code>, <code>Original-Message-ID</code></td>
-                <td>Adds the bounce, complaint or reply fact to the matching delivery</td>
-              </tr>
+              <tr><td><code>queue.rescheduled</code>, <code>delivery.dsn-temp-fail</code>, <code>delivery.dsn-perm-fail</code></td><td><code>queueId</code>, <code>nextRetry</code>, <code>nextDsn</code>, <code>expires</code>, <code>details</code></td><td>Adds or refreshes the deferral or failure detail with the next retry time. Seen: a deferral is <code>queue.rescheduled</code> with <code>nextRetry</code> two minutes out, then five <code>[TRANSCRIPT 2026-12-21]</code></td></tr>
+              <tr><td><code>delivery.failed</code></td><td><code>queueId</code>, <code>to</code>, <code>reason</code> <code>[SOURCE v1.2.4]</code>; not seen on the demo VM</td><td>Adds the expiry fact: the delivery is over</td></tr>
+              <tr><td><code>delivery.completed</code></td><td><code>queueId</code>, <code>spanId</code>, <code>to[]</code></td><td>Bookkeeping only. A recipient without an outcome at this point is flagged <code>fate_unknown</code></td></tr>
+              <tr><td>Inbound report, reply or receipt</td><td>Envelope recipient, <code>In-Reply-To</code>, <code>Original-Message-ID</code></td><td>Adds the bounce, complaint or reply fact to the matching delivery</td></tr>
+              <tr><td><code>message-ingest.ham</code></td><td><code>queueId</code>, <code>to[]</code>, <code>from</code>, <code>accountId</code>, <code>mailboxId</code>, <code>messageId</code></td><td>Adds the local-ingest fact. For a local recipient it is the ONLY fate signal, because local delivery empties the queue before it can be read <code>[TRANSCRIPT 2026-12-21]</code></td></tr>
+              <tr><td>The ingest of a bounce (null sender)</td><td><code>from</code> is <code>&lt;&gt;</code>; a NEW <code>queueId</code>, never the one of our message</td><td>Not a delivery of ours. A rejection queues a DSN that lands in a local mailbox as a new message <code>[TRANSCRIPT 2026-12-21]</code>; it binds through the message it references, never as a stage</td></tr>
               <tr>
                 <td><code>/c/</code> or <code>/o/</code> hit</td>
                 <td>Token</td>
@@ -2417,7 +2346,7 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
               </tr>
               <tr>
                 <td>Signature</td>
-                <td>HMAC-SHA256 over the raw body with <code>signatureKey</code>, base64 in <code>X-Signature</code>; no header when the key is empty</td>
+                <td>HMAC-SHA256 over the raw body with <code>signatureKey</code>, base64 in <code>X-Signature</code> (lowercase <code>x-signature</code> on the wire, so read it case-insensitively <code>[TRANSCRIPT 2026-12-21]</code>); no header when the key is empty</td>
                 <td>Always set a key and verify it in constant time</td>
                 <td><code>crates/common/src/telemetry/webhooks/mod.rs:238-245</code>, <code>:254</code></td>
               </tr>
@@ -2465,11 +2394,7 @@ X-Signature: &lt;base64 of HMAC-SHA256 over the raw body&gt;
                 <td>Stalwart counts every event of a type in a per-event counter that it exports as a Prometheus series <code>[SOURCE v1.2.4]</code>, and the demo-VM transcript lists the series for queued messages, delivery attempts, completed entries and DSN successes <code>[TRANSCRIPT]</code>. Per Stalwart process incarnation, mail-facts compares each counter's delta with the number of matching events it ingested</td>
                 <td>Modes 1 to 4, including a loss the queue no longer remembers</td>
               </tr>
-              <tr>
-                <td>Age without fate</td>
-                <td>A delivery still <code>queued</code> after 30 minutes triggers a queue query: present means <code>deferred_by_mx</code> with its retry time, absent without a terminal fact means <code>fate_unknown</code></td>
-                <td>Modes 1 to 4 for messages still in or recently out of the queue</td>
-              </tr>
+              <tr><td>Age without fate</td><td>A delivery still <code>queued</code> after 30 minutes triggers a queue query: JMAP <code>x:QueuedMessage/get</code> for the derived registry id, so no scan. Present means <code>deferred_by_mx</code> with its retry time; absent without a terminal fact means <code>fate_unknown</code>. Retries were seen at two minutes, then five, with a notice after a day and a time to live of three days <code>[TRANSCRIPT 2026-12-21]</code></td><td>Modes 1 to 4 for messages still in or recently out of the queue; local deliveries drain at once and are covered by the counter check</td></tr>
               <tr>
                 <td>Journal lines</td>
                 <td><code>telemetry.webhook-error</code> lands in the journal once the include set gains it; "Resumed webhook deliveries" closes the incident</td>
@@ -2750,8 +2675,8 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           <code>[TRANSCRIPT]</code> already pinned by a demo-VM transcript or a
           VM test; <code>[WEB]</code> quoted from the named page, fetched
           directly unless the row says it came through a search summary;
-          <code>[UNVERIFIED]</code> believed but not checked.
-        </p>
+          <code>[UNVERIFIED]</code> believed but not checked; <code>[TRANSCRIPT 2026-12-21]</code> settled by the phase-0 probes on the demo VM, transcripts in <code>docs/probes/2026-12-21-mail-facts/</code>.
+</p>
 
         <h3>Stalwart 1.2.4, source-read</h3>
 
@@ -2766,30 +2691,10 @@ X-Robots-Tag: noindex, nofollow</code></pre>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>1</td>
-                <td>The queued submission path answers <code>250 2.0.0 Message queued with id &lt;hex&gt;.</code></td>
-                <td><code>crates/smtp/src/inbound/data.rs:944</code></td>
-                <td>T03</td>
-              </tr>
-              <tr>
-                <td>2</td>
-                <td>A report sent to a configured report address is consumed by the analyzer and acknowledged with the bare <code>250 2.0.0 Message queued for delivery.</code></td>
-                <td><code>crates/smtp/src/inbound/data.rs:555-566</code></td>
-                <td>T03</td>
-              </tr>
-              <tr>
-                <td>3</td>
-                <td>The spam-filter discard path answers with the same bare 250</td>
-                <td><code>crates/smtp/src/inbound/data.rs:646</code></td>
-                <td>T03</td>
-              </tr>
-              <tr>
-                <td>4</td>
-                <td>The Sieve discard path answers with the same bare 250</td>
-                <td><code>crates/smtp/src/inbound/data.rs:808</code></td>
-                <td>T03</td>
-              </tr>
+              <tr><td>1</td><td>The queued submission path answers <code>250 2.0.0 Message queued with id &lt;hex&gt;.</code></td><td><code>crates/smtp/src/inbound/data.rs:944</code>; <code>[TRANSCRIPT 2026-12-21]</code> <code>id 4d1638613800000</code>, <code>docs/probes/2026-12-21-mail-facts/t03-t04/02-t03a-S1-smtp.txt</code></td><td>Done 2026-12-21, T03: confirmed</td></tr>
+              <tr><td>2</td><td>A report sent to a configured report address is consumed by the analyzer and acknowledged with the bare <code>250 2.0.0 Message queued for delivery.</code> On the demo VM only with the address in <code>ReportSettings.inboundReportAddresses</code> AND <code>inboundReportForwarding=false</code>; with forwarding on (the default) the reply carries an id and the report is still stored in <code>DmarcExternalReport</code></td><td><code>crates/smtp/src/inbound/data.rs:555-566</code>; <code>[TRANSCRIPT 2026-12-21]</code> <code>docs/probes/2026-12-21-mail-facts/t03-t04/11b-t03c-S2-report-unique-smtp.txt</code>, <code>docs/probes/2026-12-21-mail-facts/t03-t04/11c-t03c-S2-unique-journal-and-revert.txt</code>, default path <code>docs/probes/2026-12-21-mail-facts/t03-t04/06-t03c-S2-smtp.txt</code> and <code>docs/probes/2026-12-21-mail-facts/t03-t04/10-t03c-S2-journal-and-report-revert.txt</code></td><td>Done 2026-12-21, T03: confirmed with a condition</td></tr>
+              <tr><td>3</td><td>The spam-filter discard path answers with the same bare 250</td><td><code>crates/smtp/src/inbound/data.rs:646</code>. Not reproduced: the demo has no spam model, GTUBE is classified and answered with an id, <code>[TRANSCRIPT 2026-12-21]</code> <code>docs/probes/2026-12-21-mail-facts/t03-t04/12-t03d-S3-gtube-smtp.txt</code></td><td>Not reproduced 2026-12-21, T03: stays source-level</td></tr>
+              <tr><td>4</td><td>The Sieve discard path answers with the same bare 250</td><td><code>crates/smtp/src/inbound/data.rs:808</code>; <code>[TRANSCRIPT 2026-12-21]</code> bare reply with a <code>discard;</code> script active, <code>docs/probes/2026-12-21-mail-facts/t03-t04/04-t03b-S4-smtp.txt</code></td><td>Done 2026-12-21, T03: confirmed</td></tr>
               <tr>
                 <td>5</td>
                 <td><code>queue.authenticated-message-queued</code> carries spanId, queueId, from, to[], size, nextRetry, nextDsn, expires</td>
@@ -2922,24 +2827,9 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td><code>crates/trc/src/ipc/metrics.rs:115-119</code></td>
                 <td>T14</td>
               </tr>
-              <tr>
-                <td>27</td>
-                <td>The registry holds a <code>QueuedMessage</code> with per-recipient status, retry and notification times</td>
-                <td><code>crates/registry/src/schema/structs.rs:5672-5712</code></td>
-                <td>T02</td>
-              </tr>
-              <tr>
-                <td>28</td>
-                <td>A live-delivery API route exists with its own permission grant</td>
-                <td><code>crates/http/src/api/mod.rs:318-319</code></td>
-                <td>T02</td>
-              </tr>
-              <tr>
-                <td>29</td>
-                <td>Envelope id and original recipient are parsed and kept on the queue entry</td>
-                <td><code>crates/smtp/src/inbound/rcpt.rs:69</code>, <code>crates/smtp/src/inbound/rcpt.rs:101</code>, <code>crates/smtp/src/queue/mod.rs:95</code></td>
-                <td>T04</td>
-              </tr>
+              <tr><td>27</td><td>The registry holds a <code>QueuedMessage</code> with per-recipient status, retry and notification times</td><td><code>crates/registry/src/schema/structs.rs:5672-5712</code>; <code>[TRANSCRIPT 2026-12-21]</code> every field on the wire of <code>x:QueuedMessage/get</code>, <code>docs/probes/2026-12-21-mail-facts/t02/04-raw/queue-get-response.json.txt</code></td><td>Done 2026-12-21, T02: confirmed</td></tr>
+              <tr><td>28</td><td>A live-delivery API route exists with its own permission grant. It is a standalone diagnostic of a domain or address: a queue id gets 400, and it resolves DNS and ignores <code>MtaRoute</code></td><td><code>crates/http/src/api/mod.rs:318-319</code>; <code>[TRANSCRIPT 2026-12-21]</code> admin 200, demo user 403, anonymous 401, <code>docs/probes/2026-12-21-mail-facts/t02/05a-live-admin-queueid.txt</code> to <code>05g-</code></td><td>Done 2026-12-21, T02: confirmed, with a correction</td></tr>
+              <tr><td>29</td><td>Envelope id and original recipient are parsed and kept on the queue entry</td><td><code>crates/smtp/src/inbound/rcpt.rs:69</code>, <code>crates/smtp/src/inbound/rcpt.rs:101</code>, <code>crates/smtp/src/queue/mod.rs:95</code>; <code>[TRANSCRIPT 2026-12-21]</code> <code>envId</code> and the recipient's <code>orcpt</code> on a deferred entry, <code>docs/probes/2026-12-21-mail-facts/t02/04-raw/queue-get-response.json.txt</code>, and <code>docs/probes/2026-12-21-mail-facts/t03-t04/16b-t04c-S29-nonlocal-queue.txt</code></td><td>Done 2026-12-21, T04: confirmed</td></tr>
               <tr>
                 <td>30</td>
                 <td>Stalwart parses inbound abuse reports on the report-address path and emits <code>incoming-report.abuse-report</code> with reported domains, URIs and source IP, but no recipient</td>
@@ -3035,24 +2925,9 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td><code>[UNVERIFIED]</code> not documented either way</td>
                 <td>T17</td>
               </tr>
-              <tr>
-                <td>43</td>
-                <td>Stalwart accepts a variable return path on an authenticated submission</td>
-                <td><code>[UNVERIFIED]</code></td>
-                <td>T04</td>
-              </tr>
-              <tr>
-                <td>44</td>
-                <td>A service account may submit on behalf of the applications' sender addresses</td>
-                <td><code>[UNVERIFIED]</code></td>
-                <td>T04</td>
-              </tr>
-              <tr>
-                <td>45</td>
-                <td>For local recipients, an ingest event can be tied back to a queue id</td>
-                <td><code>[UNVERIFIED]</code></td>
-                <td>T02</td>
-              </tr>
+              <tr><td>43</td><td>Stalwart accepts a variable return path on an authenticated submission</td><td>REFUTED <code>[TRANSCRIPT 2026-12-21]</code>: <code>501 5.5.4 You are not allowed to send from this address.</code> for <code>bounce+t04a@mail.demo.test</code>, authenticated as the account of that domain; <code>MtaStageAuth.mustMatchSender</code> is <code>true</code> by default, <code>docs/probes/2026-12-21-mail-facts/t03-t04/13-t04a-W43-smtp.txt</code>, <code>docs/probes/2026-12-21-mail-facts/t03-t04/14d-t04b-W44-stage-mail-settings.txt</code></td><td>Refuted 2026-12-21, T04; the remedy is T28 and D9</td></tr>
+              <tr><td>44</td><td>A service account may submit on behalf of the applications' sender addresses</td><td>REFUTED <code>[TRANSCRIPT 2026-12-21]</code>: the same 501 for <code>noreply@app.example</code>. The setting's own description allows the authenticated user or the addresses associated with it, so an allowance is possible but was not probed, <code>docs/probes/2026-12-21-mail-facts/t03-t04/14-t04b-W44-smtp.txt</code></td><td>Refuted 2026-12-21, T04; the remedy is T28 and D9</td></tr>
+              <tr><td>45</td><td>For local recipients, an ingest event can be tied back to a queue id</td><td><code>[TRANSCRIPT]</code> <code>message-ingest.ham</code> carries <code>data.queueId</code>, equal to the reply id as a number, <code>docs/probes/2026-12-21-mail-facts/t01/captures/0002.body</code> and <code>0005.body</code></td><td>Done 2026-12-21, T02: confirmed</td></tr>
               <tr>
                 <td>46</td>
                 <td>A tracer re-created by a config reload drops its pending queue</td>
@@ -3111,31 +2986,46 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           </table>
         </div>
 
-        <h2 id="plan" tabindex="-1"><span class="num" aria-hidden="true">10</span>Pareto plan</h2>
+        <h3>Phase 0 on the demo VM (2026-12-21): what the probes changed</h3>
+<p>Four probes ran against one demo VM session of the wrapper default, stalwart 1.2.4: the webhook capture (T01), the queue read (T02), the four submission replies (T03) and the sender questions (T04). Ten ledger rows are settled, seven confirmed, two refuted, one not reproduced. Every transcript is in <code>docs/probes/2026-12-21-mail-facts/</code>. What they changed in this design:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Phase 0 findings">
+<table>
+<thead>
+<tr>
+<th scope="col">Finding</th>
+<th scope="col">Evidence</th>
+<th scope="col">Consequence for this design</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>One queue id, three spellings</td><td>Hex in the reply, decimal in every event, and the base32 numeral as the registry id of the queue entry; two reply-and-entry pairs</td><td>The fold stores the number. The queue is read by the derived id, never by a scan or a time window</td></tr><tr><td>A batch mixes messages</td><td>Capture 0002: 20 events from several messages at a 1000 ms throttle</td><td>The receiver splits by <code>data.queueId</code>; idempotence stays on the event id</td></tr><tr><td>Per-recipient and message-level events differ</td><td><code>to</code> is a string on <code>delivery.delivered</code> and the DSN events, an array elsewhere; two local recipients in one submission are ONE queue id</td><td>A delivery is bound per recipient at fold time; the API keeps one <code>delivery_id</code> per recipient</td></tr><tr><td>A local delivery empties the queue at once</td><td>The local S29 entry was gone before the first read</td><td>The queue query serves remote and deferred mail; a local fate comes from <code>message-ingest.ham</code> alone</td></tr><tr><td>A rejection is three events, then a bounce</td><td><code>delivery.rcpt-to-rejected</code>, <code>delivery.dsn-perm-fail</code>, <code>queue.dsn-queued</code>; the DSN re-enters as a NEW queue id from the null sender</td><td>The fold must not count the ingest of a DSN as a delivery</td></tr><tr><td>A catch-all hides the local recipient</td><td><code>data.to</code> shows <code>catchall@mail.demo.test</code>, not the address sent to</td><td>The original recipient is kept from the send; <code>data.to</code> is evidence, never identity</td></tr><tr><td>Deferral and its schedule</td><td><code>queue.rescheduled</code> with <code>nextRetry</code>: +120 s, then +300 s; notice after 24 h; time to live 3 days</td><td><code>deferred_by_mx</code> carries the next retry; <code>fate_unknown</code> for a vanished entry is called only after the time to live</td></tr><tr><td>Two bare replies name no id</td><td>The Sieve discard and the consumed report both answer <code>250 2.0.0 Message queued for delivery.</code></td><td>The Send API binds by its own <code>Message-ID</code>; such a send stays <code>fate_unknown</code>, and the API never relies on the reply text</td></tr><tr><td>The sender must match the account</td><td><code>501 5.5.4 You are not allowed to send from this address.</code> for a return-path variant and for an application address; <code>MtaStageAuth.mustMatchSender</code> is true by default</td><td>New task T28 and decision D9. Without an allowance there is no send-as-app and no per-recipient return path</td></tr><tr><td>The live route is a diagnostic</td><td>A queue id gets 400; the route resolves DNS and ignores <code>MtaRoute</code></td><td>Not used by the fold; a candidate for an operator view only</td></tr><tr><td>Still not pinned</td><td>The spam-discard reply (no spam model on the demo), nine of the nineteen events, the end of the retry schedule</td><td>They stay <code>[SOURCE v1.2.4]</code>; the VM test of T05 triggers what a sink can</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="plan" tabindex="-1"><span class="num" aria-hidden="true">10</span>Pareto plan</h2>
 
         <div class="stat-grid">
           <div class="stat-card stat-good">
-            <div class="stat-value">7</div>
-            <div class="stat-label">tasks in the 1% tier, phase 1 (28% of the hours)</div>
+            <div class="stat-value">8</div>
+<div class="stat-label">tasks in the 1% tier, phase 1 (30% of the hours)</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value">17</div>
-            <div class="stat-label">tasks through the 4% tier, phases 0 to 2 (64% of the hours)</div>
+            <div class="stat-value">18</div>
+<div class="stat-label">tasks through the 4% tier, phases 0 to 2 (65% of the hours)</div>
           </div>
           <div class="stat-card stat-warn">
-            <div class="stat-value">23</div>
-            <div class="stat-label">tasks through the 20% tier, phases 0 to 3 (86% of the hours)</div>
+            <div class="stat-value">24</div>
+<div class="stat-label">tasks through the 20% tier, phases 0 to 3 (86% of the hours)</div>
           </div>
           <div class="stat-card stat-bad">
-            <div class="stat-value">27</div>
-            <div class="stat-label">tasks in the whole plan, 36.8 hours (phase 4 is the long tail)</div>
+            <div class="stat-value">28</div>
+<div class="stat-label">tasks in the whole plan, 38.1 hours (phase 4 is the long tail)</div>
           </div>
         </div>
 
         <p>
           The tier names are the method's (the 1%, the 4%, the 20%); the
-          effort shares are not. Phase 1 is 28% of the plan's hours, phases 0
-          to 2 are 64%, phases 0 to 3 are 86%. The yields (51%, 64%, 80%) are
+          effort shares are not. Phase 1 is 30% of the plan's hours, phases 0 to 2 are 65%, phases 0 to 3 are 86%. The yields (51%, 64%, 80%) are
           judgement, not measurement: phase 1 produces the delivery fact,
           which is the question asked first and the base of every later
           phase, so its share of the result is large while its share of the
@@ -3161,7 +3051,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           <div class="migration-content">
             <h3>The 4% that yields 64%: phase 0 and phase 2, no silent loss</h3>
             <p>
-              Four probes pin every source claim, then the Send API captures
+              Four probes pinned the webhook path and the queue read on 2026-12-21 (and refuted two assumptions about senders), then the Send API captures
               the queue id, the reconciler and the counter check close the
               webhook's gaps, and a VM test proves each loss mode is caught.
             </p>
@@ -3198,10 +3088,9 @@ X-Robots-Tag: noindex, nofollow</code></pre>
         <h3>Comprehensive plan</h3>
 
         <p>
-          Twenty-seven tasks of 30 to 100 minutes, in dependency order. Every
+          Twenty-eight tasks of 30 to 100 minutes, in dependency order. Every
           task ends with a verification; none ends with "works on my machine".
-          Phase 0 is next and is running: started 2026-12-20 by a subagent,
-          transcripts land under <code>docs/probes/&lt;date&gt;-mail-facts/</code>.
+          Phase 0 is done: four probes on one demo VM session, 2026-12-21, transcripts under <code>docs/probes/2026-12-21-mail-facts/</code>; they refuted two assumptions (rows 43 and 44) and added task T28 and decision D9.
           Adding the VM check touches two sites
           (<code>tests/check-expected.json</code> and the README list), per
           AGENTS.md.
@@ -3226,7 +3115,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>Demo-VM capture of one webhook batch at <code>level: debug</code> with the nineteen-event include set, across an accepted, a deferred and a rejected send</td>
                 <td>90m</td>
                 <td>-</td>
-                <td>Transcript under <code>docs/probes/&lt;date&gt;-mail-facts/</code>; payload and <code>X-Signature</code> re-verified with a Python HMAC</td>
+                <td>Done 2026-12-21 (<code>t01/</code>): 5 captures, 28 events, all 5 signatures verified with a Python HMAC</td>
               </tr>
               <tr>
                 <td>T02</td>
@@ -3234,7 +3123,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>Find and transcript the queue query (registry <code>QueuedMessage</code> and the live-delivery route); check whether an ingest event reaches a queue id</td>
                 <td>60m</td>
                 <td>-</td>
-                <td>Probe README with the route, the fields and the answer to ledger rows 27, 28 and 45</td>
+                <td>Done 2026-12-21 (<code>t02/</code>): JMAP queue read, the retry schedule, the live route; rows 27, 28 and 45 answered</td>
               </tr>
               <tr>
                 <td>T03</td>
@@ -3242,7 +3131,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>Transcript the four submission replies: the id form and the three bare-250 forms</td>
                 <td>45m</td>
                 <td>-</td>
-                <td>Journal and SMTP transcript in the probe directory</td>
+                <td>Done 2026-12-21 (<code>t03-t04/</code>): three of the four replies transcript-pinned; the spam-discard reply not reproduced</td>
               </tr>
               <tr>
                 <td>T04</td>
@@ -3250,7 +3139,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>Probe a variable return path, a service account sending as application addresses, and envelope ids on submission</td>
                 <td>60m</td>
                 <td>-</td>
-                <td>Answers to ledger rows 29, 43 and 44</td>
+                <td>Done 2026-12-21: row 29 confirmed; rows 43 and 44 refuted, the remedy is T28</td>
               </tr>
               <tr>
                 <td>T05</td>
@@ -3313,7 +3202,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>2 No silent loss</td>
                 <td>Send API: one MIME per recipient, per-recipient <code>Message-ID</code>, submit, parse the queue id, bind it</td>
                 <td>100m</td>
-                <td>T04, T10</td>
+                <td>T04, T10, T28</td>
                 <td>A bare 250 yields <code>fate_unknown</code>, never <code>queued</code></td>
               </tr>
               <tr>
@@ -3436,6 +3325,14 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>T25</td>
                 <td>A seeded scanner hit is classed as bot; the ledger has one false-hit rate per provider</td>
               </tr>
+              <tr>
+                <td>T28</td>
+                <td>1 Facts</td>
+                <td>Sender allowance: transcript what lets the service account use the applications' addresses and a per-recipient return path (addresses associated with the account, a relaxed <code>MtaStageAuth.mustMatchSender</code> expression, or both), then render it as a wrapper option</td>
+                <td>75m</td>
+                <td>T04</td>
+                <td>On the demo VM a submission as <code>bounce+&lt;id&gt;@&lt;domain&gt;</code> and one as an application address are both accepted; an eval contract pins the rendered setting; a submission with an unrelated sender is still refused</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -3443,16 +3340,13 @@ X-Robots-Tag: noindex, nofollow</code></pre>
         <h3>Fine breakdown of the next executable work</h3>
 
         <p>
-          The next executable work: forty-five steps of at most 15
-          minutes, covering every task of phases 0 and 1. The steps are the
+          The next executable work: forty-eight steps of at most 15 minutes, covering every task of phases 0 and 1. Steps 0.1 to 0.13 are done (2026-12-21). The steps are the
           first executable slices of each task, not its whole budget; the
           rest is integration, review and the task's own verification. The
           step number counts execution batches, not plan phases; the task
           column is the truth. Steps 1.8 to 1.13 are written for the Go
           route of decision D2 and collapse into one launcher step on the
-          Python route. The later phases get their fine breakdown once the
-          probes have answered; a step list written against an unverified
-          queue route would be a guess with a number on it.
+          Python route. The later phases get their fine breakdown next: the probes have answered, and the queue route is transcript-pinned.
         </p>
 
         <div class="table-wrap" tabindex="0" role="region" aria-label="Fine breakdown">
@@ -3496,6 +3390,9 @@ X-Robots-Tag: noindex, nofollow</code></pre>
               <tr><td>1.15</td><td>T08</td><td>Module file with options and an enable flag</td><td>15m</td></tr>
               <tr><td>1.16</td><td>T08</td><td>Unit plus state directory through tmpfiles</td><td>15m</td></tr>
               <tr><td>1.17</td><td>T08</td><td>Hardening attributes copied from the <code>dmarc-monitor</code> unit</td><td>15m</td></tr>
+              <tr><td>1.18</td><td>T28</td><td>Read the expression vocabulary of <code>MtaStageAuth.mustMatchSender</code> in the 1.2.4 source: which account, listener and sender parts an expression can test</td><td>15m</td></tr>
+              <tr><td>1.19</td><td>T28</td><td>On the demo VM: associate an application address with a service account and submit as it; then relax the expression for one local-part pattern and submit; restore both</td><td>15m</td></tr>
+              <tr><td>1.20</td><td>T28</td><td>Write the allowance as a wrapper option with an eval contract; a VM test proves an unrelated sender is still refused</td><td>15m</td></tr>
               <tr><td>2.1</td><td>T09</td><td>Receiver loop on the service's HTTP stack</td><td>15m</td></tr>
               <tr><td>2.2</td><td>T09</td><td>HMAC verification with a constant-time compare</td><td>15m</td></tr>
               <tr><td>2.3</td><td>T09</td><td>Append to the write-ahead log, flush, answer 2xx</td><td>15m</td></tr>
@@ -3591,6 +3488,12 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>Decided 2026-12-20: forever. Facts, tokens and hit records are never deleted. The store therefore grows with the mail volume: its size is a metric, and it belongs in the consumer's backup set</td>
                 <td>T10</td>
               </tr>
+<tr>
+<td>D9</td>
+<td>How the service's senders are allowed</td>
+<td>Open until T28 has a transcript. Recommended shape: the applications' sender addresses as addresses ASSOCIATED with the service account (bounded and auditable), and a relaxed <code>mustMatchSender</code> expression only for the return-path pattern of a local domain. Whether the expression can be narrowed to one account or one listener is what T28 finds out. The default stays as it is: on 2026-12-21 the demo VM refused <code>bounce+tag@&lt;own domain&gt;</code> and a foreign sender alike with <code>501 5.5.4</code></td>
+<td>T12, T17</td>
+</tr>
             </tbody>
           </table>
         </div>
@@ -3731,7 +3634,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
 
         <ul>
           <li>Stalwart v1.2.4 source, vendored ahead of the pin: <code>/nix/store/<wbr>wb1s39m4z66bym1iiky6dsl1g4zkg06d-source</code>, cited by path and line in the ledger.</li>
-          <li>This repo: <code>README.md</code> (verified-facts ledger), <code>docs/TELEMETRY.md</code>, <code>docs/MONITORING.md</code>, <code>docs/INBOXCLEAN.md</code>, <code>FEATURES.md</code>, <code>TODO_LIST.md</code>, <code>ROADMAP.md</code>, <code>CONTRIBUTING.md</code>, <code>modules/mail-server.nix</code>, <code>tests/stalwart-relay-e2e.nix</code>, <code>docs/probes/2026-12-14-demo-smoke-1.2.4/</code>.</li>
+          <li>This repo: <code>README.md</code> (verified-facts ledger), the phase-0 transcripts <code>docs/probes/<wbr>2026-12-21-mail-facts/</code> (README, three pass reports, raw captures, toolkit), read 2026-12-21, <code>docs/TELEMETRY.md</code>, <code>docs/MONITORING.md</code>, <code>docs/INBOXCLEAN.md</code>, <code>FEATURES.md</code>, <code>TODO_LIST.md</code>, <code>ROADMAP.md</code>, <code>CONTRIBUTING.md</code>, <code>modules/mail-server.nix</code>, <code>tests/stalwart-relay-e2e.nix</code>, <code>docs/probes/2026-12-14-demo-smoke-1.2.4/</code>.</li>
           <li>Apple, "Mail Privacy Protection": <code>https://<wbr>www.apple.com/<wbr>legal/<wbr>privacy/<wbr>data/<wbr>en/<wbr>mail-privacy-protection/</code>, fetched 2026-12-19.</li>
           <li>Microsoft Learn, "Safe Links in Microsoft Defender for Office 365": <code>https://<wbr>learn.microsoft.com/<wbr>en-us/<wbr>defender-office-365/<wbr>safe-links-about</code>, fetched 2026-12-19.</li>
           <li>Resend, "Open and Click Tracking": <code>https://<wbr>resend.com/<wbr>docs/<wbr>dashboard/<wbr>domains/<wbr>tracking</code>, fetched 2026-12-19 and 2026-12-20.</li>
@@ -3754,9 +3657,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           documentations fetched directly; then the service placed in a
           repository of its own, mail-facts, per the fleet's precedent;
           fifth pass: the owner's decisions of 2026-12-20 folded in and the
-          model named as stages, gaps and actions) &middot; Stalwart facts read at
-          v1.2.4 in the vendored source; repo facts at the trees of
-          2026-12-19 and 2026-12-20 &middot; First HTML report in this series:
+          model named as stages, gaps and actions; sixth pass 2026-12-21: phase 0 run on the demo VM, ten ledger rows settled, two refuted, task T28 and decision D9 added) &middot; Stalwart facts read at v1.2.4 in the vendored source; repo facts at the trees of 2026-12-19 to 2026-12-21 &middot; First HTML report in this series:
           dark dashboard variant, per the pareto-planning assignment
         </footer>
       </main>
