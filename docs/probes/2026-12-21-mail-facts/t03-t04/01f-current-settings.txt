@@ -1,0 +1,9 @@
+===REPORT_SETTINGS
+{"inboundReportAddresses":{"postmaster@*":true},"inboundReportForwarding":true,"outboundReportDomain":null,"outboundReportSubmitter":{"match":{},"else":"system('hostname')"},"maxInboundReportSize":26214400,"maxInboundReportEntries":100000,"id":"singleton"}
+
+===MTA_STAGE_DATA
+{"addAuthResultsHeader":{"match":{"0":{"if":"local_port == 25","then":"true"}},"else":"false"},"addDateHeader":{"match":{"0":{"if":"local_port == 25","then":"true"}},"else":"false"},"addDeliveredToHeader":true,"addMessageIdHeader":{"match":{"0":{"if":"local_port == 25","then":"true"}},"else":"false"},"addReceivedHeader":{"match":{"0":{"if":"local_port == 25","then":"true"}},"else":"false"},"addReceivedSpfHeader":{"match":{"0":{"if":"local_port == 25","then":"true"}},"else":"false"},"addReturnPathHeader":{"match":{"0":{"if":"local_port == 25","then":"true"}},"else":"false"},"maxMessages":{"match":{},"else":"10"},"maxReceivedHeaders":{"match":{},"else":"50"},"maxMessageSize":{"match":{},"else":"104857600"},"script":{"match":{},"else":"false"},"enableSpamFilter":{"match":{},"else":"is_empty(authenticated_as)"},"dkimSignDomain":{"match":{"0":{"if":"is_local_domain(sender_domain) && !is_empty(authenticated_as)","then":"sender_domain"}},"else":"false"},"id":"singleton"}
+
+===ACCOUNTS
+{"createdAt":"2026-12-04T21:43:34Z","description":null,"emailAddress":"demo@mail.demo.test","id":"c"}
+{"createdAt":"2026-12-04T21:43:34Z","description":null,"emailAddress":"catchall@mail.demo.test","id":"b"}

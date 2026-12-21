@@ -1,0 +1,33 @@
+===DATE
+Mon Dec 21 03:23:16 AM UTC 2026
+===QUEUED_MESSAGE_QUERY
+
+===JOURNAL_LAST_6_MIN
+2026-12-21T03:20:11+00:00 demo stalwart[1228]: Queued message submission for delivery
+2026-12-21T03:20:11+00:00 demo stalwart[1228]: Message delivered
+2026-12-21T03:20:11+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:20:11+00:00 demo stalwart[1228]: Delivery completed
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: Queued message submission for delivery
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: SMTP RCPT TO rejected
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: DSN permanent failure notification
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: Queued DSN for delivery
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: Delivery completed
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: Message ingested
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: Delivery completed
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: Queued message submission for delivery
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: Queued message submission for delivery
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: Message ingested
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: Delivery completed
+2026-12-21T03:20:22+00:00 demo stalwart[1228]: Message rescheduled for delivery
+2026-12-21T03:20:30+00:00 demo stalwart[1228]: Queued message submission for delivery
+2026-12-21T03:20:30+00:00 demo stalwart[1228]: Message ingested
+2026-12-21T03:20:30+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:20:30+00:00 demo stalwart[1228]: Delivery completed
+2026-12-21T03:22:22+00:00 demo stalwart[1228]: DSN permanent failure notification
+2026-12-21T03:22:22+00:00 demo stalwart[1228]: Queued DSN for delivery
+2026-12-21T03:22:22+00:00 demo stalwart[1228]: Delivery completed
+2026-12-21T03:22:22+00:00 demo stalwart[1228]: Message ingested
+2026-12-21T03:22:22+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:22:22+00:00 demo stalwart[1228]: Delivery completed

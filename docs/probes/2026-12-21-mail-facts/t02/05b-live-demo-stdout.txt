@@ -1,0 +1,3 @@
+session status=200 accountId='c'
+token status=403 token='{"type":"about:blank'...
+live skipped: token endpoint returned 403

@@ -1,0 +1,2 @@
+{"@type":"update","object":"ReportSettings","value":{"inboundReportForwarding":false,"inboundReportAddresses":{"postmaster@*":true,"reports@mail.demo.test":true}}}
+{"@type":"create","object":"Action","value":{"phase0-reload-report":{"@type":"ReloadSettings"}}}

@@ -1,0 +1,4 @@
+2026-12-21T03:10:37+00:00 demo stalwart[1228]: Queued message submission for delivery
+2026-12-21T03:10:37+00:00 demo stalwart[1228]: Message ingested
+2026-12-21T03:10:37+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:10:37+00:00 demo stalwart[1228]: Delivery completed

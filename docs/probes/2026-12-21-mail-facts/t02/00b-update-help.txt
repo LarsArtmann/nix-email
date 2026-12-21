@@ -1,0 +1,23 @@
+Update an object by id
+
+Usage: stalwart-cli update [OPTIONS] <OBJECT> [ID]
+
+Arguments:
+  <OBJECT>  Object name (with or without the x: prefix)
+  [ID]      Object id (omit for singletons; literal "singleton" is also accepted)
+
+Options:
+      --field <KEY=VALUE>      Set a field (top-level name or JSON pointer path like `aliases/2/name`). Repeatable
+      --url <URL>              Server endpoint (e.g. https://mail.example.com) [env: STALWART_URL=]
+      --json <JSON>            JSON patch object literal
+      --user <USER>            Basic-auth username [env: STALWART_USER=]
+      --file <PATH>            Read JSON patch from a file
+      --password <PASSWORD>    Basic-auth password (prompted if absent and stdin is a TTY) [env: STALWART_PASSWORD]
+      --api-key <API_KEY>      Bearer token (mutually exclusive with --user) [env: STALWART_TOKEN]
+      --stdin                  Read JSON patch from stdin
+      --auth <AUTH>            Login method when no API key or user is given (default: stored session, else device flow when the server supports it; the CLI needs a terminal on stderr) [env: STALWART_AUTH=] [possible values: device, basic]
+      --client-id <CLIENT_ID>  OAuth client id for the device flow (registered with Stalwart or the external identity provider) [env: STALWART_CLIENT_ID=]
+  -k, --insecure               Skip TLS certificate verification
+      --no-color               Disable ANSI color output
+      --debug                  Print HTTP request/response diagnostics to stderr
+  -h, --help                   Print help

@@ -1,0 +1,78 @@
+# /etc/systemd/system/stalwart-provision.service -> ]8;;file://demo/nix/store/gvgvflq3qhl2wfdmwgd0v4hjg12minrn-unit-stalwart-provision.service/stalwart-provision.service\/nix/store/gvgvflq3qhl2wfdmwgd0v4hjg12minrn-unit-stalwart-provision.service/stalwart-provision.service]8;;\
+[Unit]
+After=stalwart.service
+Description=Stalwart Configuration Provisioning
+
+[Service]
+Environment="LOCALE_ARCHIVE=/nix/store/3ryiykzm735y4vh16vqh1q4yk4rvj63s-glibc-locales-2.44-57/lib/locale/locale-archive"
+Environment="PATH=/nix/store/g57zg1bh6jvpzvzdpn0x6dlkcdfh55wm-coreutils-9.12/bin:/nix/store/5mfxpbn04hqh7prby4qlrkqz6xg2rs85-findutils-4.11.0/bin:/nix/store/3fpypqjc14mk3ijpibayff6kcyw4vaqn-gnugrep-3.12/bin:/nix/store/xk4m40bir79r77dpd4fhn07mqglby6mx-gnused-4.10/bin:/nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/bin:/nix/store/g57zg1bh6jvpzvzdpn0x6dlkcdfh55wm-coreutils-9.12/sbin:/nix/store/5mfxpbn04hqh7prby4qlrkqz6xg2rs85-findutils-4.11.0/sbin:/nix/store/3fpypqjc14mk3ijpibayff6kcyw4vaqn-gnugrep-3.12/sbin:/nix/store/xk4m40bir79r77dpd4fhn07mqglby6mx-gnused-4.10/sbin:/nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/sbin"
+Environment="TZDIR=/nix/store/3y4v0xwjyr7mv8k9qmp72qk6dhzcdd8s-tzdata-2026f/share/zoneinfo"
+Environment=STALWART_USER=admin
+ExecStart=/nix/store/5klxq9g136vlvwng4aczzk6z1jr24yq2-stalwart-provision-apply
+ExecStartPost=/nix/store/32s86l8m8qmki1sa37734qxyf8d7543z-stalwart-provision-restart-verify
+LoadCredential=password:/etc/demo-admin-secret
+RemainAfterExit=true
+TimeoutStartSec=3min
+Type=oneshot
+
+[Install]
+WantedBy=multi-user.target
+=====STALWART=====
+# /etc/systemd/system/stalwart.service -> ]8;;file://demo/nix/store/2nss58apwq6q5scjpnrmvnnv424qw5ss-unit-stalwart.service/stalwart.service\/nix/store/2nss58apwq6q5scjpnrmvnnv424qw5ss-unit-stalwart.service/stalwart.service]8;;\
+[Unit]
+After=local-fs.target network.target
+ConditionPathExists=/nix/store/3rmxlchwgqjjf3xmx03sgsiwjqcjqza3-stalwart.json
+Description=Stalwart Server
+
+[Service]
+Environment="LOCALE_ARCHIVE=/nix/store/3ryiykzm735y4vh16vqh1q4yk4rvj63s-glibc-locales-2.44-57/lib/locale/locale-archive"
+Environment="PATH=/nix/store/g57zg1bh6jvpzvzdpn0x6dlkcdfh55wm-coreutils-9.12/bin:/nix/store/5mfxpbn04hqh7prby4qlrkqz6xg2rs85-findutils-4.11.0/bin:/nix/store/3fpypqjc14mk3ijpibayff6kcyw4vaqn-gnugrep-3.12/bin:/nix/store/xk4m40bir79r77dpd4fhn07mqglby6mx-gnused-4.10/bin:/nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/bin:/nix/store/g57zg1bh6jvpzvzdpn0x6dlkcdfh55wm-coreutils-9.12/sbin:/nix/store/5mfxpbn04hqh7prby4qlrkqz6xg2rs85-findutils-4.11.0/sbin:/nix/store/3fpypqjc14mk3ijpibayff6kcyw4vaqn-gnugrep-3.12/sbin:/nix/store/xk4m40bir79r77dpd4fhn07mqglby6mx-gnused-4.10/sbin:/nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/sbin"
+Environment="TZDIR=/nix/store/3y4v0xwjyr7mv8k9qmp72qk6dhzcdd8s-tzdata-2026f/share/zoneinfo"
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CacheDirectory=stalwart
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+DeviceAllow=
+Environment=STALWART_PUBLIC_URL=https://mail.demo.test
+ExecStart=/nix/store/f2vx9dwv62pmwpz26nsv94kq5jb7b3gp-bash-interactive-5.3p20/bin/bash -c 'STALWART_RECOVERY_ADMIN=admin:`systemd-creds cat admin` /nix/store/jh5cjhfcrfwffjd0rqhqsgalcvf9ykk8-stalwart-1.2.4/bin/stalwart --config=/nix/store/3rmxlchwgqjjf3xmx03sgsiwjqcjqza3-stalwart.json'
+ExecStartPre=/nix/store/g57zg1bh6jvpzvzdpn0x6dlkcdfh55wm-coreutils-9.12/bin/mkdir -p /var/lib/stalwart/db
+ExecStartPre=/nix/store/0pg4cz4ikipki7a4zc17q9hw9b88m3hi-stalwart-v016-store-guard
+Group=stalwart
+KillMode=process
+KillSignal=SIGINT
+LimitNOFILE=65536
+LoadCredential=admin:/etc/demo-admin-secret
+LockPersonality=true
+MemoryDenyWriteExecute=true
+PrivateDevices=true
+PrivateTmp=true
+PrivateUsers=false
+ProcSubset=pid
+ProtectClock=true
+ProtectControlGroups=true
+ProtectHome=true
+ProtectHostname=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectProc=invisible
+ProtectSystem=strict
+ReadWritePaths=/var/lib/stalwart
+Restart=on-failure
+RestartSec=5
+RestrictAddressFamilies=AF_INET
+RestrictAddressFamilies=AF_INET6
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+StateDirectory=stalwart
+SyslogIdentifier=stalwart
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+Type=simple
+UMask=0077
+User=stalwart
+
+[Install]
+WantedBy=multi-user.target

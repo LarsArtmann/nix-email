@@ -1,0 +1,24 @@
+Apply a bulk plan of creates, updates, upserts, and destroys from a JSON file
+
+Usage: stalwart-cli apply [OPTIONS] <--file <PATH>|--stdin>
+
+Options:
+      --file <PATH>            Path to the JSON plan file
+      --url <URL>              Server endpoint (e.g. https://mail.example.com) [env: STALWART_URL=]
+      --stdin                  Read the JSON plan from stdin
+      --user <USER>            Basic-auth username [env: STALWART_USER=]
+      --dry-run                Parse and validate the plan without changing anything on the server
+      --password <PASSWORD>    Basic-auth password (prompted if absent and stdin is a TTY) [env: STALWART_PASSWORD]
+      --api-key <API_KEY>      Bearer token (mutually exclusive with --user) [env: STALWART_TOKEN]
+      --continue-on-error      Keep going after operation failures; report all errors at the end
+      --auth <AUTH>            Login method when no API key or user is given (default: stored session, else device flow when the server supports it; the CLI needs a terminal on stderr) [env: STALWART_AUTH=] [possible values: device, basic]
+      --quiet                  Suppress per-operation log lines; print only the final summary
+      --client-id <CLIENT_ID>  OAuth client id for the device flow (registered with Stalwart or the external identity provider) [env: STALWART_CLIENT_ID=]
+      --json                   Emit one NDJSON record per completed operation to stdout
+  -k, --insecure               Skip TLS certificate verification
+      --progress               Print per-batch progress during large destroy, create, upsert and reconcile operations
+      --no-color               Disable ANSI color output
+      --debug                  Print HTTP request/response diagnostics to stderr
+  -h, --help                   Print help
+---
+error: no URL provided (use --url or STALWART_URL)

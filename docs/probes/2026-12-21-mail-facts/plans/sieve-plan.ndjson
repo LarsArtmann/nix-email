@@ -1,0 +1,3 @@
+{"@type":"create","object":"SieveSystemScript","value":{"phase0-discard":{"name":"phase0-discard","description":"phase0 discard probe","isActive":true,"contents":"discard;"}}}
+{"@type":"update","object":"MtaStageData","value":{"script":{"else":"'phase0-discard'"}}}
+{"@type":"create","object":"Action","value":{"phase0-reload-sieve":{"@type":"ReloadSettings"}}}

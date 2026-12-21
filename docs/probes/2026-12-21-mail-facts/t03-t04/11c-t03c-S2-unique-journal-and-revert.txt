@@ -1,0 +1,19 @@
+===DATE
+Mon Dec 21 03:13:41 AM UTC 2026
+===JOURNAL_SINCE_0312_30
+2026-12-21T03:12:30+00:00 demo stalwart[1228]: Queued message submission for delivery
+2026-12-21T03:12:30+00:00 demo stalwart[1228]: Skipping duplicate message
+2026-12-21T03:12:30+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:12:30+00:00 demo stalwart[1228]: Delivery completed
+===DMARC_EXTERNAL_REPORTS
+{"from":"dmarc@example.net","subject":"Report domain: example.net Submitter: phase0","receivedAt":"2026-12-21T03:13:35Z","id":"juld9t0iadaa"}
+{"from":"dmarc@example.net","subject":"Report domain: example.net Submitter: phase0","receivedAt":"2026-12-21T03:12:06Z","id":"juldwgiaabqa"}
+
+===REVERT_APPLY
+Plan: 1 update, 1 create (1 object)
+{"op":"update","object":"ReportSettings","index":0,"count":1,"status":"ok"}
+{"op":"create","object":"Action","index":1,"count":1,"status":"ok"}
+{"op":"summary","plan":{"destroys":0,"updates":1,"creates":1,"create_objects":1,"upserts":0,"upsert_objects":0,"reconciles":0,"reconcile_objects":0},"done":{"destroyed":0,"updated":1,"created":1,"failed":0}}
+REVERT_RC=0
+===AFTER_REVERT
+{"inboundReportAddresses":{"postmaster@*":true},"inboundReportForwarding":true,"id":"singleton"}

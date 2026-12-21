@@ -1,0 +1,184 @@
+===DATE
+Mon Dec 21 03:19:40 AM UTC 2026
+===MTA_OUTBOUND_STRATEGY
+{"connection":{"match":{},"else":"'default'"},"route":{"match":{"0":{"if":"is_local_domain(rcpt_domain)","then":"'local'"}},"else":"'mx'"},"schedule":{"match":{"0":{"if":"is_local_domain(rcpt_domain)","then":"'local'"},"1":{"if":"source == 'dsn'","then":"'dsn'"},"2":{"if":"source == 'report'","then":"'report'"}},"else":"'remote'"},"tls":{"match":{"0":{"if":"retry_num > 0 && last_error == 'tls'","then":"'invalid-tls'"}},"else":"'default'"},"id":"singleton"}
+
+===DESCRIBE_WEBHOOK
+WebHook
+  Defines a webhook endpoint for event notifications.
+
+Fields
+  allowInvalidCerts  Boolean
+      Whether to allow invalid SSL certificates
+  discardAfter       Duration in milliseconds
+      The duration after which the webhook will be discarded if it cannot be delivered
+  enable             Boolean
+      Enable or disable the webhook
+  events             Set of EventType values
+      List of events to include or exclude based on filter mode
+  eventsPolicy       One of EventPolicy
+      How to interpret the events list
+  httpAuth           HttpAuth object
+      The type of HTTP authentication to use
+  httpHeaders        Map from text to text
+      Additional headers to include in HTTP requests
+  level              One of TracingLevel
+      The minimum level of the events sent to the webhook
+  lossy              Boolean
+      Whether to drop events if there is backlog
+  signatureKey       SecretKeyOptional object
+      The HMAC key used to sign the webhook request body to prevent tampering
+  throttle           Duration in milliseconds
+      The minimum amount of time that must pass between each request to the webhook endpoint
+  timeout            Duration in milliseconds
+      Timeout for HTTP requests
+  url                URI
+      URL of the webhook endpoint
+===DESCRIBE_MTAROUTE
+MtaRoute
+  Defines a routing rule for outbound message delivery.
+
+Variants
+  Mx     Remote Delivery (MX)
+  Relay  Relay Host
+  Local  Local Delivery
+
+Mx fields
+  description       Text (optional)
+      A short description of the route, which can be used to identify it in the list of routes
+  ipLookupStrategy  One of MtaIpStrategy
+      IP resolution strategy for MX hosts
+  maxMultihomed     Unsigned integer
+      For multi-homed remote servers, it is the maximum number of IP addresses to try on each delivery attempt
+  maxMxHosts        Unsigned integer
+      Maximum number of MX hosts to try on each delivery attempt
+  name              Text (create-only)
+      Short identifier for the route
+
+Relay fields
+  allowInvalidCerts  Boolean
+      Whether to allow connections to servers with invalid TLS certificates
+  auth               MtaRelayAuth object
+      How to authenticate with the remote server
+  description        Text (optional)
+      A short description of the route, which can be used to identify it in the list of routes
+  host               Text
+      Hostname or IP address of the remote SMTP server
+  implicitTls        Boolean
+      Whether to use TLS encryption for all connections to the remote server
+  name               Text (create-only)
+      Short identifier for the route
+  port               Unsigned integer
+      The port number of the remote server, which is typically 25 for SMTP and 11200 for LMTP
+  protocol           One of MtaProtocol
+      The protocol to use when delivering messages to the remote server, which can be either SMTP or LMTP
+  tlsSettings        TlsClientSettings object
+      Trusted certificate authorities, revocation lists and client certificate used for TLS connections
+
+Local fields
+  description  Text (optional)
+      A short description of the route, which can be used to identify it in the list of routes
+  name         Text (create-only)
+      Short identifier for the route
+
+Filters
+  name  Text  Name
+===DESCRIBE_MTAOUTBOUNDSTRATEGY
+MtaOutboundStrategy (singleton)
+  Configures outbound message delivery routing, scheduling, and TLS strategies.
+
+Fields
+  connection  Expression object
+      An expression that returns the connection strategy to use when delivering messages to remote SMTP servers
+  route       Expression object
+      An expression that returns the route name to use when delivering queued messages
+  schedule    Expression object
+      An expression that returns the scheduling strategy to use when queueing messages
+  tls         Expression object
+      An expression that returns the TLS strategy to use when delivering messages to remote SMTP servers
+===DESCRIBE_ACTION
+Action
+  Defines server management actions such as reloads, troubleshooting and cache operations.
+
+Variants
+  ReloadSettings            Reload: Server settings
+  ReloadTlsCertificates     Reload: TLS certificates
+  ReloadLookupStores        Reload: Lookup stores
+  ReloadBlockedIps          Reload: Blocked IPs list
+  UpdateApps                Application Management: Update applications
+  TroubleshootDmarc         DMARC: Troubleshooting
+  ClassifySpam              Spam Filter: Classify a message
+  InvalidateCaches          Cache: Invalidate all caches
+  InvalidateNegativeCaches  Cache: Invalidate negative caches
+  PauseMtaQueue             MTA: Pause queue processing
+  ResumeMtaQueue            MTA: Resume queue processing
+
+ReloadSettings fields
+  warnings  Set of text (read-only)
+      Warnings reported while building the new configuration, such as licence problems
+
+TroubleshootDmarc fields
+  arcResult          DmarcTroubleshootAuthResult object (read-only)
+      Result of the ARC validation check
+  dkim2Pass          Boolean (read-only)
+      Whether the DKIM2 checks passed
+  dkim2Result        DmarcTroubleshootAuthResult object (read-only)
+      Result of the DKIM2 signature chain verification
+  dkimPass           Boolean (read-only)
+      Whether the DKIM checks passed
+  dkimResults        List of DmarcTroubleshootAuthResult objects (read-only)
+      Results of the DKIM signature verification checks
+  dmarcPass          Boolean (read-only)
+      Whether the DMARC check passed
+  dmarcPolicy        One of DmarcDisposition (read-only)
+      DMARC policy applied to the email message
+  dmarcResult        DmarcTroubleshootAuthResult object (read-only)
+      Result of the DMARC check
+  ehloDomain         Text
+      EHLO domain provided by the SMTP client
+  elapsed            Duration in milliseconds (read-only)
+      Time taken to perform the DMARC troubleshooting
+  ipRevPtr           Set of text (read-only)
+      PTR records returned by the reverse DNS lookup for the remote IP address
+  ipRevResult        DmarcTroubleshootAuthResult object (read-only)
+      Result of the reverse DNS check for the remote IP address
+  mailFrom           Email address (optional)
+      MAIL FROM address provided by the SMTP client, or null for the null reverse-path (MAIL FROM:<>)
+  message            Multi-line text (optional)
+      Body of the email message used for DMARC troubleshooting, if applicable
+  rcptTo             Set of email addresses
+      RCPT TO addresses provided by the SMTP client, used for DKIM2 envelope verification
+  remoteIp           IP address
+      Remote IP address of the SMTP client
+  spfEhloDomain      Text
+      Domain used for SPF check based on EHLO domain
+  spfEhloResult      DmarcTroubleshootAuthResult object (read-only)
+      Result of the SPF check based on EHLO domain
+  spfMailFromDomain  Text
+      Domain used for SPF check based on MAIL FROM address
+  spfMailFromResult  DmarcTroubleshootAuthResult object (read-only)
+      Result of the SPF check based on MAIL FROM address
+
+ClassifySpam fields
+  authenticatedAs     Text (optional)
+      Authentication identity of the SMTP client, if authenticated
+  ehloDomain          Text
+      EHLO domain provided by the SMTP client
+  isTls               Boolean
+      Whether the SMTP connection is secured with TLS
+  mailFrom            Email address (optional)
+      MAIL FROM address provided by the SMTP client, or null for the null reverse-path (MAIL FROM:<>)
+  mailFromParameters  One of SpamClassifyParameters (optional)
+      Parameters related to the MAIL FROM address
+  message             Multi-line text
+      Raw email message to classify for spam
+  rcptTo              Set of email addresses
+      List of RCPT TO addresses provided by the SMTP client
+  remoteIp            IP address
+      Remote IP address of the SMTP client
+  result              One of SpamClassifyResult (read-only)
+      Overall spam classification result for the message
+  score               Decimal number (read-only)
+      Spam score for the classified message
+  tags                Map from text to SpamClassifyTag object (read-only)
+      List of tags contributing to the spam classification of the message

@@ -1,0 +1,9 @@
+POST /hooks/stalwart HTTP/1.1
+content-type: application/json
+x-signature: Dk/s7Baasz5k2ZEJqcdyBfk7SUR1kPp9MNKKRiqTg1E=
+accept: */*
+accept-encoding: gzip,deflate
+host: 10.0.2.2:18098
+content-length: 368
+
+{"events":[{"id":"179782322222369","createdAt":"2026-12-21T03:20:22Z","type":"queue.rescheduled","data":{"spanId":347169278436316160,"nextRetry":"2026-12-21T03:22:22Z","nextDsn":"2026-12-22T03:20:12Z","expires":"2026-12-24T03:20:12Z","queueId":347169278434221056,"queueName":"remote","from":"demo@mail.demo.test","to":["t01c@defer.route.test"],"size":153,"total":1}}]}

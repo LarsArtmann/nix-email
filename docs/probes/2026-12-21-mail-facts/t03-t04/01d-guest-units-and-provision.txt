@@ -1,0 +1,167 @@
+===UNITS_ALL
+● auditd.service                           not-found inactive dead    auditd.service
+  dbus-broker.service                      loaded    active   running D-Bus System Message Bus
+  dhcpcd.service                           loaded    active   running DHCP Client
+  emergency.service                        loaded    inactive dead    Emergency Shell
+  firewall.service                         loaded    active   exited  Firewall
+  fstrim.service                           loaded    inactive dead    Discard unused blocks on filesystems from /etc/fstab
+  generate-shutdown-ramfs.service          loaded    inactive dead    Generate shutdown ramfs
+  getty@tty1.service                       loaded    active   running Getty on tty1
+● initrd-switch-root.service               not-found inactive dead    initrd-switch-root.service
+  kmod-static-nodes.service                loaded    active   exited  Create List of Static Device Nodes
+  lastlog2-import.service                  loaded    inactive dead    Import lastlog data into lastlog2 database
+  linger-users.service                     loaded    inactive dead    linger-users.service
+  logrotate-checkconf.service              loaded    active   exited  Logrotate configuration check
+  logrotate.service                        loaded    inactive dead    Logrotate Service
+  modprobe@configfs.service                loaded    inactive dead    Load Kernel Module configfs
+  modprobe@drm.service                     loaded    inactive dead    Load Kernel Module drm
+  modprobe@efi_pstore.service              loaded    inactive dead    Load Kernel Module efi_pstore
+  modprobe@fuse.service                    loaded    inactive dead    Load Kernel Module fuse
+  network-local-commands.service           loaded    active   exited  Extra networking commands.
+  nix-daemon.service                       loaded    inactive dead    Nix Daemon
+  nscd.service                             loaded    active   running Name Service Cache Daemon (nsncd)
+● plymouth-quit-wait.service               not-found inactive dead    plymouth-quit-wait.service
+● plymouth-start.service                   not-found inactive dead    plymouth-start.service
+  post-boot.service                        loaded    active   exited  Post-Boot Actions
+  register-nix-paths.service               loaded    active   exited  register-nix-paths.service
+  reload-systemd-vconsole-setup.service    loaded    active   exited  Reset console on configuration changes
+  rescue.service                           loaded    inactive dead    Rescue Shell
+  resolvconf.service                       loaded    active   exited  resolvconf update
+  serial-getty@ttyS0.service               loaded    active   running Serial Getty on ttyS0
+  stalwart-cpu-preflight.service           loaded    active   exited  Verify x86-64-v2 CPU features before Stalwart (0.16 requirement)
+  stalwart-provision.service               loaded    active   exited  Stalwart Configuration Provisioning
+  stalwart.service                         loaded    active   running Stalwart Server
+  suid-sgid-wrappers.service               loaded    inactive dead    Create SUID/SGID Wrappers
+● syslog.service                           not-found inactive dead    syslog.service
+  systemd-ask-password-console.service     loaded    inactive dead    Dispatch Password Requests to Console
+  systemd-ask-password-wall.service        loaded    inactive dead    Forward Password Requests to Wall
+  systemd-boot-random-seed.service         loaded    inactive dead    Update Boot Loader Random Seed
+  systemd-fsck-root.service                loaded    active   exited  File System Check on Root Device
+  systemd-hibernate-clear.service          loaded    inactive dead    Clear Stale Hibernate Storage Info
+  systemd-hostnamed.service                loaded    inactive dead    Hostname Service
+● systemd-hwdb-update.service              not-found inactive dead    systemd-hwdb-update.service
+  systemd-importd.service                  loaded    inactive dead    Disk Image Download Service
+  systemd-journal-catalog-update.service   loaded    inactive dead    Rebuild Journal Catalog
+  systemd-journal-flush.service            loaded    active   exited  Flush Journal to Persistent Storage
+  systemd-journald.service                 loaded    active   running Journal Service
+  systemd-logind.service                   loaded    active   running User Login Management
+  systemd-machine-id-commit.service        loaded    inactive dead    Save Transient machine-id to Disk
+  systemd-machined.service                 loaded    inactive dead    Virtual Machine and Container Registration Service
+  systemd-modules-load.service             loaded    active   exited  Load Kernel Modules
+  systemd-oomd.service                     loaded    active   running Userspace Out-Of-Memory (OOM) Killer
+  systemd-pcrlogin@0.service               loaded    inactive dead    TPM NvPCR Measurement of User Record for UID 0
+● systemd-pcrnvdone.service                not-found inactive dead    systemd-pcrnvdone.service
+● systemd-pcrosseparator.service           not-found inactive dead    systemd-pcrosseparator.service
+● systemd-pcrphase-initrd.service          not-found inactive dead    systemd-pcrphase-initrd.service
+  systemd-pstore.service                   loaded    inactive dead    Platform Persistent Storage Archival
+● systemd-quotacheck-root.service          not-found inactive dead    systemd-quotacheck-root.service
+  systemd-random-seed.service              loaded    active   exited  Load/Save OS Random Seed
+  systemd-remount-fs.service               loaded    active   exited  Remount Root and Kernel File Systems
+  systemd-rfkill.service                   loaded    inactive dead    Load/Save RF Kill Switch Status
+  systemd-soft-reboot.service              loaded    inactive dead    Reboot System Userspace
+===ETC_UNITS
+/etc/systemd/system/:
+total 888
+dr-xr-xr-x 1 root root   12736 Jan  1  1970 .
+drwxrwxr-t 1 root nixbld    40 Dec 21 02:51 ..
+lrwxrwxrwx 1 root root      14 Jan  1  1970 autovt@.service -> getty@.service
+lrwxrwxrwx 1 root root      93 Jan  1  1970 basic.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/basic.target
+lrwxrwxrwx 1 root root     100 Jan  1  1970 blk-availability.service -> /nix/store/snnjmy722l35ilrb7zk28wid9xr8js28-lvm2-2.03.41/lib/systemd/system/blk-availability.service
+lrwxrwxrwx 1 root root      97 Jan  1  1970 bluetooth.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/bluetooth.target
+lrwxrwxrwx 1 root root     101 Jan  1  1970 boot-complete.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/boot-complete.target
+lrwxrwxrwx 1 root root      97 Jan  1  1970 capsule@.service -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/capsule@.service
+lrwxrwxrwx 1 root root      94 Jan  1  1970 capsule.slice -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/capsule.slice
+lrwxrwxrwx 1 root root       9 Jan  1  1970 console-getty.service -> /dev/null
+lrwxrwxrwx 1 root root     105 Jan  1  1970 container-getty@.service -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/container-getty@.service
+dr-xr-xr-x 1 root root      28 Jan  1  1970 container-getty@.service.d
+lrwxrwxrwx 1 root root     102 Jan  1  1970 cryptsetup-pre.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/cryptsetup-pre.target
+lrwxrwxrwx 1 root root      98 Jan  1  1970 cryptsetup.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/cryptsetup.target
+lrwxrwxrwx 1 root root      13 Jan  1  1970 ctrl-alt-del.target -> reboot.target
+lrwxrwxrwx 1 root root      97 Jan  1  1970 dbus-broker.service -> /nix/store/qs9kg107iavqwin0ccnbnzhbj8ih4v7p-dbus-broker-37/lib/systemd/system/dbus-broker.service
+dr-xr-xr-x 1 root root      28 Jan  1  1970 dbus-broker.service.d
+lrwxrwxrwx 1 root root      25 Jan  1  1970 dbus-org.freedesktop.hostname1.service -> systemd-hostnamed.service
+lrwxrwxrwx 1 root root      23 Jan  1  1970 dbus-org.freedesktop.import1.service -> systemd-importd.service
+lrwxrwxrwx 1 root root      23 Jan  1  1970 dbus-org.freedesktop.locale1.service -> systemd-localed.service
+lrwxrwxrwx 1 root root      22 Jan  1  1970 dbus-org.freedesktop.login1.service -> systemd-logind.service
+lrwxrwxrwx 1 root root      24 Jan  1  1970 dbus-org.freedesktop.machine1.service -> systemd-machined.service
+lrwxrwxrwx 1 root root      25 Jan  1  1970 dbus-org.freedesktop.portable1.service -> systemd-portabled.service
+lrwxrwxrwx 1 root root      25 Jan  1  1970 dbus-org.freedesktop.timedate1.service -> systemd-timedated.service
+lrwxrwxrwx 1 root root      19 Jan  1  1970 dbus.service -> dbus-broker.service
+dr-xr-xr-x 1 root root      28 Jan  1  1970 dbus.service.d
+lrwxrwxrwx 1 root root      86 Jan  1  1970 dbus.socket -> /nix/store/673jpmxvly15pxm0wnp6iwx5lny9lvrr-dbus-1.16.4/etc/systemd/system/dbus.socket
+lrwxrwxrwx 1 root root     100 Jan  1  1970 debug-shell.service -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/debug-shell.service
+lrwxrwxrwx 1 root root      17 Jan  1  1970 default.target -> multi-user.target
+dr-xr-xr-x 1 root root      46 Jan  1  1970 default.target.wants
+lrwxrwxrwx 1 root root     100 Jan  1  1970 dev-hugepages.mount -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/dev-hugepages.mount
+lrwxrwxrwx 1 root root      97 Jan  1  1970 dev-mqueue.mount -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/dev-mqueue.mount
+lrwxrwxrwx 1 root root      78 Jan  1  1970 dhcpcd.service -> /nix/store/rwjaz2pxs7bc1qqy5pjf31z87b1h0lpl-unit-dhcpcd.service/dhcpcd.service
+lrwxrwxrwx 1 root root      98 Jan  1  1970 emergency.service -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/emergency.service
+lrwxrwxrwx 1 root root      97 Jan  1  1970 emergency.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/emergency.target
+lrwxrwxrwx 1 root root      92 Jan  1  1970 exit.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/exit.target
+lrwxrwxrwx 1 root root     101 Jan  1  1970 factory-reset.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/factory-reset.target
+dr-xr-xr-x 1 root root      74 Jan  1  1970 factory-reset.target.wants
+lrwxrwxrwx 1 root root      93 Jan  1  1970 final.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/final.target
+lrwxrwxrwx 1 root root      82 Jan  1  1970 firewall.service -> /nix/store/kqwqzzv8p02kivfh22nkr48wq5zdvpsp-unit-firewall.service/firewall.service
+lrwxrwxrwx 1 root root     107 Jan  1  1970 first-boot-complete.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/first-boot-complete.target
+lrwxrwxrwx 1 root root      68 Jan  1  1970 fs.target -> /nix/store/n7zrrg8wlnbj8q2is42mymhqb3iwbljq-unit-fs.target/fs.target
+lrwxrwxrwx 1 root root      99 Jan  1  1970 fstrim.service -> /nix/store/2ifqxac9bqngg0i6xvg5cd6817imi0q5-util-linux-2.42.4-bin/lib/systemd/system/fstrim.service
+lrwxrwxrwx 1 root root      97 Jan  1  1970 fstrim.timer -> /nix/store/2ifqxac9bqngg0i6xvg5cd6817imi0q5-util-linux-2.42.4-bin/lib/systemd/system/fstrim.timer
+dr-xr-xr-x 1 root root      28 Jan  1  1970 fstrim.timer.d
+lrwxrwxrwx 1 root root     112 Jan  1  1970 generate-shutdown-ramfs.service -> /nix/store/hs29jwcqbplk7ixd58xwi0nn4gm26man-unit-generate-shutdown-ramfs.service/generate-shutdown-ramfs.service
+lrwxrwxrwx 1 root root      97 Jan  1  1970 getty-pre.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/getty-pre.target
+lrwxrwxrwx 1 root root      95 Jan  1  1970 getty@.service -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/getty@.service
+dr-xr-xr-x 1 root root      28 Jan  1  1970 getty@.service.d
+lrwxrwxrwx 1 root root      93 Jan  1  1970 getty.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/getty.target
+dr-xr-xr-x 1 root root      28 Jan  1  1970 getty.target.d
+lrwxrwxrwx 1 root root      97 Jan  1  1970 graphical.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/graphical.target
+lrwxrwxrwx 1 root root      92 Jan  1  1970 halt.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/halt.target
+lrwxrwxrwx 1 root root      97 Jan  1  1970 hibernate.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/hibernate.target
+lrwxrwxrwx 1 root root     100 Jan  1  1970 hybrid-sleep.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/hybrid-sleep.target
+lrwxrwxrwx 1 root root      93 Jan  1  1970 kexec.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/kexec.target
+dr-xr-xr-x 1 root root      42 Jan  1  1970 kexec.target.wants
+lrwxrwxrwx 1 root root      72 Jan  1  1970 keys.target -> /nix/store/rjqbxfymp98xq0jsswwfpbplnwznaimh-unit-keys.target/keys.target
+lrwxrwxrwx 1 root root     106 Jan  1  1970 kmod-static-nodes.service -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/kmod-static-nodes.service
+dr-xr-xr-x 1 root root      28 Jan  1  1970 kmod-static-nodes.service.d
+lrwxrwxrwx 1 root root     112 Jan  1  1970 lastlog2-import.service -> /nix/store/lz2prqswzmrpvw3dixq19vpsk9kzm0v5-util-linux-2.42.4-lastlog/lib/systemd/system/lastlog2-import.service
+dr-xr-xr-x 1 root root      28 Jan  1  1970 lastlog2-import.service.d
+lrwxrwxrwx 1 root root      90 Jan  1  1970 linger-users.service -> /nix/store/f22c4qv3cn09jc0c1pnkgp3msricipyn-unit-linger-users.service/linger-users.service
+lrwxrwxrwx 1 root root     100 Jan  1  1970 local-fs-pre.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/local-fs-pre.target
+lrwxrwxrwx 1 root root      96 Jan  1  1970 local-fs.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/local-fs.target
+dr-xr-xr-x 1 root root      28 Jan  1  1970 local-fs.target.d
+dr-xr-xr-x 1 root root       0 Jan  1  1970 local-fs.target.wants
+lrwxrwxrwx 1 root root     104 Jan  1  1970 logrotate-checkconf.service -> /nix/store/yl1r3wgqhfcmwzxdhpi4wdvv4xcx70if-unit-logrotate-checkconf.service/logrotate-checkconf.service
+lrwxrwxrwx 1 root root      84 Jan  1  1970 logrotate.service -> /nix/store/b103ngl9r8nqg6pcnsqlx0aj63cwf4r5-unit-logrotate.service/logrotate.service
+lrwxrwxrwx 1 root root      80 Jan  1  1970 logrotate.timer -> /nix/store/50wv6ym6addma1k53j7cfcvz33040h2n-unit-logrotate.timer/logrotate.timer
+lrwxrwxrwx 1 root root      99 Jan  1  1970 lvm-devices-import.path -> /nix/store/snnjmy722l35ilrb7zk28wid9xr8js28-lvm2-2.03.41/lib/systemd/system/lvm-devices-import.path
+lrwxrwxrwx 1 root root     102 Jan  1  1970 lvm-devices-import.service -> /nix/store/snnjmy722l35ilrb7zk28wid9xr8js28-lvm2-2.03.41/lib/systemd/system/lvm-devices-import.service
+lrwxrwxrwx 1 root root      94 Jan  1  1970 machine.slice -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/machine.slice
+lrwxrwxrwx 1 root root      96 Jan  1  1970 machines.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/machines.target
+lrwxrwxrwx 1 root root      98 Jan  1  1970 modprobe@.service -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/modprobe@.service
+dr-xr-xr-x 1 root root      28 Jan  1  1970 modprobe@.service.d
+lrwxrwxrwx 1 root root      98 Jan  1  1970 multi-user.target -> /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/example/systemd/system/multi-user.target
+dr-xr-xr-x 1 root root      28 Jan  1  1970 multi-user.target.d
+===NDJSON_INFO
+   9 2398 /nix/store/1dj67cwni8fmnjkv13dq7vs1bzacwmql-stalwart-provision.ndjson
+{"@type":"update","object":"DnsResolver","value":{"@type":"Cloudflare"}}
+{"@type":"update","object":"SpamPyzor","value":{"enable":false}}
+{"@type":"upsert","matchOn":null,"object":"Domain","scope":null,"value":{"domain":{"catchAllAddress":"catchall@mail.demo.test","certificateManagement":{"@type":"Manual"},"dkimManagement":{"@type":"Manual"},"dnsManagement":{"@type":"Manual"},"name":"mail.demo.test"}}}
+{"@type":"update","object":"SystemSettings","value":{"defaultDomainId":"#domain","defaultHostname":"mail.demo.test"}}
+{"@type":"reconcile","matchOn":["name"],"object":"Account","scope":null,"value":{"catchall":{"@type":"User","domainId":"#domain","name":"catchall","roles":{"@type":"User"}},"demo":{"@type":"User","credentials":{"0":{"@type":"Password","secret":"demo-nixemail-2026"}},"domainId":"#domain","name":"demo","roles":{"@type":"User"}}}}
+{"@type":"reconcile","matchOn":["name"],"object":"NetworkListener","scope":null,"value":{"http":{"bind":{"0.0.0.0:8080":true},"name":"http","protocol":"http","useTls":false},"imaps":{"bind":{"[::]:993":true},"implicitTls":true,"name":"imaps","protocol":"imap"},"smtp":{"bind":{"[::]:25":true},"name":"smtp","protocol":"smtp"},"submission":{"bind":{"[::]:587":true},"name":"submission","protocol":"smtp"},"submissions":{"bind":{"[::]:465":true},"implicitTls":true,"name":"submissions","protocol":"smtp"}}}
+{"@type":"reconcile","matchOn":["name"],"object":"SpamDnsblServer","scope":null,"value":{}}
+{"@type":"reconcile","matchOn":"*","object":"Trac
+===GREP_PARSEDMARC_NDJSON
+0
+===VARLIB
+total 44
+drwxr-xr-x 10 root     root     4096 Dec 21 03:00 .
+drwxr-xr-x  9 root     root     4096 Dec  4 21:43 ..
+drwxr-xr-x  2 dhcpcd   dhcpcd   4096 Dec  4 21:43 dhcpcd
+drwxr-xr-x  2 root     root     4096 Dec 21 02:51 lastlog
+-rw-r-----  1 root     root       95 Dec 21 03:00 logrotate.status
+drwx------  2 root     root     4096 Dec  4 21:43 machines
+drwxr-xr-x  2 root     root     4096 Dec 21 02:51 nixos
+drwx------  2 root     root     4096 Dec  4 21:43 portables
+drwx------  2 root     root     4096 Dec  4 21:43 private
+drwxr-xr-x  3 stalwart stalwart 4096 Dec  4 21:43 stalwart
+drwxr-xr-x  7 root     root     4096 Dec  4 21:43 systemd

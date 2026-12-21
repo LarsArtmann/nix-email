@@ -1,0 +1,62 @@
+key (UTF-8 bytes, len=41): phase0-throwaway-demo-hmac-key-2026-12-21
+captures: 5
+
+=== capture 0001 file=0001.request body_len=696 ===
+X-Signature observed : Xt21H6b/Z2PybSTFdaa9qVo0usjGbIEzfjge4kxAPk4=
+X-Signature computed : Xt21H6b/Z2PybSTFdaa9qVo0usjGbIEzfjge4kxAPk4=
+signature match      : True
+events: 2
+  id=1797823211072 len=13 createdAt=2026-12-21T03:20:11Z type=delivery.attempt-start keys=['from', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=17978232111365 len=14 createdAt=2026-12-21T03:20:11Z type=queue.authenticated-message-queued keys=['expires', 'from', 'listenerId', 'localPort', 'nextDsn', 'nextRetry', 'queueId', 'remoteIp', 'remotePort', 'size', 'spanId', 'to']
+
+=== capture 0002 file=0002.request body_len=6648 ===
+X-Signature observed : Z84/CTM4PY/6oNmSELSA2F09DUATWLzdY4An8XGhafE=
+X-Signature computed : Z84/CTM4PY/6oNmSELSA2F09DUATWLzdY4An8XGhafE=
+signature match      : True
+events: 20
+  id=1797823211279 len=13 createdAt=2026-12-21T03:20:11Z type=delivery.delivered keys=['code', 'details', 'elapsed', 'from', 'hostname', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=1797823211383 len=13 createdAt=2026-12-21T03:20:11Z type=delivery.dsn-success keys=['code', 'details', 'from', 'hostname', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=1797823211475 len=13 createdAt=2026-12-21T03:20:11Z type=delivery.completed keys=['elapsed', 'from', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=17978232125365 len=14 createdAt=2026-12-21T03:20:12Z type=queue.authenticated-message-queued keys=['expires', 'from', 'listenerId', 'localPort', 'nextDsn', 'nextRetry', 'queueId', 'remoteIp', 'remotePort', 'size', 'spanId', 'to']
+  id=1797823212672 len=13 createdAt=2026-12-21T03:20:12Z type=delivery.attempt-start keys=['from', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=17978232127104 len=14 createdAt=2026-12-21T03:20:12Z type=delivery.rcpt-to-rejected keys=['code', 'details', 'elapsed', 'from', 'hostname', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=1797823212882 len=13 createdAt=2026-12-21T03:20:12Z type=delivery.dsn-perm-fail keys=['details', 'from', 'hostname', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=17978232129363 len=14 createdAt=2026-12-21T03:20:12Z type=queue.dsn-queued keys=['expires', 'from', 'nextDsn', 'nextRetry', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=17978232121075 len=14 createdAt=2026-12-21T03:20:12Z type=delivery.completed keys=['elapsed', 'from', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=17978232121172 len=14 createdAt=2026-12-21T03:20:12Z type=delivery.attempt-start keys=['from', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=179782321212267 len=15 createdAt=2026-12-21T03:20:12Z type=message-ingest.ham keys=['accountId', 'blobId', 'changeId', 'documentId', 'elapsed', 'from', 'id', 'mailboxId', 'messageId', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=17978232121383 len=14 createdAt=2026-12-21T03:20:12Z type=delivery.dsn-success keys=['code', 'details', 'from', 'hostname', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=17978232121475 len=14 createdAt=2026-12-21T03:20:12Z type=delivery.completed keys=['elapsed', 'from', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=179782321215365 len=15 createdAt=2026-12-21T03:20:12Z type=queue.authenticated-message-queued keys=['expires', 'from', 'listenerId', 'localPort', 'nextDsn', 'nextRetry', 'queueId', 'remoteIp', 'remotePort', 'size', 'spanId', 'to']
+  id=17978232121672 len=14 createdAt=2026-12-21T03:20:12Z type=delivery.attempt-start keys=['from', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=179782321217365 len=15 createdAt=2026-12-21T03:20:12Z type=queue.authenticated-message-queued keys=['expires', 'from', 'listenerId', 'localPort', 'nextDsn', 'nextRetry', 'queueId', 'remoteIp', 'remotePort', 'size', 'spanId', 'to']
+  id=17978232121872 len=14 createdAt=2026-12-21T03:20:12Z type=delivery.attempt-start keys=['from', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=179782321219267 len=15 createdAt=2026-12-21T03:20:12Z type=message-ingest.ham keys=['accountId', 'blobId', 'changeId', 'documentId', 'elapsed', 'from', 'id', 'mailboxId', 'messageId', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=17978232122083 len=14 createdAt=2026-12-21T03:20:12Z type=delivery.dsn-success keys=['code', 'details', 'from', 'hostname', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=17978232122175 len=14 createdAt=2026-12-21T03:20:12Z type=delivery.completed keys=['elapsed', 'from', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+
+=== capture 0003 file=0003.request body_len=368 ===
+X-Signature observed : Dk/s7Baasz5k2ZEJqcdyBfk7SUR1kPp9MNKKRiqTg1E=
+X-Signature computed : Dk/s7Baasz5k2ZEJqcdyBfk7SUR1kPp9MNKKRiqTg1E=
+signature match      : True
+events: 1
+  id=179782322222369 len=15 createdAt=2026-12-21T03:20:22Z type=queue.rescheduled keys=['expires', 'from', 'nextDsn', 'nextRetry', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+
+=== capture 0004 file=0004.request body_len=439 ===
+X-Signature observed : 7x3l95t9G21XF1h6mpaIFmUw29mRaj1L05I5P94NkQM=
+X-Signature computed : 7x3l95t9G21XF1h6mpaIFmUw29mRaj1L05I5P94NkQM=
+signature match      : True
+events: 1
+  id=179782323023365 len=15 createdAt=2026-12-21T03:20:30Z type=queue.authenticated-message-queued keys=['expires', 'from', 'listenerId', 'localPort', 'nextDsn', 'nextRetry', 'queueId', 'remoteIp', 'remotePort', 'size', 'spanId', 'to']
+
+=== capture 0005 file=0005.request body_len=1306 ===
+X-Signature observed : 9i/PincHXHkLcECiJfPZW622+iGXN5x5msqz9lC4aTU=
+X-Signature computed : 9i/PincHXHkLcECiJfPZW622+iGXN5x5msqz9lC4aTU=
+signature match      : True
+events: 4
+  id=17978232302472 len=14 createdAt=2026-12-21T03:20:30Z type=delivery.attempt-start keys=['from', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=179782323025267 len=15 createdAt=2026-12-21T03:20:30Z type=message-ingest.ham keys=['accountId', 'blobId', 'changeId', 'documentId', 'elapsed', 'from', 'id', 'mailboxId', 'messageId', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=17978232302683 len=14 createdAt=2026-12-21T03:20:30Z type=delivery.dsn-success keys=['code', 'details', 'from', 'hostname', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+  id=17978232302775 len=14 createdAt=2026-12-21T03:20:30Z type=delivery.completed keys=['elapsed', 'from', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+
+RESULT: ALL SIGNATURES VERIFIED

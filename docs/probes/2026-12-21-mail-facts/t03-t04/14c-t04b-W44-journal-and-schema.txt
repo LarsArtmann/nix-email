@@ -1,0 +1,20 @@
+===JOURNAL_SINCE_0313_50
+2026-12-21T03:13:51+00:00 demo stalwart[1228]: Queued message for delivery
+2026-12-21T03:13:51+00:00 demo stalwart[1228]: Possible spam message ingested
+2026-12-21T03:13:51+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:13:51+00:00 demo stalwart[1228]: Delivery completed
+===DESCRIBE_ALL_SMTP
+BlockedSender           A sender whose mail goes to the Junk folder.
+MtaExtensions           Configures SMTP protocol extensions offered to clients. (singleton)
+MtaInboundSession       Configures inbound SMTP session timeouts and transfer limits. (singleton)
+MtaInboundThrottle      Defines an inbound rate limit rule for SMTP connections.
+MtaStageAuth            Configures SMTP authentication requirements and error handling. (singleton)
+MtaStageConnect         Configures SMTP connection greeting and hostname settings. (singleton)
+MtaStageData            Configures message processing rules for the SMTP DATA stage. (singleton)
+MtaStageMail            Configures MAIL FROM stage processing and sender validation. (singleton)
+ReportSettings          Configures inbound report analysis and outbound report settings. (singleton)
+SafeSender              A trusted sender whose mail is not moved to the Junk folder.
+SenderAuth              Configures sender authentication verification including DKIM, SPF, DMARC, and ARC. (singleton)
+===DESCRIBE_SMTP_SETTINGS
+unknown object or enum: SmtpInboundSettings
+error: no object or enum named `SmtpInboundSettings`

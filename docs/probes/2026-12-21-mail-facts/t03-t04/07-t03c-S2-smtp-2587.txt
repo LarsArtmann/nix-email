@@ -1,0 +1,95 @@
+# phase0 SMTP probe t03c-S2-auth
+# target 127.0.0.1:2587 user=demo@mail.demo.test from=demo@mail.demo.test rcpt=postmaster@mail.demo.test
+S: 220 mail.demo.test Stalwart ESMTP at your service
+C: EHLO phase0.probe
+S: 250-mail.demo.test you had me at EHLO
+S: 250-STARTTLS
+S: 250-SMTPUTF8
+S: 250-SIZE 104857600
+S: 250-REQUIRETLS
+S: 250-PIPELINING
+S: 250-NO-SOLICITING
+S: 250-ENHANCEDSTATUSCODES
+S: 250-CHUNKING
+S: 250-BINARYMIME
+S: 250 8BITMIME
+C: STARTTLS
+S: 220 2.0.0 Ready to start TLS.
+C: EHLO phase0.probe
+S: 250-mail.demo.test you had me at EHLO
+S: 250-SMTPUTF8
+S: 250-SIZE 104857600
+S: 250-REQUIRETLS
+S: 250-PIPELINING
+S: 250-NO-SOLICITING
+S: 250-ENHANCEDSTATUSCODES
+S: 250-CHUNKING
+S: 250-BINARYMIME
+S: 250-AUTH PLAIN LOGIN XOAUTH2 OAUTHBEARER
+S: 250 8BITMIME
+C: AUTH PLAIN AGRlbW9AbWFpbC5kZW1vLnRlc3QAZGVtby1uaXhlbWFpbC0yMDI2
+S: 235 2.7.0 Authentication succeeded.
+C: MAIL FROM:<demo@mail.demo.test>
+S: 250 2.1.0 OK
+C: RCPT TO:<postmaster@mail.demo.test>
+S: 250 2.1.5 OK
+C: DATA
+S: 354 Start mail input; end with <CRLF>.<CRLF>
+C> From: DMARC Reporter <dmarc@example.net>
+C> To: reports@mail.demo.test
+C> Subject: Report domain: example.net Submitter: phase0
+C> Message-ID: <phase0-dmarc-report-1@example.net>
+C> MIME-Version: 1.0
+C> Content-Type: multipart/mixed; boundary="phase0-boundary"
+C> 
+C> --phase0-boundary
+C> Content-Type: text/plain; charset=utf-8
+C> 
+C> phase0 report-consumed probe
+C> --phase0-boundary
+C> Content-Type: application/xml; name="phase0-report.xml"
+C> Content-Disposition: attachment; filename="phase0-report.xml"
+C> Content-Transfer-Encoding: 8bit
+C> 
+C> <?xml version="1.0" encoding="UTF-8"?>
+C> <feedback>
+C>   <version>1.0</version>
+C>   <report_metadata>
+C>     <org_name>phase0</org_name>
+C>     <email>dmarc@example.net</email>
+C>     <report_id>phase0-report-1</report_id>
+C>     <date_range><begin>1700000000</begin><end>1700086400</end></date_range>
+C>   </report_metadata>
+C>   <policy_published>
+C>     <domain>example.net</domain>
+C>     <adkim>r</adkim>
+C>     <aspf>r</aspf>
+C>     <p>none</p>
+C>     <sp>none</sp>
+C>     <pct>100</pct>
+C>   </policy_published>
+C>   <record>
+C>     <row>
+C>       <source_ip>192.0.2.1</source_ip>
+C>       <count>1</count>
+C>       <policy_evaluated>
+C>         <disposition>none</disposition>
+C>         <dkim>pass</dkim>
+C>         <spf>pass</spf>
+C>       </policy_evaluated>
+C>     </row>
+C>     <identifiers>
+C>       <header_from>example.net</header_from>
+C>     </identifiers>
+C>     <auth_results>
+C>       <dkim><domain>example.net</domain><result>pass</result></dkim>
+C>       <spf><domain>example.net</domain><result>pass</result></spf>
+C>     </auth_results>
+C>   </record>
+C> </feedback>
+C> --phase0-boundary--
+C> .
+C> 
+S: 250 2.0.0 Message queued with id 4d163bd4c000800.
+C: QUIT
+S: 221 2.0.0 Bye.

@@ -1,0 +1,63 @@
+===QUERY_HELP
+Query objects with optional filters
+
+Usage: stalwart-cli query [OPTIONS] <OBJECT>
+
+Arguments:
+  <OBJECT>  Object name (with or without the x: prefix)
+
+Options:
+      --url <URL>              Server endpoint (e.g. https://mail.example.com) [env: STALWART_URL=http://127.0.0.1:8080]
+      --where <FILTER>         Filter (repeatable). Syntax: field=value, field>=value, field<=value, field>value, field<value
+      --fields <FIELDS>        Comma-separated list of properties to return in each result
+      --user <USER>            Basic-auth username [env: STALWART_USER=admin]
+      --json                   Output JSON instead of human-readable text
+      --password <PASSWORD>    Basic-auth password (prompted if absent and stdin is a TTY) [env: STALWART_PASSWORD]
+      --api-key <API_KEY>      Bearer token (mutually exclusive with --user) [env: STALWART_TOKEN]
+      --auth <AUTH>            Login method when no API key or user is given (default: stored session, else device flow when the server supports it; the CLI needs a terminal on stderr) [env: STALWART_AUTH=] [possible values: device, basic]
+      --client-id <CLIENT_ID>  OAuth client id for the device flow (registered with Stalwart or the external identity provider) [env: STALWART_CLIENT_ID=]
+  -k, --insecure               Skip TLS certificate verification
+      --no-color               Disable ANSI color output
+      --debug                  Print HTTP request/response diagnostics to stderr
+  -h, --help                   Print help
+===GET_HELP
+Fetch a single object by id
+
+Usage: stalwart-cli get [OPTIONS] <OBJECT> [ID]
+
+Arguments:
+  <OBJECT>  Object name (with or without the x: prefix)
+  [ID]      Object id (omit for singletons; literal "singleton" is also accepted)
+
+Options:
+      --fields <FIELDS>        Comma-separated list of properties to return (omit to fetch all)
+      --url <URL>              Server endpoint (e.g. https://mail.example.com) [env: STALWART_URL=http://127.0.0.1:8080]
+      --json                   Output JSON instead of human-readable text
+      --user <USER>            Basic-auth username [env: STALWART_USER=admin]
+      --password <PASSWORD>    Basic-auth password (prompted if absent and stdin is a TTY) [env: STALWART_PASSWORD]
+      --api-key <API_KEY>      Bearer token (mutually exclusive with --user) [env: STALWART_TOKEN]
+      --auth <AUTH>            Login method when no API key or user is given (default: stored session, else device flow when the server supports it; the CLI needs a terminal on stderr) [env: STALWART_AUTH=] [possible values: device, basic]
+      --client-id <CLIENT_ID>  OAuth client id for the device flow (registered with Stalwart or the external identity provider) [env: STALWART_CLIENT_ID=]
+  -k, --insecure               Skip TLS certificate verification
+      --no-color               Disable ANSI color output
+      --debug                  Print HTTP request/response diagnostics to stderr
+  -h, --help                   Print help
+===DESCRIBE_HELP
+Describe objects and enums from the schema
+
+Usage: stalwart-cli describe [OPTIONS] [NAME]
+
+Arguments:
+  [NAME]  Object or enum name (with or without x: prefix). Omit to list all objects
+
+Options:
+      --url <URL>              Server endpoint (e.g. https://mail.example.com) [env: STALWART_URL=http://127.0.0.1:8080]
+      --user <USER>            Basic-auth username [env: STALWART_USER=admin]
+      --password <PASSWORD>    Basic-auth password (prompted if absent and stdin is a TTY) [env: STALWART_PASSWORD]
+      --api-key <API_KEY>      Bearer token (mutually exclusive with --user) [env: STALWART_TOKEN]
+      --auth <AUTH>            Login method when no API key or user is given (default: stored session, else device flow when the server supports it; the CLI needs a terminal on stderr) [env: STALWART_AUTH=] [possible values: device, basic]
+      --client-id <CLIENT_ID>  OAuth client id for the device flow (registered with Stalwart or the external identity provider) [env: STALWART_CLIENT_ID=]
+  -k, --insecure               Skip TLS certificate verification
+      --no-color               Disable ANSI color output
+      --debug                  Print HTTP request/response diagnostics to stderr
+  -h, --help                   Print help

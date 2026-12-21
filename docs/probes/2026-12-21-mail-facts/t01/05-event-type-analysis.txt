@@ -1,0 +1,100 @@
+BODY 0001.body top_keys=['events'] events=2
+BODY 0002.body top_keys=['events'] events=20
+BODY 0003.body top_keys=['events'] events=1
+BODY 0004.body top_keys=['events'] events=1
+BODY 0005.body top_keys=['events'] events=4
+
+TOTAL events: 28
+
+EVENT TYPE SUMMARY
+- delivery.attempt-start: count=6
+    event_keys=['createdAt', 'data', 'id', 'type']
+    data_keys=['from', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+    event_id: JSON string decimal digits, len observed [13, 14], first 10 digits == unix seconds of createdAt: True
+    data.queueId present: True; type=['int']
+      0001.body events[0].data.queueId=347169277907834368 to=['t01a@accept.route.test'] id=1797823211072
+      0002.body events[4].data.queueId=347169278165784576 to=['t01b@reject.route.test'] id=1797823212672
+      0002.body events[9].data.queueId=347169278260156928 to=['demo@mail.demo.test'] id=17978232121172
+      0002.body events[14].data.queueId=347169278434221056 to=['t01c@defer.route.test'] id=17978232121672
+      0002.body events[16].data.queueId=347169278698462720 to=['catchall@mail.demo.test'] id=17978232121872
+      0005.body events[0].data.queueId=347169316612874240 to=['catchall@mail.demo.test'] id=17978232302472
+- delivery.completed: count=5
+    event_keys=['createdAt', 'data', 'id', 'type']
+    data_keys=['elapsed', 'from', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+    event_id: JSON string decimal digits, len observed [13, 14], first 10 digits == unix seconds of createdAt: True
+    data.queueId present: True; type=['int']
+      0002.body events[2].data.queueId=347169277907834368 to=['t01a@accept.route.test'] id=1797823211475
+      0002.body events[8].data.queueId=347169278165784576 to=['t01b@reject.route.test'] id=17978232121075
+      0002.body events[12].data.queueId=347169278260156928 to=['demo@mail.demo.test'] id=17978232121475
+      0002.body events[19].data.queueId=347169278698462720 to=['catchall@mail.demo.test'] id=17978232122175
+      0005.body events[3].data.queueId=347169316612874240 to=['catchall@mail.demo.test'] id=17978232302775
+- delivery.delivered: count=1
+    event_keys=['createdAt', 'data', 'id', 'type']
+    data_keys=['code', 'details', 'elapsed', 'from', 'hostname', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+    event_id: JSON string decimal digits, len observed [13], first 10 digits == unix seconds of createdAt: True
+    data.queueId present: True; type=['int']
+      0002.body events[0].data.queueId=347169277907834368 to=t01a@accept.route.test id=1797823211279
+- delivery.dsn-perm-fail: count=1
+    event_keys=['createdAt', 'data', 'id', 'type']
+    data_keys=['details', 'from', 'hostname', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+    event_id: JSON string decimal digits, len observed [13], first 10 digits == unix seconds of createdAt: True
+    data.queueId present: True; type=['int']
+      0002.body events[6].data.queueId=347169278165784576 to=t01b@reject.route.test id=1797823212882
+- delivery.dsn-success: count=4
+    event_keys=['createdAt', 'data', 'id', 'type']
+    data_keys=['code', 'details', 'from', 'hostname', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+    event_id: JSON string decimal digits, len observed [13, 14], first 10 digits == unix seconds of createdAt: True
+    data.queueId present: True; type=['int']
+      0002.body events[1].data.queueId=347169277907834368 to=t01a@accept.route.test id=1797823211383
+      0002.body events[11].data.queueId=347169278260156928 to=demo@mail.demo.test id=17978232121383
+      0002.body events[18].data.queueId=347169278698462720 to=catchall@mail.demo.test id=17978232122083
+      0005.body events[2].data.queueId=347169316612874240 to=catchall@mail.demo.test id=17978232302683
+- delivery.rcpt-to-rejected: count=1
+    event_keys=['createdAt', 'data', 'id', 'type']
+    data_keys=['code', 'details', 'elapsed', 'from', 'hostname', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+    event_id: JSON string decimal digits, len observed [14], first 10 digits == unix seconds of createdAt: True
+    data.queueId present: True; type=['int']
+      0002.body events[5].data.queueId=347169278165784576 to=t01b@reject.route.test id=17978232127104
+- message-ingest.ham: count=3
+    event_keys=['createdAt', 'data', 'id', 'type']
+    data_keys=['accountId', 'blobId', 'changeId', 'documentId', 'elapsed', 'from', 'id', 'mailboxId', 'messageId', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+    event_id: JSON string decimal digits, len observed [15], first 10 digits == unix seconds of createdAt: True
+    data.queueId present: True; type=['int']
+      0002.body events[10].data.queueId=347169278260156928 to=['demo@mail.demo.test'] id=179782321212267
+      0002.body events[17].data.queueId=347169278698462720 to=['catchall@mail.demo.test'] id=179782321219267
+      0005.body events[1].data.queueId=347169316612874240 to=['catchall@mail.demo.test'] id=179782323025267
+- queue.authenticated-message-queued: count=5
+    event_keys=['createdAt', 'data', 'id', 'type']
+    data_keys=['expires', 'from', 'listenerId', 'localPort', 'nextDsn', 'nextRetry', 'queueId', 'remoteIp', 'remotePort', 'size', 'spanId', 'to']
+    event_id: JSON string decimal digits, len observed [14, 15], first 10 digits == unix seconds of createdAt: True
+    data.queueId present: True; type=['int']
+      0001.body events[1].data.queueId=347169277907834368 to=['t01a@accept.route.test'] id=17978232111365
+      0002.body events[3].data.queueId=347169278165784576 to=['t01b@reject.route.test'] id=17978232125365
+      0002.body events[13].data.queueId=347169278434221056 to=['t01c@defer.route.test'] id=179782321215365
+      0002.body events[15].data.queueId=347169278698462720 to=['catchall@mail.demo.test'] id=179782321217365
+      0004.body events[0].data.queueId=347169316612874240 to=['catchall@mail.demo.test'] id=179782323023365
+- queue.dsn-queued: count=1
+    event_keys=['createdAt', 'data', 'id', 'type']
+    data_keys=['expires', 'from', 'nextDsn', 'nextRetry', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+    event_id: JSON string decimal digits, len observed [14], first 10 digits == unix seconds of createdAt: True
+    data.queueId present: True; type=['int']
+      0002.body events[7].data.queueId=347169278260156928 to=['demo@mail.demo.test'] id=17978232129363
+- queue.rescheduled: count=1
+    event_keys=['createdAt', 'data', 'id', 'type']
+    data_keys=['expires', 'from', 'nextDsn', 'nextRetry', 'queueId', 'queueName', 'size', 'spanId', 'to', 'total']
+    event_id: JSON string decimal digits, len observed [15], first 10 digits == unix seconds of createdAt: True
+    data.queueId present: True; type=['int']
+      0003.body events[0].data.queueId=347169278434221056 to=['t01c@defer.route.test'] id=179782322222369
+
+SMTP-REPLY QUEUE ID <-> WEBHOOK data.queueId
+t01a@accept.route.test smtp_id=4d1649e6ea01600 decimal=347169277907834368 file=0001.body event_indexes=[0, 1] all_match=True
+t01b@reject.route.test smtp_id=4d1649e7e001800 decimal=347169278165784576 file=0002.body event_indexes=[3, 4, 5, 6, 8] all_match=True
+t01c@defer.route.test smtp_id=4d1649e8e001c00 decimal=347169278434221056 file=0002.body event_indexes=[13, 14] all_match=True
+t01c@defer.route.test smtp_id=4d1649e8e001c00 decimal=347169278434221056 file=0003.body event_indexes=[0] all_match=True
+t01d@mail.demo.test smtp_id=4d1649e9dc01e00 decimal=347169278698462720 file=0002.body event_indexes=[15, 16, 17, 18, 19] all_match=True
+t01d+t01e@mail.demo.test smtp_id=4d164a771a02000 decimal=347169316612874240 file=0004.body event_indexes=[0] all_match=True
+t01d+t01e@mail.demo.test smtp_id=4d164a771a02000 decimal=347169316612874240 file=0005.body event_indexes=[0, 1, 2, 3] all_match=True
+
+W45 LOCAL INGEST JSON PATHS
+0002.body $.events[17].type=message-ingest.ham $.events[17].data.queueId=347169278698462720 $.events[17].data.messageId=phase0-t01d@mail.demo.test $.events[17].data.to=['catchall@mail.demo.test']
+0005.body $.events[1].type=message-ingest.ham $.events[1].data.queueId=347169316612874240 $.events[1].data.messageId=phase0-t01de@mail.demo.test $.events[1].data.to=['catchall@mail.demo.test']

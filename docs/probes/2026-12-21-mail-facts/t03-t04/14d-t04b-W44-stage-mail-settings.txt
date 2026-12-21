@@ -1,0 +1,31 @@
+===MTA_STAGE_MAIL_DESC
+MtaStageMail (singleton)
+  Configures MAIL FROM stage processing and sender validation.
+
+Fields
+  isSenderAllowed  Expression object
+      Expression that returns true when the sender is allowed to send
+  rewrite          Expression object
+      Expression to rewrite the sender address
+  script           Expression object
+      Which Sieve script to run after the client sends a MAIL command
+===MTA_STAGE_MAIL_VALUE
+{"isSenderAllowed":{"match":{},"else":"!is_empty(authenticated_as) || !key_exists('spam-block', sender_domain)"},"rewrite":{"match":{},"else":"false"},"script":{"match":{},"else":"false"},"id":"singleton"}
+
+===MTA_STAGE_AUTH_DESC
+MtaStageAuth (singleton)
+  Configures SMTP authentication requirements and error handling.
+
+Fields
+  maxFailures      Expression object
+      Maximum number of authentication errors allowed before the session is disconnected
+  mustMatchSender  Expression object
+      Specifies whether the authenticated user or any of their associated e-mail addresses must match the sender of the email message
+  require          Expression object
+      Specifies whether authentication is necessary to send email messages
+  saslMechanisms   Expression object
+      A list of SASL authentication mechanisms offered to clients, or an empty list to disable authentication. Stalwart supports PLAIN, LOGIN, OAUTHBEARER and XOAUTH2. OAUTHBEARER and XOAUTH2 are never offered on connections without TLS, whatever this expression returns.
+  waitOnFail       Expression object
+      Time interval to wait after an authentication failure
+===MTA_STAGE_AUTH_VALUE
+{"maxFailures":{"match":{},"else":"3"},"waitOnFail":{"match":{},"else":"5s"},"saslMechanisms":{"match":{"0":{"if":"local_port != 25 && is_tls","then":"[plain, login, oauthbearer, xoauth2]"}},"else":"false"},"mustMatchSender":{"match":{},"else":"true"},"require":{"match":{},"else":"local_port != 25"},"id":"singleton"}

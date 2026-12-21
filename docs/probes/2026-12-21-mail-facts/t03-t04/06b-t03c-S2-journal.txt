@@ -1,0 +1,10 @@
+Mon Dec 21 03:12:22 AM UTC 2026
+===JOURNAL_10MIN
+2026-12-21T03:10:37+00:00 demo stalwart[1228]: Queued message submission for delivery
+2026-12-21T03:10:37+00:00 demo stalwart[1228]: Message ingested
+2026-12-21T03:10:37+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:10:37+00:00 demo stalwart[1228]: Delivery completed
+2026-12-21T03:12:06+00:00 demo stalwart[1228]: Queued message for delivery
+2026-12-21T03:12:06+00:00 demo stalwart[1228]: Possible spam message ingested
+2026-12-21T03:12:06+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:12:06+00:00 demo stalwart[1228]: Delivery completed

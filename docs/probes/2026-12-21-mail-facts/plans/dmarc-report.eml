@@ -1,0 +1,53 @@
+From: DMARC Reporter <dmarc@example.net>
+To: reports@mail.demo.test
+Subject: Report domain: example.net Submitter: phase0
+Message-ID: <phase0-dmarc-report-1@example.net>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="phase0-boundary"
+
+--phase0-boundary
+Content-Type: text/plain; charset=utf-8
+
+phase0 report-consumed probe
+--phase0-boundary
+Content-Type: application/xml; name="phase0-report.xml"
+Content-Disposition: attachment; filename="phase0-report.xml"
+Content-Transfer-Encoding: 8bit
+
+<?xml version="1.0" encoding="UTF-8"?>
+<feedback>
+  <version>1.0</version>
+  <report_metadata>
+    <org_name>phase0</org_name>
+    <email>dmarc@example.net</email>
+    <report_id>phase0-report-1</report_id>
+    <date_range><begin>1700000000</begin><end>1700086400</end></date_range>
+  </report_metadata>
+  <policy_published>
+    <domain>example.net</domain>
+    <adkim>r</adkim>
+    <aspf>r</aspf>
+    <p>none</p>
+    <sp>none</sp>
+    <pct>100</pct>
+  </policy_published>
+  <record>
+    <row>
+      <source_ip>192.0.2.1</source_ip>
+      <count>1</count>
+      <policy_evaluated>
+        <disposition>none</disposition>
+        <dkim>pass</dkim>
+        <spf>pass</spf>
+      </policy_evaluated>
+    </row>
+    <identifiers>
+      <header_from>example.net</header_from>
+    </identifiers>
+    <auth_results>
+      <dkim><domain>example.net</domain><result>pass</result></dkim>
+      <spf><domain>example.net</domain><result>pass</result></spf>
+    </auth_results>
+  </record>
+</feedback>
+--phase0-boundary--

@@ -1,0 +1,9 @@
+POST /hooks/stalwart HTTP/1.1
+content-type: application/json
+x-signature: 9i/PincHXHkLcECiJfPZW622+iGXN5x5msqz9lC4aTU=
+accept: */*
+accept-encoding: gzip,deflate
+host: 10.0.2.2:18098
+content-length: 1306
+
+{"events":[{"id":"17978232302472","createdAt":"2026-12-21T03:20:30Z","type":"delivery.attempt-start","data":{"spanId":347169316617066496,"queueId":347169316612874240,"queueName":"local","from":"demo@mail.demo.test","to":["catchall@mail.demo.test"],"size":187,"total":1}},{"id":"179782323025267","createdAt":"2026-12-21T03:20:30Z","type":"message-ingest.ham","data":{"spanId":347169316617066496,"accountId":1,"documentId":8,"id":"baaaaaai","mailboxId":[0],"blobId":"701128e2453f704993ac75dd879e658b81dcadfb2ea76fff2ddbb6b6a340163d","changeId":8,"messageId":"phase0-t01de@mail.demo.test","size":187,"elapsed":0,"queueId":347169316612874240,"queueName":"local","from":"demo@mail.demo.test","to":["catchall@mail.demo.test"],"total":1}},{"id":"17978232302683","createdAt":"2026-12-21T03:20:30Z","type":"delivery.dsn-success","data":{"spanId":347169316617066496,"to":"catchall@mail.demo.test","hostname":"localhost","code":250,"details":"OK","queueId":347169316612874240,"queueName":"local","from":"demo@mail.demo.test","size":187,"total":1}},{"id":"17978232302775","createdAt":"2026-12-21T03:20:30Z","type":"delivery.completed","data":{"spanId":347169316617066496,"elapsed":0,"queueId":347169316612874240,"queueName":"local","from":"demo@mail.demo.test","to":["catchall@mail.demo.test"],"size":187,"total":1}}]}

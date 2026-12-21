@@ -1,0 +1,721 @@
+=== Stalwart 1.2.4 source: route and struct lines (read 2026-12-21T03:29:39Z) ===
+
+--- crates/http/src/api/mod.rs: management API route table (lines 62-78, 170-228, 240-283) ---
+    62	    async fn handle_api_request(
+    63	        &self,
+    64	        req: &mut HttpRequest,
+    65	        session: &HttpSessionData,
+    66	    ) -> trc::Result<HttpResponse> {
+    67	        let is_post = req.method() == Method::POST;
+    68	        let path = req.uri().path().split('/').skip(2).collect::<Vec<_>>();
+    69	
+    70	        match path.first().copied().unwrap_or_default() {
+    71	            "auth" if is_post => {
+    72	                self.is_http_anonymous_request_allowed(session.remote_ip)
+    73	                    .await?;
+    74	                let body = fetch_body(req, MAX_ANONYMOUS_BODY_SIZE, session.session_id)
+    75	                    .await
+    76	                    .ok_or_else(|| trc::LimitEvent::SizeRequest.into_err())?;
+    77	                self.handle_login_request(session, request_origin(req, session), body)
+    78	                    .await
+...
+   170	                    // SPDX-SnippetBegin
+   171	                    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+   172	                    // SPDX-License-Identifier: LicenseRef-SEL
+   173	                    #[cfg(feature = "enterprise")]
+   174	                    Some("tracing") if self.core.is_enterprise_edition() => {
+   175	                        // Validate the access token
+   176	                        access_token.enforce_permission(Permission::LiveTracing)?;
+   177	
+   178	                        // Issue a live telemetry token valid for 60 seconds
+   179	                        Ok(HttpResponse::new(StatusCode::OK)
+   180	                            .with_no_cache()
+   181	                            .with_text_body(
+   182	                                self.encode_access_token(
+   183	                                    GrantType::LiveTracing,
+   184	                                    account_id,
+   185	                                    self.account(account_id).await?.name(),
+   186	                                    60,
+   187	                                    None,
+   188	                                    None,
+   189	                                )
+   190	                                .await?,
+   191	                            ))
+   192	                    }
+   193	                    #[cfg(feature = "enterprise")]
+   194	                    Some("metrics") if self.core.is_enterprise_edition() => {
+   195	                        // Validate the access token
+   196	                        access_token.enforce_permission(Permission::LiveMetrics)?;
+   197	
+   198	                        // Issue a live telemetry token valid for 60 seconds
+   199	                        Ok(HttpResponse::new(StatusCode::OK)
+   200	                            .with_no_cache()
+   201	                            .with_text_body(
+   202	                                self.encode_access_token(
+   203	                                    GrantType::LiveMetrics,
+   204	                                    account_id,
+   205	                                    self.account(account_id).await?.name(),
+   206	                                    60,
+   207	                                    None,
+   208	                                    None,
+   209	                                )
+   210	                                .await?,
+   211	                            ))
+   212	                    }
+   213	                    // SPDX-SnippetEnd
+   214	                    Some("delivery") => {
+   215	                        // Validate the access token
+   216	                        access_token.enforce_permission(Permission::LiveDeliveryTest)?;
+   217	
+   218	                        // Issue a live telemetry token valid for 60 seconds
+   219	                        Ok(HttpResponse::new(StatusCode::OK)
+   220	                            .with_no_cache()
+   221	                            .with_text_body(
+   222	                                self.encode_access_token(
+   223	                                    GrantType::LiveDelivery,
+   224	                                    account_id,
+   225	                                    self.account(account_id).await?.name(),
+   226	                                    60,
+   227	                                    None,
+   228	                                    None,
+...
+   240	            "live" => {
+   241	                let access_token = self.management_access_token(req, session).await?;
+   242	                let params = UrlParams::new(req.uri().query());
+   243	                let account_id = access_token.account_id();
+   244	
+   245	                match (
+   246	                    path.get(1).copied().unwrap_or_default(),
+   247	                    path.get(2).copied(),
+   248	                    req.method(),
+   249	                ) {
+   250	                    ("delivery", Some(target), &Method::GET) => {
+   251	                        // Validate the access token
+   252	                        access_token.enforce_permission(Permission::LiveDeliveryTest)?;
+   253	
+   254	                        let timeout = Duration::from_secs(
+   255	                            params
+   256	                                .parse::<u64>("timeout")
+   257	                                .filter(|interval| *interval >= 1)
+   258	                                .unwrap_or(30),
+   259	                        );
+   260	
+   261	                        let target = DeliveryTarget::parse(&decode_path_element(target))
+   262	                            .ok_or_else(|| {
+   263	                                trc::ResourceEvent::BadParameters
+   264	                                    .into_err()
+   265	                                    .details("Invalid delivery target")
+   266	                            })?;
+   267	                        let mut rx = spawn_delivery_diagnose(self.clone(), target, timeout);
+   268	
+   269	                        Ok(HttpResponse::new(StatusCode::OK)
+   270	                            .with_content_type("text/event-stream")
+   271	                            .with_cache_control("no-store")
+   272	                            .with_stream_body(BoxBody::new(StreamBody::new(
+   273	                                async_stream::stream! {
+   274	                                    while let Some(stage) = rx.recv().await {
+   275	                                        yield Ok(stage.to_frame());
+   276	                                    }
+   277	                                    yield Ok(DeliveryStage::Completed.to_frame());
+   278	                                },
+   279	                            ))))
+   280	                    }
+   281	                    // SPDX-SnippetBegin
+   282	                    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+   283	                    // SPDX-License-Identifier: LicenseRef-SEL
+
+--- crates/http/src/api/mod.rs: management_access_token grant selection (lines 310-355) ---
+   310	    async fn management_access_token(
+   311	        &self,
+   312	        req: &HttpRequest,
+   313	        session: &HttpSessionData,
+   314	    ) -> trc::Result<AccessToken> {
+   315	        let params = UrlParams::new(req.uri().query());
+   316	        if let Some(token) = params.get("token") {
+   317	            let path = req.uri().path();
+   318	            let grant = if path.starts_with("/api/live/delivery") {
+   319	                Some((GrantType::LiveDelivery, Permission::LiveDeliveryTest))
+   320	            } else {
+   321	                // SPDX-SnippetBegin
+   322	                // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+   323	                // SPDX-License-Identifier: LicenseRef-SEL
+   324	                #[cfg(feature = "enterprise")]
+   325	                {
+   326	                    if self.core.is_enterprise_edition() {
+   327	                        if path.starts_with("/api/live/tracing") {
+   328	                            Some((GrantType::LiveTracing, Permission::LiveTracing))
+   329	                        } else if path.starts_with("/api/live/metrics") {
+   330	                            Some((GrantType::LiveMetrics, Permission::LiveMetrics))
+   331	                        } else {
+   332	                            None
+   333	                        }
+   334	                    } else {
+   335	                        None
+   336	                    }
+   337	                }
+   338	                // SPDX-SnippetEnd
+   339	                #[cfg(not(feature = "enterprise"))]
+   340	                {
+   341	                    None
+   342	                }
+   343	            };
+   344	
+   345	            if let Some((grant_type, permission)) = grant {
+   346	                self.validate_access_token(grant_type.into(), token)
+   347	                    .await
+   348	                    .map(|token_info| {
+   349	                        AccessToken::from_permissions(token_info.account_id, [permission])
+   350	                    })
+   351	            } else {
+   352	                self.authenticate_headers(req, session)
+   353	                    .await
+   354	                    .map(|auth| auth.access_token)
+   355	            }
+
+--- crates/http/src/api/telemetry.rs: queue-count metric read (enterprise-only /api/metrics) (lines 160-200) ---
+   160	                params
+   161	                    .parse::<u64>("interval")
+   162	                    .filter(|interval| *interval >= 1)
+   163	                    .unwrap_or(30),
+   164	            );
+   165	            let mut event_types = AHashSet::new();
+   166	            let mut metric_types = AHashSet::new();
+   167	            for metric_name in params.get("metrics").unwrap_or_default().split(',') {
+   168	                let metric_name = metric_name.trim();
+   169	                if !metric_name.is_empty() {
+   170	                    if let Some(event_type) = EventType::parse(metric_name) {
+   171	                        event_types.insert(event_type);
+   172	                    } else if let Some(metric_type) = MetricType::parse(metric_name) {
+   173	                        metric_types.insert(metric_type);
+   174	                    }
+   175	                }
+   176	            }
+   177	
+   178	            let selected = !event_types.is_empty() || !metric_types.is_empty();
+   179	
+   180	            // Refresh expensive metrics
+   181	            for metric_type in [
+   182	                MetricType::QueueCount,
+   183	                MetricType::UserCount,
+   184	                MetricType::DomainCount,
+   185	            ] {
+   186	                if metric_types.contains(&metric_type) {
+   187	                    let value = match metric_type {
+   188	                        MetricType::QueueCount => self.total_queued_messages().await?,
+   189	                        MetricType::UserCount => self.total_accounts().await? as u64,
+   190	                        MetricType::DomainCount => self.total_domains().await? as u64,
+   191	                        _ => unreachable!(),
+   192	                    };
+   193	                    Collector::update_gauge(metric_type, value);
+   194	                }
+   195	            }
+   196	
+   197	            let inner = self.inner.clone();
+   198	            Ok(HttpResponse::new(StatusCode::OK)
+   199	                .with_content_type("text/event-stream")
+   200	                .with_cache_control("no-store")
+
+--- crates/http/src/api/diagnose.rs: DeliveryTarget::parse (lines 197-250) ---
+   197	}
+   198	
+   199	#[derive(Debug)]
+   200	pub(crate) struct DeliveryTarget(Target);
+   201	
+   202	#[derive(Debug)]
+   203	enum Target {
+   204	    Domain(String),
+   205	    Address(String),
+   206	}
+   207	
+   208	impl DeliveryTarget {
+   209	    pub(crate) fn parse(target: &str) -> Option<Self> {
+   210	        if target
+   211	            .chars()
+   212	            .any(|ch| ch.is_whitespace() || ch.is_control() || matches!(ch, '<' | '>'))
+   213	        {
+   214	            return None;
+   215	        }
+   216	        let target = if target.contains('@') {
+   217	            DeliveryTarget(Target::Address(sanitize_email(target)?))
+   218	        } else {
+   219	            DeliveryTarget(Target::Domain(sanitize_domain(target)?))
+   220	        };
+   221	        target
+   222	            .domain()
+   223	            .bytes()
+   224	            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'.' | b'-' | b'_'))
+   225	            .then_some(target)
+   226	    }
+   227	
+   228	    fn domain(&self) -> &str {
+   229	        match &self.0 {
+   230	            Target::Domain(domain) => domain,
+   231	            Target::Address(address) => address
+   232	                .rsplit_once('@')
+   233	                .map_or(address.as_str(), |(_, domain)| domain),
+   234	        }
+   235	    }
+   236	
+   237	    fn address(&self) -> Option<&str> {
+   238	        match &self.0 {
+   239	            Target::Domain(_) => None,
+   240	            Target::Address(address) => Some(address),
+   241	        }
+   242	    }
+   243	}
+   244	
+   245	pub(crate) fn spawn_delivery_diagnose(
+   246	    server: Server,
+   247	    target: DeliveryTarget,
+   248	    timeout: Duration,
+   249	) -> mpsc::Receiver<DeliveryStage> {
+   250	    let (tx, rx) = mpsc::channel(10);
+
+--- crates/jmap/src/api/request.rs: x: Registry query/get dispatch (lines 408-419, 508-519) ---
+   408	
+   409	                    self.share_notification_get(*req).await?.into()
+   410	                }
+   411	                GetRequestMethod::Registry(mut req) => {
+   412	                    resolve_account_id(&mut req.account_id, method_name.obj, access_token)?;
+   413	                    access_token.assert_is_member(req.account_id)?;
+   414	
+   415	                    self.registry_get(method_name.obj.unwrap_registry(), *req, access_token)
+   416	                        .await?
+   417	                        .into()
+   418	                }
+   419	            },
+   508	                }
+   509	                QueryRequestMethod::Registry(mut req) => {
+   510	                    resolve_account_id(&mut req.account_id, method_name.obj, access_token)?;
+   511	                    access_token.assert_is_member(req.account_id)?;
+   512	
+   513	                    self.registry_query(method_name.obj.unwrap_registry(), *req, access_token)
+   514	                        .await?
+   515	                        .into()
+   516	                }
+   517	            },
+   518	            RequestMethod::Set(req) => match req {
+   519	                SetRequestMethod::Email(mut req) => {
+
+--- crates/jmap/src/registry/query.rs (lines 42-56, 120-132) ---
+    42	pub trait RegistryQuery: Sync + Send {
+    43	    fn registry_query(
+    44	        &self,
+    45	        object_type: ObjectType,
+    46	        request: QueryRequest<Registry>,
+    47	        access_token: &AccessToken,
+    48	    ) -> impl Future<Output = trc::Result<QueryResponse>> + Send;
+    49	}
+    50	
+    51	impl RegistryQuery for Server {
+    52	    async fn registry_query(
+    53	        &self,
+    54	        object_type: ObjectType,
+    55	        mut request: QueryRequest<Registry>,
+    56	        access_token: &AccessToken,
+   120	                request,
+   121	            })
+   122	            .await
+   123	            .and_then(|response| response.build()),
+   124	
+   125	            ObjectType::QueuedMessage => queued_message_query(RegistryQueryResponse {
+   126	                server: self,
+   127	                access_token,
+   128	                object_type,
+   129	                request,
+   130	            })
+   131	            .await
+   132	            .and_then(|response| response.build()),
+
+--- crates/jmap/src/registry/get.rs (lines 221-233) ---
+   221	            | ObjectType::Enterprise
+   222	            | ObjectType::MetricsStore
+   223	            | ObjectType::SpamAi
+   224	            | ObjectType::TracingStore
+   225	            | ObjectType::Tenant => registry_object_get(get).await,
+   226	            // SPDX-SnippetEnd
+   227	            ObjectType::QueuedMessage => {
+   228	                queued_message_get(get).await.map(|get| get.into_response())
+   229	            }
+   230	            ObjectType::IndexQueueStatus => index_queue_status_get(get)
+   231	                .await
+   232	                .map(|get| get.into_response()),
+   233	            ObjectType::Task => task_get(get).await.map(|get| get.into_response()),
+
+--- crates/jmap/src/registry/set.rs (lines 1130-1142) ---
+  1130	            ObjectType::AccountSettings
+  1131	            | ObjectType::ApiKey
+  1132	            | ObjectType::AccountPassword
+  1133	            | ObjectType::AppPassword
+  1134	            | ObjectType::Passkey => account_set(set).await.map(|set| set.into_response()),
+  1135	
+  1136	            ObjectType::QueuedMessage => {
+  1137	                queued_message_set(set).await.map(|set| set.into_response())
+  1138	            }
+  1139	
+  1140	            ObjectType::IndexQueueStatus => index_queue_status_set(set)
+  1141	                .await
+  1142	                .map(|set| set.into_response()),
+
+--- crates/jmap/src/api/auth.rs: permission lookup for Registry get/query/set (lines 105-115, 308-319, 355-380) ---
+   105	                GetRequestMethod::ShareNotification(_) => Permission::JmapShareNotificationGet,
+   106	                GetRequestMethod::Registry(_) => {
+   107	                    let MethodObject::Registry(object_type) = object else {
+   108	                        unreachable!()
+   109	                    };
+   110	                    object_type.get_permission()
+   111	                }
+   112	            },
+   113	            RequestMethod::Set(m) => {
+   114	                return match &m {
+   115	                    SetRequestMethod::Email(s) => validate_set(
+   308	                }
+   309	                QueryRequestMethod::ShareNotification(_) => Permission::JmapShareNotificationQuery,
+   310	                QueryRequestMethod::Registry(_) => {
+   311	                    let MethodObject::Registry(object_type) = object else {
+   312	                        unreachable!()
+   313	                    };
+   314	                    object_type.query_permission()
+   315	                }
+   316	            },
+   317	            RequestMethod::SearchSnippet(_) => Permission::JmapSearchSnippetGet,
+   318	            RequestMethod::ValidateScript(_) => Permission::JmapSieveScriptValidate,
+   319	            RequestMethod::PasskeyRegistrationOptions(_) => Permission::SysPasskeyCreate,
+   355	    create_permission: Permission,
+   356	    update_permission: Permission,
+   357	    destroy_permission: Permission,
+   358	) -> trc::Result<()> {
+   359	    check_set(
+   360	        set,
+   361	        access_token.has_permission(create_permission),
+   362	        access_token.has_permission(update_permission),
+   363	        access_token.has_permission(destroy_permission),
+   364	    )
+   365	}
+   366	
+   367	fn validate_registry_set<T: JmapObject>(
+   368	    set: &SetRequest<'_, T>,
+   369	    access_token: &AccessToken,
+   370	    object_type: ObjectType,
+   371	) -> trc::Result<()> {
+   372	    let flags = object_type.flags();
+   373	    let can_create =
+   374	        flags & OBJ_NO_CREATE == 0 && access_token.has_permission(object_type.create_permission());
+   375	    let can_update =
+   376	        flags & OBJ_NO_UPDATE == 0 && access_token.has_permission(object_type.update_permission());
+   377	    let can_destroy = flags & OBJ_NO_DESTROY == 0
+   378	        && access_token.has_permission(object_type.destroy_permission());
+   379	
+   380	    check_set(set, can_create, can_update, can_destroy)
+
+--- crates/registry/src/schema/enums.rs: Permission values (lines 2362-2373, 2742-2751) ---
+  2362	    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+  2363	    // SPDX-License-Identifier: LicenseRef-SEL
+  2364	    #[cfg(feature = "enterprise")]
+  2365	    LiveTracing = 218,
+  2366	    #[cfg(feature = "enterprise")]
+  2367	    LiveMetrics = 219,
+  2368	    // SPDX-SnippetEnd
+  2369	    LiveDeliveryTest = 220,
+  2370	    // SPDX-SnippetBegin
+  2371	    // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+  2372	    // SPDX-License-Identifier: LicenseRef-SEL
+  2373	    #[cfg(feature = "enterprise")]
+  2742	    SysPublicKeyUpdate = 507,
+  2743	    SysPublicKeyDestroy = 508,
+  2744	    SysPublicKeyQuery = 509,
+  2745	    SysQueuedMessageGet = 510,
+  2746	    SysQueuedMessageUpdate = 511,
+  2747	    SysQueuedMessageDestroy = 512,
+  2748	    SysQueuedMessageQuery = 513,
+  2749	    SysReportSettingsGet = 514,
+  2750	    SysReportSettingsUpdate = 515,
+  2751	    SysRoleGet = 516,
+
+--- crates/registry/src/schema/properties_impl.rs: QueuedMessage permission mapping (lines 7064-7070, 7193-7199, 7541-7547, 7729-7735) ---
+  7064	            ObjectType::OidcProvider => Permission::SysOidcProviderGet,
+  7065	            ObjectType::Passkey => Permission::SysPasskeyGet,
+  7066	            ObjectType::PublicKey => Permission::SysPublicKeyGet,
+  7067	            ObjectType::QueuedMessage => Permission::SysQueuedMessageGet,
+  7068	            ObjectType::ReportSettings => Permission::SysReportSettingsGet,
+  7069	            ObjectType::Role => Permission::SysRoleGet,
+  7070	            ObjectType::SafeSender => Permission::SysSafeSenderGet,
+  7193	            ObjectType::OAuthGrant => Permission::SysOAuthGrantQuery,
+  7194	            ObjectType::Passkey => Permission::SysPasskeyQuery,
+  7195	            ObjectType::PublicKey => Permission::SysPublicKeyQuery,
+  7196	            ObjectType::QueuedMessage => Permission::SysQueuedMessageQuery,
+  7197	            ObjectType::Role => Permission::SysRoleQuery,
+  7198	            ObjectType::SafeSender => Permission::SysSafeSenderQuery,
+  7199	            ObjectType::SieveSystemScript => Permission::SysSieveSystemScriptQuery,
+  7541	            ObjectType::OidcProvider => Permission::SysOidcProviderUpdate,
+  7542	            ObjectType::Passkey => Permission::SysPasskeyUpdate,
+  7543	            ObjectType::PublicKey => Permission::SysPublicKeyUpdate,
+  7544	            ObjectType::QueuedMessage => Permission::SysQueuedMessageUpdate,
+  7545	            ObjectType::ReportSettings => Permission::SysReportSettingsUpdate,
+  7546	            ObjectType::Role => Permission::SysRoleUpdate,
+  7547	            ObjectType::SafeSender => unreachable!(),
+  7729	            ObjectType::OidcProvider => Permission::SysOidcProviderUpdate,
+  7730	            ObjectType::Passkey => Permission::SysPasskeyDestroy,
+  7731	            ObjectType::PublicKey => Permission::SysPublicKeyDestroy,
+  7732	            ObjectType::QueuedMessage => Permission::SysQueuedMessageDestroy,
+  7733	            ObjectType::ReportSettings => Permission::SysReportSettingsUpdate,
+  7734	            ObjectType::Role => Permission::SysRoleDestroy,
+  7735	            ObjectType::SafeSender => Permission::SysSafeSenderDestroy,
+
+--- crates/registry/src/schema/structs.rs: QueuedMessage + QueuedRecipient (lines 5672-5722) + QueueExpiry/QueueExpiry* (5631-5670) + RecipientStatus (5724-5734) ---
+  5631	    File(SecretKeyFile),
+  5632	}
+  5633	
+  5634	#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+  5635	#[serde(tag = "@type")]
+  5636	pub enum PublicTextOptional {
+  5637	    None,
+  5638	    Text(PublicTextValue),
+  5639	    EnvironmentVariable(SecretKeyEnvironmentVariable),
+  5640	    File(SecretKeyFile),
+  5641	}
+  5642	
+  5643	#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+  5644	#[serde(default)]
+  5645	pub struct PublicTextValue {
+  5646	    pub value: String,
+  5647	}
+  5648	
+  5649	#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+  5650	#[serde(tag = "@type")]
+  5651	pub enum QueueExpiry {
+  5652	    Ttl(QueueExpiryTtl),
+  5653	    Attempts(QueueExpiryAttempts),
+  5654	}
+  5655	
+  5656	#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+  5657	#[serde(default)]
+  5658	pub struct QueueExpiryAttempts {
+  5659	    #[serde(rename = "expiresAttempts")]
+  5660	    pub expires_attempts: u64,
+  5661	}
+  5662	
+  5663	#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+  5664	#[serde(default)]
+  5665	pub struct QueueExpiryTtl {
+  5666	    #[serde(rename = "expiresAt")]
+  5667	    pub expires_at: UTCDateTime,
+  5668	}
+  5669	
+  5670	#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+  5672	pub struct QueuedMessage {
+  5673	    #[serde(rename = "createdAt")]
+  5674	    pub created_at: UTCDateTime,
+  5675	    #[serde(rename = "nextRetry")]
+  5676	    pub next_retry: Option<UTCDateTime>,
+  5677	    #[serde(rename = "nextNotify")]
+  5678	    pub next_notify: Option<UTCDateTime>,
+  5679	    #[serde(rename = "blobId")]
+  5680	    pub blob_id: BlobId,
+  5681	    #[serde(rename = "returnPath")]
+  5682	    pub return_path: String,
+  5683	    pub recipients: VecMap<String, QueuedRecipient>,
+  5684	    #[serde(rename = "receivedFromIp")]
+  5685	    pub received_from_ip: IpAddr,
+  5686	    #[serde(rename = "receivedViaPort")]
+  5687	    pub received_via_port: u64,
+  5688	    pub flags: Map<MessageFlag>,
+  5689	    #[serde(rename = "envId")]
+  5690	    pub env_id: Option<String>,
+  5691	    pub priority: i64,
+  5692	    pub size: u64,
+  5693	}
+  5694	
+  5695	#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+  5696	#[serde(default)]
+  5697	pub struct QueuedRecipient {
+  5698	    #[serde(rename = "retryCount")]
+  5699	    pub retry_count: u64,
+  5700	    #[serde(rename = "retryDue")]
+  5701	    pub retry_due: UTCDateTime,
+  5702	    #[serde(rename = "notifyCount")]
+  5703	    pub notify_count: u64,
+  5704	    #[serde(rename = "notifyDue")]
+  5705	    pub notify_due: UTCDateTime,
+  5706	    pub expires: QueueExpiry,
+  5707	    #[serde(rename = "queueName")]
+  5708	    pub queue_name: String,
+  5709	    pub status: RecipientStatus,
+  5710	    pub flags: Map<RecipientFlag>,
+  5711	    pub orcpt: Option<String>,
+  5712	}
+  5713	
+  5714	#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+  5715	#[serde(default)]
+  5716	pub struct Rate {
+  5717	    pub count: u64,
+  5718	    pub period: Duration,
+  5719	}
+  5720	
+  5721	#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+  5722	#[serde(tag = "@type")]
+  5723	pub enum RecipientStatus {
+  5724	    Scheduled,
+  5725	    Completed(ServerResponse),
+  5726	    TemporaryFailure(DeliveryError),
+  5727	    PermanentFailure(DeliveryError),
+  5728	}
+  5729	
+  5730	#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+  5731	#[serde(default)]
+  5732	pub struct RedisClusterStore {
+  5733	    pub urls: Map<String>,
+  5734	    #[serde(rename = "connectTimeout")]
+
+--- crates/registry/src/schema/structs.rs: DeliveryError (lines 1455-1479) ---
+  1455	#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+  1456	#[serde(default)]
+  1457	pub struct DeliveryError {
+  1458	    #[serde(rename = "errorType")]
+  1459	    pub error_type: DeliveryErrorType,
+  1460	    #[serde(rename = "errorMessage")]
+  1461	    pub error_message: Option<String>,
+  1462	    #[serde(rename = "errorCommand")]
+  1463	    pub error_command: Option<String>,
+  1464	    #[serde(rename = "responseHostname")]
+  1465	    pub response_hostname: Option<String>,
+  1466	    #[serde(rename = "responseCode")]
+  1467	    pub response_code: Option<u64>,
+  1468	    #[serde(rename = "responseEnhanced")]
+  1469	    pub response_enhanced: Option<String>,
+  1470	    #[serde(rename = "responseMessage")]
+  1471	    pub response_message: Option<String>,
+  1472	}
+  1473	
+  1474	#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+  1475	#[serde(tag = "@type")]
+  1476	pub enum Directory {
+  1477	    Ldap(LdapDirectory),
+  1478	    Sql(SqlDirectory),
+  1479	    Oidc(OidcDirectory),
+
+--- crates/jmap/src/registry/mapping/queued_message.rs: map_message + map_error_details (lines 732-888) key excerpts ---
+   732	fn map_message(message_in: &ArchivedMessage, queue_id: u64) -> QueuedMessage {
+   733	    let mut message_out = QueuedMessage {
+   734	        blob_id: BlobId::new(
+   735	            BlobHash::from(&message_in.blob_hash),
+   736	            BlobClass::Queued { queue_id },
+   737	        ),
+   738	        created_at: UTCDateTime::from_timestamp(message_in.created.to_native() as i64),
+   739	        env_id: message_in.env_id.as_ref().map(|v| v.to_string()),
+   740	        flags: Map::with_capacity(1),
+   741	        priority: message_in.priority.to_native() as i64,
+   742	        received_from_ip: IpAddr(message_in.received_from_ip.as_ipaddr()),
+   743	        received_via_port: message_in.received_via_port.to_native() as u64,
+   744	        recipients: VecMap::with_capacity(message_in.recipients.len()),
+   745	        return_path: if !message_in.return_path.is_empty() {
+   746	            message_in.return_path.to_string()
+   747	        } else {
+   748	            "<>".to_string()
+   749	        },
+   750	        size: message_in.size.to_native(),
+   751	        next_retry: UTCDateTime::from_timestamp(
+   752	            message_in
+   753	                .next_delivery_event(None)
+   754	                .unwrap_or_else(now)
+   755	                .cast_signed(),
+   756	        )
+   757	        .into(),
+   758	        next_notify: message_in
+   759	            .next_notify_event(None)
+   760	            .map(|ts| UTCDateTime::from_timestamp(ts.cast_signed())),
+   761	    };
+   762	
+   763	    // Parse flags
+   764	    let flags = message_in.flags.to_native();
+   765	    for (bit, flag) in [
+...
+   785	                ArchivedQueueExpiry::Ttl(ttl) => QueueExpiry::Ttl(QueueExpiryTtl {
+   786	                    expires_at: UTCDateTime::from_timestamp(
+   787	                        message_in.created.to_native() as i64 + ttl.to_native() as i64,
+   788	                    ),
+   789	                }),
+   790	                ArchivedQueueExpiry::Attempts(attempts) => {
+   791	                    QueueExpiry::Attempts(QueueExpiryAttempts {
+   792	                        expires_attempts: attempts.to_native() as u64,
+   793	                    })
+   794	                }
+   795	            },
+   796	            flags: Default::default(),
+   797	            notify_count: rcpt_in.notify.inner.to_native() as u64,
+   798	            notify_due: UTCDateTime::from_timestamp(rcpt_in.notify.due.to_native() as i64),
+   799	            orcpt: rcpt_in.orcpt.as_ref().map(|v| v.to_string()),
+   800	            queue_name: rcpt_in.queue.as_str().to_string(),
+   801	            retry_count: rcpt_in.retry.inner.to_native() as u64,
+   802	            retry_due: UTCDateTime::from_timestamp(rcpt_in.retry.due.to_native() as i64),
+   803	            status: match &rcpt_in.status {
+   804	                ArchivedStatus::Scheduled => RecipientStatus::Scheduled,
+   805	                ArchivedStatus::Completed(status) => RecipientStatus::Completed(ServerResponse {
+   806	                    response_code: (status.response.code.to_native() as u64).into(),
+   807	                    response_enhanced: build_enhanced_code(&status.response.esc).into(),
+   808	                    response_hostname: status.hostname.to_string().into(),
+   809	                    response_message: status.response.message.to_string().into(),
+   810	                }),
+   811	                ArchivedStatus::TemporaryFailure(status) => {
+   812	                    RecipientStatus::TemporaryFailure(map_error_details(status))
+   813	                }
+   814	                ArchivedStatus::PermanentFailure(status) => {
+   815	                    RecipientStatus::PermanentFailure(map_error_details(status))
+   816	                }
+   817	            },
+   818	        };
+   819	
+   820	        // Parse recipient flags
+   821	        let rcpt_flags = rcpt_in.flags.to_native();
+   822	        if rcpt_flags & RCPT_DSN_SENT != 0 {
+   823	            rcpt_out.flags.push(RecipientFlag::DsnSent);
+   824	        }
+   825	        if rcpt_spam_percentage(rcpt_flags).is_some_and(|percentage| percentage >= 50) {
+   826	            rcpt_out.flags.push(RecipientFlag::SpamPayload);
+   827	        }
+   828	
+   829	        message_out
+   830	            .recipients
+   831	            .append(rcpt_in.address.to_string(), rcpt_out);
+   832	    }
+   833	
+   834	    message_out
+   835	}
+...
+   837	fn map_error_details(err_in: &ArchivedErrorDetails) -> DeliveryError {
+   838	    let mut err_out = DeliveryError {
+   839	        response_hostname: err_in.entity.to_string().into(),
+   840	        ..Default::default()
+   841	    };
+   842	
+   843	    match &err_in.details {
+   844	        ArchivedError::DnsError(e) => {
+   845	            err_out.error_type = DeliveryErrorType::DnsError;
+   846	            err_out.error_message = e.to_string().into();
+   847	        }
+   848	        ArchivedError::UnexpectedResponse(e) => {
+   849	            err_out.error_type = DeliveryErrorType::UnexpectedResponse;
+   850	            err_out.error_command = e.command.to_string().into();
+   851	            err_out.response_code = (e.response.code.to_native() as u64).into();
+   852	            err_out.response_enhanced = build_enhanced_code(&e.response.esc).into();
+   853	            err_out.response_message = e.response.message.to_string().into();
+   854	        }
+   855	        ArchivedError::ConnectionError(e) => {
+   856	            err_out.error_type = DeliveryErrorType::ConnectionError;
+   857	            err_out.error_message = e.to_string().into();
+   858	        }
+   859	        ArchivedError::TlsError(e) => {
+   860	            err_out.error_type = DeliveryErrorType::TlsError;
+
+=== ROUTE SUMMARY (from the lines above) ===
+crates/http/src/api/ (management HTTP API, mounted under /api/):
+- GET  /api/token/delivery          -> issues 60s GrantType::LiveDelivery token; enforces Permission::LiveDeliveryTest (mod.rs:214-228)
+- GET  /api/live/delivery/<target>?token=&timeout= -> SSE stream (text/event-stream) of delivery stages; token grant selected at mod.rs:318-319; enforces LiveDeliveryTest; <target> is a DOMAIN or EMAIL ADDRESS (DeliveryTarget::parse, diagnose.rs:197-226), NOT a queue id (mod.rs:250-283)
+- GET  /api/token/tracing, /api/token/metrics, /api/live/tracing, /api/live/metrics, /api/metrics, /api/tracing -> enterprise-only; metrics exposes QueueCount gauge (telemetry.rs:182-192), only in enterprise edition (mod.rs:294-303)
+- No queue-message query/get/delete HTTP management route exists in crates/http/src/api/. Queue objects are only exposed through the JMAP registry methods:
+  POST /jmap/ method "x:QueuedMessage/query" (crates/jmap/src/registry/query.rs:125-131 -> mapping/queued_message.rs:339)
+  POST /jmap/ method "x:QueuedMessage/get"   (crates/jmap/src/registry/get.rs:227-229 -> mapping/queued_message.rs:293)
+  POST /jmap/ method "x:QueuedMessage/set"   (crates/jmap/src/registry/set.rs:1136-1138 -> mapping/queued_message.rs:60; supports update and destroy; create always fails "Queued messages cannot be created")
+  Permissions: SysQueuedMessageQuery (513), SysQueuedMessageGet (510), SysQueuedMessageUpdate (511), SysQueuedMessageDestroy (512)
+  (properties_impl.rs:7067,7196,7544,7732; enforced in jmap/src/api/auth.rs:110,314,376-378)
+  stalwart-cli query/get QueuedMessage calls these JMAP methods (see t03-t04/01e-cli-query-help.txt).

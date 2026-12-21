@@ -1,0 +1,81 @@
+===DATE
+Mon Dec 21 03:21:38 AM UTC 2026
+===JOURNAL
+2026-12-21T03:12:06+00:00 demo stalwart[1228]: Queued message for delivery
+2026-12-21T03:12:06+00:00 demo stalwart[1228]: Possible spam message ingested
+2026-12-21T03:12:06+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:12:06+00:00 demo stalwart[1228]: Delivery completed
+2026-12-21T03:12:30+00:00 demo stalwart[1228]: Queued message submission for delivery
+2026-12-21T03:12:30+00:00 demo stalwart[1228]: Skipping duplicate message
+2026-12-21T03:12:30+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:12:30+00:00 demo stalwart[1228]: Delivery completed
+2026-12-21T03:13:51+00:00 demo stalwart[1228]: Queued message for delivery
+2026-12-21T03:13:51+00:00 demo stalwart[1228]: Possible spam message ingested
+2026-12-21T03:13:51+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:13:51+00:00 demo stalwart[1228]: Delivery completed
+2026-12-21T03:14:33+00:00 demo stalwart[1228]: Queued message submission for delivery
+2026-12-21T03:14:33+00:00 demo stalwart[1228]: Message ingested
+2026-12-21T03:14:33+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:14:33+00:00 demo stalwart[1228]: Delivery completed
+2026-12-21T03:14:58+00:00 demo stalwart[1228]: Queued message submission for delivery
+2026-12-21T03:14:58+00:00 demo stalwart[1228]: DSN permanent failure notification
+2026-12-21T03:14:58+00:00 demo stalwart[1228]: Queued DSN for delivery
+2026-12-21T03:14:58+00:00 demo stalwart[1228]: Delivery completed
+2026-12-21T03:14:58+00:00 demo stalwart[1228]: Message ingested
+2026-12-21T03:14:58+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:14:58+00:00 demo stalwart[1228]: Delivery completed
+2026-12-21T03:20:11+00:00 demo stalwart[1228]: Queued message submission for delivery
+2026-12-21T03:20:11+00:00 demo stalwart[1228]: Message delivered
+2026-12-21T03:20:11+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:20:11+00:00 demo stalwart[1228]: Delivery completed
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: Queued message submission for delivery
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: SMTP RCPT TO rejected
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: DSN permanent failure notification
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: Queued DSN for delivery
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: Delivery completed
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: Message ingested
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: Delivery completed
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: Queued message submission for delivery
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: Queued message submission for delivery
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: Message ingested
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:20:12+00:00 demo stalwart[1228]: Delivery completed
+2026-12-21T03:20:22+00:00 demo stalwart[1228]: Message rescheduled for delivery
+2026-12-21T03:20:30+00:00 demo stalwart[1228]: Queued message submission for delivery
+2026-12-21T03:20:30+00:00 demo stalwart[1228]: Message ingested
+2026-12-21T03:20:30+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:20:30+00:00 demo stalwart[1228]: Delivery completed
+===WEBHOOK_GET
+{"enable":true,"level":"debug","lossy":false,"signatureKey":{"secret":"****","@type":"Value"},"throttle":1000,"discardAfter":600000,"url":"http://10.0.2.2:18098/hooks/stalwart","timeout":5000,"allowInvalidCerts":false,"httpAuth":{"@type":"Unauthenticated"},"httpHeaders":{},"events":{"queue.message-queued":true,"queue.authenticated-message-queued":true,"queue.dsn-queued":true,"queue.rescheduled":true,"delivery.attempt-start":true,"delivery.delivered":true,"delivery.completed":true,"delivery.failed":true,"delivery.rcpt-to-rejected":true,"delivery.rcpt-to-failed":true,"delivery.message-rejected":true,"delivery.dsn-success":true,"delivery.dsn-temp-fail":true,"delivery.dsn-perm-fail":true,"delivery.double-bounce":true,"message-ingest.ham":true,"message-ingest.spam":true,"message-ingest.error":true,"message-ingest.duplicate":true},"eventsPolicy":"include","id":"julesvfiaaqa"}
+
+===WEBHOOK_QUERY
+{"url":"http://10.0.2.2:18098/hooks/stalwart","id":"julesvfiaaqa"}
+
+===MTA_OUTBOUND_STRATEGY_NOW
+{"connection":{"match":{},"else":"'default'"},"route":{"match":{"0":{"if":"is_local_domain(rcpt_domain)","then":"'local'"},"1":{"if":"rcpt_domain == 'accept.route.test'","then":"'phase0-accept'"},"2":{"if":"rcpt_domain == 'reject.route.test'","then":"'phase0-reject'"},"3":{"if":"rcpt_domain == 'defer.route.test'","then":"'phase0-defer'"}},"else":"'mx'"},"schedule":{"match":{"0":{"if":"is_local_domain(rcpt_domain)","then":"'local'"},"1":{"if":"source == 'dsn'","then":"'dsn'"},"2":{"if":"source == 'report'","then":"'report'"}},"else":"'remote'"},"tls":{"match":{"0":{"if":"retry_num > 0 && last_error == 'tls'","then":"'invalid-tls'"}},"else":"'default'"},"id":"singleton"}
+
+===UPDATE_HELP
+Update an object by id
+
+Usage: stalwart-cli update [OPTIONS] <OBJECT> [ID]
+
+Arguments:
+  <OBJECT>  Object name (with or without the x: prefix)
+  [ID]      Object id (omit for singletons; literal "singleton" is also accepted)
+
+Options:
+      --field <KEY=VALUE>      Set a field (top-level name or JSON pointer path like `aliases/2/name`). Repeatable
+      --url <URL>              Server endpoint (e.g. https://mail.example.com) [env: STALWART_URL=http://127.0.0.1:8080]
+      --json <JSON>            JSON patch object literal
+      --user <USER>            Basic-auth username [env: STALWART_USER=admin]
+      --file <PATH>            Read JSON patch from a file
+      --password <PASSWORD>    Basic-auth password (prompted if absent and stdin is a TTY) [env: STALWART_PASSWORD]
+      --api-key <API_KEY>      Bearer token (mutually exclusive with --user) [env: STALWART_TOKEN]
+      --stdin                  Read JSON patch from stdin
+      --auth <AUTH>            Login method when no API key or user is given (default: stored session, else device flow when the server supports it; the CLI needs a terminal on stderr) [env: STALWART_AUTH=] [possible values: device, basic]
+      --client-id <CLIENT_ID>  OAuth client id for the device flow (registered with Stalwart or the external identity provider) [env: STALWART_CLIENT_ID=]
+  -k, --insecure               Skip TLS certificate verification
+      --no-color               Disable ANSI color output
+      --debug                  Print HTTP request/response diagnostics to stderr
+  -h, --help                   Print help

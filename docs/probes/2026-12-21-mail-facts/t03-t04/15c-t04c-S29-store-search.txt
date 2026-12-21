@@ -1,0 +1,83 @@
+===DATE
+Mon Dec 21 03:14:44 AM UTC 2026
+===JOURNAL_SINCE_0314_30
+2026-12-21T03:14:33+00:00 demo stalwart[1228]: Queued message submission for delivery
+2026-12-21T03:14:33+00:00 demo stalwart[1228]: Message ingested
+2026-12-21T03:14:33+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:14:33+00:00 demo stalwart[1228]: Delivery completed
+===SCHEMA_QUEUE_MSG_BLOB
+BlobStore               Configures the blob storage backend for messages and files. (singleton)
+DkimSignature           Defines a DKIM signature used to sign outgoing email messages.
+DmarcInternalReport     Stores an outbound DMARC aggregate report pending delivery.
+DsnReportSettings       Configures Delivery Status Notification (DSN) report generation. (singleton)
+Email                   Configures email message limits, compression, and default folder settings. (singleton)
+IndexQueueStatus        Represents the processing state of a search index queue.
+MailRule                A rule applied to mail delivered to the account: when a message matches its conditions, the rule's actions run.
+MailingList             Defines a mailing list that distributes messages to a group of recipients.
+MtaConnectionStrategy   Defines a connection strategy for outbound message delivery.
+MtaDeliverySchedule     Defines retry and notification intervals for message delivery.
+MtaHook                 Defines an MTA hook endpoint for message processing.
+MtaMilter               Defines a Milter filter endpoint for message processing.
+MtaOutboundStrategy     Configures outbound message delivery routing, scheduling, and TLS strategies. (singleton)
+MtaOutboundThrottle     Defines an outbound rate limit rule for message delivery.
+MtaQueueQuota           Defines a quota rule for message queues.
+MtaRoute                Defines a routing rule for outbound message delivery.
+MtaStageData            Configures message processing rules for the SMTP DATA stage. (singleton)
+MtaVirtualQueue         Defines a virtual queue for organizing outbound message delivery.
+QueuedMessage           Represents a queued email message pending delivery.
+SpamRule                Defines a spam filter rule for message classification.
+SymmetricKey            Defines a symmetric key used to encrypt blobs at rest. Blobs encrypted with a key cannot be read without it, so keys can only be deleted by the recovery administrator.
+TlsInternalReport       Stores an outbound TLS aggregate report pending delivery.
+===VARLIB_STALWART
+/var/lib/stalwart
+/var/lib/stalwart/db
+/var/lib/stalwart/db/LOG.old.1797212799559133
+/var/lib/stalwart/db/000167.sst
+/var/lib/stalwart/db/000072.sst
+/var/lib/stalwart/db/LOG.old.1797821481583390
+/var/lib/stalwart/db/LOG.old.1797821478755603
+/var/lib/stalwart/db/000051.sst
+/var/lib/stalwart/db/000046.sst
+/var/lib/stalwart/db/000084.sst
+/var/lib/stalwart/db/000105.sst
+/var/lib/stalwart/db/000147.sst
+/var/lib/stalwart/db/000077.sst
+/var/lib/stalwart/db/000101.sst
+/var/lib/stalwart/db/000036.sst
+/var/lib/stalwart/db/LOG.old.1797212806891363
+/var/lib/stalwart/db/CURRENT
+/var/lib/stalwart/db/000168.sst
+/var/lib/stalwart/db/000120.sst
+/var/lib/stalwart/db/MANIFEST-000179
+/var/lib/stalwart/db/000177.sst
+/var/lib/stalwart/db/000104.sst
+/var/lib/stalwart/db/000069.sst
+/var/lib/stalwart/db/LOCK
+/var/lib/stalwart/db/OPTIONS-000185
+/var/lib/stalwart/db/000166.sst
+/var/lib/stalwart/db/000106.sst
+/var/lib/stalwart/db/000100.sst
+/var/lib/stalwart/db/000040.sst
+/var/lib/stalwart/db/000178.log
+/var/lib/stalwart/db/000175.sst
+/var/lib/stalwart/db/000123.sst
+/var/lib/stalwart/db/000098.sst
+/var/lib/stalwart/db/OPTIONS-000187
+/var/lib/stalwart/db/000037.sst
+/var/lib/stalwart/db/000022.blob
+/var/lib/stalwart/db/000048.sst
+/var/lib/stalwart/db/000038.sst
+/var/lib/stalwart/db/000070.sst
+/var/lib/stalwart/db/000095.sst
+/var/lib/stalwart/db/000067.sst
+/var/lib/stalwart/db/000103.sst
+/var/lib/stalwart/db/000078.sst
+/var/lib/stalwart/db/000071.sst
+/var/lib/stalwart/db/LOG
+/var/lib/stalwart/db/000176.sst
+/var/lib/stalwart/db/IDENTITY
+/var/lib/stalwart/db/000039.sst
+/var/lib/stalwart/db/000154.sst
+/var/lib/stalwart/v016-store-migrated
+===GREP_STORE_ENVID
+===GREP_STORE_ORCPT

@@ -1,0 +1,53 @@
+#!/nix/store/1cyiaq51190ixf0i9zs3rk4wqrfcxsvl-bash-5.3p20/bin/bash
+cfg_url=http://127.0.0.1:8080
+built_in_url='http://127.0.0.1:8080'
+is_stalwart() {
+  body=$(/nix/store/bx3rs81wwi6r6q8ygvs9jwdd6q24j2vd-curl-8.23.0-bin/bin/curl --fail --silent --max-time 2 "$1/jmap/session" 2>/dev/null) || return 1
+  case "$body" in
+    *'"urn:ietf:params:jmap:core"'*) return 0 ;;
+  esac
+  return 1
+}
+chosen=""
+ticks=0
+warned=""
+until [ -n "$chosen" ]; do
+  if is_stalwart "$cfg_url"; then
+    chosen="$cfg_url"
+  elif is_stalwart "$built_in_url"; then
+    chosen="$built_in_url"
+  else
+    ticks=$((ticks + 1))
+    if [ "$warned" = "" ] && [ $((ticks % 40)) -eq 0 ]; then
+      if /nix/store/bx3rs81wwi6r6q8ygvs9jwdd6q24j2vd-curl-8.23.0-bin/bin/curl --fail --silent --max-time 2 "$built_in_url" &> /dev/null; then
+        warned=1
+        echo "stalwart-provision: a non-Stalwart HTTP service answers on $built_in_url - refusing to apply the plan through it, still waiting for $cfg_url" >&2
+      fi
+    fi
+    sleep 0.25
+  fi
+done
+echo "stalwart-provision: management API answering at $chosen (configured: $cfg_url)"
+# LOCAL DELTA vs upstream PR #552103 (2026-11-05): honor the
+# module's own provision.package option - upstream hardcodes
+# pkgs.stalwart-cli here, so overriding the option silently kept
+# the old binary (load-bearing while the pin's cli 1.0.13 could
+# not parse the v1 schema; the wrapper override retired
+# 2026-12-02, the seam stays so a consumer override is honored).
+STALWART_PASSWORD=`systemd-creds cat password` STALWART_URL="$chosen" /nix/store/bbxcry3gzxrzxr7vp84zil00kjf2nkdq-stalwart-cli-2.0.1/bin/stalwart-cli apply --file /nix/store/1dj67cwni8fmnjkv13dq7vs1bzacwmql-stalwart-provision.ndjson
+
+=====RESTART_VERIFY=====
+#!/nix/store/1cyiaq51190ixf0i9zs3rk4wqrfcxsvl-bash-5.3p20/bin/bash
+/nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/bin/systemctl try-restart stalwart.service
+i=0
+until /nix/store/bx3rs81wwi6r6q8ygvs9jwdd6q24j2vd-curl-8.23.0-bin/bin/curl --fail http://127.0.0.1:8080 &> /dev/null; do
+  i=$((i + 1))
+  if [ "$i" -ge 240 ]; then
+    echo "stalwart-provision: http://127.0.0.1:8080 never came up within 60s of the post-apply restart - the provisioned listener set did not activate" >&2
+    exit 1
+  fi
+  sleep 0.25
+done
+
+=====DMARC_UNIT=====
+No files found for dmarc-monitor.service.

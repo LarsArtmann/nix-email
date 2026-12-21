@@ -1,0 +1,3 @@
+{"@type":"update","object":"MtaRoute","id":"julesvfsacaa","value":{"port":8099}}
+{"@type":"update","object":"MtaOutboundStrategy","value":{"route":{"match":{"0":{"if":"is_local_domain(rcpt_domain)","then":"\u0027local\u0027"}},"else":"\u0027mx\u0027"}}}
+{"@type":"create","object":"Action","value":{"phase0-reload-t02-restore":{"@type":"ReloadSettings"}}}

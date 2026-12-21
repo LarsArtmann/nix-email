@@ -1,0 +1,41 @@
+Mon Dec 21 03:33:36 AM UTC 2026
+---DELETE
+✓ Deleted QueuedMessage julf71jiajaa
+1 deleted, 0 failed
+DEL_RC=0
+---QUEUE_AFTER
+Q_RC=0
+---GET_AFTER
+error: QueuedMessage julf71jiajaa not found
+G_RC=1
+---JOURNAL
+Dec 21 03:20:11 demo stalwart[1228]: Delivery completed
+Dec 21 03:20:12 demo stalwart[1228]: Queued message submission for delivery
+Dec 21 03:20:12 demo stalwart[1228]: SMTP RCPT TO rejected
+Dec 21 03:20:12 demo stalwart[1228]: DSN permanent failure notification
+Dec 21 03:20:12 demo stalwart[1228]: Queued DSN for delivery
+Dec 21 03:20:12 demo stalwart[1228]: Delivery completed
+Dec 21 03:20:12 demo stalwart[1228]: Message ingested
+Dec 21 03:20:12 demo stalwart[1228]: DSN success notification
+Dec 21 03:20:12 demo stalwart[1228]: Delivery completed
+Dec 21 03:20:12 demo stalwart[1228]: Queued message submission for delivery
+Dec 21 03:20:12 demo stalwart[1228]: Queued message submission for delivery
+Dec 21 03:20:12 demo stalwart[1228]: Message ingested
+Dec 21 03:20:12 demo stalwart[1228]: DSN success notification
+Dec 21 03:20:12 demo stalwart[1228]: Delivery completed
+Dec 21 03:20:22 demo stalwart[1228]: Message rescheduled for delivery
+Dec 21 03:20:30 demo stalwart[1228]: Queued message submission for delivery
+Dec 21 03:20:30 demo stalwart[1228]: Message ingested
+Dec 21 03:20:30 demo stalwart[1228]: DSN success notification
+Dec 21 03:20:30 demo stalwart[1228]: Delivery completed
+Dec 21 03:22:22 demo stalwart[1228]: DSN permanent failure notification
+Dec 21 03:22:22 demo stalwart[1228]: Queued DSN for delivery
+Dec 21 03:22:22 demo stalwart[1228]: Delivery completed
+Dec 21 03:22:22 demo stalwart[1228]: Message ingested
+Dec 21 03:22:22 demo stalwart[1228]: DSN success notification
+Dec 21 03:22:22 demo stalwart[1228]: Delivery completed
+Dec 21 03:30:53 demo stalwart[1228]: Queued message submission for delivery
+Dec 21 03:30:53 demo stalwart[1228]: SMTP RCPT TO rejected
+Dec 21 03:30:53 demo stalwart[1228]: Message rescheduled for delivery
+Dec 21 03:32:53 demo stalwart[1228]: SMTP RCPT TO rejected
+Dec 21 03:32:53 demo stalwart[1228]: Message rescheduled for delivery

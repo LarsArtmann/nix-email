@@ -1,0 +1,17 @@
+===PLAN_FILE
+{"@type":"create","object":"SieveSystemScript","value":{"phase0-discard":{"name":"phase0-discard","description":"phase0 discard probe","isActive":true,"contents":"discard;"}}}
+{"@type":"update","object":"MtaStageData","value":{"script":{"else":"'phase0-discard'"}}}
+{"@type":"create","object":"Action","value":{"phase0-reload-sieve":{"@type":"ReloadSettings"}}}
+
+===APPLY
+Plan: 1 update, 2 creates (2 objects)
+{"op":"create","object":"SieveSystemScript","index":0,"count":1,"status":"ok"}
+{"op":"update","object":"MtaStageData","index":1,"count":1,"status":"ok"}
+{"op":"create","object":"Action","index":2,"count":1,"status":"ok"}
+{"op":"summary","plan":{"destroys":0,"updates":1,"creates":2,"create_objects":2,"upserts":0,"upsert_objects":0,"reconciles":0,"reconcile_objects":0},"done":{"destroyed":0,"updated":1,"created":2,"failed":0}}
+APPLY_RC=0
+===AFTER_SCRIPT_FIELD
+{"script":{"match":{},"else":"'phase0-discard'"},"id":"singleton"}
+
+===AFTER_QUERY_SIEVE
+{"name":"phase0-discard","description":"phase0 discard probe","id":"juldumpsaaaa"}

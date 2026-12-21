@@ -1,0 +1,33 @@
+===DESCRIBE
+ReportSettings (singleton)
+  Configures inbound report analysis and outbound report settings.
+
+Fields
+  inboundReportAddresses   Set of text
+      List of addresses (which may include wildcards) from which reports will be intercepted and analyzed
+  inboundReportForwarding  Boolean
+      Whether reports should be forwarded to their final recipient after analysis
+  maxInboundReportEntries  Unsigned integer
+      Maximum number of entries in an inbound report: records, extensions and results in a DMARC report, or policies, failure details, policy strings and MX hosts in a TLS report. Reports with more entries are rejected
+  maxInboundReportSize     Size in bytes
+      Maximum size of inbound reports to be intercepted and analyzed, in bytes. Reports larger than this size will be ignored
+  outboundReportDomain     Text (optional)
+      Domain name used by default in the sender address and organization name of DSNs and outbound reports, available in expressions as `system('report_domain')`. If left empty, the default domain is used.
+  outboundReportSubmitter  Expression object
+      Report submitter address or leave empty to use the default hostname
+===SCHEMA_REPORT_OBJECTS
+ArfExternalReport       Stores an ARF feedback report received from an external source.
+DkimReportSettings      Configures DKIM authentication failure report generation. (singleton)
+DmarcExternalReport     Stores a DMARC aggregate report received from an external source.
+DmarcInternalReport     Stores an outbound DMARC aggregate report pending delivery.
+DmarcReportSettings     Configures DMARC aggregate and failure report generation. (singleton)
+DsnReportSettings       Configures Delivery Status Notification (DSN) report generation. (singleton)
+ReportSettings          Configures inbound report analysis and outbound report settings. (singleton)
+SieveSystemInterpreter  Configures the system-level Sieve script interpreter settings and limits. (singleton)
+SieveSystemScript       Defines a system Sieve script executed by the server.
+SieveUserInterpreter    Configures the user-level Sieve script interpreter settings and limits. (singleton)
+SieveUserScript         Defines a global Sieve script available for user imports.
+SpfReportSettings       Configures SPF authentication failure report generation. (singleton)
+TlsExternalReport       Stores a TLS aggregate report received from an external source.
+TlsInternalReport       Stores an outbound TLS aggregate report pending delivery.
+TlsReportSettings       Configures TLS aggregate report generation. (singleton)

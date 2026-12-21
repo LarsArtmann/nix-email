@@ -1,0 +1,12 @@
+===PLAN_FILE
+{"@type":"update","object":"ReportSettings","value":{"inboundReportForwarding":false,"inboundReportAddresses":{"postmaster@*":true,"reports@mail.demo.test":true}}}
+{"@type":"create","object":"Action","value":{"phase0-reload-report":{"@type":"ReloadSettings"}}}
+
+===APPLY
+Plan: 1 update, 1 create (1 object)
+{"op":"update","object":"ReportSettings","index":0,"count":1,"status":"ok"}
+{"op":"create","object":"Action","index":1,"count":1,"status":"ok"}
+{"op":"summary","plan":{"destroys":0,"updates":1,"creates":1,"create_objects":1,"upserts":0,"upsert_objects":0,"reconciles":0,"reconcile_objects":0},"done":{"destroyed":0,"updated":1,"created":1,"failed":0}}
+APPLY_RC=0
+===AFTER_REPORT_SETTINGS
+{"inboundReportAddresses":{"postmaster@*":true,"reports@mail.demo.test":true},"inboundReportForwarding":false,"outboundReportDomain":null,"outboundReportSubmitter":{"match":{},"else":"system('hostname')"},"maxInboundReportSize":26214400,"maxInboundReportEntries":100000,"id":"singleton"}

@@ -1,0 +1,18 @@
+===MTA_STAGE_DATA_SCRIPT
+{"script":{"match":{},"else":"false"},"id":"singleton"}
+
+===REPORT_SETTINGS
+{"inboundReportAddresses":{"postmaster@*":true},"inboundReportForwarding":true,"outboundReportDomain":null,"outboundReportSubmitter":{"match":{},"else":"system('hostname')"},"maxInboundReportSize":26214400,"maxInboundReportEntries":100000,"id":"singleton"}
+
+===SIEVE_SCRIPTS
+{"name":"phase0-discard","description":"phase0 discard probe","id":"juldumpsaaaa"}
+
+===MTA_STAGE_AUTH
+{"maxFailures":{"match":{},"else":"3"},"waitOnFail":{"match":{},"else":"5s"},"saslMechanisms":{"match":{"0":{"if":"local_port != 25 && is_tls","then":"[plain, login, oauthbearer, xoauth2]"}},"else":"false"},"mustMatchSender":{"match":{},"else":"true"},"require":{"match":{},"else":"local_port != 25"},"id":"singleton"}
+
+===MTA_STAGE_MAIL
+{"isSenderAllowed":{"match":{},"else":"!is_empty(authenticated_as) || !key_exists('spam-block', sender_domain)"},"rewrite":{"match":{},"else":"false"},"script":{"match":{},"else":"false"},"id":"singleton"}
+
+===ACCOUNTS
+{"createdAt":"2026-12-04T21:43:34Z","description":null,"emailAddress":"demo@mail.demo.test","id":"c"}
+{"createdAt":"2026-12-04T21:43:34Z","description":null,"emailAddress":"catchall@mail.demo.test","id":"b"}

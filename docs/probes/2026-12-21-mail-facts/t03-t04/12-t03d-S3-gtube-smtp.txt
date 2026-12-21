@@ -1,0 +1,32 @@
+# phase0 SMTP probe t03d-S3-gtube
+# target 127.0.0.1:2525 user=unused from=spam@example.net rcpt=t03d@mail.demo.test
+S: 220 mail.demo.test Stalwart ESMTP at your service
+C: EHLO phase0.probe
+S: 250-mail.demo.test you had me at EHLO
+S: 250-STARTTLS
+S: 250-SMTPUTF8
+S: 250-SIZE 104857600
+S: 250-REQUIRETLS
+S: 250-PIPELINING
+S: 250-NO-SOLICITING
+S: 250-ENHANCEDSTATUSCODES
+S: 250-CHUNKING
+S: 250-BINARYMIME
+S: 250 8BITMIME
+C: MAIL FROM:<spam@example.net>
+S: 250 2.1.0 OK
+C: RCPT TO:<t03d@mail.demo.test>
+S: 250 2.1.5 OK
+C: DATA
+S: 354 Start mail input; end with <CRLF>.<CRLF>
+C> From: <spam@example.net>
+C> To: <t03d@mail.demo.test>
+C> Subject: GTUBE spam discard probe
+C> Message-ID: <phase0-t03d-S3-gtube@mail.demo.test>
+C> 
+C> XJS*C4JDBQADN1.NSBN3*2IDNEN*GTUBE-STANDARD-ANTI-UBE-TEST-EMAIL*C.34X
+C> .
+C> 
+S: 250 2.0.0 Message queued with id 4d163e4bcc00e00.
+C: QUIT
+S: 221 2.0.0 Bye.

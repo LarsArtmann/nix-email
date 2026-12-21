@@ -1,0 +1,9 @@
+POST /hooks/stalwart HTTP/1.1
+content-type: application/json
+x-signature: Xt21H6b/Z2PybSTFdaa9qVo0usjGbIEzfjge4kxAPk4=
+accept: */*
+accept-encoding: gzip,deflate
+host: 10.0.2.2:18098
+content-length: 696
+
+{"events":[{"id":"1797823211072","createdAt":"2026-12-21T03:20:11Z","type":"delivery.attempt-start","data":{"spanId":347169277912026624,"queueId":347169277907834368,"queueName":"remote","from":"demo@mail.demo.test","to":["t01a@accept.route.test"],"size":155,"total":1}},{"id":"17978232111365","createdAt":"2026-12-21T03:20:11Z","type":"queue.authenticated-message-queued","data":{"spanId":347169277786299392,"queueId":347169277907834368,"from":"demo@mail.demo.test","to":["t01a@accept.route.test"],"size":155,"nextRetry":"2026-12-21T03:20:11Z","nextDsn":"2026-12-22T03:20:11Z","expires":"2026-12-24T03:20:11Z","listenerId":"submission","localPort":587,"remoteIp":"10.0.2.2","remotePort":51746}}]}

@@ -1,0 +1,15 @@
+Mon Dec 21 03:13:21 AM UTC 2026
+===JOURNAL_SINCE_0312
+2026-12-21T03:12:06+00:00 demo stalwart[1228]: Queued message for delivery
+2026-12-21T03:12:06+00:00 demo stalwart[1228]: Possible spam message ingested
+2026-12-21T03:12:06+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:12:06+00:00 demo stalwart[1228]: Delivery completed
+2026-12-21T03:12:30+00:00 demo stalwart[1228]: Queued message submission for delivery
+2026-12-21T03:12:30+00:00 demo stalwart[1228]: Skipping duplicate message
+2026-12-21T03:12:30+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:12:30+00:00 demo stalwart[1228]: Delivery completed
+===DMARC_REPORTS
+{"from":"dmarc@example.net","subject":"Report domain: example.net Submitter: phase0","receivedAt":"2026-12-21T03:12:06Z","id":"juldwgiaabqa"}
+
+===QUERY_COUNT
+{"from":"dmarc@example.net","subject":"Report domain: example.net Submitter: phase0","receivedAt":"2026-12-21T03:12:06Z","id":"juldwgiaabqa"}

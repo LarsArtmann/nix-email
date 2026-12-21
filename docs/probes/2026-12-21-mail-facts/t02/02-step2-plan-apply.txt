@@ -1,0 +1,17 @@
+Plan: 2 updates, 1 create (1 object)
+Dry run: no changes will be made.
+DRY_RC=0
+Plan: 2 updates, 1 create (1 object)
+✓ Updated MtaRoute (1 object)
+✓ Updated MtaOutboundStrategy (1 object)
+✓ Created Action (1 object)
+Done: 2 updated, 1 created
+APPLY_RC=0
+---STRATEGY
+{"connection":{"match":{},"else":"'default'"},"route":{"match":{"0":{"if":"is_local_domain(rcpt_domain)","then":"'local'"},"1":{"if":"rcpt_domain == 'defer.route.test'","then":"'phase0-defer'"}},"else":"'mx'"},"schedule":{"match":{"0":{"if":"is_local_domain(rcpt_domain)","then":"'local'"},"1":{"if":"source == 'dsn'","then":"'dsn'"},"2":{"if":"source == 'report'","then":"'report'"}},"else":"'remote'"},"tls":{"match":{"0":{"if":"retry_num > 0 && last_error == 'tls'","then":"'invalid-tls'"}},"else":"'default'"},"id":"singleton"}
+---ROUTES
+{"name":"phase0-defer","description":"phase0 closed port for deferral","@type":"Relay","id":"julesvfsacaa"}
+{"name":"phase0-reject","description":"phase0 reject sink","@type":"Relay","id":"julesvfsabqa"}
+{"name":"phase0-accept","description":"phase0 accept sink","@type":"Relay","id":"julesvfqabaa"}
+{"name":"local","description":"Local delivery route","@type":"Local","id":"jrxrl1smadqb"}
+{"name":"mx","description":"MX delivery route","@type":"Mx","id":"jrxrl1sgadab"}

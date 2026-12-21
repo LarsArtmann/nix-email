@@ -1,0 +1,128 @@
+=== REQUEST GET /.well-known/jmap ===
+Host: 127.0.0.1:18080
+Connection: close
+Authorization: Basic YWRtaW46ZGVtby1hZG1pbg==
+
+=== RESPONSE 307 Temporary Redirect ===
+cache-control: no-cache
+location: /jmap/session
+connection: close
+content-length: 0
+date: Mon, 21 Dec 2026 03:33:15 GMT
+
+
+
+=== REQUEST GET /jmap/session ===
+Host: 127.0.0.1:18080
+Connection: close
+Authorization: Basic YWRtaW46ZGVtby1hZG1pbg==
+
+=== RESPONSE 200 OK ===
+content-type: application/json; charset=utf-8
+content-length: 6300
+connection: close
+date: Mon, 21 Dec 2026 03:33:15 GMT
+
+{"capabilities":{"urn:ietf:params:jmap:core":{"maxSizeUpload":50000000,"maxConcurrentUpload":4,"maxSizeRequest":10000000,"maxConcurrentRequests":4,"maxCallsInRequest":16,"maxObjectsInGet":500,"maxObjectsInSet":500,"collationAlgorithms":["i;ascii-numeric","i;ascii-casemap","i;unicode-casemap"]},"urn:ietf:params:jmap:mail":{},"urn:ietf:params:jmap:mail:share":{},"urn:ietf:params:jmap:calendars":{},"urn:ietf:params:jmap:calendars:parse":{},"urn:ietf:params:jmap:contacts":{},"urn:ietf:params:jmap:contacts:parse":{},"urn:ietf:params:jmap:filenode":{},"urn:ietf:params:jmap:principals":{},"urn:ietf:params:jmap:principals:availability":{},"urn:ietf:params:jmap:submission":{},"urn:ietf:params:jmap:mdn":{},"urn:ietf:params:jmap:vacationresponse":{},"urn:ietf:params:jmap:sieve":{"implementation":"Stalwart v1.0.0"},"urn:ietf:params:jmap:blob":{},"urn:ietf:params:jmap:quota":{},"urn:ietf:params:jmap:emailpush":{},"urn:ietf:params:jmap:metadata":{},"urn:ietf:params:jmap:webpush-vapid":{"applicationServerKey":"BBP5C46PKJmUnqtfPEzYK_aQXJwY8ZuwzRy_rtIXAtdO96HvLFAJxWQeqrOS4kuelOC3lTbOGU5sqr1arnx-IFk"},"urn:ietf:params:jmap:websocket":{"url":"wss://mail.demo.test/jmap/ws","supportsPush":true}},"accounts":{"d333333":{"name":"admin","isPersonal":true,"isReadOnly":false,"accountCapabilities":{"urn:ietf:params:jmap:mail":{"maxMailboxesPerEmail":100,"maxMailboxDepth":10,"maxSizeMailboxName":255,"maxSizeAttachmentsPerEmail":50000000,"emailQuerySortOptions":["receivedAt","size","from","to","subject","sentAt","hasKeyword","allInThreadHaveKeyword","someInThreadHaveKeyword"],"mayCreateTopLevelMailbox":true},"urn:ietf:params:jmap:submission":{"maxDelayedSend":2592000,"submissionExtensions":{"FUTURERELEASE":[],"SIZE":[],"DSN":[],"DELIVERYBY":[],"MT-PRIORITY":["MIXER"],"REQUIRETLS":[]}},"urn:ietf:params:jmap:vacationresponse":{},"urn:ietf:params:jmap:contacts":{"maxAddressBooksPerCard":10,"mayCreateAddressBook":true},"urn:ietf:params:jmap:contacts:parse":{},"urn:ietf:params:jmap:calendars":{"maxCalendarsPerEvent":10,"minDateTime":"0001-01-01T00:00:00Z","maxDateTime":"9999-12-31T23:59:59Z","maxExpandedQueryDuration":"P52W1D","maxParticipantsPerEvent":20,"mayCreateCalendar":true},"urn:ietf:params:jmap:calendars:parse":{},"urn:ietf:params:jmap:websocket":{},"urn:ietf:params:jmap:sieve":{"maxSizeScriptName":512,"maxSizeScript":524288,"maxNumberScripts":100,"maxNumberRedirects":1,"sieveExtensions":["body","comparator-elbonia","comparator-i;ascii-casemap","comparator-i;ascii-numeric","comparator-i;octet","convert","copy","date","duplicate","editheader","enclose","encoded-character","enotify","envelope","envelope-deliverby","envelope-dsn","environment","ereject","extlists","extracttext","fcc","fileinto","foreverypart","ihave","imap4flags","include","index","mailbox","mailboxid","mboxmetadata","mime","redirect-deliverby","redirect-dsn","regex","reject","relational","replace","servermetadata","spamtest","spamtestplus","special-use","subaddress","vacation","vacation-seconds","variables","virustest"],"notificationMethods":["mailto"],"externalLists":null},"urn:ietf:params:jmap:blob":{"maxSizeBlobSet":50000000,"maxDataSources":64,"supportedTypeNames":["Email","Thread","SieveScript","CalendarEvent","ContactCard"],"supportedDigestAlgorithms":["sha","sha-256","sha-512"]},"urn:ietf:params:jmap:quota":{},"urn:ietf:params:jmap:principals":{"currentUserPrincipalId":"d333333"},"urn:ietf:params:jmap:principals:availability":{"maxAvailabilityDuration":"P52W1D"},"urn:ietf:params:jmap:filenode":{"maxFileNodeDepth":64,"maxSizeFileNodeName":255,"forbiddenNameChars":"/<>:\"\\|?*","forbiddenNodeNames":[".","..","CON","PRN","AUX","NUL","COM0","COM1","COM2","COM3","COM4","COM5","COM6","COM7","COM8","COM9","LPT0","LPT1","LPT2","LPT3","LPT4","LPT5","LPT6","LPT7","LPT8","LPT9"],"fileNodeQuerySortOptions":["name","size","created","modified","mediaType","nodeType","tree"],"supportedNodeTypes":["Directory","File","SymLink"],"mayCreateTopLevelFileNode":true,"caseInsensitiveNames":false,"webTrashUrl":null,"webUrlTemplate":null,"webWriteUrlTemplate":null},"urn:ietf:params:jmap:mail:share":{},"urn:stalwart:jmap":{},"urn:ietf:params:jmap:emailpush":{},"urn:ietf:params:jmap:metadata":{"dataTypes":{"Email":{"namespaces":[],"supportsVendorNamespaces":true,"supportsPrivate":true,"maxDepth":8},"Mailbox":{"namespaces":[],"supportsVendorNamespaces":true,"supportsPrivate":true,"maxDepth":8},"SieveScript":{"namespaces":[],"supportsVendorNamespaces":true,"supportsPrivate":true,"maxDepth":8},"Calendar":{"namespaces":[],"supportsVendorNamespaces":true,"supportsPrivate":true,"maxDepth":8},"CalendarEvent":{"namespaces":[],"supportsVendorNamespaces":true,"supportsPrivate":true,"maxDepth":8},"AddressBook":{"namespaces":[],"supportsVendorNamespaces":true,"supportsPrivate":true,"maxDepth":8},"ContactCard":{"namespaces":[],"supportsVendorNamespaces":true,"supportsPrivate":true,"maxDepth":8},"FileNode":{"namespaces":[],"supportsVendorNamespaces":true,"supportsPrivate":true,"maxDepth":8}}},"urn:ietf:params:jmap:mdn":{},"urn:ietf:params:jmap:principals:owner":{"accountIdForPrincipal":"d333333","principalId":"d333333"}}}},"primaryAccounts":{"urn:ietf:params:jmap:mail":"d333333","urn:ietf:params:jmap:submission":"d333333","urn:ietf:params:jmap:vacationresponse":"d333333","urn:ietf:params:jmap:contacts":"d333333","urn:ietf:params:jmap:contacts:parse":"d333333","urn:ietf:params:jmap:calendars":"d333333","urn:ietf:params:jmap:calendars:parse":"d333333","urn:ietf:params:jmap:websocket":"d333333","urn:ietf:params:jmap:sieve":"d333333","urn:ietf:params:jmap:blob":"d333333","urn:ietf:params:jmap:quota":"d333333","urn:ietf:params:jmap:principals":"d333333","urn:ietf:params:jmap:principals:availability":"d333333","urn:ietf:params:jmap:filenode":"d333333","urn:ietf:params:jmap:mail:share":"d333333","urn:stalwart:jmap":"d333333","urn:ietf:params:jmap:emailpush":"d333333","urn:ietf:params:jmap:metadata":"d333333","urn:ietf:params:jmap:mdn":"d333333"},"username":"admin","apiUrl":"https://mail.demo.test/jmap/","downloadUrl":"https://mail.demo.test/jmap/download/{accountId}/{blobId}/{name}?accept={type}","uploadUrl":"https://mail.demo.test/jmap/upload/{accountId}/","eventSourceUrl":"https://mail.demo.test/jmap/eventsource/?types={types}&closeafter={closeafter}&ping={ping}","state":"12a06551"}
+
+=== REQUEST GET /api/token/delivery ===
+Host: 127.0.0.1:18080
+Connection: close
+Authorization: Basic YWRtaW46ZGVtby1hZG1pbg==
+
+=== RESPONSE 200 OK ===
+cache-control: no-cache
+content-length: 74
+connection: close
+date: Mon, 21 Dec 2026 03:33:15 GMT
+
+[REDACTED]
+
+=== REQUEST GET /api/live/delivery/gmail.com?token=[REDACTED]&timeout=10 ===
+Host: 127.0.0.1:18080
+Connection: close
+
+=== RESPONSE 200 OK ===
+content-type: text/event-stream
+cache-control: no-store
+connection: close
+transfer-encoding: chunked
+date: Mon, 21 Dec 2026 03:33:15 GMT
+
+event: event
+data: [{"type":"mxLookupStart","domain":"gmail.com"}]
+
+event: event
+data: [{"type":"mxLookupSuccess","mxs":[{"exchanges":["gmail-smtp-in.l.google.com."],"preference":5},{"exchanges":["alt1.gmail-smtp-in.l.google.com."],"preference":10},{"exchanges":["alt2.gmail-smtp-in.l.google.com."],"preference":20},{"exchanges":["alt3.gmail-smtp-in.l.google.com."],"preference":30},{"exchanges":["alt4.gmail-smtp-in.l.google.com."],"preference":40}],"elapsed":182}]
+
+event: event
+data: [{"type":"mtaStsFetchStart"}]
+
+event: event
+data: [{"type":"mtaStsFetchSuccess","policy":{"id":"20190429T010101","mode":"enforce","mx":[{"equals":"smtp.google.com"},{"equals":"gmail-smtp-in.l.google.com"},{"startsWith":"gmail-smtp-in.l.google.com"}],"max_age":86400},"elapsed":333}]
+
+event: event
+data: [{"type":"tlsRptLookupStart"}]
+
+event: event
+data: [{"type":"tlsRptLookupSuccess","rua":[{"type":"mail","email":"sts-reports@google.com"}],"elapsed":224}]
+
+event: event
+data: [{"type":"deliveryAttemptStart","hostname":"gmail-smtp-in.l.google.com"}]
+
+event: event
+data: [{"type":"mtaStsVerifySuccess"}]
+
+event: event
+data: [{"type":"ipLookupStart"}]
+
+event: event
+data: [{"type":"ipLookupSuccess","remoteIps":["142.251.9.26","2a00:1450:4025:c01::1a"],"elapsed":32}]
+
+event: event
+data: [{"type":"tlsaLookupStart"}]
+
+event: event
+data: [{"type":"tlsaNotFound","elapsed":0,"reason":"MX records are not DNSSEC signed, DANE does not apply"}]
+
+event: event
+data: [{"type":"connectionStart","remoteIp":"142.251.9.26"}]
+
+event: event
+data: [{"type":"connectionSuccess","elapsed":32}]
+
+event: event
+data: [{"type":"readGreetingStart"}]
+
+event: event
+data: [{"type":"readGreetingSuccess","elapsed":87}]
+
+event: event
+data: [{"type":"ehloStart"}]
+
+event: event
+data: [{"type":"ehloSuccess","elapsed":41}]
+
+event: event
+data: [{"type":"startTlsStart"}]
+
+event: event
+data: [{"type":"startTlsSuccess","elapsed":69}]
+
+event: event
+data: [{"type":"ehloStart"}]
+
+event: event
+data: [{"type":"ehloSuccess","elapsed":39}]
+
+event: event
+data: [{"type":"quitStart"}]
+
+event: event
+data: [{"type":"quitCompleted","elapsed":37}]
+
+event: event
+data: [{"type":"completed"}]
+
+
+

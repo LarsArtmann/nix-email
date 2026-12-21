@@ -1,0 +1,48 @@
+# phase0 SMTP probe t04c-S29-nonlocal
+# target 127.0.0.1:2587 user=demo@mail.demo.test from=demo@mail.demo.test rcpt=t04c@example.com
+S: 220 mail.demo.test Stalwart ESMTP at your service
+C: EHLO phase0.probe
+S: 250-mail.demo.test you had me at EHLO
+S: 250-STARTTLS
+S: 250-SMTPUTF8
+S: 250-SIZE 104857600
+S: 250-REQUIRETLS
+S: 250-PIPELINING
+S: 250-NO-SOLICITING
+S: 250-ENHANCEDSTATUSCODES
+S: 250-CHUNKING
+S: 250-BINARYMIME
+S: 250 8BITMIME
+C: STARTTLS
+S: 220 2.0.0 Ready to start TLS.
+C: EHLO phase0.probe
+S: 250-mail.demo.test you had me at EHLO
+S: 250-SMTPUTF8
+S: 250-SIZE 104857600
+S: 250-REQUIRETLS
+S: 250-PIPELINING
+S: 250-NO-SOLICITING
+S: 250-ENHANCEDSTATUSCODES
+S: 250-CHUNKING
+S: 250-BINARYMIME
+S: 250-AUTH PLAIN LOGIN XOAUTH2 OAUTHBEARER
+S: 250 8BITMIME
+C: AUTH PLAIN AGRlbW9AbWFpbC5kZW1vLnRlc3QAZGVtby1uaXhlbWFpbC0yMDI2
+S: 235 2.7.0 Authentication succeeded.
+C: MAIL FROM:<demo@mail.demo.test> ENVID=t04c-123
+S: 250 2.1.0 OK
+C: RCPT TO:<t04c@example.com> ORCPT=rfc822;t04c-orig@mail.demo.test
+S: 250 2.1.5 OK
+C: DATA
+S: 354 Start mail input; end with <CRLF>.<CRLF>
+C> From: <demo@mail.demo.test>
+C> To: <t04c@example.com>
+C> Subject: T04 S29 envid orcpt nonlocal
+C> Message-ID: <phase0-t04c-S29-nonlocal@mail.demo.test>
+C> 
+C> S29 envelope id nonlocal queue probe
+C> .
+C> 
+S: 250 2.0.0 Message queued with id 4d1640530601200.
+C: QUIT
+S: 221 2.0.0 Bye.

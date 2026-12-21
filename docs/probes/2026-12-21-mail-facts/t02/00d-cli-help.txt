@@ -1,0 +1,74 @@
+     ▄▄██▄▄     
+  ▄██▀▀█ ▀▀██▄      ▄█████▄  ▄▄             █                              ▄▄
+███    █▄▄▄▄▄███   ██    ▀█▀ ██▄▄   ▄▄▄  ▄  █ ▄▄    ▄    ▄▄   ▄▄▄ ▄▄  ▄ ▄▄ ██▄▄
+ ▀▀█▄▄  ▀▀███▀▀    ▀██▄▄▄▄   ██▀▀ ▄█▀▀▀▀██  █ ▀█▄  ███   █▀ ██▀▀▀███ ███▀▀ ██▀▀
+█▄▄  ▀████▀  ▄▄█      ▀▀▀▀█▄ ██  ▄█     ██  █  ██  █▀█▄ ██ ██     ██ ██    ██
+  ▀██▄▄  ▄▄██▀     ██▄    ██ ██   █▄    ██  █   █▄█▀ ▀█▄█  ▀█▄    ██ ██    ██
+██▄  ▀▀██▀▀  ▄██    ▀█████▀  ▀███ ▀▀███▀██  █   ▀██   ██▀   ▀████▀██ ██    ▀███
+
+Stalwart Command Line Interface
+
+Run without arguments in a terminal to open the interactive console (same as `stalwart-cli tui`).
+
+Usage: stalwart-cli [OPTIONS] [COMMAND]
+
+Commands:
+  tui       Open the interactive console (the default when run without arguments in a terminal)
+  get       Fetch a single object by id
+  query     Query objects with optional filters
+  create    Create an object
+  update    Update an object by id
+  delete    Delete one or more objects by id
+  describe  Describe objects and enums from the schema
+  apply     Apply a bulk plan of creates, updates, upserts, and destroys from a JSON file
+  snapshot  Snapshot one or more object types into a plan file consumable by `apply`
+  logout    Sign out: revoke and forget the stored sign-in for --url
+
+Options:
+      --url <URL>
+          Server endpoint (e.g. https://mail.example.com)
+          
+          [env: STALWART_URL=]
+
+      --user <USER>
+          Basic-auth username
+          
+          [env: STALWART_USER=]
+
+      --password <PASSWORD>
+          Basic-auth password (prompted if absent and stdin is a TTY)
+          
+          [env: STALWART_PASSWORD]
+
+      --api-key <API_KEY>
+          Bearer token (mutually exclusive with --user)
+          
+          [env: STALWART_TOKEN]
+
+      --auth <AUTH>
+          Login method when no API key or user is given (default: stored session, else device flow when the server supports it; the CLI needs a terminal on stderr)
+          
+          [env: STALWART_AUTH=]
+          [possible values: device, basic]
+
+      --client-id <CLIENT_ID>
+          OAuth client id for the device flow (registered with Stalwart or the external identity provider)
+          
+          [env: STALWART_CLIENT_ID=]
+
+  -k, --insecure
+          Skip TLS certificate verification
+
+      --no-color
+          Disable ANSI color output
+
+      --debug
+          Print HTTP request/response diagnostics to stderr
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Run without arguments in a terminal to open the interactive console.

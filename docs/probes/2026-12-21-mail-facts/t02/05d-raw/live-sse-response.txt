@@ -1,0 +1,9 @@
+event: event
+data: [{"type":"mxLookupStart","domain":"defer.route.test"}]
+
+event: event
+data: [{"type":"mxLookupError","reason":"DNS record not found: Non-Existent Domain","elapsed":17}]
+
+event: event
+data: [{"type":"completed"}]
+

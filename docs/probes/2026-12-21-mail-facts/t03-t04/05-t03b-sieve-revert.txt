@@ -1,0 +1,21 @@
+===REVERT_PLAN_FILE
+{"@type":"update","object":"MtaStageData","value":{"script":{"else":"false"}}}
+{"@type":"create","object":"Action","value":{"phase0-reload-sieve-off":{"@type":"ReloadSettings"}}}
+
+===REVERT_APPLY
+Plan: 1 update, 1 create (1 object)
+{"op":"update","object":"MtaStageData","index":0,"count":1,"status":"ok"}
+{"op":"create","object":"Action","index":1,"count":1,"status":"ok"}
+{"op":"summary","plan":{"destroys":0,"updates":1,"creates":1,"create_objects":1,"upserts":0,"upsert_objects":0,"reconciles":0,"reconcile_objects":0},"done":{"destroyed":0,"updated":1,"created":1,"failed":0}}
+REVERT_RC=0
+===AFTER_REVERT_SCRIPT_FIELD
+{"script":{"match":{},"else":"false"},"id":"singleton"}
+
+===AFTER_REVERT_QUERY_SIEVE
+{"name":"phase0-discard","description":"phase0 discard probe","id":"juldumpsaaaa"}
+
+===JOURNAL_LAST_5MIN
+2026-12-21T03:10:37+00:00 demo stalwart[1228]: Queued message submission for delivery
+2026-12-21T03:10:37+00:00 demo stalwart[1228]: Message ingested
+2026-12-21T03:10:37+00:00 demo stalwart[1228]: DSN success notification
+2026-12-21T03:10:37+00:00 demo stalwart[1228]: Delivery completed

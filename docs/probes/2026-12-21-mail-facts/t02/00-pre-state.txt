@@ -1,0 +1,12 @@
+---Q
+RC=0
+---S
+{"connection":{"match":{},"else":"'default'"},"route":{"match":{"0":{"if":"is_local_domain(rcpt_domain)","then":"'local'"}},"else":"'mx'"},"schedule":{"match":{"0":{"if":"is_local_domain(rcpt_domain)","then":"'local'"},"1":{"if":"source == 'dsn'","then":"'dsn'"},"2":{"if":"source == 'report'","then":"'report'"}},"else":"'remote'"},"tls":{"match":{"0":{"if":"retry_num > 0 && last_error == 'tls'","then":"'invalid-tls'"}},"else":"'default'"},"id":"singleton"}
+RC=0
+---R
+{"name":"phase0-defer","description":"phase0 closed port for deferral","@type":"Relay","id":"julesvfsacaa"}
+{"name":"phase0-reject","description":"phase0 reject sink","@type":"Relay","id":"julesvfsabqa"}
+{"name":"phase0-accept","description":"phase0 accept sink","@type":"Relay","id":"julesvfqabaa"}
+{"name":"local","description":"Local delivery route","@type":"Local","id":"jrxrl1smadqb"}
+{"name":"mx","description":"MX delivery route","@type":"Mx","id":"jrxrl1sgadab"}
+RC=0

@@ -1,0 +1,2 @@
+{"@type":"update","object":"MtaOutboundStrategy","value":{"route":{"match":{"0":{"if":"is_local_domain(rcpt_domain)","then":"'local'"}},"else":"'mx'"}}}
+{"@type":"create","object":"Action","value":{"phase0-reload-webhook-restore":{"@type":"ReloadSettings"}}}
