@@ -15,7 +15,7 @@ README quickstart, credentials `demo@mail.demo.test` /
 | Claim                                                  | Verdict                      | Evidence (transcript)                                                                                                   |
 | ------------------------------------------------------ | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | S1 the queued reply carries an id                      | confirmed                    | `250 2.0.0 Message queued with id 4d1638613800000.` (`t03-t04/02-t03a-S1-smtp.txt`)                                     |
-| S2 a consumed report gets the bare reply               | confirmed, with a condition  | bare `250 2.0.0 Message queued for delivery.` only with the report address in `ReportSettings.inboundReportAddresses` AND `inboundReportForwarding=false` (`t03-t04/11b-`, `11c-`); with the demo defaults the same report got the id reply and was still stored in `DmarcExternalReport` (`t03-t04/06-`, `06b-`) |
+| S2 a consumed report gets the bare reply               | confirmed, with a condition  | bare `250 2.0.0 Message queued for delivery.` only with the report address in `ReportSettings.inboundReportAddresses` AND `inboundReportForwarding=false` (`t03-t04/11b-`, `11c-`); with the demo defaults a report to `postmaster@` got the id reply and was still stored in `DmarcExternalReport` (`t03-t04/06-`, `10-`) |
 | S3 the spam-filter discard gets the bare reply         | not reproduced               | GTUBE: id reply `4d163e4bcc00e00`, journal `Possible spam message ingested` then `Delivery completed` (`t03-t04/12-`, `12b-`) |
 | S4 the Sieve discard gets the bare reply               | confirmed                    | bare reply with a `discard;` system script active (`t03-t04/04-t03b-S4-smtp.txt`)                                         |
 | S27 the queue entry has per-recipient status and times | confirmed                    | every `QueuedMessage` and `QueuedRecipient` field on the wire of `x:QueuedMessage/get` (`t02/04-raw/`)                   |
@@ -108,7 +108,7 @@ The SMTP dialogue alone therefore cannot tell "consumed as a report"
 from "discarded by a rule", and a bare reply gives the sender no handle
 for a later lookup. The report path needs TWO settings: the address in
 `ReportSettings.inboundReportAddresses` and
-`inboundReportForwarding=false`; the demo default is
+`inboundReportForwarding=false`; the demo default
 `{"inboundReportAddresses":{"postmaster@*":true},"inboundReportForwarding":true}`
 and answers with an id while still storing the report. The demo VM has
 no `dmarc-monitor` service and no report account; the probe created
@@ -136,7 +136,7 @@ path). The default journal printed no line for either refusal.
 ## Reading the queue
 
 There is no `/api` route for the queue. The queue is read through JMAP:
-`POST /jmap/` with `using: ["urn:ietf:jmap:core", "urn:stalwart:jmap"]`,
+`POST /jmap/` with `using: ["urn:ietf:params:jmap:core", "urn:stalwart:jmap"]`,
 then `x:QueuedMessage/query` (returns `ids`) and `x:QueuedMessage/get`
 (returns full objects); `x:QueuedMessage/set` destroys. The permissions
 are `sysQueuedMessageQuery`, `...Get`, `...Update`, `...Destroy`; the
@@ -164,8 +164,9 @@ not waited for.
 `GET /api/token/delivery` (Basic admin) returns a plain token;
 `GET /api/live/delivery/<target>?token=...&timeout=N` returns an
 `text/event-stream` of a standalone delivery test: `mxLookupStart`,
-then for `gmail.com` `mtaStsFetchStart`, `tlsRptLookupStart`,
-`deliveryAttemptStart` and `completed`. For `defer.route.test`, a domain
+then for `gmail.com` `mxLookupSuccess`, `mtaStsFetchStart`,
+`tlsRptLookupStart`, `ipLookupSuccess`, `startTlsStart`, `deliveryAttemptStart`
+and `completed`. For `defer.route.test`, a domain
 the VM routes through an `MtaRoute` relay, it answered `mxLookupError:
 DNS record not found: Non-Existent Domain`: the test resolves DNS and
 ignores the relay and the queued message. It is a tool for an operator,
