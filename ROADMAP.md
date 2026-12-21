@@ -115,7 +115,11 @@ the verified-source work (what the wrapper OWNS) is done or specified in
   a proposed `services.mail-facts` module (the service lives in its own
   repository, mail-facts) built on a fact ladder
   (server-observed facts kept apart from inferred engagement hits), with
-  four independent gap detectors and a 27-task Pareto plan; transport
+  four independent gap detectors and a 28-task Pareto plan; its phase 0,
+  the demo-VM probes, is done since 2026-12-21
+  (`docs/probes/2026-12-21-mail-facts/`) and refuted the server's
+  acceptance of a variable return path, which added the sender-allowance
+  task T28 and decision D9; transport
   facts need no consent; engagement tracking is allowed by the owner
   decision of 2026-12-20 (D1 of that plan) but has no public host on
   either consumer yet (TODO_LIST rows)
