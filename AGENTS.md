@@ -100,6 +100,17 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   `python3 -m py_compile`.
 - SystemNix layers (sops, ports, Gatus, onFailure, backup-coordination)
   belong to the CONSUMER wrapper, not here.
+- Honest e-mail tracking lives in TWO repos (plan task T07, 2026-12-22):
+  this flake owns the plan (`docs/planning/`), the phase-0 transcripts
+  (`docs/probes/2026-12-21-mail-facts/`) and, from T08 on, the
+  `services.mail-facts` module; the SERVICE is the private repo
+  `mail-facts` (`~/projects/mail-facts`: Forgejo canonical, private GitHub
+  twin, `STACK.md` and `docs/DOMAIN_LANGUAGE.md` are its law). This flake
+  is public and never fetches the private repo: the module takes a
+  consumer-supplied `package`. Its first two CI runs and its push mirror
+  are proven; CI outcomes are read from the runner journal
+  (`journalctl -u "forgejo-runner*"`, attribute by the `task N repo is`
+  line: other repos' jobs share the `[ci/quality]` label).
 
 ## Working rules (learned the hard way)
 
