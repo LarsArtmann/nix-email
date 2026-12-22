@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- The tracker has its own repository since 2026-12-22 (plan task T07 of
+  the honest e-mail tracking plan): `mail-facts`, private on the home
+  Forgejo (`lars/mail-facts`, canonical) with a private GitHub twin,
+  registered in the fleet inventory and listed in SystemNix's
+  `forgejo.canonicalRepos`. It carries the stack record (`STACK.md`, the
+  go-appkit preset, drift check at exit 0), the domain vocabulary (15
+  stages, 6 gaps, 7 actions, the never-say column), a green package build
+  on Go 1.27.5, green flake checks, a green BuildFlow gate and a green
+  first Forgejo CI run. Nothing in this flake changes yet; the wrapper
+  module is plan task T08. The plan report's seventh pass marks T07 done
+  and reconciles its data-minimization list with decision D8: nothing is
+  deleted, raw webhook bodies are kept seven days for replay.
 - `docs/probes/2026-12-21-mail-facts/`: the phase 0 probes of the honest
   e-mail tracking plan, run on the demo VM against stalwart 1.2.4
   (2026-12-21). Four passes (webhook capture, queue read, submission
