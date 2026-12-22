@@ -1054,7 +1054,7 @@
          here is the page's banner landmark, so its text sits inside a landmark. -->
     <header class="top-bar">
       <span>Design proposal + Pareto plan</span>
-      <span>2026-12-19, revised 2026-12-21</span>
+      <span>2026-12-19, revised 2026-12-22</span>
       <span>nix-email / Stalwart 1.2.4</span>
     </header>
 
@@ -2599,7 +2599,7 @@ x-signature: Xt21H6b/Z2PybSTFdaa9qVo0usjGbIEzfjge4kxAPk4=
           <li>Addresses are stored as a /24 (IPv4) or /64 (IPv6) prefix; the full address is never written.</li>
           <li>The user agent is reduced to a class and a family name.</li>
           <li>No cookies, no fingerprinting, no third-party script, no storage of the destination page's content.</li>
-          <li>Hit events are deleted after 90 days; transport facts stay, because they are the operational record.</li>
+          <li>Nothing is deleted (decision D8): hit records are kept as long as transport facts, because they are the operational record too. What is minimized is their content, the three items above. The one time limit in this design is on raw webhook bodies: seven days for replay (requirement R6)</li>
         </ul>
 
         <div class="callout callout-warning">
@@ -3038,10 +3038,8 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           <div class="migration-content">
             <h3>The 1% that yields 51%: phase 1, the facts pipeline</h3>
             <p>
-              Webhook tracer, receiver, fold and a status API. After this a
-              send can be followed to "accepted by the recipient's server, or
-              we say unknown". Nothing else in the plan is worth anything
-              without it.
+              \1 Its foundation is laid: T07, the <code>mail-facts</code> repository, is done
+              (2026-12-22).
             </p>
           </div>
         </div>
@@ -3090,7 +3088,8 @@ X-Robots-Tag: noindex, nofollow</code></pre>
         <p>
           Twenty-eight tasks of 30 to 100 minutes, in dependency order. Every
           task ends with a verification; none ends with "works on my machine".
-          Phase 0 is done: four probes on one demo VM session, 2026-12-21, transcripts under <code>docs/probes/2026-12-21-mail-facts/</code>; they refuted two assumptions (rows 43 and 44) and added task T28 and decision D9.
+          \1 T07 is done too (2026-12-22): the <code>mail-facts</code> repository exists, private, canonical on the
+          home Forgejo with a private GitHub twin, and its first CI run was green.
           Adding the VM check touches two sites
           (<code>tests/check-expected.json</code> and the README list), per
           AGENTS.md.
@@ -3163,7 +3162,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>Foundation: the mail-facts repository, created from <code>go-service-template</code>, with a <code>STACK.md</code> through the <code>stack-selection</code> skill (fleet default first, decision D2), its <code>docs/DOMAIN_LANGUAGE.md</code> carrying the stages, gaps and actions of this plan with the vocabulary's never-say column, and a green package build</td>
                 <td>100m</td>
                 <td>-</td>
-                <td><code>stack-drift-check.sh</code> exits 0 on the Go route, or <code>STACK.md</code> carries the written reason to decline; <code>nix build</code> of the package in that repository succeeds</td>
+                <td>Done 2026-12-22: repository <code>mail-facts</code>, private, canonical on the home Forgejo with a private GitHub twin and the push mirror attached; <code>STACK.md</code> passes the drift check at exit 0 and fails it for three planted defects; <code>docs/DOMAIN_LANGUAGE.md</code> carries 15 stages, 6 gaps and 7 actions with the never-say column; <code>nix build</code>, <code>nix flake check</code> and the BuildFlow gate (71 of 71 steps) are green; the first Forgejo CI run succeeded; registered with <code>meta</code>. The Go floor is 1.27.5: the template's 1.27.4 standard library carried six vulnerabilities the code reaches</td>
               </tr>
               <tr>
                 <td>T08</td>
@@ -3340,7 +3339,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
         <h3>Fine breakdown of the next executable work</h3>
 
         <p>
-          The next executable work: forty-eight steps of at most 15 minutes, covering every task of phases 0 and 1. Steps 0.1 to 0.13 are done (2026-12-21). The steps are the
+          The next executable work: forty-eight steps of at most 15 minutes, covering every task of phases 0 and 1. Steps 0.1 to 0.13 are done (2026-12-21), and so are steps 1.8 to 1.13 (2026-12-22, task T07). The next executable step is 1.1. The steps are the
           first executable slices of each task, not its whole budget; the
           rest is integration, review and the task's own verification. The
           step number counts execution batches, not plan phases; the task
@@ -3657,7 +3656,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           documentations fetched directly; then the service placed in a
           repository of its own, mail-facts, per the fleet's precedent;
           fifth pass: the owner's decisions of 2026-12-20 folded in and the
-          model named as stages, gaps and actions; sixth pass 2026-12-21: phase 0 run on the demo VM, ten ledger rows settled, two refuted, task T28 and decision D9 added) &middot; Stalwart facts read at v1.2.4 in the vendored source; repo facts at the trees of 2026-12-19 to 2026-12-21 &middot; First HTML report in this series:
+          model named as stages, gaps and actions; sixth pass 2026-12-21: phase 0 run on the demo VM, ten ledger rows settled, two refuted, task T28 and decision D9 added; seventh pass 2026-12-22: T07 is done and the mail-facts repository exists, and the retention sentence of the data-minimization list now agrees with decision D8) &middot; Stalwart facts read at v1.2.4 in the vendored source; repo facts at the trees of 2026-12-19 to 2026-12-22 &middot; First HTML report in this series:
           dark dashboard variant, per the pareto-planning assignment
         </footer>
       </main>
