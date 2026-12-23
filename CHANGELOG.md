@@ -9,6 +9,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `services.mail-server.deliveryTracking.webhook` (2026-12-23, plan
+  tasks T05 and T06 of the honest e-mail tracking plan): the wrapper
+  always renders the server's `WebHook` tracer beside the Journal tracer,
+  as an `upsert` on `url` (never a `create`, which adds a row per apply,
+  nor a `reconcile`, which would destroy a consumer's own webhook) -
+  nineteen explicitly named events, level `debug`, `lossy = false`,
+  posted to `http://127.0.0.1:<port>/hooks/stalwart` (default 8098) and
+  signed with an HMAC key fed from `secretFile` as a systemd credential
+  (the store holds only the credential path). Off by default: `enable =
+  true` needs `secretFile` and a 1.x server (two wrapper assertions). The
+  journal include set gains the two telemetry events;
+  `telemetry.events-dropped` is version-gated, because v0.16.27 has no
+  such variant and its plan validator refuses the name (the migrate tests
+  caught the ungated list). Pinned by `tests/provision-plan-eval.nix`
+  (posture, both server lines, a consumer's row surviving; each guard
+  mutation-tested red) and by two store read-back subtests in
+  `tests/stalwart-e2e.nix` (one row with a stable store id after a
+  second apply; a consumer's row survives a third apply), green on
+  0.16.27 and 1.2.4. The full gate is green and both consumers' contract
+  checks pass against the changed plan. README ledger: "The wrapper's
+  webhook tracer".
 - The tracker has its own repository since 2026-12-22 (plan task T07 of
   the honest e-mail tracking plan): `mail-facts`, private on the home
   Forgejo (`lars/mail-facts`, canonical) with a private GitHub twin,
