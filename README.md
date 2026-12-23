@@ -1434,11 +1434,11 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   wrapper plan three times against one store (boot, a unit restart, and
   another restart after a consumer adds a row of their own with a
   `create` op): the wrapper's row stays ONE row with the SAME store id,
-  and the consumer's
-  row survives the third apply (class read back: two rows) - on 0.16.27
-  and on 1.2.4 (`stalwart-e2e` and `stalwart-e2e-v1`). So `create` is the
-  wrong verb (one row per apply, a server-assigned id each time - demo VM
-  2026-12-21) and `reconcile` would destroy consumer rows. (b) The plan
+  and the consumer's row survives the third apply (class read back: two
+  rows) - on 0.16.27 and on 1.2.4 (`stalwart-e2e` and `stalwart-e2e-v1`).
+  So `create` is the wrong verb (one row per apply, a server-assigned id
+  each time - demo VM 2026-12-21) and `reconcile` would destroy consumer
+  rows. (b) The plan
   validator (the build-time Lua sorter over the server's own
   `resources/schema/schema.json.gz`) refuses two shapes the server-side
   apply accepts from a hand-written plan: an `@type` key in a `WebHook`
