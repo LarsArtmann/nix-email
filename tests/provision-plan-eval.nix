@@ -34,24 +34,25 @@
   mkConfigModules = extra: extraModules:
     (import (nixpkgs + "/nixos/lib/eval-config.nix")) {
       inherit system;
-      modules = [
-        ../modules/mail-server.nix
-        {
-          system.stateVersion = "26.05";
-          services.mail-server =
-            {
-              enable = true;
-              hostname = "mail.check.test";
-              httpBind = "127.0.0.1:8082";
-              admin.secretFile = "/etc/check-admin-secret";
-            }
-            // extra;
-        }
-        # DNS-less-VM plan posture (DnsResolver Cloudflare + pyzor off):
-        # tests/common.nix owns the canonical copy and rationale.
-        dnslessVmPatches
-      ]
-      ++ extraModules;
+      modules =
+        [
+          ../modules/mail-server.nix
+          {
+            system.stateVersion = "26.05";
+            services.mail-server =
+              {
+                enable = true;
+                hostname = "mail.check.test";
+                httpBind = "127.0.0.1:8082";
+                admin.secretFile = "/etc/check-admin-secret";
+              }
+              // extra;
+          }
+          # DNS-less-VM plan posture (DnsResolver Cloudflare + pyzor off):
+          # tests/common.nix owns the canonical copy and rationale.
+          dnslessVmPatches
+        ]
+        ++ extraModules;
     };
 
   base = mkConfig {};
@@ -303,7 +304,8 @@
   };
   webhookOnBody = webhookOn.config.services.stalwart.provision.objects.WebHook.objects."wrapper-webhook-facts" or null;
   webhookOnOk =
-    webhookOnBody != null
+    webhookOnBody
+    != null
     && (webhookOnBody.enable or false)
     && (webhookOnBody.url or "") == "http://127.0.0.1:8099/hooks/stalwart"
     && (webhookOnBody.discardAfter or 0) == 120000
@@ -312,10 +314,9 @@
     ) (webhookOn.config.systemd.services.stalwart.serviceConfig.LoadCredential or []);
 
   # enable = true without a key: the wrapper's own assertion fires at eval.
-  webhookNoKeyOk =
-    builtins.any (
-      a: !a.assertion && lib.hasInfix "deliveryTracking.webhook" a.message
-    ) ((mkConfig {deliveryTracking.webhook.enable = true;}).config.assertions);
+  webhookNoKeyOk = builtins.any (
+    a: !a.assertion && lib.hasInfix "deliveryTracking.webhook" a.message
+  ) ((mkConfig {deliveryTracking.webhook.enable = true;}).config.assertions);
 
   # A consumer's own webhook in the same class survives the wrapper's op:
   # both ids are in the set and the op stays an upsert.
@@ -323,15 +324,15 @@
     (mkConfigModules {} [
       {
         services.stalwart.provision.objects.WebHook.objects.siem = {
-        "@type" = "WebHook";
-        enable = true;
-        url = "https://siem.example.test/hook";
-        level = "info";
-        lossy = true;
-        eventsPolicy = "exclude";
-        events = {};
-        httpAuth."@type" = "Unauthenticated";
-        httpHeaders = {};
+          "@type" = "WebHook";
+          enable = true;
+          url = "https://siem.example.test/hook";
+          level = "info";
+          lossy = true;
+          eventsPolicy = "exclude";
+          events = {};
+          httpAuth."@type" = "Unauthenticated";
+          httpHeaders = {};
         };
       }
     ])
