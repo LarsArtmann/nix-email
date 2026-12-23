@@ -16,6 +16,11 @@
 #     quoting" class that killed the first bind-e2e run)
 #   - rate-limiter identity: MtaInboundThrottle matches on `description`
 #     (no name field - the paid-for "match property is missing" refusal)
+#   - webhook tracer (honest-tracking plan T05/T06, 2026-12-22): an UPSERT
+#     on `url` (a reconcile would delete a consumer's own webhook), fixed
+#     id, fixed shape, the plan's nineteen-event include set, the signing
+#     key as a File secret path and never inline; the journal include set
+#     EQUALS the list below (lockstep), so a planted `info` level fails
 # Pure eval, arch-independent.
 {
   system,
@@ -170,7 +175,11 @@
     "message-ingest.spam"
     "message-ingest.error"
     "message-ingest.duplicate"
+    # A failing webhook cannot report about itself: both Warn at v1.2.4.
+    "telemetry.webhook-error"
+    "telemetry.events-dropped"
   ];
+  sorted = list: builtins.sort builtins.lessThan list;
   tracerSet = objects.Tracer or null;
   tracerBody = (tracerSet.objects or {}).wrapper-delivery-trail or null;
   tracerEvents =
@@ -202,7 +211,8 @@
     && tracerBody.eventsPolicy or "" == "include"
     && tracerBody.lossy or true == false
     && tracerEvents != null
-    && builtins.all (ev: builtins.elem ev tracerEvents) fateEventIds;
+    # LOCKSTEP: the include set equals the list above, not a superset of it.
+    && sorted tracerEvents == sorted fateEventIds;
 
   trackingOff =
     (mkConfig {
@@ -219,6 +229,118 @@
     or null;
   trackingOffOk = trackingOff != null && !(trackingOff.enable or true);
 
+  # Webhook tracer (2026-12-22): the WebHook op must stay an UPSERT on
+  # `url` with no scope (a reconcile would delete a consumer's own
+  # webhook; `create` adds a row per apply, because the server assigns its
+  # own store id - demo VM 2026-12-21). The object id, URL, level, lossy
+  # flag, buffer numbers and the nineteen-event include set are the
+  # contract; the signing key is a File secret path under the unit's
+  # credential directory, never an inline value. Off by default, rendered
+  # even when off.
+  webhookEventIds = [
+    "queue.message-queued"
+    "queue.authenticated-message-queued"
+    "queue.dsn-queued"
+    "queue.rescheduled"
+    "delivery.attempt-start"
+    "delivery.delivered"
+    "delivery.completed"
+    "delivery.failed"
+    "delivery.rcpt-to-rejected"
+    "delivery.rcpt-to-failed"
+    "delivery.message-rejected"
+    "delivery.dsn-success"
+    "delivery.dsn-temp-fail"
+    "delivery.dsn-perm-fail"
+    "delivery.double-bounce"
+    "message-ingest.ham"
+    "message-ingest.spam"
+    "message-ingest.error"
+    "message-ingest.duplicate"
+  ];
+  webhookSet = objects.WebHook or null;
+  webhookBody = (webhookSet.objects or {})."wrapper-webhook-facts" or null;
+  webhookEvents =
+    if webhookBody == null
+    then null
+    else builtins.attrNames (webhookBody.events or {});
+  webhookPostureOk =
+    webhookSet
+    != null
+    && !(webhookSet.reconcile or false)
+    && (webhookSet.scope or null) == null
+    && (webhookSet.match or null) == ["url"]
+    && webhookBody != null
+    && (webhookBody."@type" or "") == "WebHook"
+    && (webhookBody.enable or true) == false
+    && (webhookBody.url or "") == "http://127.0.0.1:8098/hooks/stalwart"
+    && (webhookBody.level or "") == "debug"
+    && (webhookBody.lossy or true) == false
+    && (webhookBody.eventsPolicy or "") == "include"
+    && (webhookBody.discardAfter or 0) == 600000
+    && (webhookBody.throttle or 0) == 1000
+    && (webhookBody.timeout or 0) == 5000
+    && webhookEvents != null
+    && sorted webhookEvents == sorted webhookEventIds
+    && (webhookBody.signatureKey or {}) ? "@type"
+    && webhookBody.signatureKey."@type" == "File"
+    && lib0.hasPrefix "/run/credentials/" (webhookBody.signatureKey.filePath or "")
+    && !(webhookBody.signatureKey ? secret);
+
+  # enable = true with a key and a moved port/buffer: the object follows,
+  # and the stalwart unit loads the credential.
+  webhookOn = mkConfig {
+    deliveryTracking.webhook = {
+      enable = true;
+      secretFile = "/etc/check-webhook-key";
+      port = 8099;
+      discardAfter = 120000;
+    };
+  };
+  webhookOnBody = webhookOn.config.services.stalwart.provision.objects.WebHook.objects."wrapper-webhook-facts" or null;
+  webhookOnOk =
+    webhookOnBody != null
+    && (webhookOnBody.enable or false)
+    && (webhookOnBody.url or "") == "http://127.0.0.1:8099/hooks/stalwart"
+    && (webhookOnBody.discardAfter or 0) == 120000
+    && builtins.any (
+      entry: entry == "mail-server-webhook-signing-key:/etc/check-webhook-key"
+    ) (webhookOn.config.systemd.services.stalwart.serviceConfig.LoadCredential or []);
+
+  # enable = true without a key: the wrapper's own assertion fires at eval.
+  webhookNoKeyOk =
+    builtins.any (
+      a: !a.assertion && lib0.hasInfix "deliveryTracking.webhook" a.message
+    ) ((mkConfig {deliveryTracking.webhook.enable = true;}).config.assertions);
+
+  # A consumer's own webhook in the same class survives the wrapper's op:
+  # both ids are in the set and the op stays an upsert.
+  consumerWebhookSet =
+    (mkConfig {
+      services.stalwart.provision.objects.WebHook.objects.siem = {
+        "@type" = "WebHook";
+        enable = true;
+        url = "https://siem.example.test/hook";
+        level = "info";
+        lossy = true;
+        eventsPolicy = "exclude";
+        events = {};
+        httpAuth."@type" = "Unauthenticated";
+        httpHeaders = {};
+      };
+    })
+    .config
+    .services
+    .stalwart
+    .provision
+    .objects
+    .WebHook;
+  consumerWebhookOk =
+    consumerWebhookSet.objects ? siem
+    && consumerWebhookSet.objects ? "wrapper-webhook-facts"
+    && !(consumerWebhookSet.reconcile or false);
+
+  lib0 = nixpkgs.legacyPackages.${system}.lib;
   inherit (nixpkgs.legacyPackages.${system}) lib;
 
   renderedAttrs = {
@@ -226,6 +348,7 @@
     inherit reconcileWithoutMatch noMatchOutsideAllowlist accountSetMatchWrong;
     inherit listenerPostureOk settingsCoherent throttleOk;
     inherit tracerPostureOk trackingOffOk;
+    inherit webhookPostureOk webhookOnOk webhookNoKeyOk consumerWebhookOk;
     multilineExecs = builtins.length multilineExecs == 0;
     wrapperAssertionsClean = builtins.length wrapperAssertionFires == 0;
   };
@@ -250,6 +373,10 @@ in
   assert throttleOk || throw "provision-plan-eval: the MtaInboundThrottle set lost its description match key / body key vocabulary.";
   assert tracerPostureOk || throw "provision-plan-eval: the delivery-tracker Tracer op drifted (reconcile + match \"*\" + Journal scope + wrapper-delivery-trail body with the fate include set) - the per-message journal trail depends on this exact shape.";
   assert trackingOffOk || throw "provision-plan-eval: deliveryTracking.enable=false must still render the Tracer provisioned-but-disabled (enable=false), not omit it.";
+  assert webhookPostureOk || throw "provision-plan-eval: the webhook tracer op drifted (upsert on [\"url\"], no scope, the wrapper-webhook-facts body: debug, lossy=false, include, the nineteen events, a File signing key under /run/credentials, never inline, off by default) - the mail-facts receiver depends on this exact shape.";
+  assert webhookOnOk || throw "provision-plan-eval: deliveryTracking.webhook.enable=true must enable the object, move its URL and buffer with the options, and load the signing key as a systemd credential of the stalwart unit.";
+  assert webhookNoKeyOk || throw "provision-plan-eval: deliveryTracking.webhook.enable=true without secretFile must fire the wrapper's assertion (the receiver refuses an unsigned batch).";
+  assert consumerWebhookOk || throw "provision-plan-eval: a consumer's own WebHook object must survive beside the wrapper's (the op is an upsert, never a reconcile).";
   assert (builtins.length wrapperAssertionFires == 0) || throw "provision-plan-eval: the base config carries firing wrapper assertions: ${toString (map (a: a.message) wrapperAssertionFires)}";
     builtins.derivation {
       name = "provision-plan-eval-${system}";
@@ -271,6 +398,10 @@ in
           grep -q '"throttleOk":true' "$renderedPath"
           grep -q '"tracerPostureOk":true' "$renderedPath"
           grep -q '"trackingOffOk":true' "$renderedPath"
+          grep -q '"webhookPostureOk":true' "$renderedPath"
+          grep -q '"webhookOnOk":true' "$renderedPath"
+          grep -q '"webhookNoKeyOk":true' "$renderedPath"
+          grep -q '"consumerWebhookOk":true' "$renderedPath"
           grep -q '"wrapperAssertionsClean":true' "$renderedPath"
           touch "$out"
         ''
