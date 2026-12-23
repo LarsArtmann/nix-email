@@ -24,7 +24,8 @@
   system,
 }: let
   pkgs = nixpkgs.legacyPackages.${system};
-  inherit (pkgs) lib;
+  # The flake input's lib carries nixosSystem (legacyPackages' lib does not).
+  lib = nixpkgs.lib;
   contract = import ../modules/delivery-facts-contract.nix;
 
   # A stand-in for the consumer-supplied package: the eval contract reads
