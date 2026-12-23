@@ -9,7 +9,7 @@ transcript detail.
 
 Bounded contexts: the wrapper and its fleet (consumption), the Stalwart
 provisioning plan dialect (the core model), outbound delivery, inbound
-protection, DMARC monitoring, and the store lifecycle.
+protection, DMARC monitoring, delivery facts, and the store lifecycle.
 
 Scope: this is the MAIL domain's vocabulary. Repo-meta terms ("front
 door", "text gate", "lockstep check", "Contents") deliberately live in
@@ -181,6 +181,42 @@ JSON operations applied sequentially by `stalwart-cli apply`.
   prefix is evaluated once at namespace setup and a later-created path
   never becomes writable - AGENTS.md Working rules).
 
+## Delivery facts
+
+The vocabulary of telling an application what happened to a message it
+handed over. Two probes read the same server event stream: the journal
+trail (every host, on by default) and the webhook tracer (only where a
+consumer runs the receiver). The receiving service is a repository of its
+own (`mail-facts`), so this flake owns the tracer and nothing downstream
+of it.
+
+- **Fate** - what happened to one message over its life, told as Stalwart
+  events: queued, delivered, deferred, DSN emitted, permanently rejected,
+  or ingested locally (inbox, Junk, duplicate, ingest error). One message
+  has ONE fate and MANY events; folding events into a fate is the
+  receiver's job, never the wrapper's.
+- **Journal trail** - the journald `Tracer` the wrapper always provisions
+  (`deliveryTracking`, on by default). Description lines only: journald
+  drops the tracer's field names, so a human reads it and an application
+  cannot correlate it per message.
+- **Webhook tracer** - the server's `WebHook` tracer, rendered by the
+  wrapper ALWAYS (`deliveryTracking.webhook`) and off by default. It
+  posts signed batches of events to a loopback receiver. The wrapper owns
+  ONE row in the class and a consumer may add their own rows beside it.
+- **Signed batch** - one HTTP POST body (`{"events":[...]}`) with an
+  `X-Signature` header, an HMAC-SHA256 over the raw body keyed with the
+  signing key. The receiver refuses an unsigned or mis-signed batch.
+- **Signing key** - the HMAC secret. A systemd credential read from
+  `deliveryTracking.webhook.secretFile`; the store holds only its
+  credential PATH (a `File` secret), never the key.
+- **Receiver** - the service listening on the loopback port
+  (`http://127.0.0.1:<port>/hooks/stalwart`): the `mail-facts` service.
+  Until a consumer runs it the tracer stays off.
+- **mail-facts** - the service and repository (its own repo since
+  2026-12-22) that verifies batches, folds events into fates and hands
+  out the per-message handle. Not part of this flake beyond the tracer
+  it talks to.
+
 ## Store lifecycle
 
 - **Store object** - a row in Stalwart's embedded store, as opposed to
@@ -213,3 +249,8 @@ quotes this glossary and points at the code that pins the row.
 | `queue.route`/`queue.strategy.route` (0.15 TOML) | MtaOutboundStrategy route expression                          | Glossary ("Route expression / MtaOutboundStrategy"): "The 0.16 replacement of the 0.15 `queue.route`/`queue.strategy.route` TOML pair." The wrapper option behind it is `services.mail-server.relay`. The pair survives in the repo only as history in comments and option descriptions (`modules/mail-server.nix` header and `relay` description; `tests/stalwart-relay-e2e.nix`).                                                                                                                                                                                                                                                                         |
 | `"@<domain>"` (catch-all principal)              | `Domain.catchAllAddress`                                      | Glossary ("Catch-all"): "`Domain.catchAllAddress` pointing at an ACCOUNT's email address (the 0.16 object model; the 0.15 `"@<domain>"` principal shape is dead)". The demo agrees - the pre-0.16 "@domain literal email" trick is gone (`flake-modules/demo-vm.nix`). What remains is 0.15 migration INPUT only: a store fixture carries `"@migrate.test"` (`tests/migrate-convert-eval.nix`) and the converter reads such addresses without ever rendering one (`modules/stalwart-module/migrate_v016.py`).                                                                                                                                               |
 | blanket reconcile                                | scope-pinned empty reconciled set (reconcile-destroy pattern) | Glossary ("Reconcile-destroy pattern"): "Blanket reconcile on a consumer-extensible class is forbidden - it would destroy consumer-declared rows." The guarded form is documented beside `relay`: an empty reconciled set with its scope "pinned to the wrapper's routeId: reconcile deletes only rows matching the scope" (`modules/mail-server.nix` header). The phrase appears nowhere under modules, tests or flake-modules.                                                                                                                                                                                                                            |
+| `create` (the wrapper's WebHook op) | `upsert` on `url` | Glossary ("Webhook tracer"): "The wrapper owns ONE row in the class". README ledger ("The wrapper's webhook tracer"): a `create` adds one row per apply, because the server assigns a new store id each time, while the `upsert` patched the same row through three applies on both server lines. Pinned by the op posture in `tests/provision-plan-eval.nix` and the store read-back in `tests/stalwart-e2e.nix`. |
+| `reconcile` (the WebHook class) | `upsert` on `url`, no scope | Glossary ("Webhook tracer"): "a consumer may add their own rows beside it"; ("Reconcile-destroy pattern"): "Blanket reconcile on a consumer-extensible class is forbidden". The eval contract pins `reconcile = false` and no scope, and requires a consumer's own object to survive beside the wrapper's (`tests/provision-plan-eval.nix`); the VM test applies the wrapper plan after a consumer `create` and reads both rows back (`tests/stalwart-e2e.nix`). |
+| inline signing key (`signatureKey` as a `Value` secret) | a `File` secret under a systemd credential | Glossary ("Signing key"): "the store holds only its credential PATH (a `File` secret), never the key". The contract requires `filePath` under `/run/credentials/` and no `secret` key on the wrapper's object (`tests/provision-plan-eval.nix`); the VM test reads the stored row back and refuses a `secret` anywhere in it (`tests/stalwart-e2e.nix`). |
+| `telemetry.events-dropped` (a 0.16 plan) | the version-gated journal include set | Glossary ("Journal trail"): "the journald `Tracer` the wrapper always provisions". README ledger ("The wrapper's webhook tracer"): "v0.16.27 has no `EventsDropped` variant, v1.0.0 has it", and a 0.16 plan validator refuses the name. The wrapper adds the event only when `services.stalwart.package` is 1.x, pinned for both lines in `tests/provision-plan-eval.nix`. |
+| `@type` in a `WebHook` body, an `events` map (a wrapper plan) | no `@type`, a unique array | Glossary ("Webhook tracer"): "the server's `WebHook` tracer, rendered by the wrapper ALWAYS". README ledger ("The wrapper's webhook tracer"): the plan validator refuses both - "`WebHook` has unknown key `@type`" and "expected `set<enum<EventType>>` to be a unique array of `enum<EventType>` (got `object`)". The contract requires no `@type` key and reads the set as a list (`tests/provision-plan-eval.nix`). |
