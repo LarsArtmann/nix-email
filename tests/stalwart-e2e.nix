@@ -1159,10 +1159,38 @@ in
           # provision oneshot, then read the class back: two rows, each url
           # exactly once.
           machine.succeed(
-              "cat > /\
-".replace("\\\
-", "")
-              + ""
+              "cat > /tmp/consumer-webhook-plan.ndjson <<'PLAN'\n"
+              + consumerWebhookPlan
+              + "\nPLAN"
+          )
+          consumerApplyStatus = machine.execute(
+              "STALWART_URL=http://127.0.0.1:8080 STALWART_USER=admin "
+              "STALWART_PASSWORD=${common.testAdminSecret} "
+              "${pkgs.lib.getExe cli} apply --file /tmp/consumer-webhook-plan.ndjson"
+              " > /tmp/consumer-webhook-apply.log 2>&1"
+          )[0]
+          machine.succeed("cat /tmp/consumer-webhook-apply.log >&2")
+          assert consumerApplyStatus == 0, (
+              "consumer webhook apply failed (exit {}) - see the "
+              "/tmp/consumer-webhook-apply.log dump above".format(consumerApplyStatus)
+          )
+          machine.succeed("systemctl restart stalwart-provision.service")
+          machine.wait_for_open_port(25, timeout=120)
+          machine.wait_for_open_port(8080, timeout=60)
+          machine.succeed(
+              "STALWART_URL=http://127.0.0.1:8080 STALWART_USER=admin "
+              "STALWART_PASSWORD=${common.testAdminSecret} "
+              "${pkgs.lib.getExe cli} query WebHook --fields id,url,enable,level --json"
+              " > /tmp/webhook-rows-3.json 2> /tmp/webhook-rows-3.err"
+          )
+          machine.succeed("cat /tmp/webhook-rows-3.json /tmp/webhook-rows-3.err >&2")
+          machine.succeed(
+              "jq -e -s --arg w 'http://127.0.0.1:8098/hooks/stalwart'"
+              " --arg c 'https://siem.example.test/hook'"
+              " 'flatten | length == 2"
+              " and (map(select(.url == $w)) | length == 1)"
+              " and (map(select(.url == $c)) | length == 1)'"
+              " /tmp/webhook-rows-3.json > /dev/null"
           )
     '';
   }
