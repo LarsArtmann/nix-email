@@ -102,7 +102,10 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   belong to the CONSUMER wrapper, not here.
 - Honest e-mail tracking lives in TWO repos (plan task T07, 2026-12-22):
   this flake owns the plan (`docs/planning/`), the phase-0 transcripts
-  (`docs/probes/2026-12-21-mail-facts/`) and, from T08 on, the
+  (`docs/probes/2026-12-21-mail-facts/`), the webhook tracer it renders
+  since 2026-12-23 (`services.mail-server.deliveryTracking.webhook`, plan
+  tasks T05/T06: an `upsert` on `url`, off by default, `enable` needs a
+  key file and a 1.x server) and, from T08 on, the
   `services.mail-facts` module; the SERVICE is the private repo
   `mail-facts` (`~/projects/mail-facts`: Forgejo canonical, private GitHub
   twin, `STACK.md` and `docs/DOMAIN_LANGUAGE.md` are its law). This flake
@@ -132,6 +135,23 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
 - RESUME RITUAL (2026-11-06): `git town sync` can STASH uncommitted work
   and reset the tree (the daemon then commits the RESET state) - check
   `git stash list` FIRST, `git stash apply` (never pop until green).
+- The PLAN VALIDATOR is the fast signal for plan dialect (2026-12-23):
+  the build-time Lua sorter checks every plan against the SERVER's own
+  `resources/schema/schema.json.gz` (each `stalwart-provision.ndjson`
+  build), so `nix build .#checks.x86_64-linux.stalwart-bind-e2e` turns
+  red in about 12 s without booting a VM. It refuses shapes the
+  server-side apply accepts from a hand-written plan (an `@type` key in
+  a `WebHook` body; an `events` map - set-typed fields must be unique
+  ARRAYS) and every event name the SERVER VERSION lacks: gate
+  version-dependent names on `since1_0` (`telemetry.events-dropped` is
+  absent at v0.16.27, present from v1.0.0), because the migrate tests
+  evaluate `pkgs.stalwart_0_16`. A full-gate red names the failing plan
+  by its hostname in the `stalwart-provision.ndjson>` lines. Store
+  read-back in VM tests: `stalwart-cli query <Class> --fields id,url
+  --json` prints one JSON object per row, `stalwart-cli get <Class> <id>
+  --json` the full object (the webhook subtests in tests/stalwart-e2e.nix).
+  Mutations are planted in a SCRATCH copy (`git archive HEAD`, then
+  `nix build ./copy#checks...`), never in the tree the daemon commits.
 - The 0.15 -> 0.16 store boundary is a POISON class (pbx outage
   2026-10-17): the 0.16 binary PANICS (exit 101) on a pre-0.16 store AND
   poisons the settings subspace for 0.15.5 BEFORE panicking. The unit
