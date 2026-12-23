@@ -159,36 +159,38 @@ in
 
       system.stateVersion = "26.05";
 
-      services.mail-server = {
-        enable = true;
-        # hostname IS the provisioned mail domain: account addresses
-        # synthesize as <name>@<hostname> (the stalwart-e2e lesson).
-        hostname = "facts.test";
-        admin.secretFile = "/etc/test-admin-secret";
-      };
-
-      services.stalwart.provision.objects.Account = {
-        reconcile = true;
-        match = ["name"];
-        objects.user1 = {
-          "@type" = "User";
-          name = "user1";
-          domainId = "#domain";
-          roles."@type" = "User";
-          credentials = [
-            {
-              "@type" = "Password";
-              secret = testPass;
-            }
-          ];
+      services = {
+        mail-server = {
+          enable = true;
+          # hostname IS the provisioned mail domain: account addresses
+          # synthesize as <name>@<hostname> (the stalwart-e2e lesson).
+          hostname = "facts.test";
+          admin.secretFile = "/etc/test-admin-secret";
         };
-      };
 
-      # THE MODULE UNDER TEST: enabled with a consumer-supplied package.
-      services.mail-facts = {
-        enable = true;
-        package = stubReceiver;
-        secretFile = "/etc/test-webhook-key";
+        stalwart.provision.objects.Account = {
+          reconcile = true;
+          match = ["name"];
+          objects.user1 = {
+            "@type" = "User";
+            name = "user1";
+            domainId = "#domain";
+            roles."@type" = "User";
+            credentials = [
+              {
+                "@type" = "Password";
+                secret = testPass;
+              }
+            ];
+          };
+        };
+
+        # THE MODULE UNDER TEST: enabled with a consumer-supplied package.
+        mail-facts = {
+          enable = true;
+          package = stubReceiver;
+          secretFile = "/etc/test-webhook-key";
+        };
       };
 
       environment.systemPackages = [
@@ -229,11 +231,12 @@ in
           machine.succeed("grep -q '^mail-facts:mail-facts 700$' /tmp/state-stat.txt")
 
       machine.wait_for_unit("stalwart.service", timeout=180)
-      machine.wait_for_open_port(25, timeout=60)
-      # The declarative plan applies via stalwart-provision; the restart
-      # blocks until the oneshot finishes and the ports flap after its
-      # server restart - re-wait (the stalwart-e2e idiom).
-      machine.succeed("systemctl restart stalwart-provision.service")
+      machine.wait_for_open_port(8080, timeout=60)
+      # The declarative plan applies via the boot-time stalwart-provision
+      # oneshot: wait for it to FINISH (a failed apply raises here), dump
+      # its journal, and re-wait for the mail ports - the unit restarts
+      # the server after a successful apply, so they flap.
+      machine.wait_for_unit("stalwart-provision.service", timeout=240)
       machine.succeed(
           "journalctl -u stalwart-provision -b 0 -o cat > /tmp/provision.log"
       )
@@ -265,7 +268,9 @@ in
           machine.succeed("cat /tmp/swaks.log >&2")
           machine.succeed("! grep -q '<\\*\\*' /tmp/swaks.log")
           reply = machine.succeed("cat /tmp/swaks.log")
-          queued = re.search(r"queued with id <([0-9a-f]+)>", reply)
+          # 1.2.4 replies "250 2.0.0 Message queued with id <hex>." with
+          # no brackets around the id (VM transcript 2026-12-23).
+          queued = re.search(r"queued with id ([0-9a-f]+)\.", reply)
           assert queued, "the submission reply names no queue id: " + reply[-400:]
           queue_hex = queued.group(1)
           queue_number = int(queue_hex, 16)
