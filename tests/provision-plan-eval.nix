@@ -284,7 +284,7 @@
     && sorted webhookEvents == sorted webhookEventIds
     && (webhookBody.signatureKey or {}) ? "@type"
     && webhookBody.signatureKey."@type" == "File"
-    && lib0.hasPrefix "/run/credentials/" (webhookBody.signatureKey.filePath or "")
+    && lib.hasPrefix "/run/credentials/" (webhookBody.signatureKey.filePath or "")
     && !(webhookBody.signatureKey ? secret);
 
   # enable = true with a key and a moved port/buffer: the object follows,
@@ -310,7 +310,7 @@
   # enable = true without a key: the wrapper's own assertion fires at eval.
   webhookNoKeyOk =
     builtins.any (
-      a: !a.assertion && lib0.hasInfix "deliveryTracking.webhook" a.message
+      a: !a.assertion && lib.hasInfix "deliveryTracking.webhook" a.message
     ) ((mkConfig {deliveryTracking.webhook.enable = true;}).config.assertions);
 
   # A consumer's own webhook in the same class survives the wrapper's op:
@@ -340,7 +340,6 @@
     && consumerWebhookSet.objects ? "wrapper-webhook-facts"
     && !(consumerWebhookSet.reconcile or false);
 
-  lib0 = nixpkgs.legacyPackages.${system}.lib;
   inherit (nixpkgs.legacyPackages.${system}) lib;
 
   renderedAttrs = {
