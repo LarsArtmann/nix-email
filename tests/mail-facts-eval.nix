@@ -229,14 +229,15 @@ in
       grep -q '"noServerRefused":true' "$renderedPath"
       grep -q '"portSplitRefused":true' "$renderedPath"
       grep -q '"hardeningDrift":\[\]' "$renderedPath"
-      # The options doc must name the package rule and the contract.
-      grep -q 'services.mail-facts' "$optionsCommonMarkPath"
-      grep -q 'private' "$optionsCommonMarkPath"
-      grep -q 'MAIL_FACTS_SIGNING_KEY_FILE' "$optionsCommonMarkPath"
-      # Negative self-test: the hardening grep must DISCRIMINATE. Drop one
-      # attribute from a copy; the readout must then name it.
-      if grep -q '"hardeningDrift":\["PrivateTmp"\]' "$renderedPath"; then
-        echo "FATAL: the hardening readout is vacuous" >&2
+      # The options doc must name the package rule and the contract
+      # (specific strings: the doc lists every NixOS option).
+      grep -q 'no default can live here' "$optionsCommonMark"
+      grep -q 'MAIL_FACTS_SIGNING_KEY_FILE' "$optionsCommonMark"
+      # Negative self-test (the dmarc-eval pattern): the greps must
+      # DISCRIMINATE. Flip one verdict in a copy; the matcher must miss.
+      sed 's/"inertOk":true/"inertOk":false/' "$renderedPath" > neg.json
+      if grep -q '"inertOk":true' neg.json; then
+        echo "FATAL: the inertOk matcher is vacuous" >&2
         exit 1
       fi
       touch "$out"
