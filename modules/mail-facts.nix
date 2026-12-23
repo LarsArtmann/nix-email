@@ -49,7 +49,26 @@
   tracer = config.services.mail-server.deliveryTracking.webhook;
 in {
   options.services.mail-facts = {
-    enable = lib.mkEnableOption "the mail-facts receiver (verifies the server's signed webhook batches and turns them into per-message delivery facts)";
+    enable = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Run the mail-facts receiver: it verifies the server's signed
+        webhook batches and turns them into per-message delivery facts.
+        Enabling it switches the server's webhook tracer on
+        (`services.mail-server.deliveryTracking.webhook`), on the same
+        port and key file.
+
+        The unit runs `mail-facts serve` with its settings from the
+        environment (one source for the names: the flake's
+        `modules/delivery-facts-contract.nix`): the listen address
+        `MAIL_FACTS_ADDR`, the route `MAIL_FACTS_HOOK_PATH`, the key
+        `MAIL_FACTS_SIGNING_KEY_FILE` (a systemd credential loaded from
+        `secretFile`), the state directory `MAIL_FACTS_STATE_DIR`
+        (`/var/lib/mail-facts`, created at boot) and the log level
+        `MAIL_FACTS_LOG_LEVEL`.
+      '';
+    };
 
     package = lib.mkOption {
       type = lib.types.nullOr lib.types.package;
