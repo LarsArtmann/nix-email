@@ -477,7 +477,9 @@ in {
             including the read of its signing key (source v1.2.4,
             `crates/common/src/config/telemetry.rs`). Applied as an upsert
             on `url`, never as a reconcile: a reconcile on this class would
-            delete a consumer's own webhook.
+            delete a consumer's own webhook. Needs a 1.x server
+            (`services.stalwart.package`): the signed-batch contract is
+            probed on 1.x only (docs/probes/2026-12-21-mail-facts/).
           '';
         };
         port = lib.mkOption {
@@ -510,8 +512,11 @@ in {
           default = 600000;
           description = ''
             Age in MILLISECONDS at which a batch that could not be delivered
-            is dropped (the tracer's buffer; the upstream default). On a 1.x
-            server the journal carries `telemetry.events-dropped` when that
+            is dropped (the tracer's buffer). The wrapper keeps an
+            undelivered batch for ten minutes; the server's own default is
+            five (`Duration::from_millis(300000)`, v1.2.4
+            crates/registry/src/schema/structs_impl.rs). On a 1.x server
+            the journal carries `telemetry.events-dropped` when that
             happens.
           '';
         };
