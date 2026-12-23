@@ -28,7 +28,10 @@
 }: let
   inherit ((import ./common.nix)) dnslessVmPatches;
 
-  mkConfig = extra:
+  # mkConfig: wrapper options only; mkConfigModules: plus raw NixOS
+  # modules (for a consumer that extends the plan below the wrapper).
+  mkConfig = extra: mkConfigModules extra [];
+  mkConfigModules = extra: extraModules:
     (import (nixpkgs + "/nixos/lib/eval-config.nix")) {
       inherit system;
       modules = [
@@ -47,7 +50,8 @@
         # DNS-less-VM plan posture (DnsResolver Cloudflare + pyzor off):
         # tests/common.nix owns the canonical copy and rationale.
         dnslessVmPatches
-      ];
+      ]
+      ++ extraModules;
     };
 
   base = mkConfig {};
@@ -316,8 +320,9 @@
   # A consumer's own webhook in the same class survives the wrapper's op:
   # both ids are in the set and the op stays an upsert.
   consumerWebhookSet =
-    (mkConfig {
-      services.stalwart.provision.objects.WebHook.objects.siem = {
+    (mkConfigModules {} [
+      {
+        services.stalwart.provision.objects.WebHook.objects.siem = {
         "@type" = "WebHook";
         enable = true;
         url = "https://siem.example.test/hook";
@@ -327,8 +332,9 @@
         events = {};
         httpAuth."@type" = "Unauthenticated";
         httpHeaders = {};
-      };
-    })
+        };
+      }
+    ])
     .config
     .services
     .stalwart
