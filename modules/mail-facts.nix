@@ -73,7 +73,7 @@ in {
     package = lib.mkOption {
       type = lib.types.nullOr lib.types.package;
       default = null;
-      example = lib.literalExpression "mail-facts.packages.\${pkgs.system}.default";
+      example = lib.literalExpression "mail-facts.packages.\${pkgs.stdenv.hostPlatform.system}.default";
       description = ''
         The mail-facts package (a binary named `mail-facts`). The consumer
         supplies it: this flake is public and the repository is private,
@@ -115,7 +115,7 @@ in {
     assertions = [
       {
         assertion = cfg.package != null;
-        message = "services.mail-facts.package is unset. This flake is public and the mail-facts repository is private, so no default can live here: supply the package from the consumer (for example the private flake's output, services.mail-facts.package = mail-facts.packages.${pkgs.system}.default, or a locally built checkout). Until then leave services.mail-facts.enable = false; the wrapper's webhook tracer stays off with it.";
+        message = "services.mail-facts.package is unset. This flake is public and the mail-facts repository is private, so no default can live here: supply the package from the consumer (for example the private flake's output, services.mail-facts.package = mail-facts.packages.${pkgs.stdenv.hostPlatform.system}.default, or a locally built checkout). Until then leave services.mail-facts.enable = false; the wrapper's webhook tracer stays off with it.";
       }
       {
         assertion = cfg.secretFile != null;
