@@ -320,9 +320,12 @@
     ) (webhookOn.config.systemd.services.stalwart.serviceConfig.LoadCredential or []);
 
   # enable = true without a key: the wrapper's own assertion fires at eval.
-  webhookNoKeyOk = builtins.any (
-    a: !a.assertion && lib.hasInfix "deliveryTracking.webhook" a.message
-  ) ((mkConfig {deliveryTracking.webhook.enable = true;}).config.assertions);
+  webhookNoKey = mkConfig {deliveryTracking.webhook.enable = true;};
+  webhookNoKeyOk =
+    builtins.any (
+      a: !a.assertion && lib.hasInfix "deliveryTracking.webhook" a.message
+    )
+    webhookNoKey.config.assertions;
 
   # A consumer that pins the pre-1.0 server (the migrate tests' posture):
   # the webhook object still renders intact, and the journal include set
@@ -349,15 +352,17 @@
     && builtins.isList webhook016.events
     && sorted webhook016.events
     == sorted webhookEventIds;
+  webhookOn016 = on016 {
+    deliveryTracking.webhook = {
+      enable = true;
+      secretFile = "/etc/check-webhook-key";
+    };
+  };
   webhookOn016Rejected =
     builtins.any (
       a: !a.assertion && lib.hasInfix "deliveryTracking.webhook" a.message && lib.hasInfix "1.x server" a.message
-    ) ((on016 {
-      deliveryTracking.webhook = {
-        enable = true;
-        secretFile = "/etc/check-webhook-key";
-      };
-    }).assertions);
+    )
+    webhookOn016.assertions;
 
   # A consumer's own webhook in the same class survives the wrapper's op:
   # both ids are in the set and the op stays an upsert.
