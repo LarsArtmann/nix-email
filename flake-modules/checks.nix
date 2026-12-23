@@ -359,6 +359,13 @@
         # negative paths (DNSBL listing, canary auth failure at the
         # send phase).
         deliverability-e2e = import ../tests/deliverability-e2e.nix {inherit pkgs;};
+        # Receiver module against a stub receiver (2026-12-23,
+        # honest-tracking plan T08): the real service is private, so the
+        # stub mirrors the invocation contract and verifies the HMAC
+        # signature - the wire proof that the server's signed batches
+        # reach the loopback receiver (wrapper default server only: the
+        # webhook tracer refuses a 0.16 server).
+        mail-facts-e2e = import ../tests/mail-facts-e2e.nix {inherit pkgs;};
       };
   };
 }
