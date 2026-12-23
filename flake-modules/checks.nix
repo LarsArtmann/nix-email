@@ -123,6 +123,17 @@
           inherit system;
           inherit (inputs) nixpkgs;
         };
+        # Receiver-module contract (2026-12-23, honest-tracking plan T08):
+        # services.mail-facts is inert by default; enabled, its unit
+        # carries the invocation contract, the credential, the service
+        # user, the tmpfiles state directory and the dmarc-monitor
+        # hardening set, and the server's webhook tracer follows the
+        # receiver (same port, same key); four refusals fire at eval.
+        # Pure eval, arch-independent.
+        mail-facts-eval = import ../tests/mail-facts-eval.nix {
+          inherit system;
+          inherit (inputs) nixpkgs;
+        };
         # Convert-smoke for the vendored migrate_v016.py (2026-10-19):
         # the migration script's first FUNCTIONAL test - the real convert
         # subcommand against a minimal 0.15 dump fixture, pinning the
