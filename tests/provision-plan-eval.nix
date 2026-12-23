@@ -334,7 +334,7 @@
           level = "info";
           lossy = true;
           eventsPolicy = "exclude";
-          events = {};
+          events = [];
           httpAuth."@type" = "Unauthenticated";
           httpHeaders = {};
         };
