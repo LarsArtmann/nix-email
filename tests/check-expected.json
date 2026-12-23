@@ -19,6 +19,7 @@
     "demo-eval",
     "deprecated-alias-lint",
     "dmarc-eval",
+    "mail-facts-e2e",
     "mail-facts-eval",
     "migrate-convert-eval",
     "module-import-eval",

@@ -30,10 +30,7 @@
 #      and recorded (so the verified lines of subtest 3 mean something)
 #   5. Journal hygiene: no "Webhook collector error" and no "Telemetry
 #      events dropped" while the receiver is up
-{
-  pkgs,
-  ...
-}: let
+{pkgs, ...}: let
   common = import ./common.nix;
   testPass = "testpass-x7Kk-9mQw";
   cli = pkgs.stalwart-cli;
