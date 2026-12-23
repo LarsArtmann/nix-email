@@ -8,8 +8,12 @@
 # keeps only the pyzor pin inline) stay in their own files.
 let
   testAdminSecret = "test-admin-secret";
+  # The HMAC key of the server's webhook tracer in VM tests (a test
+  # dummy, like the admin password): the stalwart unit signs each batch
+  # with this file and the receiver verifies with the same file.
+  testWebhookKey = "test-webhook-signing-key";
 in {
-  inherit testAdminSecret;
+  inherit testAdminSecret testWebhookKey;
 
   # /etc/test-admin-secret: the fallback-admin password file for the
   # 0.16 systemd-creds path (the provisioning CLI's only credential).
@@ -18,6 +22,16 @@ in {
     environment.etc."test-admin-secret" = {
       mode = "0600";
       text = testAdminSecret;
+    };
+  };
+
+  # /etc/test-webhook-key: the signing-key file BOTH units load as a
+  # systemd credential (the stalwart unit and mail-facts). Real hosts: a
+  # sops-rendered path (README, delivery tracking).
+  testWebhookKeyModule = {
+    environment.etc."test-webhook-key" = {
+      mode = "0600";
+      text = testWebhookKey;
     };
   };
 
