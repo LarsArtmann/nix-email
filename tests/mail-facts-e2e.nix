@@ -275,24 +275,23 @@ in
           queue_hex = queued.group(1)
           queue_number = int(queue_hex, 16)
           machine.log("submission queue id " + queue_hex + " = " + str(queue_number))
-          # The batch rides a 1000 ms throttle: poll the receiver's file.
-          deadline = time.monotonic() + 120
-          while time.monotonic() < deadline:
-              count = machine.succeed(
-                  "grep -c '\"queueId\": ' /var/lib/mail-facts/events.ndjson || true"
-              ).strip()
-              if count and int(count) >= 2:
-                  break
-              time.sleep(2)
-          machine.succeed("cat /var/lib/mail-facts/events.ndjson > /tmp/events.ndjson")
-          machine.succeed("cat /tmp/events.ndjson >&2")
-          machine.succeed(
+          # The batch rides a 1000 ms throttle: poll the VERDICT on the
+          # receiver's file (a line count would pass on a half-written
+          # batch) until it holds, then assert it once more.
+          verdict = (
               "jq -e -s --argjson q " + str(queue_number) + " "
               "'map(select(.queueId == $q))"
               " | (map(.type) | index(\"queue.authenticated-message-queued\") != null)"
               " and (map(.type) | index(\"message-ingest.ham\") != null)"
-              " and all(.signature == \"verified\")' /tmp/events.ndjson > /dev/null"
+              " and all(.signature == \"verified\")'"
+              " /var/lib/mail-facts/events.ndjson > /dev/null"
           )
+          deadline = time.monotonic() + 120
+          while machine.execute(verdict)[0] != 0 and time.monotonic() < deadline:
+              time.sleep(2)
+          machine.succeed("cat /var/lib/mail-facts/events.ndjson > /tmp/events.ndjson")
+          machine.succeed("cat /tmp/events.ndjson >&2")
+          machine.succeed(verdict)
           machine.succeed("! test -e /var/lib/mail-facts/rejected.ndjson")
 
       with subtest("the verifier discriminates: an unsigned POST is refused and recorded"):
@@ -312,5 +311,9 @@ in
           machine.succeed("cat /tmp/journal.log >&2")
           machine.succeed("! grep -q 'Webhook collector error' /tmp/journal.log")
           machine.succeed("! grep -q 'Telemetry events dropped' /tmp/journal.log")
+          # Settle, then show the complete set ONE local delivery yielded at
+          # the receiver (an observation for the ledger, no assertion).
+          time.sleep(10)
+          machine.succeed("cat /var/lib/mail-facts/events.ndjson >&2")
     '';
   }
