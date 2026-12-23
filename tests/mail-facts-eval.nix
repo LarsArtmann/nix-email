@@ -15,6 +15,9 @@
 #   - FOUR REFUSALS fire at eval: no package (the private-repository
 #     message), no key file, no mail server on the host, and a tracer
 #     port the receiver does not listen on.
+#   - NO FETCH OF THE PRIVATE REPOSITORY: no input, no URL, in any file
+#     that wires an input (flake.nix, flake-modules/, modules/, pkgs/)
+#     and nothing in flake.lock; a consumer's flake holds the input.
 #
 # Hardening is a DROP detector (the dmarc-eval pattern): a missing
 # attribute fails through the readout with its designed message, and the
@@ -25,7 +28,47 @@
 }: let
   pkgs = nixpkgs.legacyPackages.${system};
   # The flake input's lib carries nixosSystem (legacyPackages' lib does not).
-  lib = nixpkgs.lib;
+  inherit (nixpkgs) lib;
+
+  # NOTHING IN THIS FLAKE MAY FETCH THE PRIVATE REPOSITORY (the third
+  # done-condition of plan task T08): an input is wired in flake.nix,
+  # flake-modules/, a module or a package expression, so a line THERE
+  # that names mail-facts beside a fetch or an input is a violation, and
+  # the lock is read as data. The consumer's flake holds the input.
+  fetchWords = [
+    "github:"
+    "git+"
+    "forgejo"
+    "inputs."
+    "getFlake"
+    "fetchTree"
+    "fetchGit"
+    "fetchurl"
+    ".url"
+  ];
+  namesAFetch = text:
+    builtins.any (
+      line: lib.hasInfix "mail-facts" line && builtins.any (word: lib.hasInfix word line) fetchWords
+    ) (lib.splitString "\n" text);
+  nixFiles = dir: let
+    entries = builtins.readDir dir;
+  in
+    lib.concatMap (name: (
+      if entries.${name} == "directory"
+      then nixFiles (dir + "/${name}")
+      else lib.optional (lib.hasSuffix ".nix" name) (dir + "/${name}")
+    )) (builtins.attrNames entries);
+  wiringFiles = [../flake.nix] ++ nixFiles ../flake-modules ++ nixFiles ../modules ++ nixFiles ../pkgs;
+  fetchOffenders = builtins.filter (file: namesAFetch (builtins.readFile file)) wiringFiles;
+  lockText = builtins.readFile ../flake.lock;
+  lockClean = !lib.hasInfix "mail-facts" lockText;
+  # The detector must DISCRIMINATE: a planted input line is flagged, a
+  # prose mention of the repository is not.
+  detectorCatches =
+    namesAFetch ''
+      mail-facts.url = "github:LarsArtmann/mail-facts";''
+    && !namesAFetch "  # the private repository mail-facts supplies the package";
+  noFetchOk = fetchOffenders == [] && lockClean && detectorCatches;
   contract = import ../modules/delivery-facts-contract.nix;
 
   # A stand-in for the consumer-supplied package: the eval contract reads
@@ -200,7 +243,7 @@
   rendered = builtins.toJSON {
     inherit inertOk unitOk stateOk tracerOk movedOk;
     inherit noPackageRefused noKeyRefused noServerRefused portSplitRefused;
-    inherit hardeningDrift;
+    inherit hardeningDrift fetchOffenders lockClean detectorCatches noFetchOk;
   };
 
   inherit ((pkgs.nixosOptionsDoc {inherit (on) options;})) optionsCommonMark;
@@ -214,6 +257,7 @@ in
   assert noKeyRefused || throw "mail-facts-eval: enabling without secretFile must fire the wrapper's assertion.";
   assert noServerRefused || throw "mail-facts-eval: enabling without services.mail-server.enable on the host must fire the wrapper's assertion.";
   assert portSplitRefused || throw "mail-facts-eval: a tracer port the receiver does not listen on must fire the wrapper's assertion.";
+  assert noFetchOk || throw "mail-facts-eval: nothing in this flake may fetch the private repository (offenders: ${toString fetchOffenders}; lock clean: ${toString lockClean}; detector: ${toString detectorCatches}).";
     pkgs.runCommand "mail-facts-eval-${system}"
     {
       passAsFile = ["rendered"];
@@ -229,6 +273,9 @@ in
       grep -q '"noKeyRefused":true' "$renderedPath"
       grep -q '"noServerRefused":true' "$renderedPath"
       grep -q '"portSplitRefused":true' "$renderedPath"
+      grep -q '"noFetchOk":true' "$renderedPath"
+      grep -q '"fetchOffenders":\[\]' "$renderedPath"
+      grep -q '"lockClean":true' "$renderedPath"
       grep -q '"hardeningDrift":\[\]' "$renderedPath"
       # The options doc must name the package rule and the contract
       # (specific strings: the doc lists every NixOS option).
