@@ -26,6 +26,8 @@
 #      signature-verified, nothing rejected. This closes the loopback
 #      question of the tracer's `port` option: the webhook client is a
 #      plain HTTP client, the SMTP loopback refusal does not apply
+#   3b. The sequence: one local delivery yields EXACTLY five events at
+#      the receiver, in a pinned order (a fact, not a smoke signal)
 #   4. The verifier DISCRIMINATES: an unsigned POST is refused with 401
 #      and recorded (so the verified lines of subtest 3 mean something)
 #   5. Journal hygiene: no "Webhook collector error" and no "Telemetry
@@ -294,6 +296,30 @@ in
           machine.succeed(verdict)
           machine.succeed("! test -e /var/lib/mail-facts/rejected.ndjson")
 
+      with subtest("one local delivery yields exactly five events at the receiver, in order"):
+          # Pinned from the VM transcript of 2026-12-23 (wrapper default
+          # server): queued, attempt-start, ingested as ham, DSN success,
+          # completed - ONE queue id, every line signature-verified. A new
+          # server that changes the sequence fails HERE first (ledger).
+          settled = (
+              "jq -e -s --argjson q " + str(queue_number) + " "
+              "'map(select(.queueId == $q)) | map(.type) == ["
+              "\"queue.authenticated-message-queued\", "
+              "\"delivery.attempt-start\", "
+              "\"message-ingest.ham\", "
+              "\"delivery.dsn-success\", "
+              "\"delivery.completed\"]"
+              " and all(.signature == \"verified\")"
+              " and all(.id != null)' /var/lib/mail-facts/events.ndjson > /dev/null"
+          )
+          settled_deadline = time.monotonic() + 120
+          while machine.execute(settled)[0] != 0 and time.monotonic() < settled_deadline:
+              time.sleep(2)
+          machine.succeed("cat /var/lib/mail-facts/events.ndjson > /tmp/events-settled.ndjson")
+          machine.succeed("cat /tmp/events-settled.ndjson >&2")
+          machine.succeed(settled)
+          machine.succeed("! test -e /var/lib/mail-facts/rejected.ndjson")
+
       with subtest("the verifier discriminates: an unsigned POST is refused and recorded"):
           machine.succeed(
               "curl -s -o /tmp/unsigned.out -w '%{http_code}' -X POST"
@@ -311,9 +337,5 @@ in
           machine.succeed("cat /tmp/journal.log >&2")
           machine.succeed("! grep -q 'Webhook collector error' /tmp/journal.log")
           machine.succeed("! grep -q 'Telemetry events dropped' /tmp/journal.log")
-          # Settle, then show the complete set ONE local delivery yielded at
-          # the receiver (an observation for the ledger, no assertion).
-          time.sleep(10)
-          machine.succeed("cat /var/lib/mail-facts/events.ndjson >&2")
     '';
   }
