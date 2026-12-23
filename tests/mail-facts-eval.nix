@@ -112,7 +112,7 @@
     MemoryDenyWriteExecute = true;
     LockPersonality = true;
   };
-  hardeningDrift = builtins.filter (name: !(unit ? name) || unit.${name} != hardening.${name}) (builtins.attrNames hardening);
+  hardeningDrift = builtins.filter (name: !builtins.hasAttr name unit || unit.${name} != hardening.${name}) (builtins.attrNames hardening);
 
   inertOk =
     !(off.config.systemd.services ? mail-facts)
