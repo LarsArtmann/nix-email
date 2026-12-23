@@ -3042,7 +3042,8 @@ X-Robots-Tag: noindex, nofollow</code></pre>
               send can be followed to "accepted by the recipient's server, or
               we say unknown". Nothing else in the plan is worth anything
               without it. Its foundation is laid: T07, the <code>mail-facts</code> repository, is done
-              (2026-12-22).
+              (2026-12-22), and so is the wrapper's own side of phase 1: T05
+              and T06, the webhook tracer and its contract (2026-12-23).
             </p>
           </div>
         </div>
@@ -3093,6 +3094,10 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           task ends with a verification; none ends with "works on my machine".
           Phase 0 is done: four probes on one demo VM session, 2026-12-21, transcripts under <code>docs/probes/2026-12-21-mail-facts/</code>; they refuted two assumptions (rows 43 and 44) and added task T28 and decision D9. T07 is done too (2026-12-22): the <code>mail-facts</code> repository exists, private, canonical on the
           home Forgejo with a private GitHub twin, and its first CI run was green.
+          T05 and T06 are done as well (2026-12-23): the wrapper renders the
+          webhook tracer as an upsert on <code>url</code>, and the eval
+          contract plus two store read-back subtests are green on 0.16.27
+          and 1.2.4.
           Adding the VM check touches two sites
           (<code>tests/check-expected.json</code> and the README list), per
           AGENTS.md.
@@ -3149,7 +3154,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>Wrapper option <code>services.mail-server.deliveryTracking.webhook</code>, rendered as an upsert on a fixed id with the key from a systemd credential; always rendered, so <code>enable = false</code> leaves the object in place, disabled</td>
                 <td>100m</td>
                 <td>T01</td>
-                <td><code>nix eval</code> of the plan shows the object; a consumer-added webhook survives; with <code>enable = false</code> the object is still there with <code>enable: false</code></td>
+                <td>Done 2026-12-23: the option <code>services.mail-server.deliveryTracking.webhook</code> (<code>enable</code>, <code>port</code>, <code>secretFile</code>, <code>discardAfter</code>) renders the tracer as an upsert on <code>url</code>, not on a fixed id: the server assigns its own store id, and a <code>create</code> adds one row per apply. One deviation: <code>level</code> is not an option, it is fixed at <code>debug</code>, because <code>delivery.completed</code> and <code>delivery.dsn-success</code> are Debug-level on 1.x and an <code>info</code> webhook would drop them. Two wrapper assertions: <code>enable = true</code> needs <code>secretFile</code> and a 1.x server. Proven in the VM on 0.16.27 and 1.2.4: the wrapper's row is ONE row with a stable store id after a second apply, and a consumer's own row survives a third apply</td>
               </tr>
               <tr>
                 <td>T06</td>
@@ -3157,7 +3162,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>Eval contract for both tracers in <code>tests/provision-plan-eval.nix</code>: the Journal tracer's include set gains <code>telemetry.webhook-error</code> and <code>telemetry.events-dropped</code>; the webhook tracer is pinned by object shape, event list, fixed id, <code>level = "debug"</code>, <code>lossy = false</code>, no secret inline</td>
                 <td>75m</td>
                 <td>T05</td>
-                <td><code>nix build .#checks.x86_64-linux.provision-plan-eval</code> is green, and red for a planted <code>info</code>; the disable case is pinned</td>
+                <td>Done 2026-12-23: the contract pins the op posture (upsert on <code>url</code>, no scope), the body (no <code>@type</code>, a unique event array, the signing key as a File path under <code>/run/credentials/</code> and never inline), the enabled case with its systemd credential, the missing-key assertion, a consumer's row beside the wrapper's, and a 0.16 server leg: <code>telemetry.events-dropped</code> does not exist at v0.16.27, so the journal include set is version-gated and enabling the webhook there is refused. Red for three planted defects (an <code>info</code> level, an ungated event, a removed assertion). The plan validator itself caught two shapes on the way: an <code>@type</code> key and an events map</td>
               </tr>
               <tr>
                 <td>T07</td>
@@ -3342,7 +3347,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
         <h3>Fine breakdown of the next executable work</h3>
 
         <p>
-          The next executable work: forty-eight steps of at most 15 minutes, covering every task of phases 0 and 1. Steps 0.1 to 0.13 are done (2026-12-21), and so are steps 1.8 to 1.13 (2026-12-22, task T07). The next executable step is 1.1. The steps are the
+          The next executable work: forty-eight steps of at most 15 minutes, covering every task of phases 0 and 1. Steps 0.1 to 0.13 are done (2026-12-21), so are steps 1.8 to 1.13 (2026-12-22, task T07), and so are steps 1.1 to 1.7 (2026-12-23, tasks T05 and T06). The next executable step is 1.14. The steps are the
           first executable slices of each task, not its whole budget; the
           rest is integration, review and the task's own verification. The
           step number counts execution batches, not plan phases; the task
@@ -3659,7 +3664,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           documentations fetched directly; then the service placed in a
           repository of its own, mail-facts, per the fleet's precedent;
           fifth pass: the owner's decisions of 2026-12-20 folded in and the
-          model named as stages, gaps and actions; sixth pass 2026-12-21: phase 0 run on the demo VM, ten ledger rows settled, two refuted, task T28 and decision D9 added; seventh pass 2026-12-22: T07 is done and the mail-facts repository exists, and the retention sentence of the data-minimization list now agrees with decision D8) &middot; Stalwart facts read at v1.2.4 in the vendored source; repo facts at the trees of 2026-12-19 to 2026-12-22 &middot; First HTML report in this series:
+          model named as stages, gaps and actions; sixth pass 2026-12-21: phase 0 run on the demo VM, ten ledger rows settled, two refuted, task T28 and decision D9 added; seventh pass 2026-12-22: T07 is done and the mail-facts repository exists, and the retention sentence of the data-minimization list now agrees with decision D8; eighth pass 2026-12-23: T05 and T06 are done, the wrapper renders the webhook tracer and the contract is green on both server lines) &middot; Stalwart facts read at v1.2.4 in the vendored source and at the v0.16.27 and v1.0.0 tags upstream; repo facts at the trees of 2026-12-19 to 2026-12-23 &middot; First HTML report in this series:
           dark dashboard variant, per the pareto-planning assignment
         </footer>
       </main>
