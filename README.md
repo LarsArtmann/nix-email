@@ -1428,6 +1428,44 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   `nextNotify` is +24 h, the time to live 3 days. `GET /api/live/delivery/`
   is a standalone diagnostic of a domain or address (a queue id gets 400)
   that resolves DNS and ignores `MtaRoute`.
+- **The wrapper's webhook tracer (`deliveryTracking.webhook`; plan tasks
+  T05/T06, 2026-12-23)**: (a) The wrapper renders its `WebHook` tracer as
+  an `upsert` on `url` with no scope. `tests/stalwart-e2e` applies the
+  wrapper plan three times against one store (boot, a unit restart, and
+  another restart after a consumer `create`s a row of their own): the
+  wrapper's row stays ONE row with the SAME store id, and the consumer's
+  row survives the third apply (class read back: two rows) - on 0.16.27
+  and on 1.2.4 (`stalwart-e2e` and `stalwart-e2e-v1`). So `create` is the
+  wrong verb (one row per apply, a server-assigned id each time - demo VM
+  2026-12-21) and `reconcile` would destroy consumer rows. (b) The plan
+  validator (the build-time Lua sorter over the server's own
+  `resources/schema/schema.json.gz`) refuses two shapes the server-side
+  apply accepts from a hand-written plan: an `@type` key in a `WebHook`
+  body ("`WebHook` has unknown key `@type`") and an `events` map ("expected
+  `set<enum<EventType>>` to be a unique array of `enum<EventType>` (got
+  `object`)"). The wrapper renders no `@type` and a unique array; the
+  store hands the set back as a nineteen-key map. (c) The stored row
+  carries the signing key as its credential path only:
+  `"signatureKey":{"filePath":"/run/credentials/stalwart.service/mail-server-webhook-signing-key","@type":"File"}`,
+  and no `secret` appears anywhere in the row (both server lines). (d)
+  `telemetry.events-dropped` is a 1.x event: v0.16.27 has no
+  `EventsDropped` variant, v1.0.0 has it (upstream
+  `crates/trc/src/event/enums.rs` at both tags), and a 0.16 plan validator
+  refuses the name ("does not have variant") - which is how the migrate
+  tests caught an ungated journal include set. The wrapper gates the
+  event on the server version; `telemetry.webhook-error` exists on both
+  lines. (e) Source, both lines (`crates/common/src/config/telemetry.rs`,
+  `if !hook.enable { continue; }`, line 466 at v0.16.27 and line 599 at
+  v1.2.4): a disabled webhook is skipped before its headers, client or
+  key are read - both VM lines provision and run with `enable = false`
+  while the credential path does not exist. An ENABLED webhook whose key
+  cannot be read is not a provisioning failure: the server logs the
+  configuration build error "Unable to retrieve signature key: ..." and
+  falls back to an EMPTY key (v1.2.4, lines 629-638; source-level, not
+  transcript-proven). (f) Read-back: `stalwart-cli query WebHook --fields
+  id,url,enable,level --json` prints one JSON object per row;
+  `stalwart-cli get WebHook <id> --json` prints the full object,
+  `eventsPolicy` included.
 
 ### parsedmarc / mailsuite (vendored 11.3.0 + 2.3.7 ahead of nixpkgs, 2026-11-06; advanced 2026-12-02)
 
