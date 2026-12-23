@@ -204,6 +204,16 @@ over `Value`.)
   sinks (analytics), never for a SIEM feed.
 - Payload: `{"events": [{"id", "createdAt", "type", "data"}]}` where
   `data` varies by event type.
+- **What this wrapper renders:** the `Journal` tracer (always;
+  `services.mail-server.deliveryTracking`) and one `WebHook` tracer for
+  the `mail-facts` receiver (`deliveryTracking.webhook`, always rendered,
+  off by default): nineteen explicitly named events, `level: debug`,
+  `lossy: false`, `throttle` 1000 ms, `timeout` 5000 ms, `discardAfter`
+  600000 ms, a `File` signing key, posted to
+  `http://127.0.0.1:8098/hooks/stalwart` and applied as an `upsert` on
+  `url`. A hand-written plan may carry an `@type` key and an `events`
+  map; the wrapper's plan validator refuses both, so wrapper plans carry
+  neither (README ledger, "The wrapper's webhook tracer").
 
 ### 3.4 Enterprise extras
 
