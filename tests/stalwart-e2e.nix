@@ -586,6 +586,21 @@ in
               " > /tmp/webhook-row.json 2> /tmp/webhook-row.err"
           )
           machine.succeed("cat /tmp/webhook-row.json /tmp/webhook-row.err >&2")
+          # Pinned from the VM transcript (0.16.27, 2026-12-23): the stored
+          # key is the credential PATH (no secret value anywhere in the
+          # row), the include set is the plan's nineteen events, and the
+          # buffer numbers are the wrapper's.
+          machine.succeed(
+              "jq -e '.signatureKey == {\"@type\": \"File\","
+              " \"filePath\": \"/run/credentials/stalwart.service/mail-server-webhook-signing-key\"}"
+              " and (.events | keys | length == 19)"
+              " and (.events | has(\"delivery.completed\") and has(\"queue.rescheduled\"))"
+              " and .eventsPolicy == \"include\" and .lossy == false"
+              " and .throttle == 1000 and .timeout == 5000 and .discardAfter == 600000"
+              " and .allowInvalidCerts == false"
+              " and .httpAuth.\"@type\" == \"Unauthenticated\"' /tmp/webhook-row.json > /dev/null"
+          )
+          machine.succeed("! grep -q '\"secret\"' /tmp/webhook-row.json")
 
       with subtest("SMTP: full dialogue, unknown recipient rejected 5xx"):
           # --timeout 120: the RCPT decision runs SPF/DNSBL checks whose
@@ -1213,6 +1228,14 @@ in
               " 'flatten | length == 2"
               " and (map(select(.url == $w)) | length == 1)"
               " and (map(select(.url == $c)) | length == 1)'"
+              " /tmp/webhook-rows-3.json > /dev/null"
+          )
+          # The wrapper's row kept its store id across the third apply: the
+          # upsert patched the SAME row (0.16.27 transcript, 2026-12-23).
+          machine.succeed(
+              "jq -e -s --arg w 'http://127.0.0.1:8098/hooks/stalwart'"
+              " --rawfile id /tmp/webhook-id.txt"
+              " 'flatten | map(select(.url == $w))[0].id == $id'"
               " /tmp/webhook-rows-3.json > /dev/null"
           )
     '';
