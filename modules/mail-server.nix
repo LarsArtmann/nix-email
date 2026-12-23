@@ -1507,30 +1507,32 @@ in {
                     # message) plus delivery.attempt-start and
                     # delivery.rcpt-to-failed. Applied as written on the
                     # demo VM on 2026-12-21 (transcript:
-                    # docs/probes/2026-12-21-mail-facts/).
-                    events = builtins.listToAttrs (
-                      map (event: lib.nameValuePair event true) [
-                        "queue.message-queued"
-                        "queue.authenticated-message-queued"
-                        "queue.dsn-queued"
-                        "queue.rescheduled"
-                        "delivery.attempt-start"
-                        "delivery.delivered"
-                        "delivery.completed"
-                        "delivery.failed"
-                        "delivery.rcpt-to-rejected"
-                        "delivery.rcpt-to-failed"
-                        "delivery.message-rejected"
-                        "delivery.dsn-success"
-                        "delivery.dsn-temp-fail"
-                        "delivery.dsn-perm-fail"
-                        "delivery.double-bounce"
-                        "message-ingest.ham"
-                        "message-ingest.spam"
-                        "message-ingest.error"
-                        "message-ingest.duplicate"
-                      ]
-                    );
+                    # docs/probes/2026-12-21-mail-facts/). Rendered as a
+                    # unique ARRAY: the plan validator demands that shape
+                    # for a set-typed field ("expected set<enum<EventType>>
+                    # to be a unique array", build-time lua sorter,
+                    # 2026-12-22) and normalizes it to the wire's map.
+                    events = [
+                      "queue.message-queued"
+                      "queue.authenticated-message-queued"
+                      "queue.dsn-queued"
+                      "queue.rescheduled"
+                      "delivery.attempt-start"
+                      "delivery.delivered"
+                      "delivery.completed"
+                      "delivery.failed"
+                      "delivery.rcpt-to-rejected"
+                      "delivery.rcpt-to-failed"
+                      "delivery.message-rejected"
+                      "delivery.dsn-success"
+                      "delivery.dsn-temp-fail"
+                      "delivery.dsn-perm-fail"
+                      "delivery.double-bounce"
+                      "message-ingest.ham"
+                      "message-ingest.spam"
+                      "message-ingest.error"
+                      "message-ingest.duplicate"
+                    ];
                     signatureKey = {
                       "@type" = "File";
                       filePath = credentialPath "mail-server-webhook-signing-key";
