@@ -63,6 +63,13 @@
 # 19. Wrapper rate limiter trips at runtime (flood node, M14 evidence)
 # 20. Restart persistence: INBOX survives, admin stays locked, AND the
 #      provision oneshot does NOT re-run (active-enter timestamp pinned)
+# 21. Webhook tracer (honest-tracking plan T05/T06): the wrapper's WebHook
+#      row is ONE row after the plan's second apply (an upsert on `url` -
+#      never a create, which adds a row per apply, nor a reconcile, which
+#      would delete a consumer's own row), disabled by default with its
+#      signing key as a File reference; a consumer's own row survives the
+#      wrapper's third apply (last subtest on purpose: the re-apply also
+#      re-reconciles the wrapper's own sets)
 #
 # RUNTIME BUDGET DOCTRINE (decided 2026-10-23, closes W6.4): two windows
 # dominate the wall clock and neither is a product default we may trim:
@@ -512,6 +519,46 @@ in
       machine.succeed("cat /tmp/provision.log >&2")
       machine.wait_for_open_port(25, timeout=120)
       machine.wait_for_open_port(8080, timeout=60)
+
+      with subtest(
+          "webhook tracer: exactly one wrapper row after the plan's second apply"
+      ):
+          # The wrapper always renders its WebHook tracer as an UPSERT on
+          # `url`: a `create` adds one row per apply, because the server
+          # assigns its own store id (demo VM 2026-12-21), and a reconcile
+          # would delete a consumer's own webhook. The plan has now been
+          # applied TWICE (boot, then the restart above), so the class must
+          # hold exactly ONE row - the wrapper's, disabled by default, at
+          # the loopback receiver port. Transcript first: every dump is the
+          # evidence on failure.
+          machine.succeed(
+              "STALWART_URL=http://127.0.0.1:8080 STALWART_USER=admin "
+              "STALWART_PASSWORD=${common.testAdminSecret} "
+              "${pkgs.lib.getExe cli} query WebHook --fields id,url,enable,level --json"
+              " > /tmp/webhook-rows.json 2> /tmp/webhook-rows.err"
+          )
+          machine.succeed("cat /tmp/webhook-rows.json /tmp/webhook-rows.err >&2")
+          # `query --json` prints one object per row; slurp + flatten also
+          # accepts a single JSON array.
+          machine.succeed(
+              "jq -e -s --arg u 'http://127.0.0.1:8098/hooks/stalwart'"
+              " 'flatten | length == 1 and (map(select(.url == $u)) | length == 1)'"
+              " /tmp/webhook-rows.json > /dev/null"
+          )
+          machine.succeed(
+              "jq -e -s 'flatten | .[0] | .enable == false and .level == \"debug\"'"
+              " /tmp/webhook-rows.json > /dev/null"
+          )
+          machine.succeed(
+              "jq -j -s 'flatten | .[0].id' /tmp/webhook-rows.json > /tmp/webhook-id.txt"
+          )
+          machine.succeed(
+              "STALWART_URL=http://127.0.0.1:8080 STALWART_USER=admin "
+              "STALWART_PASSWORD=${common.testAdminSecret} "
+              "${pkgs.lib.getExe cli} get WebHook \"$(cat /tmp/webhook-id.txt)\" --json"
+              " > /tmp/webhook-row.json 2> /tmp/webhook-row.err"
+          )
+          machine.succeed("cat /tmp/webhook-row.json /tmp/webhook-row.err >&2")
 
       with subtest("SMTP: full dialogue, unknown recipient rejected 5xx"):
           # --timeout 120: the RCPT decision runs SPF/DNSBL checks whose
@@ -1100,5 +1147,22 @@ in
                   "&& cat /tmp/flood-metrics.prom >&2"
               )
               raise
+
+      with subtest(
+          "webhook tracer: a consumer's own row survives the wrapper's third apply"
+      ):
+          # The wrapper's op is an UPSERT on `url`, never a reconcile: a row
+          # a consumer added by hand must survive the wrapper's plan being
+          # applied again. Add one the way runtime provisioning does (the
+          # phase-0 probe's accepted `create` shape, demo VM 2026-12-21),
+          # apply the wrapper's plan a THIRD time by restarting the
+          # provision oneshot, then read the class back: two rows, each url
+          # exactly once.
+          machine.succeed(
+              "cat > /\
+".replace("\\\
+", "")
+              + ""
+          )
     '';
   }
