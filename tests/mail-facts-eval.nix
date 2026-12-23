@@ -213,7 +213,7 @@ in
   assert noKeyRefused || throw "mail-facts-eval: enabling without secretFile must fire the wrapper's assertion.";
   assert noServerRefused || throw "mail-facts-eval: enabling without services.mail-server.enable on the host must fire the wrapper's assertion.";
   assert portSplitRefused || throw "mail-facts-eval: a tracer port the receiver does not listen on must fire the wrapper's assertion.";
-  pkgs.runCommand "mail-facts-eval-${system}"
+    pkgs.runCommand "mail-facts-eval-${system}"
     {
       passAsFile = ["rendered"];
       inherit rendered optionsCommonMark;
