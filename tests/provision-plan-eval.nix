@@ -276,7 +276,8 @@
     && (webhookSet.scope or null) == null
     && (webhookSet.match or null) == ["url"]
     && webhookBody != null
-    && (webhookBody."@type" or "") == "WebHook"
+    # No "@type" in the body: the plan validator refuses it.
+    && !(webhookBody ? "@type")
     && (webhookBody.enable or true) == false
     && (webhookBody.url or "") == "http://127.0.0.1:8098/hooks/stalwart"
     && (webhookBody.level or "") == "debug"
@@ -324,7 +325,6 @@
     (mkConfigModules {} [
       {
         services.stalwart.provision.objects.WebHook.objects.siem = {
-          "@type" = "WebHook";
           enable = true;
           url = "https://siem.example.test/hook";
           level = "info";
