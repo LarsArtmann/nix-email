@@ -459,6 +459,62 @@ in {
           stranded store object).
         '';
       };
+
+      webhook = {
+        enable = lib.mkOption {
+          type = lib.types.bool;
+          default = false;
+          description = ''
+            Forward the per-message event stream to a local receiver as
+            signed webhooks: provisions a second tracer object beside the
+            Journal tracer, of the 1.x `WebHook` registry type, targeting
+            `http://127.0.0.1:<port>/hooks/stalwart`. Off by default (a
+            posture, not an omission): the receiver is a separate service,
+            and until a consumer runs it every batch would fail delivery.
+            ALWAYS rendered: `enable = false` leaves the object in the
+            store, disabled in place (the idiom of `deliveryTracking.enable`
+            above), and the server skips a disabled webhook entirely,
+            including the read of its signing key (source v1.2.4,
+            `crates/common/src/config/telemetry.rs`). Applied as an upsert
+            on `url`, never as a reconcile: a reconcile on this class would
+            delete a consumer's own webhook.
+          '';
+        };
+        port = lib.mkOption {
+          type = lib.types.port;
+          default = 8098;
+          description = ''
+            Loopback port of the receiving service; the URL is
+            `http://127.0.0.1:<port>/hooks/stalwart`. The webhook client is
+            a plain HTTP client (source v1.2.4,
+            `utils::http::http_client_builder`); the "host resolves loopback
+            address" refusal belongs to the SMTP outbound lookup alone, so
+            a loopback target is valid here (source-level; the VM test of
+            the receiver's module carries the wire proof).
+          '';
+        };
+        secretFile = lib.mkOption {
+          type = lib.types.nullOr lib.types.path;
+          default = null;
+          description = ''
+            Path to the HMAC signing key (sops template / credential file
+            on real hosts). Fed through systemd LoadCredential and
+            referenced as a File secret ({"@type" = "File"; filePath}), so
+            the key never lands in the Nix store. REQUIRED when enable is
+            true: the receiver verifies the `X-Signature` header and
+            refuses an unsigned batch.
+          '';
+        };
+        discardAfter = lib.mkOption {
+          type = lib.types.ints.positive;
+          default = 600000;
+          description = ''
+            Age in MILLISECONDS at which a batch that could not be delivered
+            is dropped (the tracer's buffer; the upstream default). The
+            journal carries `telemetry.events-dropped` when that happens.
+          '';
+        };
+      };
     };
 
     directoryCacheTtlNegative = lib.mkOption {
@@ -905,6 +961,12 @@ in {
             message = "services.mail-server.relay: set username AND secretFile together (or neither) - partial SASL credentials would fail at first submission.";
           }
         ]
+        ++ lib.optionals cfg.deliveryTracking.webhook.enable [
+          {
+            assertion = cfg.deliveryTracking.webhook.secretFile != null;
+            message = "services.mail-server.deliveryTracking.webhook: enable = true needs secretFile - the receiver verifies the X-Signature header and refuses an unsigned batch, so an enabled webhook without a key only produces telemetry.webhook-error lines. Set secretFile or leave the webhook disabled.";
+          }
+        ]
         ++ lib.optionals cfg.rateLimits.enable [
           {
             assertion = lib.all (k: lib.elem k rateLimiterKeys) cfg.rateLimits.keys;
@@ -1130,6 +1192,9 @@ in {
           ]
           ++ lib.optionals (cfg.relay != null && cfg.relay.username != null) [
             {mail-server-relay = toString cfg.relay.secretFile;}
+          ]
+          ++ lib.optionals (cfg.deliveryTracking.webhook.secretFile != null) [
+            {mail-server-webhook-signing-key = toString cfg.deliveryTracking.webhook.secretFile;}
           ]
           ++ lib.optionals (cfg.certificate.mode == "manual" && cfg.certificate.manual.certFile != null) [
             {mail-server-certificate = toString cfg.certificate.manual.certFile;}
@@ -1388,7 +1453,83 @@ in {
                       "message-ingest.spam"
                       "message-ingest.error"
                       "message-ingest.duplicate"
+                      # A failing webhook cannot report about itself: these
+                      # two telemetry events make a refused or dropped batch
+                      # visible in the journal (both Warn at v1.2.4,
+                      # crates/trc/src/event/enums_impl.rs), so the
+                      # debug-level tracer carries them.
+                      "telemetry.webhook-error"
+                      "telemetry.events-dropped"
                     ];
+                  };
+                };
+              }
+            ]
+            # ALWAYS rendered (the idiom one entry above): the webhook tracer
+            # is a switch on a provisioned object. UPSERT on `url`, never a
+            # reconcile: WebHook has NO name field, `url` is the object's
+            # identity (the endpoint), so re-applies update in place and
+            # the enable switch never creates a second webhook; a reconcile
+            # on this class would delete a consumer's own webhook tracer
+            # (decision D5 of the honest-tracking plan). `create` is wrong
+            # too: the server assigns its own store id on create (demo VM
+            # 2026-12-21, a `create` keyed `phase0-webhook` landed as
+            # `julesvfiaaqa`), so every apply would add a row.
+            ++ [
+              {
+                WebHook = {
+                  match = ["url"];
+                  objects.wrapper-webhook-facts = {
+                    "@type" = "WebHook";
+                    enable = cfg.deliveryTracking.webhook.enable;
+                    url = "http://127.0.0.1:${toString cfg.deliveryTracking.webhook.port}/hooks/stalwart";
+                    # level is FIXED at debug, not an option: two events of
+                    # the include set (delivery.completed, delivery.dsn-
+                    # success) are Debug-level on 1.x, so an info-level
+                    # webhook would drop them without a trace.
+                    level = "debug";
+                    lossy = false;
+                    throttle = 1000;
+                    inherit (cfg.deliveryTracking.webhook) discardAfter;
+                    timeout = 5000;
+                    allowInvalidCerts = false;
+                    httpAuth."@type" = "Unauthenticated";
+                    httpHeaders = {};
+                    eventsPolicy = "include";
+                    # The plan's nineteen-event set (queue 4, delivery 11,
+                    # ingest 4): the Journal tracer's fate set minus the
+                    # five overload events (they describe the server, not a
+                    # message) plus delivery.attempt-start and
+                    # delivery.rcpt-to-failed. Applied as written on the
+                    # demo VM on 2026-12-21 (transcript:
+                    # docs/probes/2026-12-21-mail-facts/).
+                    events = builtins.listToAttrs (
+                      map (event: lib.nameValuePair event true) [
+                        "queue.message-queued"
+                        "queue.authenticated-message-queued"
+                        "queue.dsn-queued"
+                        "queue.rescheduled"
+                        "delivery.attempt-start"
+                        "delivery.delivered"
+                        "delivery.completed"
+                        "delivery.failed"
+                        "delivery.rcpt-to-rejected"
+                        "delivery.rcpt-to-failed"
+                        "delivery.message-rejected"
+                        "delivery.dsn-success"
+                        "delivery.dsn-temp-fail"
+                        "delivery.dsn-perm-fail"
+                        "delivery.double-bounce"
+                        "message-ingest.ham"
+                        "message-ingest.spam"
+                        "message-ingest.error"
+                        "message-ingest.duplicate"
+                      ]
+                    );
+                    signatureKey = {
+                      "@type" = "File";
+                      filePath = credentialPath "mail-server-webhook-signing-key";
+                    };
                   };
                 };
               }
