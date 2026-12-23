@@ -1432,8 +1432,9 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   T05/T06, 2026-12-23)**: (a) The wrapper renders its `WebHook` tracer as
   an `upsert` on `url` with no scope. `tests/stalwart-e2e` applies the
   wrapper plan three times against one store (boot, a unit restart, and
-  another restart after a consumer `create`s a row of their own): the
-  wrapper's row stays ONE row with the SAME store id, and the consumer's
+  another restart after a consumer adds a row of their own with a
+  `create` op): the wrapper's row stays ONE row with the SAME store id,
+  and the consumer's
   row survives the third apply (class read back: two rows) - on 0.16.27
   and on 1.2.4 (`stalwart-e2e` and `stalwart-e2e-v1`). So `create` is the
   wrong verb (one row per apply, a server-assigned id each time - demo VM
