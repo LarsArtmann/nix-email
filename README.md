@@ -778,11 +778,35 @@ names (`queueId` et al.), so correlation is chronological. Metrics still
 own the backlog view (no queue-depth gauge exists; MONITORING.md row 2),
 and the canary owns the delivery SLO.
 
-Per-message facts for an application (a handle to hand back, a fate to
-read later) are the planned `mail-facts` service, a repository of its own:
-the design and plan are in
+**The webhook tracer (`deliveryTracking.webhook`, off by default).** The
+journal trail is description lines only, so the same option group carries
+the tracer an application needs for per-message facts (a handle to hand
+back, a fate to read later). The wrapper always provisions the server's
+`WebHook` tracer: nineteen events (the queue, delivery and ingest fates;
+the five overload events and the two telemetry events stay out), level
+`debug`, `lossy = false`, batches posted to
+`http://127.0.0.1:<port>/hooks/stalwart` (default port 8098) and signed
+with HMAC-SHA256 (`X-Signature`, base64, over the raw body). Three
+postures are deliberate:
+
+- **Rendered even when off.** `enable = false` (the default) leaves the
+  object in the store disabled, and the server skips a disabled webhook
+  before reading its key, so the credential is not needed until the
+  tracer is turned on (one line, no store surprise).
+- **`enable = true` needs `secretFile` and a 1.x server.** The key is a
+  systemd credential (a `File` secret under `/run/credentials/`, never a
+  store value). The receiver refuses an unsigned batch, and the
+  signed-batch contract is probed on 1.x only
+  (`docs/probes/2026-12-21-mail-facts/`).
+- **An `upsert` on `url`, never a `reconcile`.** Re-applying the plan
+  patches the same row (same store id), and a consumer's own webhook in
+  the class survives (VM transcripts on both server lines).
+
+Per-message facts are read by the `mail-facts` service, a repository of
+its own since 2026-12-22 (the NixOS module that runs it here is the next
+plan task). The design and plan are in
 `docs/planning/2026-12-19_16-40_SUPERB-honest-email-tracking-design-and-pareto-plan.html`,
-and the demo-VM evidence it stands on in
+and the demo-VM evidence they stand on in
 `docs/probes/2026-12-21-mail-facts/` (a `WebHook` tracer carries the
 fields journald drops, among them `queueId`; the ledger's "What a message
 reports about itself" entry holds the facts).
