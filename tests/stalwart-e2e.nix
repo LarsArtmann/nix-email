@@ -113,6 +113,33 @@
   # \`sieve\``), so 1.x rode a vendored CLI here (retired 2026-12-02).
   cli = pkgs.stalwart-cli;
 
+  # A consumer's own webhook row (the last webhook subtest): the shape
+  # runtime provisioning sends - a `create`, so the server assigns its own
+  # store id - with the body the demo VM accepted on 2026-12-21 (events as
+  # a map). Disabled, so it never dials its url; no secret, so a store
+  # path is fine.
+  consumerWebhookPlanFile = pkgs.writeText "consumer-webhook-plan.ndjson" (
+    builtins.toJSON {
+      "@type" = "create";
+      object = "WebHook";
+      value."test-siem" = {
+        enable = false;
+        url = "https://siem.example.test/hook";
+        level = "info";
+        lossy = true;
+        throttle = 1000;
+        discardAfter = 600000;
+        timeout = 5000;
+        allowInvalidCerts = false;
+        httpAuth."@type" = "Unauthenticated";
+        httpHeaders = {};
+        eventsPolicy = "exclude";
+        events."queue.message-queued" = true;
+      };
+    }
+    + "\n"
+  );
+
   # JMAP EventSource listener (W6.6): raw-socket long-poll of the
   # eventSourceUrl path on the loopback listener; exits 0 as soon as a
   # StateChange event arrives (probe-proven shape, demo VM 2026-10-18:
@@ -1158,15 +1185,11 @@ in
           # apply the wrapper's plan a THIRD time by restarting the
           # provision oneshot, then read the class back: two rows, each url
           # exactly once.
-          machine.succeed(
-              "cat > /tmp/consumer-webhook-plan.ndjson <<'PLAN'\n"
-              + consumerWebhookPlan
-              + "\nPLAN"
-          )
+          machine.succeed("cat ${consumerWebhookPlanFile} >&2")
           consumerApplyStatus = machine.execute(
               "STALWART_URL=http://127.0.0.1:8080 STALWART_USER=admin "
               "STALWART_PASSWORD=${common.testAdminSecret} "
-              "${pkgs.lib.getExe cli} apply --file /tmp/consumer-webhook-plan.ndjson"
+              "${pkgs.lib.getExe cli} apply --file ${consumerWebhookPlanFile}"
               " > /tmp/consumer-webhook-apply.log 2>&1"
           )[0]
           machine.succeed("cat /tmp/consumer-webhook-apply.log >&2")
