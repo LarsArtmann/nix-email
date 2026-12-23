@@ -510,8 +510,9 @@ in {
           default = 600000;
           description = ''
             Age in MILLISECONDS at which a batch that could not be delivered
-            is dropped (the tracer's buffer; the upstream default). The
-            journal carries `telemetry.events-dropped` when that happens.
+            is dropped (the tracer's buffer; the upstream default). On a 1.x
+            server the journal carries `telemetry.events-dropped` when that
+            happens.
           '';
         };
       };
@@ -965,6 +966,10 @@ in {
           {
             assertion = cfg.deliveryTracking.webhook.secretFile != null;
             message = "services.mail-server.deliveryTracking.webhook: enable = true needs secretFile - the receiver verifies the X-Signature header and refuses an unsigned batch, so an enabled webhook without a key only produces telemetry.webhook-error lines. Set secretFile or leave the webhook disabled.";
+          }
+          {
+            assertion = since1_0;
+            message = "services.mail-server.deliveryTracking.webhook: enable = true needs a 1.x server (services.stalwart.package is ${config.services.stalwart.package.version}) - the signed-batch contract (X-Signature header, event shapes) is probed on 1.x only (docs/probes/2026-12-21-mail-facts/), and a 0.16 server has no telemetry.events-dropped event to report a lost batch. Pin a 1.x package or leave the webhook disabled.";
           }
         ]
         ++ lib.optionals cfg.rateLimits.enable [
@@ -1459,8 +1464,14 @@ in {
                       # crates/trc/src/event/enums_impl.rs), so the
                       # debug-level tracer carries them.
                       "telemetry.webhook-error"
-                      "telemetry.events-dropped"
-                    ];
+                    ]
+                    # `telemetry.events-dropped` is a 1.x event: v0.16.27 has
+                    # no `EventsDropped` variant, v1.0.0 has it (upstream
+                    # crates/trc/src/event/enums.rs at both tags, read
+                    # 2026-12-23). A 0.16 plan validator refuses the name
+                    # ("does not have variant"), which is how the migrate
+                    # tests caught an ungated list.
+                    ++ lib.optionals since1_0 [ "telemetry.events-dropped" ];
                   };
                 };
               }
