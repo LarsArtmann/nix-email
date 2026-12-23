@@ -265,9 +265,13 @@
   ];
   webhookSet = objects.WebHook or null;
   webhookBody = (webhookSet.objects or {})."wrapper-webhook-facts" or null;
+  # The wrapper renders the set as a unique array (the plan validator's
+  # required shape); a map is read by its keys.
   webhookEvents =
     if webhookBody == null
     then null
+    else if builtins.isList webhookBody.events
+    then webhookBody.events
     else builtins.attrNames (webhookBody.events or {});
   webhookPostureOk =
     webhookSet
