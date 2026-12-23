@@ -1479,8 +1479,13 @@ in {
               {
                 WebHook = {
                   match = ["url"];
+                  # No "@type" key in this body: the class IS the type, and
+                  # the plan validator refuses it ("`WebHook` has unknown
+                  # key `@type`", build-time lua sorter, 2026-12-22). The
+                  # phase-0 probe's hand-written `create` carried one and
+                  # was accepted by the server-side apply; this wrapper's
+                  # plans pass through the validator first.
                   objects.wrapper-webhook-facts = {
-                    "@type" = "WebHook";
                     enable = cfg.deliveryTracking.webhook.enable;
                     url = "http://127.0.0.1:${toString cfg.deliveryTracking.webhook.port}/hooks/stalwart";
                     # level is FIXED at debug, not an option: two events of
