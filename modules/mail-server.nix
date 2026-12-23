@@ -85,6 +85,12 @@
     else "stalwart";
   credentialPath = key: "/run/credentials/${stalwartUnit}.service/${key}";
 
+  # The tracer/receiver contract (host, hook path, the receiver's
+  # environment names): one source for this module and
+  # modules/mail-facts.nix, so the server's target and the receiver's
+  # listener cannot drift apart.
+  deliveryFacts = import ./delivery-facts-contract.nix;
+
   # The HTTP bind is "<host>:<port>"; extract the host part to judge loopback.
   httpBindHost = let
     m = builtins.match "(.*):[0-9]+" cfg.httpBind;
@@ -1504,7 +1510,7 @@ in {
                   # plans pass through the validator first.
                   objects.wrapper-webhook-facts = {
                     enable = cfg.deliveryTracking.webhook.enable;
-                    url = "http://127.0.0.1:${toString cfg.deliveryTracking.webhook.port}/hooks/stalwart";
+                    url = "http://${deliveryFacts.host}:${toString cfg.deliveryTracking.webhook.port}${deliveryFacts.hookPath}";
                     # level is FIXED at debug, not an option: two events of
                     # the include set (delivery.completed, delivery.dsn-
                     # success) are Debug-level on 1.x, so an info-level
