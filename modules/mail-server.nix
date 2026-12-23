@@ -1435,43 +1435,44 @@ in {
                     # Attempt-level diagnostics (mx/connect/ehlo/auth
                     # chatter) stay OUT of the default set; promote via
                     # provision if wanted.
-                    events = [
-                      "queue.message-queued"
-                      "queue.authenticated-message-queued"
-                      "queue.dsn-queued"
-                      "queue.rescheduled"
-                      "queue.blob-not-found"
-                      "queue.quota-exceeded"
-                      "queue.rate-limit-exceeded"
-                      "queue.concurrency-limit-exceeded"
-                      "queue.back-pressure"
-                      "delivery.delivered"
-                      "delivery.completed"
-                      "delivery.failed"
-                      "delivery.rcpt-to-rejected"
-                      "delivery.message-rejected"
-                      "delivery.dsn-success"
-                      "delivery.dsn-temp-fail"
-                      "delivery.dsn-perm-fail"
-                      "delivery.double-bounce"
-                      "message-ingest.ham"
-                      "message-ingest.spam"
-                      "message-ingest.error"
-                      "message-ingest.duplicate"
-                      # A failing webhook cannot report about itself: these
-                      # two telemetry events make a refused or dropped batch
-                      # visible in the journal (both Warn at v1.2.4,
-                      # crates/trc/src/event/enums_impl.rs), so the
-                      # debug-level tracer carries them.
-                      "telemetry.webhook-error"
-                    ]
-                    # `telemetry.events-dropped` is a 1.x event: v0.16.27 has
-                    # no `EventsDropped` variant, v1.0.0 has it (upstream
-                    # crates/trc/src/event/enums.rs at both tags, read
-                    # 2026-12-23). A 0.16 plan validator refuses the name
-                    # ("does not have variant"), which is how the migrate
-                    # tests caught an ungated list.
-                    ++ lib.optionals since1_0 [ "telemetry.events-dropped" ];
+                    events =
+                      [
+                        "queue.message-queued"
+                        "queue.authenticated-message-queued"
+                        "queue.dsn-queued"
+                        "queue.rescheduled"
+                        "queue.blob-not-found"
+                        "queue.quota-exceeded"
+                        "queue.rate-limit-exceeded"
+                        "queue.concurrency-limit-exceeded"
+                        "queue.back-pressure"
+                        "delivery.delivered"
+                        "delivery.completed"
+                        "delivery.failed"
+                        "delivery.rcpt-to-rejected"
+                        "delivery.message-rejected"
+                        "delivery.dsn-success"
+                        "delivery.dsn-temp-fail"
+                        "delivery.dsn-perm-fail"
+                        "delivery.double-bounce"
+                        "message-ingest.ham"
+                        "message-ingest.spam"
+                        "message-ingest.error"
+                        "message-ingest.duplicate"
+                        # A failing webhook cannot report about itself: these
+                        # two telemetry events make a refused or dropped batch
+                        # visible in the journal (both Warn at v1.2.4,
+                        # crates/trc/src/event/enums_impl.rs), so the
+                        # debug-level tracer carries them.
+                        "telemetry.webhook-error"
+                      ]
+                      # `telemetry.events-dropped` is a 1.x event: v0.16.27 has
+                      # no `EventsDropped` variant, v1.0.0 has it (upstream
+                      # crates/trc/src/event/enums.rs at both tags, read
+                      # 2026-12-23). A 0.16 plan validator refuses the name
+                      # ("does not have variant"), which is how the migrate
+                      # tests caught an ungated list.
+                      ++ lib.optionals since1_0 ["telemetry.events-dropped"];
                   };
                 };
               }
