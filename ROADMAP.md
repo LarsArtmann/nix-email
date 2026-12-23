@@ -107,17 +107,22 @@ the verified-source work (what the wrapper OWNS) is done or specified in
   webmail boot-smoke script for app bumps, a read-only webmail-health
   leg for scripts/stalwart-review.sh, a locale-callback coupling gate
   in the pbx contract, and an IFD-free locale->callback count gate
-- Delivery-trail raw ideas (2026-11-10 harvest; DESIGNED 2026-12-19,
-  unbuilt): InboxClean surfacing the per-message delivery trail
+- Delivery-trail raw ideas (2026-11-10 harvest; DESIGNED 2026-12-19;
+  first piece built 2026-12-23): InboxClean surfacing the per-message
+  delivery trail
   (JMAP/journal view), and a webhook-tracer SIEM fan-out (emission-only
   doctrine applies). The design is the honest tracking plan
   (`docs/planning/2026-12-19_16-40_SUPERB-honest-email-tracking-design-and-pareto-plan.html`):
-  a proposed `services.mail-facts` module (the service lives in its own
-  repository, mail-facts) built on a fact ladder
+  a still-unbuilt `services.mail-facts` module (plan task T08; the service
+  lives in its own repository, mail-facts, since 2026-12-22) built on a
+  fact ladder
   (server-observed facts kept apart from inferred engagement hits), with
   four independent gap detectors and a 28-task Pareto plan; its phase 0,
   the demo-VM probes, is done since 2026-12-21
-  (`docs/probes/2026-12-21-mail-facts/`) and refuted the server's
+  (`docs/probes/2026-12-21-mail-facts/`), the wrapper renders the webhook
+  tracer since 2026-12-23 (`services.mail-server.deliveryTracking.webhook`,
+  plan tasks T05 and T06: an upsert on `url`, off by default) and the
+  probes refuted the server's
   acceptance of a variable return path, which added the sender-allowance
   task T28 and decision D9; transport
   facts need no consent; engagement tracking is allowed by the owner
