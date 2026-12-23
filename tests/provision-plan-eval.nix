@@ -20,7 +20,8 @@
 #     on `url` (a reconcile would delete a consumer's own webhook), fixed
 #     id, fixed shape, the plan's nineteen-event include set, the signing
 #     key as a File secret path and never inline; the journal include set
-#     EQUALS the list below (lockstep), so a planted `info` level fails
+#     EQUALS the list below (lockstep), so a planted `info` level fails;
+#     on a 0.16 server the set drops exactly `telemetry.events-dropped`
 # Pure eval, arch-independent.
 {
   system,
@@ -323,6 +324,41 @@
     a: !a.assertion && lib.hasInfix "deliveryTracking.webhook" a.message
   ) ((mkConfig {deliveryTracking.webhook.enable = true;}).config.assertions);
 
+  # A consumer that pins the pre-1.0 server (the migrate tests' posture):
+  # the webhook object still renders intact, and the journal include set
+  # drops exactly the one event that server does not have
+  # (`telemetry.events-dropped`: no variant at v0.16.27, present at
+  # v1.0.0). Enabling the webhook there is refused: the signed-batch
+  # contract is probed on 1.x only.
+  pinPkgs = nixpkgs.legacyPackages.${system};
+  on016 = extra:
+    (mkConfigModules extra [{services.stalwart.package = pinPkgs.stalwart_0_16;}]).config;
+  cfg016 = on016 {};
+  tracer016 = cfg016.services.stalwart.provision.objects.Tracer.objects."wrapper-delivery-trail" or null;
+  webhook016 = (cfg016.services.stalwart.provision.objects.WebHook.objects or {})."wrapper-webhook-facts" or null;
+  old016Ok =
+    tracer016
+    != null
+    && builtins.isList tracer016.events
+    && builtins.elem "telemetry.webhook-error" tracer016.events
+    && !(builtins.elem "telemetry.events-dropped" tracer016.events)
+    && sorted tracer016.events
+    == sorted (builtins.filter (event: event != "telemetry.events-dropped") fateEventIds)
+    && webhook016
+    != null
+    && builtins.isList webhook016.events
+    && sorted webhook016.events
+    == sorted webhookEventIds;
+  webhookOn016Rejected =
+    builtins.any (
+      a: !a.assertion && lib.hasInfix "deliveryTracking.webhook" a.message && lib.hasInfix "1.x server" a.message
+    ) ((on016 {
+      deliveryTracking.webhook = {
+        enable = true;
+        secretFile = "/etc/check-webhook-key";
+      };
+    }).assertions);
+
   # A consumer's own webhook in the same class survives the wrapper's op:
   # both ids are in the set and the op stays an upsert.
   consumerWebhookSet =
@@ -359,6 +395,7 @@
     inherit listenerPostureOk settingsCoherent throttleOk;
     inherit tracerPostureOk trackingOffOk;
     inherit webhookPostureOk webhookOnOk webhookNoKeyOk consumerWebhookOk;
+    inherit old016Ok webhookOn016Rejected;
     multilineExecs = builtins.length multilineExecs == 0;
     wrapperAssertionsClean = builtins.length wrapperAssertionFires == 0;
   };
@@ -387,6 +424,8 @@ in
   assert webhookOnOk || throw "provision-plan-eval: deliveryTracking.webhook.enable=true must enable the object, move its URL and buffer with the options, and load the signing key as a systemd credential of the stalwart unit.";
   assert webhookNoKeyOk || throw "provision-plan-eval: deliveryTracking.webhook.enable=true without secretFile must fire the wrapper's assertion (the receiver refuses an unsigned batch).";
   assert consumerWebhookOk || throw "provision-plan-eval: a consumer's own WebHook object must survive beside the wrapper's (the op is an upsert, never a reconcile).";
+  assert old016Ok || throw "provision-plan-eval: on a 0.16 server the journal tracer must drop exactly telemetry.events-dropped (the server has no such event) and the webhook object must stay intact.";
+  assert webhookOn016Rejected || throw "provision-plan-eval: deliveryTracking.webhook.enable=true on a 0.16 server must fire the wrapper's assertion (the signed-batch contract is probed on 1.x only).";
   assert (builtins.length wrapperAssertionFires == 0) || throw "provision-plan-eval: the base config carries firing wrapper assertions: ${toString (map (a: a.message) wrapperAssertionFires)}";
     builtins.derivation {
       name = "provision-plan-eval-${system}";
@@ -412,6 +451,8 @@ in
           grep -q '"webhookOnOk":true' "$renderedPath"
           grep -q '"webhookNoKeyOk":true' "$renderedPath"
           grep -q '"consumerWebhookOk":true' "$renderedPath"
+          grep -q '"old016Ok":true' "$renderedPath"
+          grep -q '"webhookOn016Rejected":true' "$renderedPath"
           grep -q '"wrapperAssertionsClean":true' "$renderedPath"
           touch "$out"
         ''
