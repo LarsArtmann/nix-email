@@ -214,6 +214,15 @@ over `Value`.)
   `url`. A hand-written plan may carry an `@type` key and an `events`
   map; the wrapper's plan validator refuses both, so wrapper plans carry
   neither (README ledger, "The wrapper's webhook tracer").
+- **Who receives it:** the `mail-facts` service, run by this flake's
+  third module (`services.mail-facts`, off by default). Enabling the
+  module switches the tracer on with the same port and the same key
+  file, and the URL above is built from the same contract file as the
+  receiver's environment (`modules/delivery-facts-contract.nix`).
+  VM-verified on 1.2.4 against a stub receiver: the webhook client posts
+  to loopback, `X-Signature` is the base64 HMAC-SHA256 of the raw body
+  keyed with the key file's bytes, and one local delivery arrives as
+  five events under one queue id (README ledger, "The receiver module").
 
 ### 3.4 Enterprise extras
 
@@ -369,6 +378,17 @@ by the live-SSE per-key filters and present in webhook/trace payloads):
    al.; journald accepts only `[A-Z0-9_]` names, host-proven), so
    per-message correlation is chronological, never field-keyed.
 
+- **THE WEBHOOK SIDE (2026-12-23):** the wrapper always renders one
+   `WebHook` tracer (§3.3), and the receiver module
+   `services.mail-facts` switches it on with the same port and the same
+   key file. The names of the invocation - listen address, route, key
+   file, state directory, log level - have ONE source,
+   `modules/delivery-facts-contract.nix`, so the tracer URL and the
+   receiver's environment cannot drift apart by spelling.
+   `mail-facts-eval` pins the pairing at eval (a split port or key is an
+   error); `mail-facts-e2e` pins the wire (a signature-verified batch on
+   loopback).
+
 1. **Version truth first:** the pin ships Stalwart **0.16.26** and the
    object model is binary-verified at that version (see the verdict
    above). Provision singletons still evolve between minors - before
@@ -398,6 +418,11 @@ by the live-SSE per-key filters and present in webhook/trace payloads):
 - Whether `remote-ip` vs `remoteIp` casing in live-SSE per-key filters is
   literal (docs example uses `remote-ip=...` while the key catalogue says
   `remoteIp`).
+- Whether the server RETRIES a webhook batch the receiver refuses
+  (401): one refusal produced exactly one `Webhook collector error`
+  journal line and no second attempt within two minutes (VM mutation run,
+  2026-12-23, 1.2.4); the fate of the refused events at `discardAfter`
+  (ten minutes in the wrapper) is not observed.
 
 ## Sources (fetched 2026-09-15)
 
