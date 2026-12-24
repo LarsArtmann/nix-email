@@ -44,9 +44,9 @@ host: [SystemNix integration](#systemnix-integration).
 > **Verified 2026-12-24** on the same train and pin, after the honest
 > tracking work landed (the webhook tracer and the receiver module
 > [`services.mail-facts`](#module-servicesmail-facts), both 2026-12-23):
-> `nix flake check` is green on 22 x86_64 checks - the VM battery is nine
-> tests now (`mail-facts-e2e` joined) - and the five consumer contracts
-> pass against this tree (override input): SystemNix's
+> `nix flake check` is green (the canonical set is
+> `tests/check-expected.json`; its VM battery gained `mail-facts-e2e`) and the five consumer
+> contracts pass against this tree (override input): SystemNix's
 > `nix-email-contract` and pbx-artmann's four `nix-email-contract*`
 > checks. CI on the origin is another matter: every run since 2026-12-21
 > failed at its ruff step on a probe helper (fixed 2026-12-24; no CI run
