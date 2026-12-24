@@ -3178,7 +3178,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
                 <td>This flake's side: the NixOS module <code>services.mail-facts</code> (options, unit, state directory through tmpfiles, the <code>dmarc-monitor</code> hardening) with a <code>package</code> option the consumer supplies, because the repository is private and this flake is public; a stub receiver for the VM test</td>
                 <td>60m</td>
                 <td>T07</td>
-                <td>The module evals with a consumer-supplied package; the unit starts on the demo VM against the stub; nothing in this flake fetches the private repository</td>
+                <td>Done 2026-12-23: the module <code>services.mail-facts</code> (<code>enable</code>, <code>package</code> with no default, <code>port</code>, <code>secretFile</code>, <code>logLevel</code>) runs <code>mail-facts serve</code> as a system user over a tmpfiles state directory with the <code>dmarc-monitor</code> hardening, loads the key as a systemd credential and switches the server's webhook tracer on with the same port and key. One addition: the invocation contract is one file (<code>modules/delivery-facts-contract.nix</code>), five environment names and sd_notify readiness, and the tracer URL is built from it too, so the service and the wrapper cannot drift apart by spelling. The eval contract (<code>tests/mail-facts-eval.nix</code>) pins the unit, four refusals and the no-fetch rule; the VM test (<code>tests/mail-facts-e2e.nix</code>) runs the module against a stub receiver that verifies the HMAC signature: the server's signed batches reach a loopback receiver, one local delivery arrives as five verified events under one queue id, and a wrong key turns the proof red. Not proven: the real service under the module - it still reads its template's environment names; task T09 renames them</td>
               </tr>
               <tr>
                 <td>T09</td>
@@ -3347,7 +3347,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
         <h3>Fine breakdown of the next executable work</h3>
 
         <p>
-          The next executable work: forty-eight steps of at most 15 minutes, covering every task of phases 0 and 1. Steps 0.1 to 0.13 are done (2026-12-21), so are steps 1.8 to 1.13 (2026-12-22, task T07), and so are steps 1.1 to 1.7 (2026-12-23, tasks T05 and T06). The next executable step is 1.14. The steps are the
+          The next executable work: forty-eight steps of at most 15 minutes, covering every task of phases 0 and 1. Steps 0.1 to 0.13 are done (2026-12-21), so are steps 1.8 to 1.13 (2026-12-22, task T07), and so are steps 1.1 to 1.7 (2026-12-23, tasks T05 and T06), and so are steps 1.14 to 1.17 (2026-12-23, task T08). The next executable step is 1.18. The steps are the
           first executable slices of each task, not its whole budget; the
           rest is integration, review and the task's own verification. The
           step number counts execution batches, not plan phases; the task
@@ -3664,7 +3664,7 @@ X-Robots-Tag: noindex, nofollow</code></pre>
           documentations fetched directly; then the service placed in a
           repository of its own, mail-facts, per the fleet's precedent;
           fifth pass: the owner's decisions of 2026-12-20 folded in and the
-          model named as stages, gaps and actions; sixth pass 2026-12-21: phase 0 run on the demo VM, ten ledger rows settled, two refuted, task T28 and decision D9 added; seventh pass 2026-12-22: T07 is done and the mail-facts repository exists, and the retention sentence of the data-minimization list now agrees with decision D8; eighth pass 2026-12-23: T05 and T06 are done, the wrapper renders the webhook tracer and the contract is green on both server lines) &middot; Stalwart facts read at v1.2.4 in the vendored source and at the v0.16.27 and v1.0.0 tags upstream; repo facts at the trees of 2026-12-19 to 2026-12-23 &middot; First HTML report in this series:
+          model named as stages, gaps and actions; sixth pass 2026-12-21: phase 0 run on the demo VM, ten ledger rows settled, two refuted, task T28 and decision D9 added; seventh pass 2026-12-22: T07 is done and the mail-facts repository exists, and the retention sentence of the data-minimization list now agrees with decision D8; eighth pass 2026-12-23: T05 and T06 are done, the wrapper renders the webhook tracer and the contract is green on both server lines; ninth pass 2026-12-23: T08 is done, the receiver module runs the service and a VM proved that the signed batches reach a loopback receiver) &middot; Stalwart facts read at v1.2.4 in the vendored source and at the v0.16.27 and v1.0.0 tags upstream; repo facts at the trees of 2026-12-19 to 2026-12-23 &middot; First HTML report in this series:
           dark dashboard variant, per the pareto-planning assignment
         </footer>
       </main>
