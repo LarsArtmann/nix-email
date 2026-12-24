@@ -1552,23 +1552,23 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   2026-12-23)**: (a) The webhook client is a plain HTTP client: on 1.2.4
   it posts to a LOOPBACK receiver (`http://127.0.0.1:8098/hooks/stalwart`)
   - the SMTP loopback refusal does not apply (`tests/mail-facts-e2e`,
-  a stub receiver). (b) The signature: `X-Signature` equals base64 of
-  HMAC-SHA256 over the raw request body, keyed with the bytes of the key
-  FILE - a stub holding the same file (no trailing newline) verified
-  every batch; the same stub with a wrong key saw the server log
-  `Webhook collector error` (once in the two minutes that followed: one
-  batch, no retry inside that window) and land nothing. (c) ONE
-  authenticated submission to a local recipient reaches the receiver as
-  FIVE events, in this order: `queue.authenticated-message-queued`,
-  `delivery.attempt-start`, `message-ingest.ham`, `delivery.dsn-success`,
-  `delivery.completed` - all with the same `data.queueId` (a JSON number)
-  and an `id` string, within about three seconds of the 250 on an idle
-  host. The reply carries that id in hex WITHOUT brackets (`250 2.0.0
-  Message queued with id 4d3373056800000.`) and the number it spells
-  equals `data.queueId`; the VM test derives the one from the other.
-  (d) The unit: `Type = notify` (the service signals READY), a system
-  user, a tmpfiles state directory (`0700`), and the dmarc-monitor
-  hardening set - a Python stub runs under it unchanged.
+    a stub receiver). (b) The signature: `X-Signature` equals base64 of
+    HMAC-SHA256 over the raw request body, keyed with the bytes of the key
+    FILE - a stub holding the same file (no trailing newline) verified
+    every batch; the same stub with a wrong key saw the server log
+    `Webhook collector error` (once in the two minutes that followed: one
+    batch, no retry inside that window) and land nothing. (c) ONE
+    authenticated submission to a local recipient reaches the receiver as
+    FIVE events, in this order: `queue.authenticated-message-queued`,
+    `delivery.attempt-start`, `message-ingest.ham`, `delivery.dsn-success`,
+    `delivery.completed` - all with the same `data.queueId` (a JSON number)
+    and an `id` string, within about three seconds of the 250 on an idle
+    host. The reply carries that id in hex WITHOUT brackets (`250 2.0.0
+    Message queued with id 4d3373056800000.`) and the number it spells
+    equals `data.queueId`; the VM test derives the one from the other.
+    (d) The unit: `Type = notify` (the service signals READY), a system
+    user, a tmpfiles state directory (`0700`), and the dmarc-monitor
+    hardening set - a Python stub runs under it unchanged.
 
 ### parsedmarc / mailsuite (vendored 11.3.0 + 2.3.7 ahead of nixpkgs, 2026-11-06; advanced 2026-12-02)
 
