@@ -379,15 +379,15 @@ by the live-SSE per-key filters and present in webhook/trace payloads):
    per-message correlation is chronological, never field-keyed.
 
 - **THE WEBHOOK SIDE (2026-12-23):** the wrapper always renders one
-   `WebHook` tracer (§3.3), and the receiver module
-   `services.mail-facts` switches it on with the same port and the same
-   key file. The names of the invocation - listen address, route, key
-   file, state directory, log level - have ONE source,
-   `modules/delivery-facts-contract.nix`, so the tracer URL and the
-   receiver's environment cannot drift apart by spelling.
-   `mail-facts-eval` pins the pairing at eval (a split port or key is an
-   error); `mail-facts-e2e` pins the wire (a signature-verified batch on
-   loopback).
+  `WebHook` tracer (§3.3), and the receiver module
+  `services.mail-facts` switches it on with the same port and the same
+  key file. The names of the invocation - listen address, route, key
+  file, state directory, log level - have ONE source,
+  `modules/delivery-facts-contract.nix`, so the tracer URL and the
+  receiver's environment cannot drift apart by spelling.
+  `mail-facts-eval` pins the pairing at eval (a split port or key is an
+  error); `mail-facts-e2e` pins the wire (a signature-verified batch on
+  loopback).
 
 1. **Version truth first:** the pin ships Stalwart **0.16.26** and the
    object model is binary-verified at that version (see the verdict
