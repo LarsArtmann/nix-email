@@ -53,7 +53,7 @@ host: [SystemNix integration](#systemnix-integration).
 > the seventh on the formatting-clean tree `4facfcd` at the text gates,
 > on a README claim this tree no longer carries. No CI run has proven a
 > tree newer than `0240496`; the next push is the owner's
-> (> TODO_LIST "Read back CI after the next push"). NOT re-verified: the
+> (TODO_LIST "Read back CI after the next push"). NOT re-verified: the
 > demo-VM drills of the paragraph below (their dates stand).
 
 > **Verified 2026-12-14** against this tree and the unchanged pin

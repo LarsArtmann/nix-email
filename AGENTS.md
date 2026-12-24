@@ -220,8 +220,12 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   said so. Before any "green" report: `nix run .#ruff-floor -- check
   --select E4,E7,E9,F --output-format concise $(git ls-files '*.py')`
   and `nix fmt -- . --check` (the two CI steps that run before the flake
-  check and stop it); and read `gh run list` - "unpushed" and "CI green"
-  are different claims.
+  check and stop it), plus `nix build .#checks.x86_64-linux.text-gates`:
+  and read `gh run list` - "unpushed" and "CI green" are different claims.
+  Whoever pushes master ships the daemon's commits: a red state can live
+  for three minutes and still reach the origin (2026-12-24, a README
+  claim the text gates reject), so fix forward at once and never leave a
+  known-red tree.
 - Eval-check and VM-test traps met on 2026-12-23 (the receiver module):
   (a) `attrs ? name` with a VARIABLE tests the literal attribute called
   `name` - a dynamic key needs `builtins.hasAttr name attrs` (a whole
