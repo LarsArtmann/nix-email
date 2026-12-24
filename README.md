@@ -97,6 +97,7 @@ host: [SystemNix integration](#systemnix-integration).
 - [Module: `services.mail-server`](#module-servicesmail-server)
 - [Migrating from 0.15 (the store guard + `stalwart-migrate-from-015`)](#migrating-from-015-the-store-guard--stalwart-migrate-from-015)
 - [Module: `services.dmarc-monitor`](#module-servicesdmarc-monitor)
+- [Module: `services.mail-facts`](#module-servicesmail-facts)
 - [SystemNix integration](#systemnix-integration)
 - [EventCatalog (catalog.home.lan)](#eventcatalog-cataloghomelan)
 - [Go-live runbook (outline)](#go-live-runbook-outline)
@@ -501,6 +502,28 @@ and nothing else:
   allowlist are match-pinned, the fallback port posture, a multi-line
   `Exec*` lint, and the `MtaInboundThrottle` identity (description match
   key, `authenticated_as` vocabulary). Arch-independent.
+- `mail-facts-eval`: pure-eval contract for the receiver module
+  (`services.mail-facts`): inert by default (no unit, no user, no
+  tmpfiles rule, the tracer off); enabled with a consumer-supplied
+  package, the unit runs `mail-facts serve` with the contract's five
+  environment names, loads the key as a systemd credential, runs as its
+  own system user over a tmpfiles state directory, under the
+  dmarc-monitor hardening set (a dropped attribute is named); the
+  server's webhook tracer follows (same port, same key, in the options
+  and in the rendered WebHook object); four refusals fire at eval (no
+  package, no key file, no mail server, a split port); and nothing in
+  this flake fetches the private repository (no input, no URL, in the
+  files that wire one; nothing in `flake.lock`). Arch-independent.
+- `mail-facts-e2e`: VM - the receiver module against a STUB receiver on
+  the wrapper default server (the real service is private; the stub
+  mirrors the invocation contract and verifies the HMAC signature): the
+  unit reaches READY under the hardened unit as its service user over the
+  tmpfiles state directory, the stored WebHook row points at it, an
+  authenticated submission reaches the LOOPBACK receiver as a
+  signature-verified batch (queued and ingested under one queue id, then
+  exactly five events in a pinned order), an unsigned POST is refused
+  with 401 and recorded, and the journal carries no "Webhook collector
+  error" and no "Telemetry events dropped".
 - `stalwart-migrate-e2e`: TWO-node VM - a phase-A 0.15.5 node seeds a real
   store (domain + principal through the management API), the store travels
   to the consumer node, which proves the unit GUARD refusal (the binary
@@ -803,8 +826,8 @@ postures are deliberate:
   the class survives (VM transcripts on both server lines).
 
 Per-message facts are read by the `mail-facts` service, a repository of
-its own since 2026-12-22 (the NixOS module that runs it here is the next
-plan task). The design and plan are in
+its own since 2026-12-22; [Module: `services.mail-facts`](#module-servicesmail-facts)
+runs it on a host. The design and plan are in
 `docs/planning/2026-12-19_16-40_SUPERB-honest-email-tracking-design-and-pareto-plan.html`,
 and the demo-VM evidence they stand on in
 `docs/probes/2026-12-21-mail-facts/` (a `WebHook` tracer carries the
@@ -908,6 +931,64 @@ DMARC, ARF), so parsedmarc's parsing monopoly is gone - it still uniquely
 owns file-sink outputs and arbitrary-mailbox IMAP polling. Retire-or-keep
 is decision C42 (decision-batch, evidence recorded 2026-10-17); the module
 stands until that call.
+
+## Module: `services.mail-facts`
+
+Runs the `mail-facts` service: the receiver for the server's signed
+webhook batches and the home of per-message delivery facts (design and
+plan:
+`docs/planning/2026-12-19_16-40_SUPERB-honest-email-tracking-design-and-pareto-plan.html`).
+The service lives in the private repository `mail-facts`, so this public
+flake never fetches it: the CONSUMER supplies the package, and the module
+does nothing until `enable` is set together with one.
+
+```nix
+services.mail-facts = {
+  enable = true;
+  package = mail-facts.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  secretFile = "/run/secrets/mail-server-webhook-signing-key";
+};
+```
+
+Options: `enable` (default `false`), `package` (default `null`; enabling
+without it fails at eval and the message says why), `port` (default
+`8098`), `secretFile` (the HMAC key file, required when enabled - the
+same file the server signs with), `logLevel` (`debug`, `info`, `warn`,
+`error`; default `info`).
+
+What enabling does:
+
+- **Switches the server's webhook tracer on.**
+  `services.mail-server.deliveryTracking.webhook` gets `enable = true`,
+  the same `port` and the same `secretFile` (each a `mkDefault`, so the
+  tracer stays tunable), and the plan's `WebHook` row then posts to
+  `http://127.0.0.1:<port>/hooks/stalwart`. The two must agree: a tracer
+  port or key the receiver does not serve is an eval error.
+- **One key file, two systemd credentials.** The stalwart unit loads it
+  as `mail-server-webhook-signing-key`, the receiver as `signing-key`
+  (`/run/credentials/mail-facts.service/signing-key`); the key is never
+  a store value.
+- **A service user and one state directory.** `mail-facts.service` runs
+  as the system user `mail-facts` over `/var/lib/mail-facts` - fixed,
+  not an option (mount a volume there); tmpfiles creates it at boot with
+  mode `0700`.
+- **An invocation contract, not flags.** The unit runs `mail-facts
+  serve` and passes every setting through the environment. The names
+  have one source, `modules/delivery-facts-contract.nix`, which the
+  server's tracer URL is built from as well: `MAIL_FACTS_ADDR`
+  (`127.0.0.1:<port>`), `MAIL_FACTS_HOOK_PATH` (`/hooks/stalwart`),
+  `MAIL_FACTS_SIGNING_KEY_FILE`, `MAIL_FACTS_STATE_DIR`,
+  `MAIL_FACTS_LOG_LEVEL`. Readiness is sd_notify (`Type = notify`).
+- **The dmarc-monitor hardening set.** No capabilities, private devices,
+  mounts, users and tmp, `ProtectSystem = strict` with the state
+  directory as the only write path, system-call and address-family
+  filters.
+
+Needs `services.mail-server.enable` on the same host and, through the
+tracer, a 1.x server. Pinned by `mail-facts-eval` (the unit, the
+refusals, the no-fetch rule) and `mail-facts-e2e` (a VM running the
+module against a stub receiver that verifies the signature the way the
+service will; ledger "The receiver module").
 
 ## SystemNix integration
 
@@ -1467,6 +1548,27 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   id,url,enable,level --json` prints one JSON object per row;
   `stalwart-cli get WebHook <id> --json` prints the full object,
   `eventsPolicy` included.
+- **The receiver module (`services.mail-facts`; plan task T08,
+  2026-12-23)**: (a) The webhook client is a plain HTTP client: on 1.2.4
+  it posts to a LOOPBACK receiver (`http://127.0.0.1:8098/hooks/stalwart`)
+  - the SMTP loopback refusal does not apply (`tests/mail-facts-e2e`,
+  a stub receiver). (b) The signature: `X-Signature` equals base64 of
+  HMAC-SHA256 over the raw request body, keyed with the bytes of the key
+  FILE - a stub holding the same file (no trailing newline) verified
+  every batch; the same stub with a wrong key saw the server log
+  `Webhook collector error` (once in the two minutes that followed: one
+  batch, no retry inside that window) and land nothing. (c) ONE
+  authenticated submission to a local recipient reaches the receiver as
+  FIVE events, in this order: `queue.authenticated-message-queued`,
+  `delivery.attempt-start`, `message-ingest.ham`, `delivery.dsn-success`,
+  `delivery.completed` - all with the same `data.queueId` (a JSON number)
+  and an `id` string, within about three seconds of the 250 on an idle
+  host. The reply carries that id in hex WITHOUT brackets (`250 2.0.0
+  Message queued with id 4d3373056800000.`) and the number it spells
+  equals `data.queueId`; the VM test derives the one from the other.
+  (d) The unit: `Type = notify` (the service signals READY), a system
+  user, a tmpfiles state directory (`0700`), and the dmarc-monitor
+  hardening set - a Python stub runs under it unchanged.
 
 ### parsedmarc / mailsuite (vendored 11.3.0 + 2.3.7 ahead of nixpkgs, 2026-11-06; advanced 2026-12-02)
 
