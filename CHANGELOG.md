@@ -40,8 +40,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   switches the server's webhook tracer on with the same port and the
   same key file (one file, two systemd credentials); a tracer port or
   key the receiver does not serve is an eval error, and so are enabling
-  without a package, without a key file, or without a mail server on the
-  host. The package has no default and this public flake holds no input
+  without a package, without a key file, without a mail server on the
+  host, or on a 0.16 server (the tracer it switches on is 1.x-only). The package has no default and this public flake holds no input
   for the private repository - the consumer supplies it. Pinned by
   `tests/mail-facts-eval.nix` and by `tests/mail-facts-e2e.nix`, a VM
   running the module against a stub receiver that verifies the HMAC

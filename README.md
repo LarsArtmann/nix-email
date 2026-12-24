@@ -510,8 +510,9 @@ and nothing else:
   own system user over a tmpfiles state directory, under the
   dmarc-monitor hardening set (a dropped attribute is named); the
   server's webhook tracer follows (same port, same key, in the options
-  and in the rendered WebHook object); four refusals fire at eval (no
-  package, no key file, no mail server, a split port); and nothing in
+  and in the rendered WebHook object); five refusals fire at eval (no
+  package, no key file, no mail server, a split port, a 0.16 server);
+  and nothing in
   this flake fetches the private repository (no input, no URL, in the
   files that wire one; nothing in `flake.lock`). Arch-independent.
 - `mail-facts-e2e`: VM - the receiver module against a STUB receiver on
