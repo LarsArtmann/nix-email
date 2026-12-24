@@ -305,6 +305,11 @@ secrets -> stalwart.http: "systemd LoadCredential + %{file:/run/credentials/...}
 prometheus -> proxy: GET /metrics/prometheus
 ```
 
+Not drawn, because it is off by default and its service is private: the
+delivery-facts receiver ([Module: `services.mail-facts`](#module-servicesmail-facts)).
+When a consumer enables it, the server's `WebHook` tracer posts signed
+event batches to it on the loopback.
+
 The target deployment shape (SystemNix layering: sops, Caddy, Gatus,
 onFailure alerting, backups) is
 `docs/architecture-understanding/2026-09-15_09_23-nix-email-improved.svg`;
@@ -312,12 +317,13 @@ the rendered current-state SVG sits next to it.
 
 ## What is built and verified
 
-| Piece                                          | State                                                                               |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `modules/mail-server.nix`                      | Done. VM-tested E2E (see below)                                                     |
-| `modules/dmarc-monitor.nix`                    | Done. VM-tested E2E (parsedmarc-e2e); a live production mailbox remains for go-live |
-| Mailpit for dev/CI                             | Use nixpkgs `services.mailpit.instances` directly - no wrapper adds value           |
-| VPS host, DNS cutover, migration, Gatus wiring | Planned - see "Go-live runbook" and ROADMAP.md (gated on the D1/D2 decisions)       |
+| Piece                                          | State                                                                                                                                                       |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `modules/mail-server.nix`                      | Done. VM-tested E2E (see below)                                                                                                                             |
+| `modules/dmarc-monitor.nix`                    | Done. VM-tested E2E (parsedmarc-e2e); a live production mailbox remains for go-live                                                                         |
+| `modules/mail-facts.nix`                       | Module done 2026-12-23; VM-tested against a stub receiver (mail-facts-e2e). The real service has not run under it yet (plan task T09 in its own repository) |
+| Mailpit for dev/CI                             | Use nixpkgs `services.mailpit.instances` directly - no wrapper adds value                                                                                   |
+| VPS host, DNS cutover, migration, Gatus wiring | Planned - see "Go-live runbook" and ROADMAP.md (gated on the D1/D2 decisions)                                                                               |
 
 Open work lives in [TODO_LIST.md](TODO_LIST.md); the honest feature
 inventory in [FEATURES.md](FEATURES.md); long-term direction and the gating
