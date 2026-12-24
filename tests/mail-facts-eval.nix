@@ -108,6 +108,8 @@
       secretFile = keyFile;
     };
   };
+  # The moved port is a literal no other contract file assigns: nix-checker
+  # flags one port assigned in two places (8099 is provision-plan-eval's).
   moved = mkConfig {
     services.mail-facts = {
       enable = true;
