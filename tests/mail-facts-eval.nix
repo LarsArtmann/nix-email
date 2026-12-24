@@ -12,9 +12,10 @@
 #   - THE SERVER'S TRACER FOLLOWS the receiver: enabled, same port, same
 #     key file, in the options AND in the rendered WebHook object; a moved
 #     port moves both.
-#   - FOUR REFUSALS fire at eval: no package (the private-repository
-#     message), no key file, no mail server on the host, and a tracer
-#     port the receiver does not listen on.
+#   - FIVE REFUSALS fire at eval: no package (the private-repository
+#     message), no key file, no mail server on the host, a tracer port
+#     the receiver does not listen on, and a 0.16 server (the tracer the
+#     receiver switches on is 1.x-only).
 #   - NO FETCH OF THE PRIVATE REPOSITORY: no input, no URL, in any file
 #     that wires an input (flake.nix, flake-modules/, modules/, pkgs/)
 #     and nothing in flake.lock; a consumer's flake holds the input.
@@ -240,9 +241,22 @@
     };
   }) "the server's webhook tracer and the receiver must agree";
 
+  # The tracer's own refusal reaches THROUGH the module: the webhook is a
+  # 1.x-only tracer, and the receiver switches it on, so enabling the
+  # receiver on a 0.16 server is refused by the server module's message.
+  oldServerRefused = fires (mkConfig {
+    services.stalwart.package = pkgs.stalwart_0_16;
+    services.mail-facts = {
+      enable = true;
+      package = stubPackage;
+      secretFile = keyFile;
+    };
+  }) "needs a 1.x server";
+
   rendered = builtins.toJSON {
     inherit inertOk unitOk stateOk tracerOk movedOk;
     inherit noPackageRefused noKeyRefused noServerRefused portSplitRefused;
+    inherit oldServerRefused;
     inherit hardeningDrift fetchOffenders lockClean detectorCatches noFetchOk;
   };
 
@@ -257,6 +271,7 @@ in
   assert noKeyRefused || throw "mail-facts-eval: enabling without secretFile must fire the wrapper's assertion.";
   assert noServerRefused || throw "mail-facts-eval: enabling without services.mail-server.enable on the host must fire the wrapper's assertion.";
   assert portSplitRefused || throw "mail-facts-eval: a tracer port the receiver does not listen on must fire the wrapper's assertion.";
+  assert oldServerRefused || throw "mail-facts-eval: enabling the receiver on a 0.16 server must be refused (the tracer it switches on is 1.x-only).";
   assert noFetchOk || throw "mail-facts-eval: nothing in this flake may fetch the private repository (offenders: ${toString fetchOffenders}; lock clean: ${toString lockClean}; detector: ${toString detectorCatches}).";
     pkgs.runCommand "mail-facts-eval-${system}"
     {
@@ -274,6 +289,7 @@ in
       grep -q '"noServerRefused":true' "$renderedPath"
       grep -q '"portSplitRefused":true' "$renderedPath"
       grep -q '"noFetchOk":true' "$renderedPath"
+      grep -q '"oldServerRefused":true' "$renderedPath"
       grep -q '"fetchOffenders":\[\]' "$renderedPath"
       grep -q '"lockClean":true' "$renderedPath"
       grep -q '"hardeningDrift":\[\]' "$renderedPath"
