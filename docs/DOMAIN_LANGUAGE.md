@@ -18,10 +18,11 @@ has to wade through linting jargon.
 
 ## The wrapper and the fleet
 
-- **Wrapper** - this flake's two NixOS modules, `services.mail-server`
+- **Wrapper** - this flake's three NixOS modules, `services.mail-server`
   (the Stalwart 1.x mail stack, wrapper-owned version policy; see
-  "Vendor train") and `services.dmarc-monitor`
-  (parsedmarc). Defaults are `mkDefault`; consumers override through
+  "Vendor train"), `services.dmarc-monitor`
+  (parsedmarc) and `services.mail-facts` (the receiver module; see
+  "Delivery facts"). Defaults are `mkDefault`; consumers override through
   `services.stalwart.settings` / `services.parsedmarc.settings`. The
   name `services.stalwart-mail` is FORBIDDEN (nixpkgs rename-alias
   collision - see AGENTS.md Conventions).
@@ -187,8 +188,8 @@ The vocabulary of telling an application what happened to a message it
 handed over. Two probes read the same server event stream: the journal
 trail (every host, on by default) and the webhook tracer (only where a
 consumer runs the receiver). The receiving service is a repository of its
-own (`mail-facts`), so this flake owns the tracer and nothing downstream
-of it.
+own (`mail-facts`), so this flake owns the tracer and the MODULE that
+runs the service on a host - never the service's code.
 
 - **Fate** - what happened to one message over its life, told as Stalwart
   events: queued, delivered, deferred, DSN emitted, permanently rejected,
@@ -211,11 +212,29 @@ of it.
   credential PATH (a `File` secret), never the key.
 - **Receiver** - the service listening on the loopback port
   (`http://127.0.0.1:<port>/hooks/stalwart`): the `mail-facts` service.
-  Until a consumer runs it the tracer stays off.
+  Until a consumer enables the receiver module, the tracer stays off.
 - **mail-facts** - the service and repository (its own repo since
   2026-12-22) that verifies batches, folds events into fates and hands
   out the per-message handle. Not part of this flake beyond the tracer
-  it talks to.
+  it talks to and the module that runs it.
+- **Receiver module** - `services.mail-facts`, the wrapper's third NixOS
+  module. It runs the service binary under the invocation contract,
+  switches the tracer on with the same port and the same key file, and
+  provides the service user, the state directory and the hardening. It
+  holds no code of the service: the package comes from the consumer,
+  because the repository is private and this flake is public.
+- **Invocation contract** - how the receiver module starts the service
+  and passes its settings: the verb `serve`, five environment names
+  (`MAIL_FACTS_ADDR`, `MAIL_FACTS_HOOK_PATH`, `MAIL_FACTS_SIGNING_KEY_FILE`,
+  `MAIL_FACTS_STATE_DIR`, `MAIL_FACTS_LOG_LEVEL`) and readiness through
+  sd_notify. One file is the source
+  (`modules/delivery-facts-contract.nix`); the tracer's URL is built
+  from it as well, so the server and the receiver cannot drift apart by
+  spelling.
+- **Stub receiver** - the test double that stands in for the private
+  service in the VM test: the same invocation contract, a signature
+  check against the same key file, two append-only files. It is never a
+  package default.
 
 ## Store lifecycle
 
@@ -254,3 +273,5 @@ quotes this glossary and points at the code that pins the row.
 | inline signing key (`signatureKey` as a `Value` secret)       | a `File` secret under a systemd credential                    | Glossary ("Signing key"): "the store holds only its credential PATH (a `File` secret), never the key". The contract requires `filePath` under `/run/credentials/` and no `secret` key on the wrapper's object (`tests/provision-plan-eval.nix`); the VM test reads the stored row back and refuses a `secret` anywhere in it (`tests/stalwart-e2e.nix`).                                                                                                                                                                                                                                                                                                    |
 | `telemetry.events-dropped` (a 0.16 plan)                      | the version-gated journal include set                         | Glossary ("Journal trail"): "the journald `Tracer` the wrapper always provisions". README ledger ("The wrapper's webhook tracer"): "v0.16.27 has no `EventsDropped` variant, v1.0.0 has it", and a 0.16 plan validator refuses the name. The wrapper adds the event only when `services.stalwart.package` is 1.x, pinned for both lines in `tests/provision-plan-eval.nix`.                                                                                                                                                                                                                                                                                 |
 | `@type` in a `WebHook` body, an `events` map (a wrapper plan) | no `@type`, a unique array                                    | Glossary ("Webhook tracer"): "the server's `WebHook` tracer, rendered by the wrapper ALWAYS". README ledger ("The wrapper's webhook tracer"): the plan validator refuses both - "`WebHook` has unknown key `@type`" and "expected `set<enum<EventType>>` to be a unique array of `enum<EventType>` (got `object`)". The contract requires no `@type` key and reads the set as a list (`tests/provision-plan-eval.nix`).                                                                                                                                                                                                                                     |
+| a default for `services.mail-facts.package`, a `mail-facts` input in this flake | the consumer supplies the package from its own input   | Glossary ("Receiver module"): "the package comes from the consumer, because the repository is private and this flake is public". `tests/mail-facts-eval.nix` pins both: the unset-package assertion fires, and a line that wires the repository as an input is named an offender.                                                                                                                        |
+| flags or template names for the receiver's settings (`--port`, `APP_ADDR`) | the invocation contract's environment names             | Glossary ("Invocation contract"): "five environment names ... One file is the source (`modules/delivery-facts-contract.nix`)". `tests/mail-facts-eval.nix` reads exactly those five names off the unit. A flag or a template name would be a second spelling of the same setting.                                                                                                               |
