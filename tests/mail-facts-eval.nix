@@ -113,7 +113,7 @@
       enable = true;
       package = stubPackage;
       secretFile = keyFile;
-      port = 8099;
+      port = 8177;
       logLevel = "debug";
     };
   };
@@ -204,10 +204,10 @@
     ) (lib.toList on.config.systemd.services.stalwart.serviceConfig.LoadCredential);
 
   movedOk =
-    builtins.elem "${contract.environment.addr}=127.0.0.1:8099" movedEnv
+    builtins.elem "${contract.environment.addr}=127.0.0.1:8177" movedEnv
     && builtins.elem "${contract.environment.logLevel}=debug" movedEnv
     && movedTracerBody != null
-    && movedTracerBody.url == "http://127.0.0.1:8099/hooks/stalwart";
+    && movedTracerBody.url == "http://127.0.0.1:8177/hooks/stalwart";
 
   noPackageRefused = fires (mkConfig {
     services.mail-facts = {
