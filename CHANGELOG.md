@@ -47,7 +47,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   running the module against a stub receiver that verifies the HMAC
   signature: the server's signed batches reach a loopback receiver, and
   one local delivery arrives as five verified events under one queue id.
-  README ledger: "The receiver module".
+  The full gate is green and both consumers' contract checks pass
+  against the changed module set. README ledger: "The receiver module".
 - The tracker has its own repository since 2026-12-22 (plan task T07 of
   the honest e-mail tracking plan): `mail-facts`, private on the home
   Forgejo (`lars/mail-facts`, canonical) with a private GitHub twin,

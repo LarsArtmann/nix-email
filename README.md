@@ -41,6 +41,19 @@ host: [SystemNix integration](#systemnix-integration).
 > [TODO_LIST.md](TODO_LIST.md); the transcript-pinned fact set in the
 > [ledger](#verified-facts-ledger-do-not-re-derive-from-memory).
 >
+> **Verified 2026-12-24** on the same train and pin, after the honest
+> tracking work landed (the webhook tracer and the receiver module
+> [`services.mail-facts`](#module-servicesmail-facts), both 2026-12-23):
+> `nix flake check` is green on 22 x86_64 checks - the VM battery is nine
+> tests now (`mail-facts-e2e` joined) - and the five consumer contracts
+> pass against this tree (override input): SystemNix's
+> `nix-email-contract` and pbx-artmann's four `nix-email-contract*`
+> checks. CI on the origin is another matter: every run since 2026-12-21
+> failed at its ruff step on a probe helper (fixed 2026-12-24; no CI run
+> has proven a tree newer than `0240496` until the next push -
+> TODO_LIST "Read back CI after the next push"). NOT re-verified: the
+> demo-VM drills of the paragraph below (their dates stand).
+
 > **Verified 2026-12-14** against this tree and the unchanged pin
 > (`c555305`) by `nix eval`: the pin ships `stalwart_1` **1.2.0** (no
 > NixOS module), `stalwart_0_16` **0.16.27**, `stalwart-cli` **2.0.1**,

@@ -213,6 +213,15 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   '.derivations[].inputs.drvs | keys[]' | grep -m1 -- '-source.drv')"`.
   Re-print cited lines and re-fetch quoted web pages before writing a
   claim down (a search summary stays `[UNVERIFIED]`).
+- CI's ruff floor is NOT part of `nix flake check`: it lints every
+  TRACKED `*.py`, `docs/probes/` helpers included (`--select E4,E7,E9,F`).
+  A phase-0 helper with E401/E702 kept the origin's CI red for six pushes
+  (2026-12-21 to 2026-12-23) while the local gate was green and the docs
+  said so. Before any "green" report: `nix run .#ruff-floor -- check
+  --select E4,E7,E9,F --output-format concise $(git ls-files '*.py')`
+  and `nix fmt -- . --check` (the two CI steps that run before the flake
+  check and stop it); and read `gh run list` - "unpushed" and "CI green"
+  are different claims.
 - Eval-check and VM-test traps met on 2026-12-23 (the receiver module):
   (a) `attrs ? name` with a VARIABLE tests the literal attribute called
   `name` - a dynamic key needs `builtins.hasAttr name attrs` (a whole
