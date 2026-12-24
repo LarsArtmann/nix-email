@@ -30,6 +30,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   0.16.27 and 1.2.4. The full gate is green and both consumers' contract
   checks pass against the changed plan. README ledger: "The wrapper's
   webhook tracer".
+- `services.mail-facts` (2026-12-23, plan task T08 of the honest e-mail
+  tracking plan): the wrapper's third NixOS module, the receiver module.
+  It runs the `mail-facts` service as a system user over
+  `/var/lib/mail-facts` (tmpfiles, `0700`) with the dmarc-monitor
+  hardening set, under an invocation contract with one source
+  (`modules/delivery-facts-contract.nix`: `mail-facts serve`, the five
+  `MAIL_FACTS_*` environment names, sd_notify readiness). Enabling it
+  switches the server's webhook tracer on with the same port and the
+  same key file (one file, two systemd credentials); a tracer port or
+  key the receiver does not serve is an eval error, and so are enabling
+  without a package, without a key file, or without a mail server on the
+  host. The package has no default and this public flake holds no input
+  for the private repository - the consumer supplies it. Pinned by
+  `tests/mail-facts-eval.nix` and by `tests/mail-facts-e2e.nix`, a VM
+  running the module against a stub receiver that verifies the HMAC
+  signature: the server's signed batches reach a loopback receiver, and
+  one local delivery arrives as five verified events under one queue id.
+  README ledger: "The receiver module".
 - The tracker has its own repository since 2026-12-22 (plan task T07 of
   the honest e-mail tracking plan): `mail-facts`, private on the home
   Forgejo (`lars/mail-facts`, canonical) with a private GitHub twin,
