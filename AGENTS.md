@@ -94,8 +94,8 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   modules".
 - Shared VM-test/demo blocks have ONE canonical copy in tests/common.nix
   (DNS-less-VM provision patches - nodes with a REAL resolver must NOT
-  import it; the /etc/test-admin-secret file; the upstream DMARC
-  fixture) - import, never restate. Keep python inside `writers''`
+  import it; the /etc/test-admin-secret file; the /etc/test-webhook-key
+  file; the upstream DMARC fixture) - import, never restate. Keep python inside `writers''`
   strings at the surrounding width; compile touched scripts with
   `python3 -m py_compile`.
 - SystemNix layers (sops, ports, Gatus, onFailure, backup-coordination)
@@ -105,8 +105,12 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   (`docs/probes/2026-12-21-mail-facts/`), the webhook tracer it renders
   since 2026-12-23 (`services.mail-server.deliveryTracking.webhook`, plan
   tasks T05/T06: an `upsert` on `url`, off by default, `enable` needs a
-  key file and a 1.x server) and, from T08 on, the
-  `services.mail-facts` module; the SERVICE is the private repo
+  key file and a 1.x server) and, since 2026-12-23 (plan task T08), the
+  `services.mail-facts` module - the receiver module, which runs the
+  service under the invocation contract in
+  `modules/delivery-facts-contract.nix` (the service must adopt those
+  five `MAIL_FACTS_*` environment names; its template names `APP_*` are
+  wrong under this module); the SERVICE is the private repo
   `mail-facts` (`~/projects/mail-facts`: Forgejo canonical, private GitHub
   twin, `STACK.md` and `docs/DOMAIN_LANGUAGE.md` are its law). This flake
   is public and never fetches the private repo: the module takes a
@@ -209,6 +213,20 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   '.derivations[].inputs.drvs | keys[]' | grep -m1 -- '-source.drv')"`.
   Re-print cited lines and re-fetch quoted web pages before writing a
   claim down (a search summary stays `[UNVERIFIED]`).
+- Eval-check and VM-test traps met on 2026-12-23 (the receiver module):
+  (a) `attrs ? name` with a VARIABLE tests the literal attribute called
+  `name` - a dynamic key needs `builtins.hasAttr name attrs` (a whole
+  hardening readout read as drift); (b) a check that receives the
+  `nixpkgs` INPUT takes `nixosSystem` from the input's `lib`, never from
+  `legacyPackages.<system>.lib`; (c) `pkgs.writers.writePython3Bin` is
+  ruff-linted at build (an unused variable, F841, fails the derivation),
+  so a stub-script edit must stay lint-clean; (d) wait for the boot-time
+  `stalwart-provision.service` to FINISH (`wait_for_unit`), never
+  restart it - a restart TERMs the apply in flight; (e) on 1.2.4 the
+  queued reply is `250 2.0.0 Message queued with id <hex>.` with NO
+  brackets around the id (the ledger's `<hex>` is a placeholder), and
+  the number it spells equals the webhook event's `data.queueId`
+  (VM-pinned in `tests/mail-facts-e2e.nix`).
 - Reload-action egress: an Oidc Directory in a provision plan turns the
   trailing reload into a NETWORK fetch - no Oidc objects in nix-sandbox
   VM tests (stub pattern: CONTRIBUTING "VM debug loops").
