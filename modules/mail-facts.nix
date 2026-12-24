@@ -7,9 +7,12 @@
 # batches - the `WebHook` tracer the wrapper renders through
 # `services.mail-server.deliveryTracking.webhook` - verifies each batch's
 # `X-Signature` with the shared HMAC key, and turns the events into
-# per-message delivery facts. This module is everything around the binary:
-# the user, the state directory, the credential, the hardening, and the
-# wiring that switches the server's tracer on.
+# per-message delivery facts (the service's own plan tasks T09 to T11; it
+# adopts the environment names below first - today it still reads its
+# template's `APP_*` names, which this module does not set). This module is
+# everything around the binary: the user, the state directory, the
+# credential, the hardening, and the wiring that switches the server's
+# tracer on.
 #
 # WHAT IT IS NOT. There is no default `package`: this flake is public and
 # the repository is private, so nothing here may fetch it (the
