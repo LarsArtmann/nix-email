@@ -1,7 +1,8 @@
 # Threat model
 
-Scope: the two wrapper modules in this repo (`services.mail-server`,
-`services.dmarc-monitor`) as consumed by SystemNix hosts. Every claim marked
+Scope: the three wrapper modules in this repo (`services.mail-server`,
+`services.dmarc-monitor`, `services.mail-facts`) as consumed by SystemNix
+hosts. Every claim marked
 VERIFIED points at the README verified-facts ledger; ASSUMED means it rests
 on upstream defaults we have not independently probed.
 
@@ -51,6 +52,7 @@ The 0.16 object model moved the threat surface in BOTH directions:
 | TLS private key (manual cert mode)     | cert/key files                                       | LoadCredential (`mail-server-certificate[-key]`) + macro                                                                                                                      |
 | DKIM private keys                      | `signature.<id>` settings (inline or `%{file:...}%`) | config at start; a leaked DKIM key lets attackers sign as the domain until the DNS record is rotated                                                                          |
 | Account password hashes                | internal directory (RocksDB)                         | sha512-crypt, hashed CLIENT-side before the API call (VERIFIED); the plaintext never reaches the server                                                                       |
+| Webhook signing key (`deliveryTracking.webhook.secretFile`) | sops-rendered key file (consumer) | systemd LoadCredential into BOTH units (`mail-server-webhook-signing-key` on stalwart, `signing-key` on mail-facts); the store holds only the credential path (VERIFIED, ledger "The wrapper's webhook tracer") |
 
 The sops layering (which key store encrypts what, recovery age key for DR)
 belongs to the SystemNix consumer wrapper, not this repo (runbook step 7).
@@ -128,6 +130,40 @@ world-writable, and `ProtectSystem=strict` keeps everything else
 read-only. Its only credentials are the rua IMAP password (sops template
 path string - see the ledger for the `_secret` string contract).
 
+## Webhook tracer and receiver (delivery facts)
+
+The wrapper's `WebHook` tracer POSTs signed batches of message events to
+a LOOPBACK receiver only: the contract file fixes the host at
+`127.0.0.1` and exposes only the port, so enabling the tracer opens no
+network surface (`modules/delivery-facts-contract.nix`; VERIFIED on 1.2.4
+that the webhook client posts to loopback, ledger "The receiver module").
+A consumer's own `WebHook` rows are theirs, like any store object they
+declare.
+
+- **What a batch discloses**: envelope senders and recipients, queue and
+  span ids, sizes, mailbox and blob ids - per message, not body content
+  (VM transcript, `tests/mail-facts-e2e`). Anything on the host that can
+  observe loopback traffic sees it; the signature proves the SENDER to
+  the receiver, it hides nothing.
+- **The signing key** is a systemd credential of BOTH units, never a
+  store value; the store holds only its credential path (VERIFIED, ledger
+  "The wrapper's webhook tracer"). A holder of the key file can forge
+  batches, so the file's mode is the trust boundary for the receiver.
+- **An unreadable key fails LOUD, then closed.** An enabled webhook whose
+  key cannot be read falls back to an empty key (source-level, v1.2.4);
+  the receiver then refuses the batch and the journal shows the
+  configuration error. The server does not stop delivering mail over it.
+- **The server cannot authenticate its receiver.** Any local process
+  that binds the receiver port first would receive the batches and could
+  answer 200. Accepted for loopback: the unit starts at boot, restarts
+  on failure, and nothing else is configured to listen there.
+- **Replay** is not prevented by an HMAC: a captured valid batch can be
+  posted again. The service's fold deduplicates on the event id (plan
+  task T10, the `mail-facts` repository); the wrapper does not defend.
+- **The receiver unit** runs with the dmarc-monitor hardening set, as a
+  system user with ONE writable directory (`mail-facts-eval` names a
+  dropped attribute).
+
 ## Attacker scenarios considered
 
 | Scenario                                                     | Outcome                                                  | Mechanism / evidence                                                                                                                                                                                                                                                                                                            |
@@ -140,6 +176,8 @@ path string - see the ledger for the `_secret` string contract).
 | Secrets leaking through the Nix store or module system       | Split verdict on 0.16                                    | File-based secrets (LoadCredential/sops, `%{file:...}%`) remain prevented by construction; BUT 0.16 provision plans carry account passwords in the world-readable store NDJSON (see the 0.16 delta above) - real hosts are C44-gated, the throwaway demo accepts it explicitly.                                                 |
 | Oversized mail exhausting storage                            | Bounded per-principal                                    | Stalwart per-account quota; the E2E asserts an over-quota message is accepted at SMTP but never delivered (quota subtest).                                                                                                                                                                                                      |
 | Enumerating valid local parts by recipient probing           | Impossible once a catch-all exists (deliberate tradeoff) | 0.16: `Domain.catchAllAddress` makes EVERY local part deliverable, so RCPT probing can no longer distinguish real mailboxes from invented ones. The E2E proves the delivery path; the ordering trap (create the catch-all AFTER any unknown-recipient probe, or the 550 assertion fails) is in the README ledger and AGENTS.md. |
+| A local process posts a forged batch to the receiver | Refused without the key | HMAC-SHA256 over the raw body with a key held only as the two units' credentials; the service's check is plan task T09, the stub receiver of `mail-facts-e2e` already refuses an unsigned POST with 401 |
+| A valid batch is replayed to the receiver | Not prevented by the signature | An HMAC carries no nonce; the fold deduplicates on the event id (plan task T10, the `mail-facts` repository) |
 
 ## Out of scope / consumer responsibilities
 
