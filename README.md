@@ -49,9 +49,11 @@ host: [SystemNix integration](#systemnix-integration).
 > contracts pass against this tree (override input): SystemNix's
 > `nix-email-contract` and pbx-artmann's four `nix-email-contract*`
 > checks. CI on the origin is another matter: every run since 2026-12-21
-> failed at its ruff step on a probe helper (fixed 2026-12-24; no CI run
-> has proven a tree newer than `0240496` until the next push -
-> TODO_LIST "Read back CI after the next push"). NOT re-verified: the
+> is red - six at its ruff step, on a probe helper (fixed 2026-12-24), and
+> the seventh on the formatting-clean tree `4facfcd` at the text gates,
+> on a README claim this tree no longer carries. No CI run has proven a
+> tree newer than `0240496`; the next push is the owner's
+> (> TODO_LIST "Read back CI after the next push"). NOT re-verified: the
 > demo-VM drills of the paragraph below (their dates stand).
 
 > **Verified 2026-12-14** against this tree and the unchanged pin
