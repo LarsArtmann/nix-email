@@ -238,3 +238,17 @@ successor report; for their-repo lanes: resolved naming the lane.
 | 2026-12-03_16-33_flood-root-cause | ARCHIVE | the superseded statements carry inline Superseded markers (20-32 a/2 + a/3 + a/6 are current); f/b/c/g verdicted |
 | 2026-12-03_16-58_dprint-fix-deployed | ARCHIVE | 34 f-items: BuildFlow lanes named; the nix-email halves routed to the new rows; doctor EXIT 0 |
 | 2026-12-03_20-32_full-status-self-review | ARCHIVE | 45 f-items + b/c/g verdicts; CI-proven (47183870003 on 84e1cc6); archived by the pass that executed its f/9-f/12 |
+
+## Manifest - 2026-12-27 cadence archive (2 files)
+
+The cadence gate read ARCHIVE-OVERDUE: the oldest live report was 23 days
+old against a threshold of 21. `docs-gates archive` found two reports
+with zero open §f items and archived them. Every other live report has
+open §f items and stays. The corpus-wide `freshness --audit-all` is NOT
+green (16 unharvested items in other live reports); neither archived
+report holds one.
+
+| File (date prefix)                                                     | Classification | Deciding reason                                                                                                                      |
+| ---------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-12-04_06-25_closeout-all-20-32-items-executed-gate-green-buildflow-zero | ARCHIVE        | no §f heading; its "Open (routed)" list points at TODO_LIST rows and owner decisions                                                  |
+| 2026-12-04_15-01_ruff-gate-cleared-36-findings-regression-root-cause-open | ARCHIVE        | every §f item struck or routed to the TODO_LIST row "ruff gate residue (2026-12-04)"                   |
