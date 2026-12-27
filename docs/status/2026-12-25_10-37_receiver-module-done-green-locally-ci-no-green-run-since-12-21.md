@@ -18,7 +18,8 @@ test, each EXIT:1 with its designed message, logs under `mut-eval/` and
 `mut-vm/`); the `mail-facts-e2e` transcripts of three green runs
 (`t08-mail-facts-e2e-2.log`, `-3.log`, `-4.log`); CI by `gh run list`
 (nine runs read) and by the step list and log of run `51632834816`
-(`ci-run-51632834816.log`); `docs-gates annotate` (CLEAN),
+(`ci-run-51632834816.log`; ten runs in the lists, eight after the last
+success); `docs-gates annotate` (CLEAN),
 `docs-gates freshness` (FRESH) and `docs-gates cadence` (healthy, the
 oldest live report 21 days old at a threshold of 21). Every log named
 here is under `~/.cache/mail-facts-t07/`, which is a cache directory
@@ -164,7 +165,7 @@ green run `0240496` obtained its server binary; the state of the
 ## d) TOTALLY FUCKED UP
 
 1. **The origin's CI has no green run since `0240496` (2026-12-21).**
-   Nine runs later: seven failures and one cancelled run. Read causes:
+   Eight runs later: seven failures and one cancelled run. Read causes:
    `51424613918` died at the ruff step on my phase-0 helper (item 7 of
    (a); the five failures before it were not read and are presumed the
    same, since the helper landed in `3d5667b` with the first of them);
@@ -266,34 +267,34 @@ What the repo should change (not bugs):
 
 ## f) Up to 50 things to get done next
 
-| #  | Task                                                                                                                                                                                                                                                                                        | Impact   | Effort | Category      |
-| -- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------ | ------------- |
-| 1  | Give CI a working binary cache for the vendored server (a FlakeHub token or the GitHub Actions cache), or a budget or job matrix that fits a from-source build → routed to TODO_LIST Blocked on the user, the "CI binary cache for the vendored server (the runner builds it from source)" row | Critical | S to M | Infrastructure |
-| 2  | Read back the first CI run after that fix, step by step (the nine VM tests on the runner) → routed to TODO_LIST Blocked on the user, the "Read back CI after the next push (the tree IS pushed, CI is RED)" row                                                                                  | Critical | S      | Quality       |
-| 3  | Deliver the 1.2.4 role-permission one-shot to every fleet store → routed to TODO_LIST Blocked on the user, the "Fleet delivery of the 1.2.4 role-permission one-shot" row                                                                                                                     | Critical | S to M | Feature       |
-| 4  | T09 in `mail-facts`: rename the service's settings to the contract's five `MAIL_FACTS_*` names and build the hook handler (HMAC over the raw body, 401 on a bad signature, write-ahead log) → routed to TODO_LIST Medium Impact, the "Honest e-mail tracking, phase 1 (facts)" row    | Critical | L      | Feature       |
-| 5  | Pin the signing-key edge cases in `mail-facts-e2e`: a key file with a trailing newline on both sides, an unreachable receiver, the `discardAfter` fate, a retry → routed to TODO_LIST Medium Impact, the "Signing-key edge cases as VM subtests (trailing newline, unreachable receiver, discardAfter)" row | High     | S to M | Quality       |
-| 6  | T28 here (fine steps 1.18 to 1.20): read `MtaStageAuth.mustMatchSender` at 1.2.4, probe on the demo VM, wrapper option with an eval contract and a VM test → routed to TODO_LIST Medium Impact, the "Honest e-mail tracking, phase 1 (facts)" row                                                 | High     | M to L | Feature       |
-| 7  | Run the real service under the module once T09 lands (swap the stub for the package, in a VM) → routed to TODO_LIST Medium Impact, the "Honest e-mail tracking, phase 1 (facts)" row                                                                                                        | High     | M      | Quality       |
-| 8  | Tag a release of `mail-facts` so a consumer can pin a package that is not named `-dev` → routed to TODO_LIST Medium Impact, the "Honest e-mail tracking, phase 1 (facts)" row                                                                                                               | High     | S      | Feature       |
-| 9  | SystemNix wiring after T09 (private input with its token, enable, one sops key file) → routed to TODO_LIST Blocked on the user, the "Honest e-mail tracking, consumer wiring (repo: SystemNix)" row                                                                                          | High     | S      | Feature       |
-| 10 | Annotate the historical reports so `docs-gates audit-all` reads zero (16 items) → routed to TODO_LIST Low Impact, the "docs-gates battery red (pre-existing, NOT from the 2026-12-13/14 upgrade)" row                                                                                        | Medium   | M      | Documentation |
-| 11 | Archive the 2026-12-04 status reports (banner, manifest row, same commit) → routed to TODO_LIST Low Impact, the "2026-12-04 closeout residue (TODO closeout + archive + sibling-session check)" row                                                                                          | Medium   | S      | Documentation |
-| 12 | A seconds-long gate before every push (ruff floor, format check, text gates) → routed to TODO_LIST Blocked on the user, the "Fast gate before every push of master (ruff floor, format check, text gates)" row                                                                                 | Medium   | S      | Quality       |
-| 13 | Write the mutation-test recipe into CONTRIBUTING → routed to TODO_LIST Low Impact, the "Mutation-test recipe in CONTRIBUTING (scratch copy, planted defect, designed message)" row                                                                                                           | Medium   | S      | Documentation |
-| 14 | Feed the CI evidence into the timeout audit (a from-source server build outruns the 45-minute job budget) → routed to TODO_LIST Medium Impact, the "Loaded-runner timeout audit across all e2e tests" row                                                                                       | Medium   | S      | Quality       |
-| 15 | Decide the CI cache policy together with the GitHub cache-API throttle question → routed to TODO_LIST Medium Impact, the "CI cache-throttle policy" row                                                                                                                                       | Medium   | S      | Quality       |
-| 16 | Correct T08's date in the docs (the work completed on 2026-12-24) → routed to TODO_LIST Low Impact, the "T08 date correction in the docs (2026-12-23 is the start date)" row                                                                                                                 | Low      | S      | Documentation |
-| 17 | Rebuild the host `buildflow` binary → routed to TODO_LIST Blocked on the user, the "BuildFlow binary freshness (repo: host-config)" row                                                                                                                                                       | Low      | S      | Infrastructure |
-| 18 | Throttle or schedule `llama-chat.service` IO on the build host → routed to TODO_LIST Blocked on the user, the "Build-host IO saturation (repo: host-config)" row                                                                                                                              | Medium   | S      | Feature       |
-| 19 | Decide whether to cut a release for the 1.2.4 train → routed to TODO_LIST Blocked on the user, the "Release decision for the 1.2.4 train" row                                                                                                                                                 | Medium   | S      | Documentation |
-| 20 | Hand the 1.2.4 train and its one-shot to pbx-artmann → routed to TODO_LIST Medium Impact, the "Fleet action from the 2026-11-15 1.x default flip" row                                                                                                                                        | High     | S      | Documentation |
-| 21 | Decide the aarch64 build and cache for the vendored server → routed to TODO_LIST Blocked on the user, the "aarch64 build and cache decision for the vendored server" row                                                                                                                     | Low      | M      | Feature       |
-| 22 | Re-vendor or keep the Stalwart module (PR #552103) → routed to TODO_LIST Blocked on the user, the "Vendored-module drift - nixpkgs PR #552103 was REWRITTEN (2026-11-30)" row                                                                                                                | Medium   | S      | Feature       |
-| 23 | One source for version facts, or a lint for stale version claims → routed to TODO_LIST Low Impact, the "Stale version-claim sweep for living docs" row                                                                                                                                       | Medium   | M      | Quality       |
-| 24 | Commit or drop the scratch helpers of the sessions (the mutation copies and the serial battery runner live under `~/.cache/`) → routed to TODO_LIST Low Impact, the "Dev-loop helpers from the 2026-12-14 advance" row                                                                         | Low      | S      | Quality       |
-| 25 | Re-run the items the README's "Verified 2026-12-14" paragraph lists as not re-verified, now with the "Verified 2026-12-24" paragraph → routed to TODO_LIST Low Impact, the "Inherited-claims re-verification batch (2026-12-14 advance)" row                                                 | Low      | M      | Documentation |
-| 26 | Phase 2 of the plan (send API, reconciler, canary) once T09 to T11 are in → routed to TODO_LIST Medium Impact, the "Honest e-mail tracking, phase 2 (no silent loss)" row                                                                                                                   | Medium   | L      | Feature       |
+| #  | Task                                                                                                                                                                                                                                                                                                        | Impact   | Effort | Category       |
+| -- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------ | -------------- |
+| 1  | Give CI a working binary cache for the vendored server (a FlakeHub token or the GitHub Actions cache), or a budget or job matrix that fits a from-source build → routed to TODO_LIST Blocked on the user, the "CI binary cache for the vendored server (the runner builds it from source)" row              | Critical | S to M | Infrastructure |
+| 2  | Read back the first CI run after that fix, step by step (the nine VM tests on the runner) → routed to TODO_LIST Blocked on the user, the "Read back CI after the next push (the tree IS pushed, CI is RED)" row                                                                                             | Critical | S      | Quality        |
+| 3  | Deliver the 1.2.4 role-permission one-shot to every fleet store → routed to TODO_LIST Blocked on the user, the "Fleet delivery of the 1.2.4 role-permission one-shot" row                                                                                                                                   | Critical | S to M | Feature        |
+| 4  | T09 in `mail-facts`: rename the service's settings to the contract's five `MAIL_FACTS_*` names and build the hook handler (HMAC over the raw body, 401 on a bad signature, write-ahead log) → routed to TODO_LIST Medium Impact, the "Honest e-mail tracking, phase 1 (facts)" row                          | Critical | L      | Feature        |
+| 5  | Pin the signing-key edge cases in `mail-facts-e2e`: a key file with a trailing newline on both sides, an unreachable receiver, the `discardAfter` fate, a retry → routed to TODO_LIST Medium Impact, the "Signing-key edge cases as VM subtests (trailing newline, unreachable receiver, discardAfter)" row | High     | S to M | Quality        |
+| 6  | T28 here (fine steps 1.18 to 1.20): read `MtaStageAuth.mustMatchSender` at 1.2.4, probe on the demo VM, wrapper option with an eval contract and a VM test → routed to TODO_LIST Medium Impact, the "Honest e-mail tracking, phase 1 (facts)" row                                                           | High     | M to L | Feature        |
+| 7  | Run the real service under the module once T09 lands (swap the stub for the package, in a VM) → routed to TODO_LIST Medium Impact, the "Honest e-mail tracking, phase 1 (facts)" row                                                                                                                        | High     | M      | Quality        |
+| 8  | Tag a release of `mail-facts` so a consumer can pin a package that is not named `-dev` → routed to TODO_LIST Medium Impact, the "Honest e-mail tracking, phase 1 (facts)" row                                                                                                                               | High     | S      | Feature        |
+| 9  | SystemNix wiring after T09 (private input with its token, enable, one sops key file) → routed to TODO_LIST Blocked on the user, the "Honest e-mail tracking, consumer wiring (repo: SystemNix)" row                                                                                                         | High     | S      | Feature        |
+| 10 | Annotate the historical reports so `docs-gates audit-all` reads zero (16 items) → routed to TODO_LIST Low Impact, the "docs-gates battery red (pre-existing, NOT from the 2026-12-13/14 upgrade)" row                                                                                                       | Medium   | M      | Documentation  |
+| 11 | Archive the 2026-12-04 status reports (banner, manifest row, same commit) → routed to TODO_LIST Low Impact, the "2026-12-04 closeout residue (TODO closeout + archive + sibling-session check)" row                                                                                                         | Medium   | S      | Documentation  |
+| 12 | A seconds-long gate before every push (ruff floor, format check, text gates) → routed to TODO_LIST Blocked on the user, the "Fast gate before every push of master (ruff floor, format check, text gates)" row                                                                                              | Medium   | S      | Quality        |
+| 13 | Write the mutation-test recipe into CONTRIBUTING → routed to TODO_LIST Low Impact, the "Mutation-test recipe in CONTRIBUTING (scratch copy, planted defect, designed message)" row                                                                                                                          | Medium   | S      | Documentation  |
+| 14 | Feed the CI evidence into the timeout audit (a from-source server build outruns the 45-minute job budget) → routed to TODO_LIST Medium Impact, the "Loaded-runner timeout audit across all e2e tests" row                                                                                                   | Medium   | S      | Quality        |
+| 15 | Decide the CI cache policy together with the GitHub cache-API throttle question → routed to TODO_LIST Medium Impact, the "CI cache-throttle policy" row                                                                                                                                                     | Medium   | S      | Quality        |
+| 16 | Correct T08's date in the docs (the work completed on 2026-12-24) → routed to TODO_LIST Low Impact, the "T08 date correction in the docs (2026-12-23 is the start date)" row                                                                                                                                | Low      | S      | Documentation  |
+| 17 | Rebuild the host `buildflow` binary → routed to TODO_LIST Blocked on the user, the "BuildFlow binary freshness (repo: host-config)" row                                                                                                                                                                     | Low      | S      | Infrastructure |
+| 18 | Throttle or schedule `llama-chat.service` IO on the build host → routed to TODO_LIST Blocked on the user, the "Build-host IO saturation (repo: host-config)" row                                                                                                                                            | Medium   | S      | Feature        |
+| 19 | Decide whether to cut a release for the 1.2.4 train → routed to TODO_LIST Blocked on the user, the "Release decision for the 1.2.4 train" row                                                                                                                                                               | Medium   | S      | Documentation  |
+| 20 | Hand the 1.2.4 train and its one-shot to pbx-artmann → routed to TODO_LIST Medium Impact, the "Fleet action from the 2026-11-15 1.x default flip" row                                                                                                                                                       | High     | S      | Documentation  |
+| 21 | Decide the aarch64 build and cache for the vendored server → routed to TODO_LIST Blocked on the user, the "aarch64 build and cache decision for the vendored server" row                                                                                                                                    | Low      | M      | Feature        |
+| 22 | Re-vendor or keep the Stalwart module (PR #552103) → routed to TODO_LIST Blocked on the user, the "Vendored-module drift - nixpkgs PR #552103 was REWRITTEN (2026-11-30)" row                                                                                                                               | Medium   | S      | Feature        |
+| 23 | One source for version facts, or a lint for stale version claims → routed to TODO_LIST Low Impact, the "Stale version-claim sweep for living docs" row                                                                                                                                                      | Medium   | M      | Quality        |
+| 24 | Commit or drop the scratch helpers of the sessions (the mutation copies and the serial battery runner live under `~/.cache/`) → routed to TODO_LIST Low Impact, the "Dev-loop helpers from the 2026-12-14 advance" row                                                                                      | Low      | S      | Quality        |
+| 25 | Re-run the items the README's "Verified 2026-12-14" paragraph lists as not re-verified, now with the "Verified 2026-12-24" paragraph → routed to TODO_LIST Low Impact, the "Inherited-claims re-verification batch (2026-12-14 advance)" row                                                                | Low      | M      | Documentation  |
+| 26 | Phase 2 of the plan (send API, reconciler, canary) once T09 to T11 are in → routed to TODO_LIST Medium Impact, the "Honest e-mail tracking, phase 2 (no silent loss)" row                                                                                                                                   | Medium   | L      | Feature        |
 
 Harvest: every item above names a living TODO_LIST row by quoted title.
 Six rows that did not exist were added in the same pass as this report
@@ -320,3 +321,30 @@ Six rows that did not exist were added in the same pass as this report
    unpushed commits; T28 (the sender allowance) lives here. Do I take
    T09 in that repository now, or continue with T28 here and leave
    `mail-facts` to its session?
+
+## Addendum 2026-12-27
+
+Three facts moved between the snapshot and the hand-over.
+
+1. **A ninth run failed, on this report.** Run `51838741271` on `0d402ef`
+   (2026-12-25 19:47Z) stopped at the formatting step ("Found 1 not
+   formatted file"): this report, committed by the daemon before `nix fmt`
+   had run over it. That is improvement item 3 of (e), repeated on
+   another gate. Formatted 2026-12-27; unproven in CI.
+2. **The cache action is half broken.** Its FlakeHub half fails to
+   authenticate; its GitHub Actions half works (it uploaded dprint in the
+   same run). Nothing saves a server build that the job never finishes,
+   so question 1 stands with that detail.
+3. **The cadence gate went red and two reports were archived.** It read
+   ARCHIVE-OVERDUE on 2026-12-27 (the oldest live report 23 days old
+   against 21). The two fully resolved 2026-12-04 reports (06-25 and
+   15-01) moved to `docs/status/archived/` with `docs-gates archive
+   --apply` and two manifest rows; every other live report has open §f
+   items and stays. The gate stays red: the next-oldest report
+   (`2026-12-04_07-41`, of the same day) has 34 open §f items, and
+   annotating another session's items needs the owner's answer (the
+   2026-12-14 report asked it as its question 2).
+
+Harvest done 2026-12-27: the six rows named under (f) exist, and the CI
+read-back row, the README status paragraph, the FEATURES gate row and two
+AGENTS.md rules carry runs eight and nine.
