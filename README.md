@@ -48,13 +48,18 @@ host: [SystemNix integration](#systemnix-integration).
 > `tests/check-expected.json`; its VM battery gained `mail-facts-e2e`) and the five consumer
 > contracts pass against this tree (override input): SystemNix's
 > `nix-email-contract` and pbx-artmann's four `nix-email-contract*`
-> checks. CI on the origin is another matter: every run since 2026-12-21
-> is red - six at its ruff step, on a probe helper (fixed 2026-12-24), and
-> the seventh on the formatting-clean tree `4facfcd` at the text gates,
-> on a README claim this tree no longer carries. No CI run has proven a
-> tree newer than `0240496`; the next push is the owner's
-> (TODO_LIST "Read back CI after the next push"). NOT re-verified: the
-> demo-VM drills of the paragraph below (their dates stand).
+> checks. CI on the origin is another matter: no run has succeeded since
+> `0240496` (2026-12-21) - six early failures on a probe helper (one of
+> the six read: the ruff step; fixed 2026-12-24), one at the text gates
+> on a README claim of the same kind, one cancelled in the flake check
+> while the runner compiled the vendored server from source (it has no
+> binary cache for it), and one at the formatting step on a status
+> report. So the next push alone will not turn CI green: the cache or
+> the job budget comes first (TODO_LIST "CI binary cache for the
+> vendored server (the runner builds it from source)"; the run-by-run
+> record is the "Read back CI after the next push" row). NOT
+> re-verified: the demo-VM drills of the paragraph below (their dates
+> stand).
 
 > **Verified 2026-12-14** against this tree and the unchanged pin
 > (`c555305`) by `nix eval`: the pin ships `stalwart_1` **1.2.0** (no
@@ -1488,7 +1493,8 @@ gate is missing - but treat aarch64 as untested until someone runs it.
 - **What a message reports about itself (demo-VM probes 2026-12-21, the
   `mail-facts` phase 0; transcript
   `docs/probes/2026-12-21-mail-facts/`)**: (a) ONE queue id, three
-  spellings: hex in the reply (`250 2.0.0 Message queued with id <hex>.`),
+  spellings: hex in the reply (`250 2.0.0 Message queued with id <hex>.`,
+  where `<hex>` is a placeholder and the real id has no brackets),
   the decimal JSON integer `data.queueId` in every webhook event, and the
   registry `id` of the queue entry, which is the base32 numeral of the
   same number in the alphabet `abcdefghijklmnopqrstuvwxyz792013`

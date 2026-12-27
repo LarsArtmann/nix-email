@@ -197,7 +197,8 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   `git rev-list --left-right --count origin/master...HEAD` reads `0 0`;
   state it that way in reports and ask for the push.
 - Session-start baseline ritual: `git status --short`, `pgrep -af crush`,
-  scan EVERY corridor dir for same-day reports BEFORE the first edit;
+  `gh run list --limit 3` (a red origin is part of the baseline: two days
+  of red went unnoticed, 2026-12-21 to 24), scan EVERY corridor dir for same-day reports BEFORE the first edit;
   never edit a file another session is mid-iterating on - hand off via
   TODO_LIST rows. Register reads with `view` (bash does NOT arm the
   modified-since-read guard). Annotated reports are formatter-fragile:
@@ -225,7 +226,12 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   Whoever pushes master ships the daemon's commits: a red state can live
   for three minutes and still reach the origin (2026-12-24, a README
   claim the text gates reject), so fix forward at once and never leave a
-  known-red tree.
+  known-red tree. A cancelled or failed step 15 is not always a test: the
+  runner has no binary cache for the vendored server and builds it from
+  source, which outruns the job's 45-minute budget (run 51632834816), and
+  one unformatted file stops the run at the formatting step (run
+  51838741271, a status report): run `nix fmt -- .` before the daemon
+  can commit anything.
 - Eval-check and VM-test traps met on 2026-12-23 (the receiver module):
   (a) `attrs ? name` with a VARIABLE tests the literal attribute called
   `name` - a dynamic key needs `builtins.hasAttr name attrs` (a whole
