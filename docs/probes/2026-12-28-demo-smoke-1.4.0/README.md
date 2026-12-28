@@ -17,12 +17,12 @@ this drill says nothing about a 1.2.x store opened by 1.4.0.
 
 ## Results
 
-| Probe                         | Result on 1.4.0                                                                                                   | Baseline                                   |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| `demo-smoke.py`               | run 1 RED on one leg, a server behavior change (below; `demo-smoke-1.4.0-run1-red.log`); script fixed, run 2 all 6 legs PASS, exit 0 (`demo-smoke-1.4.0.log`) | 1.2.4 5/5 (2026-12-14)      |
-| CardDAV suite (18 verdicts)   | three runs: 16 PASS, the single FAIL = T04.4, T04.5 1 hit (SEE-TRANSCRIPT) each time; the same request after a pause returns 3 hits | 17/18, FAIL = T04.4 (2026-10-19 to 2026-12-14) |
-| `/metrics/prometheus` series  | 46 HELP series in the dump, one of them new (`stalwart_auth_credentials_required_total`)                         | 41 in the 1.2.4 dump                       |
-| InboxClean JMAP session shape | UNCHANGED: the body is line-identical to the 1.2.4 excerpt; 5/5 asserted shape checks                             | 1.2.4 transcript                           |
+| Probe                         | Result on 1.4.0                                                                                                                                               | Baseline                                       |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `demo-smoke.py`               | run 1 RED on one leg, a server behavior change (below; `demo-smoke-1.4.0-run1-red.log`); script fixed, run 2 all 6 legs PASS, exit 0 (`demo-smoke-1.4.0.log`) | 1.2.4 5/5 (2026-12-14)                         |
+| CardDAV suite (18 verdicts)   | three runs: 16 PASS, the single FAIL = T04.4, T04.5 1 hit (SEE-TRANSCRIPT) each time; the same request after a pause returns 3 hits                           | 17/18, FAIL = T04.4 (2026-10-19 to 2026-12-14) |
+| `/metrics/prometheus` series  | 46 HELP series in the dump, one of them new (`stalwart_auth_credentials_required_total`)                                                                      | 41 in the 1.2.4 dump                           |
+| InboxClean JMAP session shape | UNCHANGED: the body is line-identical to the 1.2.4 excerpt; 5/5 asserted shape checks                                                                         | 1.2.4 transcript                               |
 
 ## A server behavior change the smoke found
 
