@@ -91,14 +91,15 @@
   # string with context" (the 2026-10-30 buildflow chase).
   probeExecStart = pkgs.lib.toList probeService.serviceConfig.ExecStart;
 
-  probeAsserts = assert probeService.serviceConfig ? LoadCredential;
-  assert builtins.any (line: pkgs.lib.hasInfix "--host" line) probeExecStart;
-  assert pkgs.lib.hasInfix "deliverability-probe" (builtins.head probeExecStart);
-  assert !(probeService.serviceConfig ? OnFailure);
-  assert probeService.serviceConfig.DynamicUser;
-  assert probeTimer.wantedBy == ["timers.target"];
-  assert probeTimer.timerConfig.OnCalendar == "*:0/15";
-  assert probeTimer.timerConfig.Persistent; "eval-contract-ok";
+  probeAsserts =
+    assert probeService.serviceConfig ? LoadCredential;
+    assert builtins.any (line: pkgs.lib.hasInfix "--host" line) probeExecStart;
+    assert pkgs.lib.hasInfix "deliverability-probe" (builtins.head probeExecStart);
+    assert !(probeService.serviceConfig ? OnFailure);
+    assert probeService.serviceConfig.DynamicUser;
+    assert probeTimer.wantedBy == ["timers.target"];
+    assert probeTimer.timerConfig.OnCalendar == "*:0/15";
+    assert probeTimer.timerConfig.Persistent; "eval-contract-ok";
 
   # The probe derivation for manual negative runs inside the VM - the
   # SAME single-source build the unit uses (modules/deliverability-probe-bin.nix).

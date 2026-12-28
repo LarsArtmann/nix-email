@@ -118,16 +118,17 @@
     if pkgs.lib.versionAtLeast nullRelayConfig.services.stalwart.package.version "1.0"
     then "stalwart_queue_rescheduled_total"
     else "queue_rescheduled";
-  nullRelayAsserts = assert nullRelayRoute ? ${routeAddressKey};
-  assert nullRelayRoute."@type" == "Relay";
-  assert !(nullRelayRoute ? authUsername);
-  assert !(nullRelayRoute ? authSecret);
-  # No credentials, no `auth` key in the 1.2.2 dialect either (the server
-  # defaults the field to its None variant).
-  assert !nullRelayAuthObject || !(nullRelayRoute ? auth);
-  assert !(nullRelayConfig.services.stalwart.credentials ? mail-server-relay);
-  assert nullRelayConfig.services.stalwart.provision.singletons.MtaOutboundStrategy.route."else" == "'smarthost'";
-    nullRelayRoute.${routeAddressKey};
+  nullRelayAsserts =
+    assert nullRelayRoute ? ${routeAddressKey};
+    assert nullRelayRoute."@type" == "Relay";
+    assert !(nullRelayRoute ? authUsername);
+    assert !(nullRelayRoute ? authSecret);
+    # No credentials, no `auth` key in the 1.2.2 dialect either (the server
+    # defaults the field to its None variant).
+    assert !nullRelayAuthObject || !(nullRelayRoute ? auth);
+    assert !(nullRelayConfig.services.stalwart.credentials ? mail-server-relay);
+    assert nullRelayConfig.services.stalwart.provision.singletons.MtaOutboundStrategy.route."else" == "'smarthost'";
+      nullRelayRoute.${routeAddressKey};
 in
   pkgs.testers.runNixOSTest {
     name = "stalwart-relay-e2e";
