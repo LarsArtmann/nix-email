@@ -374,7 +374,8 @@ are batched in `docs/planning/decision-batch.md` (2026-09-22) - answer there.
    green): a GTUBE message gets `X-Spam-Status` and is NOT auto-filed to
    Junk on either. Re-confirmed 2026-12-14 on the 1.2.4 train: the
    wrapper default is the 1.x line now, so `stalwart-e2e` and
-   `stalwart-e2e-v1` both ran on 1.2.4 and both stayed green.
+   `stalwart-e2e-v1` both ran on 1.2.4 and both stayed green; again
+   on the 1.4.0 train, 2026-12-28.
 7. ~~**Demo VM boundary (2026-09-17 flake-parts session):** a runnable
    throwaway mail VM in THIS repo (`nix run .#vm`, telephony's `apps.vm`
    pattern), or does "boot the stack" belong to the consumer layer

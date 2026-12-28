@@ -241,7 +241,8 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   ruff-linted at build (an unused variable, F841, fails the derivation),
   so a stub-script edit must stay lint-clean; (d) wait for the boot-time
   `stalwart-provision.service` to FINISH (`wait_for_unit`), never
-  restart it - a restart TERMs the apply in flight; (e) on 1.2.4 the
+  restart it - a restart TERMs the apply in flight; (e) on 1.2.4 and on
+  1.4.0 (VM battery 2026-12-28) the
   queued reply is `250 2.0.0 Message queued with id <hex>.` with NO
   brackets around the id (the ledger's `<hex>` is a placeholder), and
   the number it spells equals the webhook event's `data.queueId`
