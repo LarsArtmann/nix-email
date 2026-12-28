@@ -1,5 +1,5 @@
 # The ahead-of-nixpkgs parsedmarc closure, assembled in ONE place:
-# parsedmarc 11.3.0 (vendored; the c555305 pin ships 11.0.4) on the PIN's
+# parsedmarc 11.3.0 (vendored; the 23bf3288 pin ships 11.0.4) on the PIN's
 # own mailsuite 2.3.7 - parsedmarc 11.3.0 floors mailsuite >= 2.3.7, and a
 # vendor mailsuite copy (2.3.4) rode along only until the 2026-12-02 pin
 # advance shipped the floor in-pin. The wrapper module
