@@ -15,14 +15,14 @@
   # The fleet-verified nixpkgs pin (compat doctrine, AGENTS.md
   # Conventions). SystemNix floats `nixos-unstable`, so its lock moves
   # autonomously (auto-daemon); this constant is the rev both locks
-  # shared at the last coordinated advance (2026-12-02: SystemNix lock
-  # c555305, presence list re-verified: stalwart_0_16 0.16.27, stalwart_1
-  # 1.2.0, stalwart-cli 2.0.1, stalwart-migrate 1.0.9, parsedmarc 11.0.4
-  # (imapclient 4.3.0, mailsuite 2.3.7), mailpit 1.34.0, swaks
+  # shared at the last coordinated advance (2026-12-28: SystemNix lock
+  # 23bf3288, presence list re-verified: stalwart_0_16 0.16.27, stalwart_1
+  # 1.2.4, stalwart-cli 2.0.1, stalwart-migrate 1.1.0, parsedmarc 11.0.4
+  # (imapclient 4.3.0, mailsuite 2.3.7), mailpit 1.34.1, swaks
   # 20240103.0, imapsync 2.314). When the
   # guard fires, the fleet has moved: diff the two flake.locks, re-run
   # the presence list, advance BOTH, then update this constant.
-  fleetNixpkgsPin = "c555305170f8bdcc9d420912c04cdf3d6d61d08c";
+  fleetNixpkgsPin = "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
 
   nixpkgsNode = lockFile.nodes.nixpkgs or (throw "flake.lock has no nixpkgs node");
 
