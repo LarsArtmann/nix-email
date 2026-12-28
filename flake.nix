@@ -7,18 +7,20 @@
     # (pkgs/stalwart_1/, ahead of the pin) on the VENDORED 0.16 module
     # (modules/stalwart-module/, from nixpkgs PR #552103 - nixpkgs' own
     # stalwart.nix is still the 0.15 module at this rev (pkgs.stalwart =
-    # 0.15.5 alias; still a single file in module-list, checked
-    # 2026-12-02) and is disabledModules-swapped by our wrapper.
-    # Verified present at this rev (nix eval 2026-12-02): stalwart_0_16
+    # 0.15.5 alias; still a single file, `services/mail/stalwart.nix`, in
+    # module-list, checked 2026-12-28) and is disabledModules-swapped by
+    # our wrapper.
+    # Verified present at this rev (nix eval 2026-12-28): stalwart_0_16
     # 0.16.27 (x86_64 needs x86-64-v2 - VMs set -cpu max, see
-    # tests/common.nix v2CpuPatches), stalwart_1 1.2.0 (NO 1.x NixOS
+    # tests/common.nix v2CpuPatches), stalwart_1 1.2.4 (NO 1.x NixOS
     # module - the reason the 1.x line stays vendored), stalwart-cli 2.0.1
     # (the provision CLI for BOTH lines - >= 1.0.14 parses the 1.x
-    # schema), stalwart-migrate 1.0.9 (OSS variant), parsedmarc 11.0.4
-    # (py3.14.10, imapclient 4.3.0), mailsuite 2.3.7, mailpit 1.34.0,
-    # swaks 20240103.0, imapsync 2.314. PR #566282 (parsedmarc OpenSearch
-    # switch) IS in this pin: provision.elasticsearch is
-    # mkRemovedOptionModule - the wrapper ports to provision.opensearch.
+    # schema), stalwart-migrate 1.1.0 (OSS variant), parsedmarc 11.0.4
+    # (py3.14.10, imapclient 4.3.0), mailsuite 2.3.7, mailpit 1.34.1,
+    # swaks 20240103.0, imapsync 2.314, stalwart-vandelay 2.0.1. PR #566282
+    # (parsedmarc OpenSearch switch) IS in this pin:
+    # provision.elasticsearch is mkRemovedOptionModule - the wrapper ports
+    # to provision.opensearch.
     # AHEAD OF NIXPKGS (owner decision 2026-11-05, "all latest"): the
     # pin's parsedmarc 11.0.4 is a PIN FACT ONLY - the wrapper default is
     # the vendored 11.3.0 closure (pkgs/parsedmarc/; delete wholesale
@@ -32,16 +34,22 @@
     # verified). The 1.x provision CLI rode a vendor copy
     # (pkgs/stalwart-cli-1_0/) only while the pin was behind - RETIRED
     # 2026-12-02 (the pin ships 2.0.1). The migration tool is VENDORED
-    # AGAIN since 2026-12-13 (pkgs/stalwart-migrate/, 1.1.0): the pin's
-    # 1.0.9 stays a pin fact, but 1.1.0 "writes stores for Stalwart
-    # v1.2.3, which it now requires" - the tool that matches the server
-    # train; delete the copy when a pin ships >= 1.1.0.
-    # ADVANCED 2026-12-02 fe132422 -> c555305 to track SystemNix's lock
-    # (their nixpkgs floats nixos-unstable; they moved first - their
-    # follows already forced this rev onto the wrapper's contract check;
-    # the fe132422 -> c555305 nixpkgs delta for this wrapper: parsedmarc
-    # module UNCHANGED, the 0.15 stalwart.nix `settings` type only).
-    nixpkgs.url = "github:NixOS/nixpkgs/c555305170f8bdcc9d420912c04cdf3d6d61d08c";
+    # since 2026-12-13 (pkgs/stalwart-migrate/, 1.1.0): it "writes stores
+    # for Stalwart v1.2.3, which it now requires" - the tool that matches
+    # the server train. This pin ships the same 1.1.0 and the same
+    # stalwart_1 1.2.4 train, so both copies are version-equal in-pin; they
+    # stay vendored because the wrapper's train keeps moving ahead of the
+    # pin (delete each when a pin ships >= its version for good).
+    # ADVANCED 2026-12-28 c555305 -> 23bf3288 to track SystemNix's lock
+    # (their nixpkgs floats nixos-unstable; they moved first, on
+    # 2026-12-17 - their follows already forced this rev onto the
+    # wrapper's contract check; the c555305 -> 23bf3288 nixpkgs delta for
+    # this wrapper: the parsedmarc module and the 0.15 stalwart.nix are
+    # byte-identical, stalwart_1 1.2.0 -> 1.2.4, stalwart-migrate 1.0.9 ->
+    # 1.1.0, mailpit 1.34.0 -> 1.34.1, stalwart-vandelay 1.0.15 -> 2.0.1,
+    # kernel 6.18.66 -> 6.18.68; python 3.14.10, imapclient 4.3.0,
+    # mailsuite 2.3.7, systemd 262.2 and rocksdb_11_8 11.8.1 unchanged).
+    nixpkgs.url = "github:NixOS/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
 
     # flake-parts (SystemNix / nix-international-telephony pattern).
     # nixpkgs-lib follows OUR pinned nixpkgs, so perSystem's `lib` special
