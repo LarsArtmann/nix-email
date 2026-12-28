@@ -1,3 +1,5 @@
+# GET /.well-known/jmap (307 -> /jmap/session), demo@mail.demo.test, stalwart 1.4.0, 2026-12-28
+# source: python3 docs/probes/2026-12-28-demo-smoke-1.4.0/jmap_session_excerpt.py (exit 0), demo VM via scripts/demo-console.sh
 # first HTTP answer after 1 attempt(s)
 # PASS well-known redirect: HTTP 307 -> /jmap/session
 # PASS authenticated session: HTTP 200
