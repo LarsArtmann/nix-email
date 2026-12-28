@@ -1,5 +1,5 @@
 # Vendored parsedmarc 11.3.0, AHEAD of nixpkgs (owner decision 2026-11-05,
-# "all my tech latest"). The c555305 pin ships 11.0.4; 11.3.0 is upstream
+# "all my tech latest"). The 23bf3288 pin ships 11.0.4; 11.3.0 is upstream
 # latest (2026-11-11) and carries the 11.2.x/11.3.0 security fixes on top
 # of the 11.2.1 STARTTLS-strip credential-leak fix (GHSA-3588-2mr7-vrcm,
 # affects <= 11.2.0 - the fix rides mailsuite's refusal to authenticate
@@ -23,11 +23,12 @@
 # utils.py) and requests is GONE from base (only the maintainer [build]
 # extra). This wrapper needs only the base install: IMAP polling + local
 # JSON/CSV output - no elastic/opensearch/kafka/s3/gelf/loganalytics/
-# msgraph/gmail/postgresql. Floors eval-verified against the c555305 pin
-# (2026-12-02): dnspython 2.9.0, expiringdict 1.2.2, lxml 6.1.3, mailsuite
+# msgraph/gmail/postgresql. Floors eval-verified against the 23bf3288 pin
+# (2026-12-28; first against c555305 on 2026-12-02): dnspython 2.9.2,
+# expiringdict 1.2.2, lxml 6.1.3, mailsuite
 # 2.3.7 (the pin's own package, injected by default.nix), maxminddb 3.1.1,
 # publicsuffixlist 1.1.2, python-dateutil 2.9.0.post0, tqdm 4.70.0,
-# xmltodict 1.0.4, pyyaml 6.0.3; python3 3.14.10 satisfies the 11.3.0
+# xmltodict 1.0.4, pyyaml 6.0.4; python3 3.14.10 satisfies the 11.3.0
 # `requires-python = ">=3.11"`. The [doh] extra supplies the HTTP client
 # DNS-over-HTTPS needs - appended below via the pin's own
 # optional-dependencies wiring.
