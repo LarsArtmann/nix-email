@@ -270,8 +270,9 @@ in
           machine.succeed("cat /tmp/swaks.log >&2")
           machine.succeed("! grep -q '<\\*\\*' /tmp/swaks.log")
           reply = machine.succeed("cat /tmp/swaks.log")
-          # 1.2.4 replies "250 2.0.0 Message queued with id <hex>." with
-          # no brackets around the id (VM transcript 2026-12-23).
+          # 1.2.4 and 1.4.0 reply "250 2.0.0 Message queued with id <hex>."
+          # with no brackets around the id (VM transcripts 2026-12-23 and
+          # 2026-12-28).
           queued = re.search(r"queued with id ([0-9a-f]+)\.", reply)
           assert queued, "the submission reply names no queue id: " + reply[-400:]
           queue_hex = queued.group(1)
