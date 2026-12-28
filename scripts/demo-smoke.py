@@ -12,6 +12,8 @@ Legs (README quickstart ports, all on 127.0.0.1):
   3. IMAPS arrival             :2593, needle-token search
   4. catch-all accept          SMTP :2525, random local part -> 250
   5. strict domain rejection   SMTP :2525, wrong domain -> 550
+  6. missing From refused      SMTP :2525, unauthenticated, no From
+     header -> 550 (Stalwart 1.4.0+)
 
 Exit code 0 = all legs green; each leg prints PASS/FAIL with evidence.
 """
@@ -92,7 +94,7 @@ def catch_all_and_reject():
             smtp.sendmail(
                 f"probe@{DOMAIN}",
                 [f"{local}@{DOMAIN}"],
-                f"Subject: catchall\n\n{local}\n",
+                f"From: probe@{DOMAIN}\nSubject: catchall\n\n{local}\n",
             )
         leg(
             "catch-all accept",
@@ -118,11 +120,31 @@ def catch_all_and_reject():
         leg("strict domain reject", False, repr(exc))
 
 
+def missing_from_refused():
+    # 1.4.0 refuses at DATA what the catch-all leg sent until then: an
+    # unauthenticated message with no From header (docs/probes/
+    # 2026-12-28-demo-smoke-1.4.0/, transcript-first).
+    try:
+        with smtplib.SMTP(INBOUND[0], INBOUND[1], timeout=30) as smtp:
+            smtp.sendmail(
+                f"probe@{DOMAIN}",
+                [f"nofrom-{secrets.token_hex(4)}@{DOMAIN}"],
+                "Subject: no from\n\nx\n",
+            )
+        leg("missing From refused", False, "a From-less message was ACCEPTED")
+    except smtplib.SMTPDataError as exc:
+        ok = exc.smtp_code == 550 and b"Missing author address" in exc.smtp_error
+        leg("missing From refused", ok, f"{exc.smtp_code} {exc.smtp_error!r}")
+    except (smtplib.SMTPException, OSError) as exc:
+        leg("missing From refused", False, repr(exc))
+
+
 def main():
     print("demo-smoke against 127.0.0.1 (JMAP 18080 / 2525 / 2587 / 2593)")
     anon_jmap_session()
     round_trip()
     catch_all_and_reject()
+    missing_from_refused()
     if failures:
         print(f"SMOKE RED: {len(failures)} leg(s) failed: {', '.join(failures)}")
         return 1
