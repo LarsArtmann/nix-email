@@ -43,6 +43,12 @@ that touches Stalwart re-runs the probe (see "Re-verification" below).
 > line-identical to the 1.2.2 excerpt. One-command re-check:
 > `jmap_session_excerpt.py` in that directory.
 
+> **1.x RE-CHECK 2026-12-28 (demo VM, Stalwart 1.4.0; transcript
+> `docs/probes/2026-12-28-demo-smoke-1.4.0/`)**: the shape is UNCHANGED
+> on 1.4.0 - all five asserted shape checks pass, and the excerpt body
+> is line-identical to the 1.2.4 one (`jmap-session-1.4.0-excerpt.txt`;
+> the re-check script is in that directory too).
+
 > **0.16 RE-VERIFIED (2026-10-18, demo VM on the pin, Stalwart 0.16.22;**
 > transcripts: `docs/probes/2026-10-18-demo-smoke-backup/`): the wire
 > contract SURVIVES 0.16 with these deltas — `/.well-known/jmap` 307 →

@@ -39,6 +39,18 @@ fit together, and a recommended baseline that avoids the known footguns.
 > dump, so nothing below changes
 > (`docs/probes/2026-12-14-demo-smoke-1.2.4/`).
 >
+> **VERSION NOTE 2026-12-28:** the vendored train advanced to server
+> 1.4.0 (with the pin, `c555305` -> `23bf3288`). Re-dumped from the
+> 1.4.0 `stalwart-e2e-v1` metrics subtest: 46 HELP series. One
+> catalog entry is new since 1.2.4 - `AuthCredentialsRequired`, the
+> series `stalwart_auth_credentials_required_total` ("Credentials
+> required", counter): a request without credentials counts there
+> instead of `auth.failed`, so `auth_failed` counts drop on an
+> upgraded host. The dump lists only series with activity at dump
+> time, so the other name differences against the 1.2.4 file are
+> activity, not catalog
+> (`docs/probes/2026-12-28-demo-smoke-1.4.0/telemetry-1.4.0-series.txt`).
+>
 > **OPERATIVE TRUTH - VERDICT 2026-10-31 (0.16.26 binary + live dump,
 > plan task D8; supersedes every earlier caveat in this doc):**
 >
@@ -219,7 +231,8 @@ over `Value`.)
   module switches the tracer on with the same port and the same key
   file, and the URL above is built from the same contract file as the
   receiver's environment (`modules/delivery-facts-contract.nix`).
-  VM-verified on 1.2.4 against a stub receiver: the webhook client posts
+  VM-verified on 1.2.4 and on 1.4.0 (2026-12-28) against a stub
+  receiver: the webhook client posts
   to loopback, `X-Signature` is the base64 HMAC-SHA256 of the raw body
   keyed with the key file's bytes, and one local delivery arrives as
   five events under one queue id (README ledger, "The receiver module").

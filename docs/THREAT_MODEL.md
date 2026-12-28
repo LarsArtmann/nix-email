@@ -135,8 +135,9 @@ path string - see the ledger for the `_secret` string contract).
 The wrapper's `WebHook` tracer POSTs signed batches of message events to
 a LOOPBACK receiver only: the contract file fixes the host at
 `127.0.0.1` and exposes only the port, so enabling the tracer opens no
-network surface (`modules/delivery-facts-contract.nix`; VERIFIED on 1.2.4
-that the webhook client posts to loopback, ledger "The receiver module").
+network surface (`modules/delivery-facts-contract.nix`; VERIFIED on 1.2.4 and
+on 1.4.0 (2026-12-28) that the webhook client posts to loopback, ledger
+"The receiver module").
 A consumer's own `WebHook` rows are theirs, like any store object they
 declare.
 
