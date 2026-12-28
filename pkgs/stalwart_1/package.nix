@@ -1,21 +1,29 @@
 # VENDORED from NixOS/nixpkgs pkgs/by-name/st/stalwart_1/package.nix at
-# rev c555305170f8bdcc9d420912c04cdf3d6d61d08c (this flake's own nixpkgs
-# pin, 2026-12-01; packaged there as `stalwart_1` 1.2.0 with NO NixOS
-# module). Local deltas ONLY: version 1.2.0 -> 1.2.4 (upstream latest,
-# 2026-12-07; advanced 2026-12-13 from the 1.2.2 copy - src and
-# cargoHash are nixpkgs master's own committed 1.2.4 values), the
-# update-script machinery and the maintainers list dropped (vendored
-# files do not self-update), and provenance comments.
+# rev 23bf3288d87fd6d46b0f2ef6e7050b770839f5d6 (this flake's own nixpkgs
+# pin, 2026-12-28; packaged there as `stalwart_1` 1.2.4 with NO NixOS
+# module). Local deltas ONLY: version 1.2.4 -> 1.4.0 (upstream latest,
+# 2026-12-28; derived here the same day - nixpkgs master was still at
+# 1.3.2: src hash by `nix flake prefetch`, cargoHash by a fake-hash
+# vendor build), the update-script machinery and the maintainers list
+# dropped (vendored files do not self-update), and provenance comments.
 #
 # The expression is otherwise verbatim and the output attr carries
 # nixpkgs' own name (flake `packages.stalwart_1`), so a future pin that
 # ships stalwart_1 >= this version TOGETHER WITH a 1.x NixOS module can
 # delete this directory wholesale.
 #
+# 1.4.0 against this expression: the crate pin the build leans on is
+# unchanged (librocksdb-sys 0.19.0+11.8.1 at 1.2.4 and at 1.4.0, so
+# rocksdb_11_8 stays) and the `foundationdb` build feature survives (only
+# `foundationdb-c` was removed).
+#
 # History: first vendored 2026-11-05 from nixpkgs master (fb5c4451) at
 # 1.0.0 -> 1.0.3 under the name `stalwart_1_0`, when the pin had no 1.x
 # attr at all. Re-based on the pin's own expression at the 2026-12-02 pin
-# advance (fe132422 -> c555305) and renamed to nixpkgs' real attr name.
+# advance (fe132422 -> c555305) and renamed to nixpkgs' real attr name;
+# advanced to 1.2.4 on 2026-12-13; re-based at the 2026-12-28 pin advance
+# (c555305 -> 23bf3288, where nixpkgs ships that same 1.2.4 and drops the
+# `cargoTestFlags` line - dropped here too).
 # The first copy linked openssl/protobuf and DROPPED the ROCKSDB_* env
 # vars to build the librocksdb-sys-vendored RocksDB 11.8.1 (the old pin's
 # system rocksdb 10.10.1 failed with `rocksdb_slicetransform_create`
@@ -28,7 +36,7 @@
 # store boundary: Stalwart 1.0.0 redesigned the database layout and
 # renumbered every numeric id space; a 1.x binary CANNOT run against a
 # 0.16 store - migrate offline with stalwart-migrate (the vendored
-# pkgs/stalwart-migrate since 2026-12-13, v1.1.0) FIRST, or pin
+# pkgs/stalwart-migrate since 2026-12-13, v1.2.0) FIRST, or pin
 # services.stalwart.package =
 # pkgs.stalwart_0_16 (README ledger "Stalwart 1.x").
 {
