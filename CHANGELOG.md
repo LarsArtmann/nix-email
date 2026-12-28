@@ -425,6 +425,46 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Pin advance and vendor-train advance (2026-12-28): the nixpkgs input
+  moves `c555305` -> `23bf3288` (NixOS `27.05.20261216.23bf3288`;
+  SystemNix's lock has carried that rev since 2026-12-17, so the pairing
+  doctrine holds again). `packages.stalwart_1` moves from server
+  **1.2.4** + webui **2.2.0** to server **1.4.0** + webui **2.3.1**
+  (spam-filter **3.0.8**; the provisioning CLI stays the pin's
+  `stalwart-cli` 2.0.1; parsedmarc 11.3.0 / mailsuite 2.3.7 unchanged).
+  The 1.4.0 hashes were derived, not taken (nixpkgs master carried only
+  1.3.2: the source via `nix flake prefetch`, `cargoHash` via a
+  fake-hash build), and the server now builds on `rustPackages_1_100`
+  (rustc 1.100.0, in the pin's binary cache) because v1.4.0's
+  `smallvec 2.0.0` requires rustc 1.100 and cargo refuses the pin's
+  default 1.99.1. `packages.stalwart-migrate` moves to **1.2.0**: it
+  "writes stores for Stalwart v1.3.1, which it now requires" (the pin
+  ships 1.1.0). What changes for a consumer: nothing in the rendered
+  plan (`MtaRouteRelay` is identical between the v1.2.4 and v1.4.0
+  tags, the registry schema only grew, and the plan validator accepted
+  every wrapper plan), plus these ride-alongs: (1) every store created
+  before 1.4.0 needs ONE restart with
+  `STALWART_UPDATE_ROLE_PERMISSIONS=true` to add the calendar-link
+  permissions - VM-proven on a store written by stalwart-migrate 1.2.0
+  (`tests/stalwart-migrate-1x-e2e`: System Administrator 475 -> 480,
+  Group 270 -> 276, User 292 -> 298, Tenant Administrator unchanged);
+  (2) since 1.3.1 unauthenticated mail without a `From` header is
+  refused at DATA (`550 5.7.1 Missing author address in From header.`)
+  - `scripts/demo-smoke.py` found it (its catch-all leg sent such a
+  message), now sends a valid one and asserts the refusal as a sixth
+  leg; (3) since 1.3.0 the OpenID Connect `trustedProvider` and the
+  calendar `httpRsvpUrl` settings are gone (consumer-layer concerns,
+  never rendered here); (4) a request without credentials counts as
+  `stalwart_auth_credentials_required_total` instead of
+  `stalwart_auth_failed_total`, so `auth.failed` alerts may need
+  re-basing (docs/MONITORING.md). Verified on the train: the eleven
+  eval-only checks, the VM battery 9/9, the five consumer contracts
+  (SystemNix + pbx-artmann, override input) and the demo-VM drills
+  (six-leg smoke, CardDAV 17/18 baseline, 46-series metrics dump, JMAP
+  session shape unchanged; transcripts under
+  `docs/probes/2026-12-28-demo-smoke-1.4.0/` and
+  `docs/probes/2026-12-28-migrate-1x-rehearsal-1.4.0/`). README ledger:
+  "The vendored train", "1.2.4 -> 1.4.0 delta".
 - Vendor-train advance (2026-12-13/14), nixpkgs pin unchanged
   (`c555305`, pairing doctrine with SystemNix's lock): `packages.stalwart_1`
   moves from server **1.2.2** + webui **2.1.2** to server **1.2.4** +
