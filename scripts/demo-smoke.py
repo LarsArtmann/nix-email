@@ -13,7 +13,7 @@ Legs (README quickstart ports, all on 127.0.0.1):
   4. catch-all accept          SMTP :2525, random local part -> 250
   5. strict domain rejection   SMTP :2525, wrong domain -> 550
   6. missing From refused      SMTP :2525, unauthenticated, no From
-     header -> 550 (Stalwart 1.4.0+)
+     header -> 550 (Stalwart 1.3.1+)
 
 Exit code 0 = all legs green; each leg prints PASS/FAIL with evidence.
 """
@@ -121,9 +121,9 @@ def catch_all_and_reject():
 
 
 def missing_from_refused():
-    # 1.4.0 refuses at DATA what the catch-all leg sent until then: an
-    # unauthenticated message with no From header (docs/probes/
-    # 2026-12-28-demo-smoke-1.4.0/, transcript-first).
+    # Since 1.3.1 the server refuses at DATA what the catch-all leg sent
+    # until then: an unauthenticated message with no From header
+    # (docs/probes/2026-12-28-demo-smoke-1.4.0/, transcript-first).
     try:
         with smtplib.SMTP(INBOUND[0], INBOUND[1], timeout=30) as smtp:
             smtp.sendmail(
