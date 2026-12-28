@@ -1,9 +1,10 @@
 # perSystem packages: Stalwart 1.x, AHEAD of nixpkgs (owner decision
 # 2026-11-05, "all my tech latest"). The expression is vendored under
 # pkgs/stalwart_1/ (nixpkgs shape, provenance in-file) and exposed under
-# nixpkgs' OWN attr name: the pin (c555305) ships `stalwart_1` 1.2.0 but
-# no 1.x NixOS module, so the vendored copy carries the latest 1.2.4
-# (+ webui 2.2.0 + spam-filter 3.0.5).
+# nixpkgs' OWN attr name: the pin (23bf3288) ships `stalwart_1` 1.2.4 but
+# no 1.x NixOS module, so the vendored copy carries the latest 1.4.0
+# (+ webui 2.3.1 + spam-filter 3.0.8; on the rustPackages_1_100 platform,
+# because 1.4.0 needs rustc >= 1.100 and the pin's default is 1.99.1).
 # When a pin ships stalwart_1 >= the vendored version WITH a 1.x module,
 # delete the directory and point this output at pkgs.stalwart_1 with zero
 # consumer churn.
@@ -23,9 +24,9 @@
 # latest 2026-12-13) and the wrapper + tests read it straight from pkgs.
 #
 # RE-VENDORED 2026-12-13: the migration tool (pkgs/stalwart-migrate,
-# v1.1.0). The pin still ships 1.0.9 and cannot move alone (SystemNix
-# pairing doctrine), while 1.1.0 is the tool that writes stores for the
-# server this flake now deploys (1.2.4) - provenance + retirement
+# v1.2.0 since 2026-12-28, v1.1.0 before). 1.2.0 is the tool that writes
+# stores for the server this flake deploys (1.4.0) and requires it: the
+# pin ships 1.1.0, the tool of the 1.2.x line - provenance + retirement
 # trigger in-file. The migration rehearsal (tests/stalwart-migrate-1x-
 # e2e.nix) runs THIS copy against THIS server.
 {
