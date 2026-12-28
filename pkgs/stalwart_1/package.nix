@@ -4,7 +4,9 @@
 # module). Local deltas ONLY: version 1.2.4 -> 1.4.0 (upstream latest,
 # 2026-12-28; derived here the same day - nixpkgs master was still at
 # 1.3.2: src hash by `nix flake prefetch`, cargoHash by a fake-hash
-# vendor build), the update-script machinery and the maintainers list
+# vendor build), the TOOLCHAIN (rustPackages_1_100.rustPlatform instead of
+# the pin's default rustc 1.99.1 - see the TOOLCHAIN DELTA comment below
+# the argument list), the update-script machinery and the maintainers list
 # dropped (vendored files do not self-update), and provenance comments.
 #
 # The expression is otherwise verbatim and the output attr carries
@@ -42,7 +44,6 @@
 {
   lib,
   stdenv,
-  rustPlatform,
   callPackage,
   fetchFromGitHub,
   aws-lc,
@@ -50,11 +51,21 @@
   pkg-config,
   rocksdb_11_8,
   rust-jemalloc-sys-unprefixed,
+  rustPackages_1_100,
   sqlite,
   zstd,
   stalwartEnterprise ? false,
 }: let
   rocksdb = rocksdb_11_8;
+  # TOOLCHAIN DELTA (2026-12-28, with 1.4.0): 1.4.0's lockfile carries
+  # smallvec 2.0.0, whose rust-version is 1.100, and cargo refuses the
+  # pin's default platform ("rustc 1.99.1 is not supported by the following
+  # package: smallvec@2.0.0 requires rustc 1.100"). This pin ships 1.100.0
+  # as rustPackages_1_100 (in the binary cache; the in-tree idiom at this
+  # rev, e.g. by-name aurelia, cargo-binstall, gopher64). Drop this line
+  # once a pin's default rustc is >= 1.100 (nixpkgs master 956944b7:
+  # 1.100.1).
+  inherit (rustPackages_1_100) rustPlatform;
 in
   rustPlatform.buildRustPackage (finalAttrs: {
     pname = "stalwart" + (lib.optionalString stalwartEnterprise "-enterprise");
