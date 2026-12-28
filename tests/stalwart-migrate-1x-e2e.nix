@@ -45,7 +45,8 @@
 #      names both ends of the "tool X -> server Y" claim)
 #   7. post-upgrade one-shot: ONE restart with
 #      STALWART_UPDATE_ROLE_PERMISSIONS=true (runtime unit drop-in) adds
-#      the permissions 1.2.4 introduced to the migrated default roles
+#      the permissions the server release introduced to the migrated
+#      default roles (the 1.4.0 calendar-link set since 2026-12-28)
 #   8. orphan purge + plan apply: the migrated Tracer row rides a NEW
 #      opaque id (id spaces renumbered) and 1.x allows exactly ONE
 #      journal tracer - the runbook deletes provisioned Tracers via the
@@ -372,18 +373,27 @@ in
           # dump stays transcript-only for the runbook question.
 
       with subtest(
-          "post-upgrade one-shot: STALWART_UPDATE_ROLE_PERMISSIONS adds the 1.2.4 permissions"
+          "post-upgrade one-shot: STALWART_UPDATE_ROLE_PERMISSIONS adds the 1.4.0 permissions"
       ):
-          # The 1.2.4 upgrade instruction, proven on a MIGRATED store
-          # (2026-12-14): default roles created by an earlier version
-          # lack the branding and messaging-gateway permissions; ONE
-          # restart with STALWART_UPDATE_ROLE_PERMISSIONS=true adds them
-          # (crates/common/src/manager/defaults.rs: every default
-          # permission newer than V1_0_0_LAST_PERMISSION that a default
-          # role neither enables nor disables). TRANSCRIPT-FIRST: the
-          # before-dump is evidence only (this flake does not shape the
-          # migrated roles); the after-dump MUST carry the permission
-          # the changelog names. The unit env goes in through a RUNTIME
+          # The upgrade instruction of the server release, proven on a
+          # MIGRATED store - 1.2.4's on 2026-12-14 (sysBrandingGet +
+          # sysBrandingUpdate, System Administrator 435 -> 437), 1.4.0's on
+          # 2026-12-28: default roles created by an earlier version lack
+          # the calendar-link permissions; ONE restart with
+          # STALWART_UPDATE_ROLE_PERMISSIONS=true adds them
+          # (crates/common/src/manager/defaults.rs, read at v1.4.0: every
+          # default permission newer than V1_0_0_LAST_PERMISSION that a
+          # default role neither enables nor disables). On the 2026-12-28
+          # run the store was written by stalwart-migrate 1.2.0, which
+          # already carries the v1.3 permissions into the migrated roles
+          # (sysBrandingGet is in the BEFORE dump), so the one-shot adds
+          # exactly the 1.4.0 set and nothing else: System Administrator
+          # 475 -> 480 (+ the five sysCalendarLink*), Group 270 -> 276 and
+          # User 292 -> 298 (+ those five and calendarLinkPublish), Tenant
+          # Administrator 53 unchanged. TRANSCRIPT-FIRST: the counts are
+          # evidence (printed by the cat below); the assertions are the
+          # before/after presence of one named permission of each shape.
+          # The unit env goes in through a RUNTIME
           # drop-in under /run: the wrapper's only static env surface is
           # services.stalwart.environmentFile.
           mig1x.succeed(
@@ -418,6 +428,16 @@ in
               "cat /tmp/role-perms-before.dump /tmp/role-perms-after.dump >&2"
           )
           mig1x.succeed("grep -q sysBrandingGet /tmp/role-perms-after.dump")
+          mig1x.succeed(
+              "! grep -q sysCalendarLinkGet /tmp/role-perms-before.dump"
+          )
+          mig1x.succeed(
+              "! grep -q calendarLinkPublish /tmp/role-perms-before.dump"
+          )
+          mig1x.succeed("grep -q sysCalendarLinkGet /tmp/role-perms-after.dump")
+          mig1x.succeed(
+              "grep -q calendarLinkPublish /tmp/role-perms-after.dump"
+          )
 
       with subtest("orphan purge: journal tracers the migration brought over"):
           # stalwart-migrate carries the 0.16-era Tracer row into the v1
