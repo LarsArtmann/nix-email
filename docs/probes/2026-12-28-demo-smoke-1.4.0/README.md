@@ -27,16 +27,19 @@ this drill says nothing about a 1.2.x store opened by 1.4.0.
 ## A server behavior change the smoke found
 
 Leg 4 (catch-all accept) sends unauthenticated mail and, until today,
-sent it without a `From` header. 1.4.0 refuses that at DATA:
+sent it without a `From` header. Since 1.3.1 the server refuses that
+at DATA (this flake meets the rule with 1.4.0):
 
     [FAIL] catch-all accept: SMTPDataError(550, b'5.7.1 Missing author address in From header.')
 
 Source: `crates/smtp/src/inbound/data.rs` at v1.4.0, the guard
 `parsed_message.all_from().next().is_none()` inside the block for an
 unauthenticated `MessageOrigin::Client` whose DMARC author domain is
-empty; the string does not exist at v1.2.4. The 1.4.0 CHANGELOG names
-it: "Unauthenticated mail without a From header and without a DMARC
+empty; the string does not exist at v1.2.4. The [1.3.1] section of
+the CHANGELOG (read at v1.4.0) names it: "Unauthenticated mail without a From header and without a DMARC
 author domain is rejected, like mail whose From has no valid address".
+The 1.3.0 and 1.3.1 releases were withdrawn upstream (1.3.2 is the
+surviving 1.3), so the rule reaches this flake with 1.4.0.
 Authenticated submission is not affected (leg 2 sends no `From` either
 and passed in both runs).
 
