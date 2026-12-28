@@ -8,16 +8,17 @@
 # redesigned the database layout and renumbered every numeric id space
 # (stalwartlabs/stalwart-migrate SCHEMA_CHANGES.md), so RAW store copies
 # are unsafe - only the official stalwart-migrate tool may produce a v1
-# store: the vendored pkgs/stalwart-migrate, v1.1.0 since 2026-12-13 (the
-# tool that writes stores for the server line this flake deploys; the
-# pin's 1.0.9 and a v1.0.6 vendor copy served the earlier trains).
+# store: the vendored pkgs/stalwart-migrate, v1.2.0 since 2026-12-28
+# (v1.1.0 from 2026-12-13; the tool that writes stores for the server
+# line this flake deploys - 1.2.0 requires a server >= 1.3.1; the pin's
+# 1.1.0 and 1.0.9 and a v1.0.6 vendor copy served the earlier trains).
 # Verified facts
 # this test is built on:
 #   - the tool's exact-match schema gate (source-v016/adapter/mod.rs)
 #     reads the store's DATABASE_SCHEMA_VERSION; 0.16.26 and 0.16.27 BOTH
 #     ship schema 6 (stalwart crates/common/src/lib.rs at both tags), so
 #     the pin's pkgs.stalwart_0_16 (0.16.26 at fe132422, 0.16.27 at
-#     c555305) seeds a store the tool accepts despite the README's
+#     c555305 and 23bf3288) seeds a store the tool accepts despite the README's
 #     "v0.16.27" prose (VM-proven HERE).
 #   - `prepare` is interactive by design; `prepare --non-interactive`
 #     only VALIDATES an existing answers.toml. The rehearsal drives the
@@ -362,7 +363,8 @@ in
           # update task (TODO row (b)) is NOT CLI-queryable - cli 2.0.1
           # answers `error: unknown object: SpamFilterMaintenance`
           # (run-1 transcript; the 1.2.x source - checked at 1.2.2 and
-          # 1.2.4 - schedules it into the
+          # 1.2.4, the scheduling condition re-read at 1.4.0 - schedules it
+          # into the
           # task queue at BOOT only when no SpamRule objects exist and
           # no spam_filter_rules_url is set, crates/common/src/manager/
           # defaults.rs, and TaskStatus::now() dequeues it right after).
