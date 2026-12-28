@@ -1209,16 +1209,18 @@ exporter's data dicts, never in generated trees; details in AGENTS.md
      full backup (verified: mail intact after restart); schedule as a
      stop/copy/start unit or accept btrfs-snapshot fallback; pull
      results to the evo-x2 pool via backup-coordination.
-  - **Per-account mail**: `stalwart-vandelay` (Stalwart's own export
-    tool) IS in the pin (2.0.1 at `23bf3288`, eval-verified 2026-12-28;
-    1.0.15 at `c555305` and 1.0.12 at fe132422 before - the older "not in
-    nixpkgs" note is dead),
-    but it is
-     UNVERIFIED against a live store here; per-account export rides
-     imapsync (2.314 in the pin) until the migration-tooling compare
-     (ROADMAP, plan E13) runs on scratch mailboxes.
-     The wrapper wires none of this (thin-wrapper doctrine); SystemNix
-     owns the scheduling + backup-coordination layer (their repo).
+
+- **Per-account mail**: `stalwart-vandelay` (Stalwart's own export
+  tool) IS in the pin (2.0.1 at `23bf3288`, eval-verified 2026-12-28;
+  1.0.15 at `c555305` and 1.0.12 at fe132422 before - the older "not in
+  nixpkgs" note is dead),
+  but it is
+  UNVERIFIED against a live store here; per-account export rides
+  imapsync (2.314 in the pin) until the migration-tooling compare
+  (ROADMAP, plan E13) runs on scratch mailboxes.
+  The wrapper wires none of this (thin-wrapper doctrine); SystemNix
+  owns the scheduling + backup-coordination layer (their repo).
+
 7. DR: sops secrets for the VPS must also encrypt to a repo-level recovery
    age key, not only the VPS host key - a rebuilt VPS gets a new host key
    and would otherwise lose every secret (chicken-and-egg).
@@ -1268,29 +1270,31 @@ inside nixpkgs are invisible to it, so the checks below are manual):
      five e2e fixtures re-verified host-side first
      (`scripts/host-parse-fixture.py`, incl. the three transcribed
      `arrival_date_utc` values and the aggregate identity fields).
-  - Stalwart version surface (updated 2026-12-28): the wrapper vendors
+
+- Stalwart version surface (updated 2026-12-28): the wrapper vendors
   the 0.16 module (`modules/stalwart-module/`, nixpkgs PR #552103 -
   still OPEN, `pkgs.stalwart` is still the 0.15.5 line at
   `23bf3288`, so the vendored dir stays) and the DEFAULT binary is the
   vendored `pkgs/stalwart_1` **1.4.0** (re-based 2026-12-02 on the
   pin's own `stalwart_1` 1.2.0 expression, advanced 2026-12-13 and,
   with the pin, 2026-12-28, on rustc 1.100 since then; 1.0.3 under the retired
-     `stalwart_1_0` name since the owner default flip of 2026-11-15; the
-     pin's `stalwart_0_16` **0.16.26**, now 0.16.27, served before it -
-     still the migration-line pin: a
-     pre-1.0 store migrates via stalwart-migrate BEFORE switching, or
-     pins `stalwart_0_16`). The re-verification surface at a bump: (a) when PR
-     #552103 merges into the pinned rev, retire the vendored dir
-     (checklist in the module header); (b) re-verify the wrapper's 0.16
-     object shapes if `stalwart_0_16` moves (schema.json diff via the
-     provision check + the plan typecheck; DONE 2026-10-28 -
-     provision-plan-eval green, stalwart-e2e green on 0.16.26);
-     (c) 0.16.26's x86-64-v2 requirement is LIVE since the advance:
-     every VM node running the 0.16 binary sets `-cpu max`
-     (tests/common.nix `v2CpuPatches`, TCG-safe - `host` is invalid
-     without KVM); REAL hosts need a v2-capable CPU check on the
-     consumer side. The 0.16.26-overlay question (C45) is superseded -
-     the pin itself now ships 0.16.26.
+  `stalwart_1_0` name since the owner default flip of 2026-11-15; the
+  pin's `stalwart_0_16` **0.16.26**, now 0.16.27, served before it -
+  still the migration-line pin: a
+  pre-1.0 store migrates via stalwart-migrate BEFORE switching, or
+  pins `stalwart_0_16`). The re-verification surface at a bump: (a) when PR
+  #552103 merges into the pinned rev, retire the vendored dir
+  (checklist in the module header); (b) re-verify the wrapper's 0.16
+  object shapes if `stalwart_0_16` moves (schema.json diff via the
+  provision check + the plan typecheck; DONE 2026-10-28 -
+  provision-plan-eval green, stalwart-e2e green on 0.16.26);
+  (c) 0.16.26's x86-64-v2 requirement is LIVE since the advance:
+  every VM node running the 0.16 binary sets `-cpu max`
+  (tests/common.nix `v2CpuPatches`, TCG-safe - `host` is invalid
+  without KVM); REAL hosts need a v2-capable CPU check on the
+  consumer side. The 0.16.26-overlay question (C45) is superseded -
+  the pin itself now ships 0.16.26.
+
 3. **Update the front door in the same commit**: the status blockquote's
    `Stalwart **x.y.z**` / `parsedmarc **x.y.z**` pair must name what the new
    pin builds - `readme-version-lockstep` fails the gate otherwise, and its
