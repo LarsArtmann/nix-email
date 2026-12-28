@@ -50,7 +50,7 @@
 in
   rustPlatform.buildRustPackage (finalAttrs: {
     pname = "stalwart" + (lib.optionalString stalwartEnterprise "-enterprise");
-    version = "1.2.4";
+    version = "1.4.0";
 
     __structuredAttrs = true;
 
@@ -58,10 +58,10 @@ in
       owner = "stalwartlabs";
       repo = "stalwart";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-bppWkXSE4sbDEcv5iOP/MJfov0PP3QLcKF+wxk1sf0c=";
+      hash = "sha256-hi/1ihekxnADiRaJquPWuveg1Eq/Zb3/wM3bsjppUS0=";
     };
 
-    cargoHash = "sha256-gLD4CWx53wsktQVZ9eZ1S8XeW9CwDSXWvRkbO9J+Kck=";
+    cargoHash = "sha256-MOoZK15Aq/76GUEWkFpcBc08hgv9qrC+km9Dzj7Ddh8=";
 
     env =
       {
@@ -94,7 +94,7 @@ in
       zstd
     ];
 
-    # https://github.com/stalwartlabs/stalwart/blob/v1.2.0/.github/workflows/ci.yml#L360
+    # https://github.com/stalwartlabs/stalwart/blob/v1.2.2/.github/workflows/ci.yml#L360
     buildNoDefaultFeatures = true;
     buildFeatures =
       [
@@ -116,7 +116,6 @@ in
       "-p"
       "stalwart"
     ];
-    cargoTestFlags = finalAttrs.cargoBuildFlags;
 
     # Since 0.16.27 -> 1.0.0, tests have been deleted from upstream and only accessible in a private repository [1].
     # Therefore, removing all code related to setting up test infra to clean up module, and disable doCheck.
