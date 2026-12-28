@@ -53,8 +53,8 @@ has to wade through linting jargon.
   THEIR next build; the operative compat contract is the follow, not a
   hard pin.
 - **Pin / lock rev** - the `nixpkgs` input rev in `flake.lock`
-  (currently `c555305`, 2026-12-01; advanced from `fe132422` on
-  2026-12-02), which decides which stalwart and
+  (currently `23bf3288`, 2026-12-16; advanced from `fe132422` on
+  2026-12-02 and from `c555305` on 2026-12-28), which decides which stalwart and
   parsedmarc versions the pin ships (the wrapper defaults are the
   VENDORED-AHEAD packages and can be newer). Every "pinned version"
   claim must be grounded in the lock, never the registry: read the rev
