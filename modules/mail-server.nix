@@ -1585,17 +1585,18 @@ in {
                 SpamDnsblServer = {
                   reconcile = true;
                   match = ["name"];
-                  objects = lib.mapAttrs (id: srv:
-                    {
-                      "@type" = dnsblScopeVariant.${srv.scope};
-                      name = id;
-                      enable = true;
-                      zone = constantExpr srv.zone;
-                    }
-                    // lib.optionalAttrs (srv.tag != null) {
-                      tag = constantExpr srv.tag;
-                    })
-                  cfg.spamFilter.dnsbl.servers;
+                  objects =
+                    lib.mapAttrs (id: srv:
+                      {
+                        "@type" = dnsblScopeVariant.${srv.scope};
+                        name = id;
+                        enable = true;
+                        zone = constantExpr srv.zone;
+                      }
+                      // lib.optionalAttrs (srv.tag != null) {
+                        tag = constantExpr srv.tag;
+                      })
+                    cfg.spamFilter.dnsbl.servers;
                 };
               }
             ]
