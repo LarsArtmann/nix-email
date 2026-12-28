@@ -1153,8 +1153,8 @@ in {
 
       services.stalwart = {
         enable = true;
-        # The vendored Stalwart 1.2.4 line (pkgs/stalwart_1/, ahead of
-        # the pin's stalwart_1 1.2.0) - the DEFAULT since the owner flip
+        # The vendored Stalwart 1.4.0 line (pkgs/stalwart_1/, ahead of
+        # the pin's stalwart_1 1.2.4) - the DEFAULT since the owner flip
         # of 2026-11-15 ("update to latest stalwart"), VM-proven as the
         # stalwart-e2e-v1 battery and rehearsal-proven across the
         # 0.16 -> 1.x store migration (stalwart-migrate-1x-e2e). mkDefault
@@ -1166,7 +1166,7 @@ in {
         package = lib.mkDefault (pkgs.callPackage ../pkgs/stalwart_1/package.nix {});
         # provision.package carries NO wrapper override since the
         # 2026-12-02 pin advance: the vendored module's default is the
-        # pin's stalwart-cli (2.0.1 at c555305), which parses BOTH the
+        # pin's stalwart-cli (2.0.1 at 23bf3288), which parses BOTH the
         # 0.16 and the 1.x schema. Until then the pin's 1.0.13 could not
         # read a 1.x server (unknown variant `sieve`; stalwart-e2e-v1
         # round 2, 2026-11-05) and 1.x binaries rode a vendored 1.0.14

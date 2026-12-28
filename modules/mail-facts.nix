@@ -180,7 +180,8 @@ in {
         LoadCredential = ["${credentialName}:${cfg.secretFile}"];
         ReadWritePaths = [stateDir];
         # Hardening: the dmarc-monitor unit's set (the nixpkgs parsedmarc
-        # unit plus the wrapper's additions there, pin c555305), copied
+        # unit plus the wrapper's additions there, pin c555305 - the same
+        # bytes at 23bf3288), copied
         # 2026-12-23 so both receivers of this flake sit in the same cage.
         # A listener on the loopback needs nothing beyond AF_UNIX (sd_notify)
         # and the two IP families.
