@@ -133,7 +133,7 @@
   oldCliTrips = trips cliFloorNeedle evalOldCli.config.assertions;
   # The DEFAULT eval must pass every single WRAPPER assertion, the CLI
   # floor included (the pin ships stalwart-cli 2.0.1 against the vendored
-  # 1.2.x server, 1.2.4 since 2026-12-13). Scoped to the wrapper's own
+  # 1.x server, 1.4.0 since 2026-12-28). Scoped to the wrapper's own
   # assertion surface (messages name
   # services.mail-server.* / services.stalwart.*): the base NixOS
   # assertions (fileSystems, bootloader) legitimately fire in a partial

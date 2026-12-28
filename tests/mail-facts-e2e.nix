@@ -1,7 +1,7 @@
 # mail-facts e2e (honest e-mail tracking, plan task T08, 2026-12-23): the
 # wrapper's receiver MODULE against a STUB receiver, on the wrapper
 # default server (the only line on which the webhook tracer may be
-# enabled: 1.2.4).
+# enabled: 1.x - 1.4.0 since 2026-12-28, 1.2.4 before).
 #
 # WHY A STUB. The real service lives in the private repository
 # `mail-facts`; this flake is public and never fetches it. The stub
