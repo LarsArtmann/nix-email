@@ -354,7 +354,7 @@ variants; see the go-live backup step and
 `docs/probes/2026-10-18-demo-smoke-backup/`.)
 
 `nix flake check` runs the full check set against the SAME nixpkgs pin as
-SystemNix (`c555305`, NixOS 27.05 pre-release; the consumer's lock moves
+SystemNix (`23bf3288`, NixOS 27.05 pre-release; the consumer's lock moves
 in the same change - "Pin-advance runbook"). The canonical machine list is
 `tests/check-expected.json` - one file read by ci.yml's lockstep steps,
 `scripts/check-inventory.sh` (pre-push), and the `check-set-lockstep`
@@ -941,7 +941,7 @@ wrapper deliberately does NOT default the singleton: DNS policy
 
 ## Module: `services.dmarc-monitor`
 
-Enables nixpkgs `services.parsedmarc` (the wrapper default is the vendored parsedmarc 11.3.0; the pin's own is 11.0.4 at `c555305`) with the heavy sinks OFF:
+Enables nixpkgs `services.parsedmarc` (the wrapper default is the vendored parsedmarc 11.3.0; the pin's own is 11.0.4 at `c555305` and `23bf3288`) with the heavy sinks OFF:
 parsedmarc polls the `rua` mailboxes over IMAP and writes JSON+CSV reports to
 `outputDirectory` (default `/var/lib/parsedmarc/reports`). The wrapper also
 sets `StateDirectory = parsedmarc` (writable state for the DynamicUser) and
@@ -1159,10 +1159,11 @@ exporter's data dicts, never in generated trees; details in AGENTS.md
      full backup (verified: mail intact after restart); schedule as a
      stop/copy/start unit or accept btrfs-snapshot fallback; pull
      results to the evo-x2 pool via backup-coordination.
-   - **Per-account mail**: `stalwart-vandelay` (Stalwart's own export
-     tool) IS in the pin (1.0.15 at `c555305`, eval-verified 2026-12-03; it
-     was 1.0.12 at fe132422 - the older "not in nixpkgs" note is dead),
-     but it is
+  - **Per-account mail**: `stalwart-vandelay` (Stalwart's own export
+    tool) IS in the pin (2.0.1 at `23bf3288`, eval-verified 2026-12-28;
+    1.0.15 at `c555305` and 1.0.12 at fe132422 before - the older "not in
+    nixpkgs" note is dead),
+    but it is
      UNVERIFIED against a live store here; per-account export rides
      imapsync (2.314 in the pin) until the migration-tooling compare
      (ROADMAP, plan E13) runs on scratch mailboxes.
@@ -1334,11 +1335,12 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   `source-v016` adapter matches `StoreSchema::V016(SCHEMA_VERSION)`
   exactly, and `DATABASE_SCHEMA_VERSION = 6` in BOTH v0.16.26 and
   v0.16.27 (both tags' `crates/common/src/lib.rs`) - so the pin's
-  0.16 store (0.16.26 then, 0.16.27 at `c555305`) IS accepted by the
-  tool, by 1.0.9 and again by 1.1.0 (rehearsal 2026-12-14); the tool
+  0.16 store (0.16.26 then, 0.16.27 at `c555305` and `23bf3288`) IS
+  accepted by the tool, by 1.0.9 and again by 1.1.0 (rehearsal 2026-12-14); the tool
   README's "run 0.16.27 first" is prose conservatism, not a gate.
 - **Migration rehearsal**: `tests/stalwart-migrate-1x-e2e` (two-node VM)
-  seeds a real 0.16 store (0.16.27 at the `c555305` pin; wrapper
+  seeds a real 0.16 store (0.16.27 at the `23bf3288` pin, `c555305`
+  before; wrapper
   provision + authenticated 587 needle mail), hands the stopped store
   over as a tar, and drives stalwart-migrate `prepare` (interactive,
   through a pty - `script -qec` + `yes "" | head -200`;
@@ -1608,7 +1610,7 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   `services.dmarc-monitor.package` (default `import ../pkgs/parsedmarc`).
   History: vendored 2026-11-06 at 11.2.1 + 2.3.4, advanced to 11.3.0 +
   2.3.7 on 2026-12-02 (`parsedmarc-e2e` green). The pin's `pkgs.parsedmarc`
-  is 11.0.4 at `c555305` (11.0.2 at fe132422) as a PIN FACT - the nixpkgs
+  is 11.0.4 at `23bf3288` (same at `c555305`; 11.0.2 at fe132422) as a PIN FACT - the nixpkgs
   module has NO package option and hardcodes
   `ExecStart = ${lib.getExe pkgs.parsedmarc}`, so the wrapper renders
   ExecStart with `mkForce` from its own option. A pin advance that ships
@@ -1797,10 +1799,12 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   Bulwark on the consumer host is the JMAP-native client (version
   contract re-verified 2026-11-05: Bulwark needs Stalwart >= 0.16.6 and
   Stalwart 1.0 needs Bulwark >= 1.18.0, so a `stalwart_1` pin advance
-  must ride a deployed Bulwark >= 1.18.0; nixpkgs ships `stalwart_1`
-  1.2.0 with NO module, its bulwark is still 1.14.2 (eval at
-  `c555305`, 2026-12-03), the open bump PR is #574920 -> 1.19.1 (still
-  OPEN 2026-12-03), and the consumer stays ahead via a
+  must ride a deployed Bulwark >= 1.18.0; nixpkgs shipped `stalwart_1`
+  1.2.0 with NO module and bulwark 1.14.2 (eval at `c555305`,
+  2026-12-03; at `23bf3288`, 2026-12-28: `stalwart_1` 1.2.4, still NO
+  module, bulwark still 1.14.2), the open bump PR is #574920 (-> 1.19.1
+  when recorded 2026-12-03, -> 1.26.1 on 2026-12-28; still OPEN), and the
+  consumer stays ahead via a
   host overlay).
 
 ### Stalwart 0.15.5 era (historical facts; several are superseded above)
