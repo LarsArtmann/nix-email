@@ -25,21 +25,22 @@
     # pin's parsedmarc 11.0.4 is a PIN FACT ONLY - the wrapper default is
     # the vendored 11.3.0 closure (pkgs/parsedmarc/; delete wholesale
     # when the pin ships >= 11.3.0) on the pin's mailsuite 2.3.7. Stalwart
-    # 1.2.4 (+ webui 2.2.0 + spam-filter 3.0.5) is vendored in
-    # pkgs/stalwart_1/ (advanced 2026-12-13 from 1.2.2/2.1.2) - the module
-    # DEFAULT is that 1.x line since the
+    # 1.4.0 (+ webui 2.3.1 + spam-filter 3.0.8) is vendored in
+    # pkgs/stalwart_1/ (advanced 2026-12-28 from 1.2.4/2.2.0, on the
+    # rustPackages_1_100 platform - 1.4.0 needs rustc >= 1.100) - the
+    # module DEFAULT is that 1.x line since the
     # owner flip of 2026-11-15 (1.x is a hard store boundary: a pre-1.0
     # store migrates via stalwart-migrate BEFORE switching, or pins
     # stalwart_0_16; stalwart-e2e + the migration rehearsal keep the flip
     # verified). The 1.x provision CLI rode a vendor copy
     # (pkgs/stalwart-cli-1_0/) only while the pin was behind - RETIRED
     # 2026-12-02 (the pin ships 2.0.1). The migration tool is VENDORED
-    # since 2026-12-13 (pkgs/stalwart-migrate/, 1.1.0): it "writes stores
-    # for Stalwart v1.2.3, which it now requires" - the tool that matches
-    # the server train. This pin ships the same 1.1.0 and the same
-    # stalwart_1 1.2.4 train, so both copies are version-equal in-pin; they
-    # stay vendored because the wrapper's train keeps moving ahead of the
-    # pin (delete each when a pin ships >= its version for good).
+    # since 2026-12-13 (pkgs/stalwart-migrate/, 1.2.0): it "writes stores
+    # for Stalwart v1.3.1, which it now requires" - the tool that matches
+    # the server train. This pin ships stalwart_1 1.2.4 and
+    # stalwart-migrate 1.1.0 (the train this wrapper deployed until
+    # 2026-12-28), one release behind each copy; delete each copy when a
+    # pin ships >= its version for good.
     # ADVANCED 2026-12-28 c555305 -> 23bf3288 to track SystemNix's lock
     # (their nixpkgs floats nixos-unstable; they moved first, on
     # 2026-12-17 - their follows already forced this rev onto the
