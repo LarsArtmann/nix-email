@@ -1576,7 +1576,11 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   groupware.rs` at v1.4.0); both survive as registry PROPERTY names,
   so a plan carrying them still applies and is silently not honoured -
   a consumer with an Oidc directory must switch (consumer-layer
-  concern, AGENTS.md "SystemNix layers"). (d) TOOLCHAIN: v1.4.0's
+  concern, AGENTS.md "SystemNix layers"). Neither consumer sets it
+  (read-only `git grep` of SystemNix and pbx-artmann, 2026-12-28;
+  pbx-artmann's `pocketid` Oidc directory carries `issuerUrl` and
+  `usernameDomain` only), so there is no hand-off row. (d) TOOLCHAIN:
+  v1.4.0's
   `Cargo.lock` carries `smallvec 2.0.0` with `rust-version = "1.100"`
   and cargo refuses the pin's default platform ("rustc 1.99.1 is not
   supported by the following package: smallvec@2.0.0 requires rustc
