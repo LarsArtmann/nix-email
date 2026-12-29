@@ -89,38 +89,40 @@ open Dependabot alerts.
 
 ## 3. Level-1 plan (30 to 100 minute tasks, impact-sorted)
 
-Impact first, then effort. "Gate" names what must happen before the task
-can start. Effort is active work; watching CI is listed apart.
+Sorted by tier, then by impact. "Customer value" rates the task for the
+consumers of this wrapper: the fleet hosts and anyone who imports the
+flake. "Gate" names what must happen before the task can start.
+Effort is active work; watching CI is listed apart.
 
-| ID  | Task                                                                                                                       | Tier  | Impact   | Effort  | Depends on | Gate                             |
-| --- | -------------------------------------------------------------------------------------------------------------------------- | ----- | -------- | ------- | ---------- | -------------------------------- |
-| T01 | CI warm-cache job; flake-check budget 120 minutes; no cancel-in-progress; watch the first run to its end                   | 1 pc  | Critical | 60 min  | none       | none                             |
-| T02 | Pre-push gate: the ruff leg; hook header and CONTRIBUTING state the daemon constraint; the install stays one owner command | 4 pc  | High     | 45 min  | none       | none                             |
-| T17 | Sitting sheet: D1, D2, C42, C44, release, branch protection, the one-shot, the all-latest cadence, T10, T11, the blobs     | 4 pc  | Critical | 60 min  | none       | owner answers (30 min)           |
-| T03 | Named pusher: hand-off row for the daemon (run the fast gate before push, or format before commit)                         | 4 pc  | High     | 30 min  | T02        | owner: budget or feature         |
-| T12 | TODO diet: rows of at most 400 characters with report links; blocked rows to the decision batch; header diary to git       | 20 pc | High     | 100 min | none       | no other session on TODO_LIST.md |
-| T20 | In-place upgrade VM test: boot on train N-1, store mail, switch to N, assert                                               | 20 pc | High     | 130 min | none       | none                             |
-| T27 | Backlog sync: TODO rows for the new tasks, errata applied                                                                  | 20 pc | Medium   | 30 min  | none       | no other session on TODO_LIST.md |
-| T16 | docs-gates: clear `cadence` and `audit-all` by the archive ritual, then add the battery as a fail-open pre-push leg        | 20 pc | Medium   | 90 min  | T02        | no other session on docs/status  |
-| T13 | Text gate: a TODO table cell longer than 400 characters fails, with a planted long row                                     | 20 pc | Medium   | 45 min  | T12        | none                             |
-| T06 | SECURITY.md: supported is `master` (what the fleet runs) and the latest release                                            | 20 pc | Medium   | 15 min  | none       | none                             |
-| T08 | `.ignore` for the three frozen snapshot corridors                                                                          | 20 pc | Low      | 15 min  | none       | none                             |
-| T19 | C42 verdict executed: retire (delete module, package, tests, docs) or keep (close the row)                                 | tail  | High     | 100 min | T17        | owner: C42                       |
-| T18 | C44 design and prototype: credential-file accounts on the webhook-key pattern                                              | tail  | High     | 100 min | T17        | owner: C44                       |
-| T07 | Version anchors in TELEMETRY, MONITORING, INBOXCLEAN and FEATURES; the check reads four docs; planted drift fails          | tail  | Medium   | 75 min  | none       | README free (the check list)     |
-| T09 | README trims: fold closed "Verified" items into the ledger; open-only upstream list; one pin-doctrine sentence             | tail  | Medium   | 45 min  | none       | README not in flight             |
-| T21 | CVE scan: scheduled osv-scanner over the vendored `Cargo.lock`; one issue on findings                                      | tail  | Medium   | 60 min  | none       | none                             |
-| T04 | CI matrix after the first green run: a lint and eval lane, VM lanes of about three tests                                   | tail  | Medium   | 60 min  | T01 green  | none                             |
-| T23 | Split `modules/mail-server.nix`: an options file and implementation files; eval checks and contracts green                 | tail  | Medium   | 200 min | none       | owner nod (ROADMAP trigger)      |
-| T24 | Generated option reference (`nixosOptionsDoc`) with a lockstep check                                                       | tail  | Medium   | 100 min | none       | README free (the check list)     |
-| T25 | One server generation: re-vendor onto PR #552103's head, then drop the 0.16 line when the last 0.16 store is migrated      | tail  | Medium   | 200 min | none       | owner: the drop date             |
-| T14 | CHANGELOG: releases older than two move to `docs/changelog/`; anchors green                                                | tail  | Medium   | 60 min  | none       | none                             |
-| T22 | Upstream PRs for nixpkgs #563777 and #563651 (only while C42 is keep)                                                      | tail  | Low      | 100 min | T19        | owner: file upstream             |
-| T05 | Dead-man alert for a red master (repo: host-config): the timer sketch and a hand-off row                                   | tail  | Medium   | 30 min  | none       | other repo                       |
-| T15 | FEATURES diet: one line per row plus a link to the README section that proves it                                           | tail  | Low      | 45 min  | none       | FEATURES not in flight           |
-| T26 | Git history: daemon subjects from the changed paths (hand-off); purge or accept the twelve blobs                           | tail  | Low      | 30 min  | none       | owner: the purge                 |
-| T11 | Drop `renovate.json` (C19) or install the app; the stale note goes either way                                              | tail  | Low      | 5 min   | none       | owner: C19                       |
-| T10 | Repo settings: wiki off, a homepage, CodeQL default setup                                                                  | tail  | Low      | 5 min   | none       | owner: his repo settings         |
+| ID  | Task                                                                                                                       | Tier  | Impact   | Customer value | Effort  | Depends on | Gate                             |
+| --- | -------------------------------------------------------------------------------------------------------------------------- | ----- | -------- | -------------- | ------- | ---------- | -------------------------------- |
+| T01 | CI warm-cache job; flake-check budget 120 minutes; no cancel-in-progress; watch the first run to its end                   | 1 pc  | Critical | High           | 60 min  | none       | none                             |
+| T02 | Pre-push gate: the ruff leg; hook header and CONTRIBUTING state the daemon constraint; the install stays one owner command | 4 pc  | High     | Medium         | 45 min  | none       | none                             |
+| T17 | Sitting sheet: D1, D2, C42, C44, release, branch protection, the one-shot, the all-latest cadence, T10, T11, the blobs     | 4 pc  | Critical | High           | 60 min  | none       | owner answers (30 min)           |
+| T03 | Named pusher: hand-off row for the daemon (run the fast gate before push, or format before commit)                         | 4 pc  | High     | Medium         | 30 min  | T02        | owner: budget or feature         |
+| T12 | TODO diet: rows of at most 400 characters with report links; blocked rows to the decision batch; header diary to git       | 20 pc | High     | Medium         | 100 min | none       | no other session on TODO_LIST.md |
+| T20 | In-place upgrade VM test: boot on train N-1, store mail, switch to N, assert                                               | 20 pc | High     | Critical       | 130 min | none       | none                             |
+| T27 | Backlog sync: TODO rows for the new tasks, errata applied                                                                  | 20 pc | Medium   | Low            | 30 min  | none       | no other session on TODO_LIST.md |
+| T16 | docs-gates: clear `cadence` and `audit-all` by the archive ritual, then add the battery as a fail-open pre-push leg        | 20 pc | Medium   | Low            | 90 min  | T02        | no other session on docs/status  |
+| T13 | Text gate: a TODO table cell longer than 400 characters fails, with a planted long row                                     | 20 pc | Medium   | Low            | 45 min  | T12        | none                             |
+| T06 | SECURITY.md: supported is `master` (what the fleet runs) and the latest release                                            | 20 pc | Medium   | Medium         | 15 min  | none       | none                             |
+| T08 | `.ignore` for the three frozen snapshot corridors                                                                          | 20 pc | Low      | Low            | 15 min  | none       | none                             |
+| T19 | C42 verdict executed: retire (delete module, package, tests, docs) or keep (close the row)                                 | tail  | High     | Medium         | 100 min | T17        | owner: C42                       |
+| T18 | C44 design and prototype: credential-file accounts on the webhook-key pattern                                              | tail  | High     | Critical       | 100 min | T17        | owner: C44                       |
+| T07 | Version anchors in TELEMETRY, MONITORING, INBOXCLEAN and FEATURES; the check reads four docs; planted drift fails          | tail  | Medium   | Medium         | 75 min  | none       | README free (the check list)     |
+| T09 | README trims: fold closed "Verified" items into the ledger; open-only upstream list; one pin-doctrine sentence             | tail  | Medium   | Medium         | 45 min  | none       | README not in flight             |
+| T21 | CVE scan: scheduled osv-scanner over the vendored `Cargo.lock`; one issue on findings                                      | tail  | Medium   | High           | 60 min  | none       | none                             |
+| T04 | CI matrix after the first green run: a lint and eval lane, VM lanes of about three tests                                   | tail  | Medium   | Medium         | 60 min  | T01 green  | none                             |
+| T23 | Split `modules/mail-server.nix`: an options file and implementation files; eval checks and contracts green                 | tail  | Medium   | Medium         | 200 min | none       | owner nod (ROADMAP trigger)      |
+| T24 | Generated option reference (`nixosOptionsDoc`) with a lockstep check                                                       | tail  | Medium   | High           | 100 min | none       | README free (the check list)     |
+| T25 | One server generation: re-vendor onto PR #552103's head, then drop the 0.16 line when the last 0.16 store is migrated      | tail  | Medium   | Medium         | 200 min | none       | owner: the drop date             |
+| T14 | CHANGELOG: releases older than two move to `docs/changelog/`; anchors green                                                | tail  | Medium   | Medium         | 60 min  | none       | none                             |
+| T22 | Upstream PRs for nixpkgs #563777 and #563651 (only while C42 is keep)                                                      | tail  | Low      | Low            | 100 min | T19        | owner: file upstream             |
+| T05 | Dead-man alert for a red master (repo: host-config): the timer sketch and a hand-off row                                   | tail  | Medium   | Medium         | 30 min  | none       | other repo                       |
+| T15 | FEATURES diet: one line per row plus a link to the README section that proves it                                           | tail  | Low      | Low            | 45 min  | none       | FEATURES not in flight           |
+| T26 | Git history: daemon subjects from the changed paths (hand-off); purge or accept the twelve blobs                           | tail  | Low      | Low            | 30 min  | none       | owner: the purge                 |
+| T11 | Drop `renovate.json` (C19) or install the app; the stale note goes either way                                              | tail  | Low      | Low            | 5 min   | none       | owner: C19                       |
+| T10 | Repo settings: wiki off, a homepage, CodeQL default setup                                                                  | tail  | Low      | Low            | 5 min   | none       | owner: his repo settings         |
 
 ## 4. Level-2 plan (micro-tasks, at most 12 minutes of active work each)
 
