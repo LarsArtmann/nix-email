@@ -1,0 +1,6 @@
+# Frozen snapshots (2026-12-29): search reads the living tree by default.
+# An explicit path still wins: `rg PATTERN docs/status/archived/` searches
+# that corridor, and so does `rg --no-ignore`.
+docs/reviews/archived/
+docs/planning/archived/
+docs/status/archived/
