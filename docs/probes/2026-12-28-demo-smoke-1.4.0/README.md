@@ -66,8 +66,9 @@ not a query dialect change.
 ## Telemetry series (1.4.0 vs 1.2.4)
 
 The dump is taken from the `stalwart-e2e-v1` metrics subtest (the demo
-VM does not expose the endpoint: `metrics.enable` is off in the demo
-contract). The Prometheus text body lists only series with activity at
+VM does not expose the endpoint: `services.stalwart.settings` of
+`nixosConfigurations.demo` has no `metrics` key, eval 2026-12-29). The
+Prometheus text body lists only series with activity at
 dump time, so a name absent from one dump is not evidence of removal:
 `stalwart_auth_failed_total`, for example, is in the 1.2.4 dump and
 not in this one. Two facts are solid:
