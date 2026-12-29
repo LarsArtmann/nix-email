@@ -25,18 +25,7 @@
         # command dies with EMPTY output under concurrent sessions, run
         # `nix-health` BEFORE debugging your diff.
         (pkgs.writeShellScriptBin "nix-health" "exec bash ${../scripts/nix-health-check.sh}")
-        # The shellHook below runs git; pinned here so the shell stays hermetic.
-        pkgs.git
       ];
-      # `core.hooksPath` is repo-LOCAL config and this clone never set it:
-      # the pre-push guard in .githooks/ existed since 2026-11-02 and ran for
-      # no push, while eight of the thirteen red CI runs of 2026-12-21 to
-      # 12-29 were pushes it would have refused.
-      shellHook = ''
-        if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-          git config core.hooksPath .githooks
-        fi
-      '';
     };
 
     # `nix fmt` - the UNIFIED formatter (2026-11-01): alejandra owns .nix,
