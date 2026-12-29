@@ -554,16 +554,22 @@ UNIFIED wrapper (since 2026-11-01) - alejandra checks `.nix`, dprint
 checks json/yaml/markdown/dockerfile (dprint.json; archived corridors
 excluded). A local `pre-push`
 hook in `.githooks/` runs the same check before every push, plus the
+ruff floor (CI's exact command over the tracked Python files, since
+2026-12-29), the
 check-inventory lockstep (`scripts/check-inventory.sh` - the flake's
 declared checks must match CI's expected lists) and the four text lints
-below, so an unformatted tree, a drifted check inventory or a rotted
+below, so an unformatted tree, a Python lint finding, a drifted check
+inventory or a rotted
 `## Contents` row fails locally instead of going red on master
 (which happened twice on 2026-09-16 for formatting, and three unnoticed
 times on 2026-09-23 for inventory drift). Bypassing with
 `git push --no-verify` is discouraged - CI still enforces everything. If
-the hook fires, run `nix fmt -- .` and re-push. Fresh clones must re-set
-`git config core.hooksPath .githooks` - hooksPath is repo-LOCAL config and
-the hook directory dangles silently without it (CI is the real gate).
+the hook fires, run `nix fmt -- .` and re-push. Entering the dev shell
+(`nix develop`, or direnv) sets `core.hooksPath` to `.githooks`; a clone
+that never entered the shell must run
+`git config core.hooksPath .githooks` by hand - hooksPath is repo-LOCAL
+config and the hook directory dangles silently without it (CI is the real
+gate; this clone sat in that state from 2026-11-02 to 2026-12-29).
 
 What this hook does NOT cover: the auto-commit daemon on this workstation
 pushes WITHOUT running git hooks, and branch protection does not block it
