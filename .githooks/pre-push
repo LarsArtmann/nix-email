@@ -17,10 +17,12 @@
 #    ruff findings, a class this hook had no leg for.
 #
 # Bypass with `git push --no-verify` (discouraged; CI still enforces).
-# NOTE for fresh clones: `core.hooksPath` is repo-LOCAL config. The dev
-# shell (`nix develop`) sets it on entry since 2026-12-29; a clone that
-# never entered the shell must run `git config core.hooksPath .githooks`
-# or none of this runs (it dangles silently; CI is the real gate).
+# NOTE for fresh clones: `core.hooksPath` is repo-LOCAL config - run
+# `git config core.hooksPath .githooks` after cloning or none of this
+# runs (it dangles silently; CI is the real gate; this clone sat in that
+# state from 2026-11-02 to 2026-12-29). Do not automate the install: the
+# auto-commit daemon pushes from this clone with a plain `git push` under
+# a 30-second command budget, and this hook runs for minutes.
 
 set -eu
 
@@ -66,9 +68,10 @@ fi
 #    check-set drift alarm + anchor/Contents integrity. The FIXTURES run
 #    first (scripts/selftest-docs-gates.sh replays every planted defect a
 #    lint must reject) because a green lint that can no longer fire is the
-#    failure mode this whole leg exists to prevent. The daemon pushes
-#    bypass this hook entirely - CI is the hard gate; this front-runs it
-#    for human pushes.
+#    failure mode this whole leg exists to prevent. The daemon's pushes
+#    reach this hook only where hooksPath is installed, which its
+#    30-second push budget forbids - CI is the hard gate; this front-runs
+#    it for human pushes.
 echo "pre-push: text gates (fixture self-tests, then the tree)"
 if command -v python3 >/dev/null 2>&1; then
   sh scripts/selftest-docs-gates.sh
