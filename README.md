@@ -85,7 +85,9 @@ host: [SystemNix integration](#systemnix-integration).
 > exists on this host; the demo disk was virgin), the migration-path
 > sweep of 2026-11-02, the Hetzner port-block policy (2026-09-14), and
 > the flake check in origin CI (the paragraph above: run `52408858921`
-> on `5277613` did not finish it).
+> on `5277613` did not finish it), and the origin's formatting step
+> (run `52515150406` on `2d556b5`, red on one unformatted TODO row; the
+> formatted tree is local).
 
 > **Verified 2026-12-24** on the train and pin of that day (1.2.4,
 > `c555305`), after the honest
@@ -107,7 +109,10 @@ host: [SystemNix integration](#systemnix-integration).
 > record is the "Read back CI after the next push" row). It did not:
 > the 1.4.0 train was pushed on 2026-12-29 (run `52408858921` on
 > `5277613`), fourteen steps green and the flake check cancelled at
-> its 55-minute job timeout while the runner compiled the server. NOT
+> its 55-minute job timeout while the runner compiled the server. An
+> eleventh run (`52515150406` on `2d556b5`) died at the formatting step
+> on a TODO row the daemon committed before the formatter ran (the fix
+> is in the tree since `3af7380`). NOT
 > re-verified: the demo-VM drills of the paragraph below (their dates
 > stand).
 
