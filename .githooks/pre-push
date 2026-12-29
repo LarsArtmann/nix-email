@@ -19,8 +19,9 @@
 # Bypass with `git push --no-verify` (discouraged; CI still enforces).
 # NOTE for fresh clones: `core.hooksPath` is repo-LOCAL config - run
 # `git config core.hooksPath .githooks` after cloning or none of this
-# runs (it dangles silently; CI is the real gate; this clone sat in that
-# state from 2026-11-02 to 2026-12-29). Do not automate the install: the
+# runs (it dangles silently; CI is the real gate; this clone has sat in
+# that state since 2026-11-02 and was found still uninstalled on
+# 2026-12-29). Do not automate the install: the
 # auto-commit daemon pushes from this clone with a plain `git push` under
 # a 30-second command budget, and this hook runs for minutes.
 

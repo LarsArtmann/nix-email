@@ -566,9 +566,10 @@ times on 2026-09-23 for inventory drift). Bypassing with
 `git push --no-verify` is discouraged - CI still enforces everything. If
 the hook fires, run `nix fmt -- .` and re-push. Fresh clones must re-set
 `git config core.hooksPath .githooks` - hooksPath is repo-LOCAL config and
-the hook directory dangles silently without it (CI is the real gate; this
-clone sat in that state from 2026-11-02 to 2026-12-29, through thirteen
-red runs). Do NOT install it by automation (no devShell `shellHook`): the
+the hook directory dangles silently without it (CI is the real gate;
+this clone has sat in that state since 2026-11-02 and was found still
+uninstalled on 2026-12-29, after thirteen red runs). Do NOT install it
+by automation (no devShell `shellHook`): the
 auto-commit daemon pushes from this clone with a plain `git push` under a
 30-second command budget (`projects-management-automation`,
 `unified_git_helpers.go`), so a hook that runs for minutes would turn
