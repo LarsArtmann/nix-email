@@ -83,7 +83,9 @@ host: [SystemNix integration](#systemnix-integration).
 > `docs/probes/2026-12-28-migrate-1x-rehearsal-1.4.0/`. NOT
 > re-verified: a 1.2.x store opened by 1.4.0 in place (no such store
 > exists on this host; the demo disk was virgin), the migration-path
-> sweep of 2026-11-02, the Hetzner port-block policy (2026-09-14).
+> sweep of 2026-11-02, the Hetzner port-block policy (2026-09-14), and
+> the flake check in origin CI (the paragraph above: run `52408858921`
+> on `5277613` did not finish it).
 
 > **Verified 2026-12-24** on the train and pin of that day (1.2.4,
 > `c555305`), after the honest
@@ -102,7 +104,10 @@ host: [SystemNix integration](#systemnix-integration).
 > report. So the next push alone will not turn CI green: the cache or
 > the job budget comes first (TODO_LIST "CI binary cache for the
 > vendored server (the runner builds it from source)"; the run-by-run
-> record is the "Read back CI after the next push" row). NOT
+> record is the "Read back CI after the next push" row). It did not:
+> the 1.4.0 train was pushed on 2026-12-29 (run `52408858921` on
+> `5277613`), fourteen steps green and the flake check cancelled at
+> its 55-minute job timeout while the runner compiled the server. NOT
 > re-verified: the demo-VM drills of the paragraph below (their dates
 > stand).
 
