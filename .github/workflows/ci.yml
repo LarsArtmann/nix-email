@@ -23,13 +23,60 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Never cancel a running run for a newer push (2026-12-29): the warm-cache
+  # job must reach its END to save anything, and the flake check needs up to
+  # two hours. A cancelled run saves nothing and proves nothing: thirteen
+  # runs in a row (2026-12-21 to 12-29) were cancelled or killed mid-build.
+  # A newer push queues one pending run instead (GitHub keeps the latest).
+  cancel-in-progress: false
 
 jobs:
+  # The vendored packages (Stalwart 1.x, parsedmarc, stalwart-migrate, the
+  # deliverability probe) are in no public binary cache, so every run built
+  # them from source: about two hours for the Rust server on a hosted
+  # runner, against a 45-minute job budget. No run ever reached the save
+  # step, so the cache stayed empty and the next run started over.
+  # This job builds ONLY the packages, with a budget for the real build
+  # time; the cache action saves them when the job ends, and every later
+  # run substitutes them. The garbage collection before that drops the
+  # build-only paths (rustc, the vendored crate tree) that cache.nixos.org
+  # serves anyway, so the save stays far below the 10 GB repository limit.
+  warm-cache:
+    name: Warm the Nix store cache (vendored packages)
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (tag -> SHA re-verified 2026-12-13; latest release)
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23 (tag -> SHA re-verified 2026-12-13; latest release)
+        with:
+          extra-conf: |
+            allow-import-from-derivation = true
+
+      - name: Cache Nix store
+        uses: DeterminateSystems/flakehub-cache-action@8b985f8a10a3b496a5d0373e30c8d3eeecb7f412 # v3.25.0 (tag -> SHA resolved 2026-12-13; latest release)
+
+      - name: Build the flake's packages so the cache action saves them
+        run: |
+          # Every package output, by name, so a new vendored package is
+          # warmed without editing this file. The out-links are garbage
+          # collection roots: they keep exactly the packages' closures.
+          set -eu
+          nix eval --json --apply builtins.attrNames '.#packages.x86_64-linux' > /tmp/package-names.json
+          mkdir -p /tmp/nix-email-warm
+          for name in $(jq -r '.[]' /tmp/package-names.json); do
+            nix build --out-link "/tmp/nix-email-warm/$name" --print-build-logs ".#packages.x86_64-linux.$name"
+          done
+          nix-collect-garbage
+
   flake-check:
     name: nix flake check
+    needs: warm-cache
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
 
     steps:
       - name: Checkout code
