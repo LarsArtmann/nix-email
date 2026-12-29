@@ -179,6 +179,22 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   is skipped fleet-wide: CONTRIBUTING "The gate".
 - Release checklist: CONTRIBUTING. The daemon races explicit commits on
   release-critical files - edit and commit in the SAME tool call.
+- Server-train advance traps (2026-12-28, Stalwart 1.4.0): (a) a TODO
+  row written with `edit` and formatted in the NEXT tool call was
+  committed unformatted by the daemon in between, pushed, and failed CI
+  at the formatting step (run 52515150406): `nix fmt -- .` belongs in
+  the SAME command as the edit; (b) renaming a TODO row title breaks
+  every routed arrow that pins it by quoted title (`docs-gates
+  freshness` red for 50 minutes; that gate is in the buildflow battery,
+  not in `nix flake check`): keep old titles as leading words or
+  re-point the arrows, then run `docs-gates freshness`; (c) scan the
+  vendored `Cargo.lock` for a `rust-version` above the pin's default
+  rustc BEFORE the first build of a new server version (1.4.0 needs
+  1.100; the pin's 1.99.1 failed in 25 s), and read the server
+  changelog's stricter notes before the demo drill (the missing-`From`
+  refusal of 1.3.1 surfaced through a red smoke leg, not through the
+  changelog); (d) keep a demo disk of the outgoing train before
+  advancing, so the in-place upgrade of a 1.x store can be drilled.
 - Test-assertion doctrine (transcript-first, file-based dumps, pipe ban,
   raw-`config.assertions` traps): CONTRIBUTING "The gate"; the gawk
   word-boundary quirk is mechanized in
