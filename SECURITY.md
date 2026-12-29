@@ -2,10 +2,10 @@
 
 ## Supported Versions
 
-| Version  | Supported                                                                   |
-| -------- | --------------------------------------------------------------------------- |
-| `master` | ✅ Current: the branch the fleet consumes (an unreleased 1.x server line)     |
-| v0.5.0   | ⚠️ Latest tag (2026-10-28, the Stalwart 0.16 era); fixes land on `master`    |
+| Version  | Supported                                                                 |
+| -------- | ------------------------------------------------------------------------- |
+| `master` | ✅ Current: the branch the fleet consumes (an unreleased 1.x server line) |
+| v0.5.0   | ⚠️ Latest tag (2026-10-28, the Stalwart 0.16 era); fixes land on `master` |
 
 Security fixes land on `master` only. This flake is consumed as a
 floating input (the fleet host follows `master`), so a fix reaches a
