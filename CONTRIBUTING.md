@@ -564,12 +564,15 @@ inventory or a rotted
 (which happened twice on 2026-09-16 for formatting, and three unnoticed
 times on 2026-09-23 for inventory drift). Bypassing with
 `git push --no-verify` is discouraged - CI still enforces everything. If
-the hook fires, run `nix fmt -- .` and re-push. Entering the dev shell
-(`nix develop`, or direnv) sets `core.hooksPath` to `.githooks`; a clone
-that never entered the shell must run
-`git config core.hooksPath .githooks` by hand - hooksPath is repo-LOCAL
-config and the hook directory dangles silently without it (CI is the real
-gate; this clone sat in that state from 2026-11-02 to 2026-12-29).
+the hook fires, run `nix fmt -- .` and re-push. Fresh clones must re-set
+`git config core.hooksPath .githooks` - hooksPath is repo-LOCAL config and
+the hook directory dangles silently without it (CI is the real gate; this
+clone sat in that state from 2026-11-02 to 2026-12-29, through thirteen
+red runs). Do NOT install it by automation (no devShell `shellHook`): the
+auto-commit daemon pushes from this clone with a plain `git push` under a
+30-second command budget (`projects-management-automation`,
+`unified_git_helpers.go`), so a hook that runs for minutes would turn
+every daemon push into a timeout.
 
 What this hook does NOT cover: the auto-commit daemon on this workstation
 pushes WITHOUT running git hooks, and branch protection does not block it
