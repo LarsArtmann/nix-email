@@ -12,11 +12,15 @@
 #    declared checks must match CI's expected lists; a drift commit
 #    fails HERE instead of shipping unnoticed master reds (the
 #    2026-09-23 class: three reds before anyone looked).
+# 3. ruff floor (CI parity): CI's exact command over the TRACKED Python
+#    files - six of the thirteen red runs of 2026-12-21 to 12-29 were
+#    ruff findings, a class this hook had no leg for.
 #
 # Bypass with `git push --no-verify` (discouraged; CI still enforces).
-# NOTE for fresh clones: `core.hooksPath` is repo-LOCAL config - run
-# `git config core.hooksPath .githooks` after cloning or none of this
-# runs (it dangles silently by design; CI is the real gate).
+# NOTE for fresh clones: `core.hooksPath` is repo-LOCAL config. The dev
+# shell (`nix develop`) sets it on entry since 2026-12-29; a clone that
+# never entered the shell must run `git config core.hooksPath .githooks`
+# or none of this runs (it dangles silently; CI is the real gate).
 
 set -eu
 
@@ -35,7 +39,17 @@ nix fmt -- . --check
 echo "pre-push: check-inventory lockstep"
 bash scripts/check-inventory.sh
 
-# 3. Workflow actionlint (CI parity): CI's actionlint runs WITH shellcheck
+# 3. ruff floor (CI parity, the class that killed six of the thirteen red
+#    runs of 2026-12-21 to 12-29): the exact CI command, the flake-pinned
+#    binary, over the TRACKED Python files. A finding here is the same
+#    finding CI reports, by file and rule.
+echo "pre-push: ruff floor (E4,E7,E9,F over tracked Python)"
+py_list="$(mktemp)"
+trap 'rm -f "$py_list"' EXIT
+git ls-files -z '*.py' > "$py_list"
+xargs -0 -r nix run .#ruff-floor -- check --select E4,E7,E9,F --output-format concise < "$py_list"
+
+# 4. Workflow actionlint (CI parity): CI's actionlint runs WITH shellcheck
 #    (preinstalled on runners); a shellcheck-less local machine shipped a
 #    public red that way (2026-10-05). Fail-closed on findings, fail-open
 #    on tool unavailability (CI is the hard gate).
@@ -48,7 +62,7 @@ else
   echo "pre-push: actionlint/shellcheck unavailable - skipping (CI enforces)" >&2
 fi
 
-# 4. Text gates (CI parity, fast + nix-free): pipes + list markers +
+# 5. Text gates (CI parity, fast + nix-free): pipes + list markers +
 #    check-set drift alarm + anchor/Contents integrity. The FIXTURES run
 #    first (scripts/selftest-docs-gates.sh replays every planted defect a
 #    lint must reject) because a green lint that can no longer fire is the
@@ -70,7 +84,7 @@ else
   echo "pre-push: python3 unavailable - skipping anchor lint (CI enforces)" >&2
 fi
 
-# 5. Statix (CI parity, the 4x-red W20 class): the PINNED statix, same
+# 6. Statix (CI parity, the 4x-red W20 class): the PINNED statix, same
 #    rev CI uses, so local findings match CI exactly.
 echo "pre-push: pinned statix"
 if command -v nix >/dev/null 2>&1; then
@@ -80,7 +94,7 @@ else
   echo "pre-push: nix unavailable - skipping statix (CI enforces)" >&2
 fi
 
-# 6. VM-testScript shell syntax (CI parity, the 28e5dd7 class): bash -n over
+# 7. VM-testScript shell syntax (CI parity, the 28e5dd7 class): bash -n over
 #    every constant shell fragment embedded in tests/*.nix testScripts.
 echo "pre-push: testScript shell syntax"
 if command -v python3 >/dev/null 2>&1; then
