@@ -164,7 +164,7 @@ test comments) is load-bearing. Discoverability instead rests on the
 
 ## The gate
 
-`nix flake check` is the full gate: eval contracts + eight NixOS VM tests
+`nix flake check` is the full gate: eval contracts + nine NixOS VM tests
 (`tests/check-expected.json` owns the list: the `*-e2e` entries; ~2-8 min
 each; the SMTP subtests intentionally wait out ~60 s of resolver
 timeouts in the DNS-less VM). Failed check results are CACHED - a rerun
