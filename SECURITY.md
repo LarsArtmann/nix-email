@@ -2,12 +2,17 @@
 
 ## Supported Versions
 
-| Version | Supported  |
-| ------- | ---------- |
-| v0.5.0  | ✅ Current |
+| Version  | Supported                                                                   |
+| -------- | --------------------------------------------------------------------------- |
+| `master` | ✅ Current: the branch the fleet consumes (an unreleased 1.x server line)     |
+| v0.5.0   | ⚠️ Latest tag (2026-10-28, the Stalwart 0.16 era); fixes land on `master`    |
 
-Only the latest release receives security fixes. Please update to the latest
-version before reporting issues found in older releases.
+Security fixes land on `master` only. This flake is consumed as a
+floating input (the fleet host follows `master`), so a fix reaches a
+host at that host's next build; no older release line receives fixes.
+The exact server and parsedmarc versions on `master` are in the README
+status block. Please update to the current `master` before reporting an
+issue found on an older revision.
 
 ## Reporting a Vulnerability
 
@@ -48,10 +53,12 @@ Honest statement of what is actually wired (2026-11-02):
   Upstream mail-stack CVEs are tracked by hand in the README's
   verified-facts ledger.
 - **Secrets never enter the Nix store**: admin/relay/IMAP passwords are
-  systemd credentials or sops-rendered files (see THREAT_MODEL.md).
+  systemd credentials or sops-rendered files (see THREAT_MODEL.md). One
+  gap is open and tracked: account passwords pass through the provision
+  plan in plain text (C44 in `TODO_LIST.md`).
 - Dependencies: nixpkgs is pinned and advanced by the pin-advance runbook;
   GitHub Actions versions are bumped by Dependabot.
 
 ---
 
-_Maintained with [securitymd](https://github.com/LarsArtmann/securitymd). Last updated: 2026-10-09._
+_Maintained with [securitymd](https://github.com/LarsArtmann/securitymd). Last updated: 2026-12-29._
