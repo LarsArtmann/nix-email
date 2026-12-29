@@ -252,8 +252,28 @@ mode.
    oneshot unit)? I can build either; the choice changes the consumer
    contract.
 3. **May I push `master` now?** The origin is red at the formatting step
-   and the fix is six local commits ahead; my standing rule forbids
-   pushing without your word.
+   and the fix is committed locally (eight commits ahead at 14:20); my
+   standing rule forbids pushing without your word.
 
-_Appendix (written after the gates ran): see the last lines of this
-file._
+## Appendix: gates on the tree with this report (14:04 to 14:20)
+
+- `nix fmt -- . --check`: EXIT:0 (twice, 13:55 and 14:19).
+- `docs-gates freshness`: EXIT:0 (this report, 0 unharvested open §f
+  items); `annotate`: EXIT:0; `routing`: EXIT:0; `cadence`: EXIT:1 (8
+  unarchived reports, the oldest 25 days old: the pre-existing red of (d)
+  item 3).
+- `python3 scripts/check-md-anchors.py`: 184 files clean.
+- Text gates, README version lockstep and its negative proof: EXIT:0
+  (twice, 14:14 and 14:19).
+- `nix flake check`: EXIT:0 at 14:14:27 to 14:16:09 (`full-gate-7.log`)
+  and again at 14:19:10 to 14:20:14 (`full-gate-8.log`), the tree at
+  `a32570f`.
+- `buildflow --build-mode fast --max-time 30m` (binary `4ce7f37`,
+  `BUILDFLOW_NO_RESULT_CACHE=1`): 35 steps success, 0 failed, EXIT:69 on
+  the two error findings `audit-all` and `cadence` (`buildflow-fast-3.log`).
+- This appendix and question 3 were written after those runs; the
+  formatter, the anchors, `docs-gates freshness`, the text gates and
+  `nix flake check` ran once more on the final text (`full-gate-9.log`,
+  same cache directory).
+
+Every log named here is under `~/.cache/nix-email-vendor-1.4.0/`.
