@@ -1,0 +1,263 @@
+# CI run 52771552709, commit 2a5da3d, 2026-12-30: the driver lines of
+# stalwart-upgrade-e2e and the guest lines about Stalwart, the switch and
+# the dumps (kernel boot noise and port probes dropped). Times at the
+# line start are UTC; [n.ns] is the driver's own clock.
+14:39:23 [0.00s] machine: starting vm
+14:39:23 [0.29s] machine: QEMU running (pid 46)
+14:39:23 [0.29s] subtest: train N-1: boots, the boot-time apply finishes, serves
+14:39:23 [0.29s] machine: waiting for unit stalwart.service
+14:39:23 [0.29s] machine: waiting for the VM to finish booting
+14:39:24 machine # [    0.788249] Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+14:39:36 machine # [   11.637496] systemd[1]: initrd-switch-root.service: Deactivated successfully.
+14:39:36 machine # [   11.646473] systemd[1]: Stopped initrd-switch-root.service.
+14:39:36 machine # [   11.758173] systemd[1]: Stopped target initrd-switch-root.target.
+14:39:43 machine # [   18.295222] systemd[1]: Starting Verify x86-64-v2 CPU features before Stalwart (0.16 requirement)...
+14:39:43 [21.25s] machine: Guest shell says: b'Spawning backdoor root shell...\n'
+14:39:43 [21.29s] machine: connected to guest root shell
+14:39:43 [21.29s] machine: (connecting took 21.00 seconds)
+14:39:43 [21.29s] machine: (finished: waiting for the VM to finish booting, in 21.00 seconds)
+14:39:44 machine # [   18.954468] systemd[1]: Finished Verify x86-64-v2 CPU features before Stalwart (0.16 requirement).
+14:39:45 machine # [   20.435623] Console: switching to colour dummy device 80x25
+14:39:45 machine # [   21.048518] Console: switching to colour frame buffer device 160x50
+14:39:46 machine # [   21.139335] systemd[1]: Starting Stalwart Server...
+14:39:47 machine # [   22.303893] systemd[1]: Started Stalwart Server.
+14:39:47 machine # [   22.330658] systemd[1]: Starting Stalwart Configuration Provisioning...
+14:39:48 [25.64s] machine: (finished: waiting for unit stalwart.service, in 25.35 seconds)
+14:39:48 [25.64s] machine: waiting for unit stalwart-provision.service
+14:39:48 machine # [   23.782373] stalwart[843]: ⚠️  STALWART_RECOVERY_ADMIN is set outside recovery mode: this account has full administrator access and bypasses two-factor authentication. Unset it once it is no longer needed.
+14:40:06 machine # [   41.655460] 0bfl52q1xlby0k9w8z1j97b2zm1wim0q-stalwart-provision-apply[845]: stalwart-provision: management API answering at http://127.0.0.1:8080 (configured: http://127.0.0.1:8080)
+14:40:06 machine # [   41.737868] 0bfl52q1xlby0k9w8z1j97b2zm1wim0q-stalwart-provision-apply[1317]: Plan: 3 updates, 1 create, 2 upserts, 4 reconciles (10 objects)
+14:40:06 machine # [   41.786356] 0bfl52q1xlby0k9w8z1j97b2zm1wim0q-stalwart-provision-apply[1317]: ✓ Updated DnsResolver (1 object)
+14:40:06 machine # [   41.792429] 0bfl52q1xlby0k9w8z1j97b2zm1wim0q-stalwart-provision-apply[1317]: ✓ Updated SpamPyzor (1 object)
+14:40:06 machine # [   41.813914] 0bfl52q1xlby0k9w8z1j97b2zm1wim0q-stalwart-provision-apply[1317]: ✓ Upserted Domain (1 object)
+14:40:06 machine # [   41.825204] 0bfl52q1xlby0k9w8z1j97b2zm1wim0q-stalwart-provision-apply[1317]: ✓ Updated SystemSettings (1 object)
+14:40:07 machine # [   42.035198] 0bfl52q1xlby0k9w8z1j97b2zm1wim0q-stalwart-provision-apply[1317]: ✓ Reconciled Account (1 object)
+14:40:07 machine # [   42.055531] 0bfl52q1xlby0k9w8z1j97b2zm1wim0q-stalwart-provision-apply[1317]: ✓ Reconciled NetworkListener (5 objects)
+14:40:07 machine # [   42.059523] 0bfl52q1xlby0k9w8z1j97b2zm1wim0q-stalwart-provision-apply[1317]: ✓ Reconciled SpamDnsblServer (0 objects)
+14:40:07 machine # [   42.066696] 0bfl52q1xlby0k9w8z1j97b2zm1wim0q-stalwart-provision-apply[1317]: ✓ Reconciled Tracer (1 object)
+14:40:07 machine # [   42.072703] 0bfl52q1xlby0k9w8z1j97b2zm1wim0q-stalwart-provision-apply[1317]: ✓ Upserted WebHook (1 object)
+14:40:22 machine # [   57.123903] 0bfl52q1xlby0k9w8z1j97b2zm1wim0q-stalwart-provision-apply[1317]: ✓ Created Action (1 object)
+14:40:22 machine # [   57.134964] 0bfl52q1xlby0k9w8z1j97b2zm1wim0q-stalwart-provision-apply[1317]: ✓ Removed NetworkListener not in the plan (3 objects)
+14:40:22 machine # [   57.140616] 0bfl52q1xlby0k9w8z1j97b2zm1wim0q-stalwart-provision-apply[1317]: Done: 3 destroyed, 7 updated, 6 created
+14:40:22 machine # [   57.207561] systemd[1]: Stopping Stalwart Server...
+14:40:23 machine # [   58.226577] systemd[1]: stalwart.service: Deactivated successfully.
+14:40:23 machine # [   58.230335] systemd[1]: Stopped Stalwart Server.
+14:40:23 machine # [   58.233410] systemd[1]: stalwart.service: Consumed 1.039s CPU time over 37.092s wall clock time, 148.4M memory peak, 992K written to disk, 10.3K incoming IP traffic, 192.7K outgoing IP traffic.
+14:40:23 machine # [   58.247443] systemd[1]: Starting Stalwart Server...
+14:40:23 machine # [   58.374355] systemd[1]: Started Stalwart Server.
+14:40:23 machine # [   58.505789] stalwart[1404]: ⚠️  STALWART_RECOVERY_ADMIN is set outside recovery mode: this account has full administrator access and bypasses two-factor authentication. Unset it once it is no longer needed.
+14:40:39 machine # [   74.211979] systemd[1]: Finished Stalwart Configuration Provisioning.
+14:40:39 [77.42s] machine: (finished: waiting for unit stalwart-provision.service, in 51.78 seconds)
+14:40:39 [77.42s] machine: waiting for TCP port 25 on localhost
+14:40:39 [77.49s] machine: (finished: waiting for TCP port 25 on localhost, in 0.06 seconds)
+14:40:39 [77.49s] machine: waiting for TCP port 587 on localhost
+14:40:40 [77.55s] machine: (finished: waiting for TCP port 587 on localhost, in 0.06 seconds)
+14:40:40 [77.55s] machine: waiting for TCP port 993 on localhost
+14:40:40 [77.61s] machine: (finished: waiting for TCP port 993 on localhost, in 0.06 seconds)
+14:40:40 [77.61s] machine: waiting for TCP port 8080 on localhost
+14:40:40 [77.65s] machine: (finished: waiting for TCP port 8080 on localhost, in 0.05 seconds)
+14:40:40 [77.65s] machine: must succeed: test "$(systemctl show -p Result --value stalwart-provision.service)" = success
+14:40:40 [77.70s] machine: (finished: must succeed: test "$(systemctl show -p Result --value stalwart-provision.service)" = success, in 0.05 seconds)
+14:40:40 [77.70s] machine: must succeed: /nix/store/1ais5nxg5gqryzar3g0iq4rix3m1snkw-stalwart-1.2.4/bin/stalwart --version > /tmp/server-version-before.dump
+14:40:40 [77.80s] machine: (finished: must succeed: /nix/store/1ais5nxg5gqryzar3g0iq4rix3m1snkw-stalwart-1.2.4/bin/stalwart --version > /tmp/server-version-before.dump, in 0.10 seconds)
+14:40:40 [77.80s] machine: must succeed: sh -c 'pid=$(systemctl show -p MainPID --value stalwart.service); readlink "/proc/$pid/exe" > /tmp/running-exe-before.dump'
+14:40:40 [77.85s] machine: (finished: must succeed: sh -c 'pid=$(systemctl show -p MainPID --value stalwart.service); readlink "/proc/$pid/exe" > /tmp/running-exe-before.dump', in 0.05 seconds)
+14:40:40 [77.85s] machine: must succeed: cat /tmp/server-version-before.dump /tmp/running-exe-before.dump >&2
+14:40:40 machine # 1.2.4
+14:40:40 machine # /nix/store/1ais5nxg5gqryzar3g0iq4rix3m1snkw-stalwart-1.2.4/bin/stalwart
+14:40:40 [77.87s] machine: (finished: must succeed: cat /tmp/server-version-before.dump /tmp/running-exe-before.dump >&2, in 0.02 seconds)
+14:40:40 [77.87s] machine: must succeed: grep -qx '1.2.4' /tmp/server-version-before.dump
+14:40:40 [77.89s] machine: (finished: must succeed: grep -qx '1.2.4' /tmp/server-version-before.dump, in 0.02 seconds)
+14:40:40 [77.89s] machine: must succeed: grep -qF '/nix/store/1ais5nxg5gqryzar3g0iq4rix3m1snkw-stalwart-1.2.4/bin/stalwart' /tmp/running-exe-before.dump
+14:40:40 [77.91s] machine: (finished: must succeed: grep -qF '/nix/store/1ais5nxg5gqryzar3g0iq4rix3m1snkw-stalwart-1.2.4/bin/stalwart' /tmp/running-exe-before.dump, in 0.02 seconds)
+14:40:40 [77.91s] machine: must succeed: test -d /var/lib/stalwart
+14:40:40 [77.93s] machine: (finished: must succeed: test -d /var/lib/stalwart, in 0.01 seconds)
+14:40:40 [77.93s] machine: must succeed: stat -c %i /var/lib/stalwart > /tmp/store-inode-before.dump
+14:40:40 [77.95s] machine: (finished: must succeed: stat -c %i /var/lib/stalwart > /tmp/store-inode-before.dump, in 0.02 seconds)
+14:40:40 [77.95s] machine: must succeed: touch /var/lib/stalwart/same-store-marker
+14:40:40 [77.96s] machine: (finished: must succeed: touch /var/lib/stalwart/same-store-marker, in 0.02 seconds)
+14:40:40 [77.96s] (finished: subtest: train N-1: boots, the boot-time apply finishes, serves, in 77.68 seconds)
+14:40:40 [77.96s] subtest: train N-1: a needle mail is stored for user1
+14:40:40 [77.97s] machine: waiting for TCP port 587 on localhost
+14:40:40 [78.05s] machine: (finished: waiting for TCP port 587 on localhost, in 0.09 seconds)
+14:40:40 [78.05s] machine: must succeed: swaks --timeout 120 --server 127.0.0.1:587 --tls --auth PLAIN --auth-user user1@upgrade.test --auth-password 'testpass-upgrade-4bQw' --from user1@upgrade.test --to user1@upgrade.test --body upgrade-inplace-needle-9c2e > /tmp/swaks-seed.log 2>&1
+14:40:41 machine # [   76.052390] stalwart[1404]: Queued message submission for delivery
+14:40:41 machine # [   76.085995] stalwart[1404]: Message ingested
+14:40:41 machine # [   76.093326] stalwart[1404]: DSN success notification
+14:40:41 machine # [   76.095635] stalwart[1404]: Delivery completed
+14:40:41 [78.68s] machine: (finished: must succeed: swaks --timeout 120 --server 127.0.0.1:587 --tls --auth PLAIN --auth-user user1@upgrade.test --auth-password 'testpass-upgrade-4bQw' --from user1@upgrade.test --to user1@upgrade.test --body upgrade-inplace-needle-9c2e > /tmp/swaks-seed.log 2>&1, in 0.63 seconds)
+14:40:41 [78.68s] machine: must succeed: cat /tmp/swaks-seed.log >&2
+14:40:41 machine # <-  220 upgrade.test Stalwart ESMTP at your service
+14:40:41 [78.83s] machine: (finished: must succeed: cat /tmp/swaks-seed.log >&2, in 0.15 seconds)
+14:40:41 [78.83s] machine: must succeed: imap-wait user1@upgrade.test 'testpass-upgrade-4bQw' upgrade-inplace-needle-9c2e
+14:40:41 [79.31s] machine: (finished: must succeed: imap-wait user1@upgrade.test 'testpass-upgrade-4bQw' upgrade-inplace-needle-9c2e, in 0.48 seconds)
+14:40:41 [79.31s] (finished: subtest: train N-1: a needle mail is stored for user1, in 1.34 seconds)
+14:40:41 [79.31s] subtest: switch: the next train's generation switches in place
+14:40:41 [79.31s] machine: must succeed: test -x /run/current-system/specialisation/next-train/bin/switch-to-configuration
+14:40:41 [79.33s] machine: (finished: must succeed: test -x /run/current-system/specialisation/next-train/bin/switch-to-configuration, in 0.02 seconds)
+14:40:41 [79.33s] machine: must succeed: sh -c '/run/current-system/specialisation/next-train/bin/switch-to-configuration switch > /tmp/switch.log 2>&1; rc=$?; cat /tmp/switch.log >&2; exit $rc'
+14:40:43 machine # [   78.465516] nixos[2070]: switching to system configuration /nix/store/crih1zzslzg1ihdaspqbm8hbjn2agd2z-nixos-system-machine-test
+14:40:43 machine # [   78.494456] systemd[1]: stalwart-provision.service: Deactivated successfully.
+14:40:43 machine # [   78.497239] systemd[1]: Stopped Stalwart Configuration Provisioning.
+14:40:43 machine # [   78.502261] systemd[1]: stalwart-provision.service: Consumed 3.051s CPU time over 56.162s wall clock time, 13.8M memory peak, 1008K written to disk, 196.6K incoming IP traffic, 19.9K outgoing IP traffic.
+14:40:43 machine # [   78.509883] systemd[1]: Stopping Stalwart Server...
+14:40:44 machine # [   79.555476] systemd[1]: stalwart.service: Deactivated successfully.
+14:40:44 machine # [   79.560414] systemd[1]: Stopped Stalwart Server.
+14:40:44 machine # [   79.564743] systemd[1]: stalwart.service: Consumed 746ms CPU time over 21.311s wall clock time, 86.5M memory peak, 736K written to disk, 7.1K incoming IP traffic, 10.7K outgoing IP traffic.
+14:40:45 machine # [   80.164395] systemd[1]: Reload requested from client PID 2070 ('.switch-to-conf') (unit backdoor.service)...
+14:40:46 machine # [   81.674418] systemd[1]: Starting Stalwart Server...
+14:40:46 machine # [   81.805299] systemd[1]: Started Stalwart Server.
+14:40:46 machine # [   81.813350] systemd[1]: Starting Stalwart Configuration Provisioning...
+14:40:47 machine # [   82.059757] stalwart[2219]: ⚠️  STALWART_RECOVERY_ADMIN is set outside recovery mode: this account has full administrator access and bypasses two-factor authentication. Unset it once it is no longer needed.
+14:41:03 machine # [   98.445501] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[2220]: stalwart-provision: management API answering at http://127.0.0.1:8080 (configured: http://127.0.0.1:8080)
+14:41:03 machine # [   98.517923] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[2919]: Plan: 3 updates, 1 create, 2 upserts, 4 reconciles (10 objects)
+14:41:03 machine # [   98.537201] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[2919]: ✓ Updated DnsResolver (1 object)
+14:41:03 machine # [   98.544108] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[2919]: ✓ Updated SpamPyzor (1 object)
+14:41:03 machine # [   98.579364] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[2919]: ✓ Upserted Domain (1 object)
+14:41:03 machine # [   98.585401] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[2919]: ✓ Updated SystemSettings (1 object)
+14:41:03 machine # [   98.746699] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[2919]: ✓ Reconciled Account (1 object)
+14:41:03 machine # [   98.769809] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[2919]: ✓ Reconciled NetworkListener (5 objects)
+14:41:03 machine # [   98.774777] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[2919]: ✓ Reconciled SpamDnsblServer (0 objects)
+14:41:03 machine # [   98.789661] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[2919]: ✓ Reconciled Tracer (1 object)
+14:41:03 machine # [   98.804983] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[2919]: ✓ Upserted WebHook (1 object)
+14:41:18 machine # [  113.878920] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[2919]: ✓ Created Action (1 object)
+14:41:18 machine # [  113.884390] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[2919]: Done: 12 updated, 1 created
+14:41:19 machine # [  113.984285] systemd[1]: Stopping Stalwart Server...
+14:41:20 machine # [  115.041885] systemd[1]: stalwart.service: Deactivated successfully.
+14:41:20 machine # [  115.050629] systemd[1]: Stopped Stalwart Server.
+14:41:20 machine # [  115.054792] systemd[1]: stalwart.service: Consumed 969ms CPU time over 33.365s wall clock time, 134.6M memory peak, 1M written to disk, 9.6K incoming IP traffic, 224.8K outgoing IP traffic.
+14:41:20 machine # [  115.084977] systemd[1]: Starting Stalwart Server...
+14:41:20 machine # [  115.301688] systemd[1]: Started Stalwart Server.
+14:41:20 machine # [  115.517228] stalwart[2944]: ⚠️  STALWART_RECOVERY_ADMIN is set outside recovery mode: this account has full administrator access and bypasses two-factor authentication. Unset it once it is no longer needed.
+14:41:36 machine # [  131.044652] systemd[1]: Finished Stalwart Configuration Provisioning.
+14:41:36 machine # [  131.303532] nixos[2070]: finished switching to system configuration /nix/store/crih1zzslzg1ihdaspqbm8hbjn2agd2z-nixos-system-machine-test
+14:41:36 machine # Checking switch inhibitors... done
+14:41:36 machine # stopping the following units: stalwart-provision.service, stalwart.service
+14:41:36 machine # starting the following units: stalwart-provision.service, stalwart.service
+14:41:36 [133.91s] machine: (finished: must succeed: sh -c '/run/current-system/specialisation/next-train/bin/switch-to-configuration switch > /tmp/switch.log 2>&1; rc=$?; cat /tmp/switch.log >&2; exit $rc', in 54.59 seconds)
+14:41:36 [133.91s] machine: waiting for unit stalwart.service
+14:41:36 [133.95s] machine: (finished: waiting for unit stalwart.service, in 0.03 seconds)
+14:41:36 [133.95s] machine: waiting for unit stalwart-provision.service
+14:41:36 [133.98s] machine: (finished: waiting for unit stalwart-provision.service, in 0.03 seconds)
+14:41:36 [133.98s] machine: waiting for TCP port 25 on localhost
+14:41:36 [134.02s] machine: (finished: waiting for TCP port 25 on localhost, in 0.03 seconds)
+14:41:36 [134.02s] machine: waiting for TCP port 587 on localhost
+14:41:36 [134.05s] machine: (finished: waiting for TCP port 587 on localhost, in 0.03 seconds)
+14:41:36 [134.05s] machine: waiting for TCP port 993 on localhost
+14:41:36 [134.07s] machine: (finished: waiting for TCP port 993 on localhost, in 0.02 seconds)
+14:41:36 [134.07s] machine: waiting for TCP port 8080 on localhost
+14:41:36 [134.10s] machine: (finished: waiting for TCP port 8080 on localhost, in 0.02 seconds)
+14:41:36 [134.10s] machine: must succeed: test "$(systemctl show -p Result --value stalwart-provision.service)" = success
+14:41:36 [134.12s] machine: (finished: must succeed: test "$(systemctl show -p Result --value stalwart-provision.service)" = success, in 0.02 seconds)
+14:41:36 [134.12s] machine: must succeed: /nix/store/yzfrm75ix9qxzjxjbk8837d3dcdp0mph-stalwart-1.4.0/bin/stalwart --version > /tmp/server-version-after.dump
+14:41:36 [134.17s] machine: (finished: must succeed: /nix/store/yzfrm75ix9qxzjxjbk8837d3dcdp0mph-stalwart-1.4.0/bin/stalwart --version > /tmp/server-version-after.dump, in 0.05 seconds)
+14:41:36 [134.17s] machine: must succeed: sh -c 'pid=$(systemctl show -p MainPID --value stalwart.service); readlink "/proc/$pid/exe" > /tmp/running-exe-after.dump'
+14:41:36 [134.23s] machine: (finished: must succeed: sh -c 'pid=$(systemctl show -p MainPID --value stalwart.service); readlink "/proc/$pid/exe" > /tmp/running-exe-after.dump', in 0.06 seconds)
+14:41:36 [134.23s] machine: must succeed: stat -c %i /var/lib/stalwart > /tmp/store-inode-after.dump
+14:41:36 [134.26s] machine: (finished: must succeed: stat -c %i /var/lib/stalwart > /tmp/store-inode-after.dump, in 0.03 seconds)
+14:41:36 [134.26s] machine: must succeed: cat /tmp/server-version-after.dump /tmp/running-exe-after.dump /tmp/store-inode-before.dump /tmp/store-inode-after.dump >&2
+14:41:36 machine # 1.4.0
+14:41:36 machine # /nix/store/yzfrm75ix9qxzjxjbk8837d3dcdp0mph-stalwart-1.4.0/bin/stalwart
+14:41:36 machine # 182
+14:41:36 machine # 182
+14:41:36 [134.29s] machine: (finished: must succeed: cat /tmp/server-version-after.dump /tmp/running-exe-after.dump /tmp/store-inode-before.dump /tmp/store-inode-after.dump >&2, in 0.03 seconds)
+14:41:36 [134.29s] machine: must succeed: grep -qx '1.4.0' /tmp/server-version-after.dump
+14:41:36 [134.32s] machine: (finished: must succeed: grep -qx '1.4.0' /tmp/server-version-after.dump, in 0.04 seconds)
+14:41:36 [134.32s] machine: must succeed: grep -qF '/nix/store/yzfrm75ix9qxzjxjbk8837d3dcdp0mph-stalwart-1.4.0/bin/stalwart' /tmp/running-exe-after.dump
+14:41:36 [134.35s] machine: (finished: must succeed: grep -qF '/nix/store/yzfrm75ix9qxzjxjbk8837d3dcdp0mph-stalwart-1.4.0/bin/stalwart' /tmp/running-exe-after.dump, in 0.03 seconds)
+14:41:36 [134.35s] machine: must succeed: test -f /var/lib/stalwart/same-store-marker
+14:41:36 [134.37s] machine: (finished: must succeed: test -f /var/lib/stalwart/same-store-marker, in 0.02 seconds)
+14:41:36 [134.37s] machine: must succeed: cmp /tmp/store-inode-before.dump /tmp/store-inode-after.dump
+14:41:36 [134.39s] machine: (finished: must succeed: cmp /tmp/store-inode-before.dump /tmp/store-inode-after.dump, in 0.02 seconds)
+14:41:36 [134.39s] (finished: subtest: switch: the next train's generation switches in place, in 55.08 seconds)
+14:41:36 [134.39s] subtest: after the switch: the account and the stored mail survive
+14:41:36 [134.39s] machine: must succeed: imap-wait user1@upgrade.test 'testpass-upgrade-4bQw' upgrade-inplace-needle-9c2e
+14:41:37 [134.74s] machine: (finished: must succeed: imap-wait user1@upgrade.test 'testpass-upgrade-4bQw' upgrade-inplace-needle-9c2e, in 0.35 seconds)
+14:41:37 [134.74s] (finished: subtest: after the switch: the account and the stored mail survive, in 0.35 seconds)
+14:41:37 [134.74s] subtest: roles: what train N-1 left its default roles
+14:41:37 [134.74s] machine: must succeed: sh -c 'PW=$(cat /etc/test-admin-secret); /nix/store/5glskvqsnd7w18nraa1hk8vcawmyqayx-stalwart-cli-2.0.1/bin/stalwart-cli --url http://127.0.0.1:8080 --user admin --password "$PW" query Role --json --fields description,enabledPermissions > /tmp/role-perms-before.dump 2>&1'
+14:41:37 [134.79s] machine: (finished: must succeed: sh -c 'PW=$(cat /etc/test-admin-secret); /nix/store/5glskvqsnd7w18nraa1hk8vcawmyqayx-stalwart-cli-2.0.1/bin/stalwart-cli --url http://127.0.0.1:8080 --user admin --password "$PW" query Role --json --fields description,enabledPermissions > /tmp/role-perms-before.dump 2>&1', in 0.06 seconds)
+14:41:37 [134.79s] machine: must succeed: cat /tmp/role-perms-before.dump >&2
+14:41:37 [role dump line: role-permissions-before.jsonl, System Administrator, 437 permissions]
+14:41:37 [role dump line: role-permissions-before.jsonl, Group, 241 permissions]
+14:41:37 [role dump line: role-permissions-before.jsonl, User, 263 permissions]
+14:41:37 [135.35s] machine: (finished: must succeed: cat /tmp/role-perms-before.dump >&2, in 0.55 seconds)
+14:41:37 [135.35s] machine: must succeed: grep -q 'System Administrator' /tmp/role-perms-before.dump
+14:41:37 [135.37s] machine: (finished: must succeed: grep -q 'System Administrator' /tmp/role-perms-before.dump, in 0.02 seconds)
+14:41:37 [135.37s] machine: must succeed: ! grep -q sysCalendarLinkGet /tmp/role-perms-before.dump
+14:41:37 [135.39s] machine: (finished: must succeed: ! grep -q sysCalendarLinkGet /tmp/role-perms-before.dump, in 0.02 seconds)
+14:41:37 [135.39s] machine: must succeed: ! grep -q calendarLinkPublish /tmp/role-perms-before.dump
+14:41:37 [135.41s] machine: (finished: must succeed: ! grep -q calendarLinkPublish /tmp/role-perms-before.dump, in 0.02 seconds)
+14:41:37 [135.41s] (finished: subtest: roles: what train N-1 left its default roles, in 0.68 seconds)
+14:41:37 [135.41s] subtest: post-upgrade one-shot: STALWART_UPDATE_ROLE_PERMISSIONS adds the 1.4.0 permissions
+14:41:37 [135.41s] machine: must succeed: mkdir -p /run/systemd/system/stalwart.service.d
+14:41:37 [135.44s] machine: (finished: must succeed: mkdir -p /run/systemd/system/stalwart.service.d, in 0.03 seconds)
+14:41:37 [135.44s] machine: must succeed: sh -c 'echo "[Service]"; echo "Environment=STALWART_UPDATE_ROLE_PERMISSIONS=true"' > /run/systemd/system/stalwart.service.d/90-update-role-permissions.conf
+14:41:37 [135.46s] machine: (finished: must succeed: sh -c 'echo "[Service]"; echo "Environment=STALWART_UPDATE_ROLE_PERMISSIONS=true"' > /run/systemd/system/stalwart.service.d/90-update-role-permissions.conf, in 0.02 seconds)
+14:41:37 [135.46s] machine: must succeed: systemctl daemon-reload && systemctl restart stalwart.service
+14:41:38 machine # [  133.458560] systemd[1]: Stopping Stalwart Server...
+14:41:39 machine # [  134.478522] systemd[1]: stalwart.service: Deactivated successfully.
+14:41:39 machine # [  134.483149] systemd[1]: Stopped Stalwart Server.
+14:41:39 machine # [  134.490906] systemd[1]: stalwart.service: Consumed 620ms CPU time over 19.393s wall clock time, 80.2M memory peak, 680K written to disk, 5K incoming IP traffic, 38.4K outgoing IP traffic.
+14:41:39 machine # [  134.506429] systemd[1]: Starting Stalwart Server...
+14:41:39 machine # [  134.603300] systemd[1]: Started Stalwart Server.
+14:41:39 [137.19s] machine: (finished: must succeed: systemctl daemon-reload && systemctl restart stalwart.service, in 1.73 seconds)
+14:41:39 [137.19s] machine: waiting for TCP port 8080 on localhost
+14:41:39 machine # [  134.699316] stalwart[3641]: ⚠️  STALWART_RECOVERY_ADMIN is set outside recovery mode: this account has full administrator access and bypasses two-factor authentication. Unset it once it is no longer needed.
+14:41:55 [153.32s] machine: (finished: waiting for TCP port 8080 on localhost, in 16.13 seconds)
+14:41:55 [153.32s] machine: waiting for TCP port 993 on localhost
+14:41:55 [153.35s] machine: (finished: waiting for TCP port 993 on localhost, in 0.03 seconds)
+14:41:55 [153.35s] machine: must succeed: sh -c 'PW=$(cat /etc/test-admin-secret); /nix/store/5glskvqsnd7w18nraa1hk8vcawmyqayx-stalwart-cli-2.0.1/bin/stalwart-cli --url http://127.0.0.1:8080 --user admin --password "$PW" query Role --json --fields description,enabledPermissions > /tmp/role-perms-after.dump 2>&1'
+14:41:55 [153.40s] machine: (finished: must succeed: sh -c 'PW=$(cat /etc/test-admin-secret); /nix/store/5glskvqsnd7w18nraa1hk8vcawmyqayx-stalwart-cli-2.0.1/bin/stalwart-cli --url http://127.0.0.1:8080 --user admin --password "$PW" query Role --json --fields description,enabledPermissions > /tmp/role-perms-after.dump 2>&1', in 0.05 seconds)
+14:41:55 [153.40s] machine: must succeed: rm /run/systemd/system/stalwart.service.d/90-update-role-permissions.conf
+14:41:55 [153.42s] machine: (finished: must succeed: rm /run/systemd/system/stalwart.service.d/90-update-role-permissions.conf, in 0.02 seconds)
+14:41:55 [153.42s] machine: must succeed: systemctl daemon-reload
+14:41:56 [153.86s] machine: (finished: must succeed: systemctl daemon-reload, in 0.45 seconds)
+14:41:56 [153.86s] machine: must succeed: cat /tmp/role-perms-after.dump >&2
+14:41:56 [role dump line: role-permissions-after.jsonl, System Administrator, 480 permissions]
+14:41:56 [role dump line: role-permissions-after.jsonl, Group, 276 permissions]
+14:41:56 [role dump line: role-permissions-after.jsonl, User, 298 permissions]
+14:41:56 [154.50s] machine: (finished: must succeed: cat /tmp/role-perms-after.dump >&2, in 0.64 seconds)
+14:41:56 [154.50s] machine: must succeed: grep -q sysCalendarLinkGet /tmp/role-perms-after.dump
+14:41:57 [154.52s] machine: (finished: must succeed: grep -q sysCalendarLinkGet /tmp/role-perms-after.dump, in 0.02 seconds)
+14:41:57 [154.52s] machine: must succeed: grep -q calendarLinkPublish /tmp/role-perms-after.dump
+14:41:57 [154.54s] machine: (finished: must succeed: grep -q calendarLinkPublish /tmp/role-perms-after.dump, in 0.02 seconds)
+14:41:57 [154.54s] (finished: subtest: post-upgrade one-shot: STALWART_UPDATE_ROLE_PERMISSIONS adds the 1.4.0 permissions, in 19.13 seconds)
+14:41:57 [154.54s] subtest: post-upgrade: the declarative plan still applies
+14:41:57 [154.54s] machine: must succeed: systemctl restart stalwart-provision.service
+14:41:57 machine # [  151.980551] systemd[1]: stalwart-provision.service: Deactivated successfully.
+14:41:57 machine # [  151.983745] systemd[1]: Stopped Stalwart Configuration Provisioning.
+14:41:57 machine # [  151.986474] systemd[1]: stalwart-provision.service: Consumed 2.807s CPU time over 1min 10.166s wall clock time, 7.9M memory peak, 1.1M written to disk.
+14:41:57 machine # [  151.990953] systemd[1]: Stopping Stalwart Configuration Provisioning...
+14:41:57 machine # [  151.994783] systemd[1]: Starting Stalwart Configuration Provisioning...
+14:41:57 machine # [  152.051257] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[4208]: stalwart-provision: management API answering at http://127.0.0.1:8080 (configured: http://127.0.0.1:8080)
+14:41:57 machine # [  152.079594] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[4212]: Plan: 3 updates, 1 create, 2 upserts, 4 reconciles (10 objects)
+14:41:57 machine # [  152.086209] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[4212]: ✓ Updated DnsResolver (1 object)
+14:41:57 machine # [  152.091550] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[4212]: ✓ Updated SpamPyzor (1 object)
+14:41:57 machine # [  152.098492] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[4212]: ✓ Upserted Domain (1 object)
+14:41:57 machine # [  152.102753] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[4212]: ✓ Updated SystemSettings (1 object)
+14:41:57 machine # [  152.169632] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[4212]: ✓ Reconciled Account (1 object)
+14:41:57 machine # [  152.177541] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[4212]: ✓ Reconciled NetworkListener (5 objects)
+14:41:57 machine # [  152.182974] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[4212]: ✓ Reconciled SpamDnsblServer (0 objects)
+14:41:57 machine # [  152.189674] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[4212]: ✓ Reconciled Tracer (1 object)
+14:41:57 machine # [  152.196517] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[4212]: ✓ Upserted WebHook (1 object)
+14:42:12 machine # [  167.236718] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[4212]: ✓ Created Action (1 object)
+14:42:12 machine # [  167.240693] y79ckcf8pz3xfcxcllx2p24bj6f8yqgf-stalwart-provision-apply[4212]: Done: 12 updated, 1 created
+14:42:12 machine # [  167.279203] systemd[1]: Stopping Stalwart Server...
+14:42:13 machine # [  168.297402] systemd[1]: stalwart.service: Deactivated successfully.
+14:42:13 machine # [  168.300705] systemd[1]: Stopped Stalwart Server.
+14:42:13 machine # [  168.303324] systemd[1]: stalwart.service: Consumed 494ms CPU time over 33.793s wall clock time, 83.5M memory peak, 912K written to disk, 10.7K incoming IP traffic, 57.9K outgoing IP traffic.
+14:42:13 machine # [  168.316736] systemd[1]: Starting Stalwart Server...
+14:42:13 machine # [  168.416174] systemd[1]: Started Stalwart Server.
+14:42:13 machine # [  168.509747] stalwart[4233]: ⚠️  STALWART_RECOVERY_ADMIN is set outside recovery mode: this account has full administrator access and bypasses two-factor authentication. Unset it once it is no longer needed.
+14:42:28 machine # [  183.843609] systemd[1]: Finished Stalwart Configuration Provisioning.
+14:42:28 [186.43s] machine: (finished: must succeed: systemctl restart stalwart-provision.service, in 31.89 seconds)
+14:42:28 [186.43s] machine: waiting for TCP port 8080 on localhost
+14:42:28 [186.46s] machine: (finished: waiting for TCP port 8080 on localhost, in 0.03 seconds)
+14:42:28 [186.46s] machine: waiting for TCP port 993 on localhost
+14:42:28 [186.49s] machine: (finished: waiting for TCP port 993 on localhost, in 0.04 seconds)
+14:42:28 [186.49s] machine: must succeed: test "$(systemctl show -p Result --value stalwart-provision.service)" = success
+14:42:29 [186.52s] machine: (finished: must succeed: test "$(systemctl show -p Result --value stalwart-provision.service)" = success, in 0.03 seconds)
+14:42:29 [186.52s] machine: must succeed: imap-wait user1@upgrade.test 'testpass-upgrade-4bQw' upgrade-inplace-needle-9c2e
+14:42:29 [186.69s] machine: (finished: must succeed: imap-wait user1@upgrade.test 'testpass-upgrade-4bQw' upgrade-inplace-needle-9c2e, in 0.17 seconds)
+14:42:29 [186.69s] (finished: subtest: post-upgrade: the declarative plan still applies, in 32.15 seconds)
