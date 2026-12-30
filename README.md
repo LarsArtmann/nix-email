@@ -63,6 +63,14 @@ host: [SystemNix integration](#systemnix-integration).
 > refused the restored package cache as unsigned (`2507bac`;
 > CHANGELOG "Changed").
 >
+> **Verified 2026-12-30, in place:** a store written by the pin's 1.2.4
+> opens in 1.4.0 without a migration tool. `stalwart-upgrade-e2e` boots
+> one VM on the previous line and switches it to the vendored one
+> (`switch-to-configuration switch` on a specialisation of the booted
+> system); the password, a stored mail, a fresh plan apply and the
+> role-permission one-shot are proven on the same store (ledger "Stalwart
+> 1.x", item f). Green locally on its first VM run.
+>
 > **Verified 2026-12-28** on the new train and the new pin
 > (`23bf3288`): by `nix eval` the pin ships `stalwart_1` **1.2.4** +
 > webui **2.2.0** + spam-filter **3.0.5** (no NixOS module),
@@ -100,8 +108,10 @@ host: [SystemNix integration](#systemnix-integration).
 > the 1.4.0 role-permission one-shot -
 > `docs/probes/2026-12-28-migrate-1x-rehearsal-1.4.0/`. NOT
 > re-verified: a 1.2.x store opened by 1.4.0 in place (no such store
-> exists on this host; the demo disk was virgin), the migration-path
-> sweep of 2026-11-02, the Hetzner port-block policy (2026-09-14), and
+> exists on this host; the demo disk was virgin - proven in a VM on
+> 2026-12-30, `stalwart-upgrade-e2e`, the paragraph above), the
+> migration-path sweep of 2026-11-02, the Hetzner port-block policy
+> (2026-09-14), and
 > the flake check in origin CI (the paragraph below: run `52408858921`
 > on `5277613` did not finish it), and the origin's formatting step
 > (run `52515150406` on `2d556b5`, red on one unformatted TODO row; the
@@ -657,6 +667,26 @@ and nothing else:
   role-permission one-shot on the migrated store that day and proves
   the 1.4.0 calendar-link one-shot since 2026-12-28 (ledger "Stalwart
   1.x").
+- `stalwart-upgrade-e2e`: ONE-node VM - the IN-PLACE 1.x upgrade
+  rehearsal (added 2026-12-30): the VM boots the PREVIOUS server line
+  (the pin's `stalwart_1`, 1.2.4 at `23bf3288`), stores a needle mail,
+  then switches to the vendored train (1.4.0) with
+  `switch-to-configuration switch` on a SPECIALISATION of the booted
+  system (the idiom of nixos/tests/activation; a foreign-toplevel
+  switch wedges the driver, the 2026-10-17 lesson), and the new binary
+  opens the SAME store. Proven: the running binary is 1.2.4 before and
+  1.4.0 after (`/proc/<pid>/exe` dumps), the store directory keeps its
+  inode, the password and the stored mail survive over IMAP, the
+  switch re-runs the changed plan on the upgraded store (12 updated, 1
+  created) and a further apply stays green. The one-shot is proven on
+  an in-place-upgraded store: without it the roles keep their 1.2.4
+  permissions (`System Administrator` 437, `Group` 241, `User` 263, no
+  calendar-link permission); ONE restart with
+  `STALWART_UPDATE_ROLE_PERMISSIONS=true` brings them to 480 / 276 /
+  298, the counts a migrated store ends with. The test refuses to
+  evaluate once the pin's line is not the older one (name the previous
+  train explicitly then). GREEN locally on its first VM run (148 s of
+  test time).
 
 ## Module: `services.mail-server`
 
@@ -1652,7 +1682,15 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   `sysCalendarLink{Get,Query,Create,Update,Destroy}`), `Group` 270 ->
   276 and `User` 292 -> 298 (those five and `calendarLinkPublish`),
   `Tenant Administrator` 53 unchanged, nothing removed; transcript
-  `docs/probes/2026-12-28-migrate-1x-rehearsal-1.4.0/`). (g) **Since
+  `docs/probes/2026-12-28-migrate-1x-rehearsal-1.4.0/`). Proven as well
+  on a store opened IN PLACE (2026-12-30, `tests/stalwart-upgrade-e2e`:
+  the pin's 1.2.4 writes the store, the vendored 1.4.0 opens it after a
+  `switch-to-configuration switch`): without the one-shot the roles keep
+  their 1.2.4 permissions - `System Administrator` 437, `Group` 241,
+  `User` 263, none of the calendar-link set - and ONE restart with the
+  variable set brings them to 480 / 276 / 298, the counts the migrated
+  store ends with; the password, a stored mail and a fresh plan apply
+  survive the switch. (g) **Since
   1.3.1 unauthenticated mail without a `From` header and without a
   DMARC author domain is refused at DATA**: `550 5.7.1 Missing author
   address in From header.` (`crates/smtp/src/inbound/data.rs` at

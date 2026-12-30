@@ -278,7 +278,17 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   queued reply is `250 2.0.0 Message queued with id <hex>.` with NO
   brackets around the id (the ledger's `<hex>` is a placeholder), and
   the number it spells equals the webhook event's `data.queueId`
-  (VM-pinned in `tests/mail-facts-e2e.nix`).
+  (VM-pinned in `tests/mail-facts-e2e.nix`); (f) an in-VM generation
+  switch works through a SPECIALISATION of the booted system
+  (`specialisation.<name>.configuration`, then
+  `/run/current-system/specialisation/<name>/bin/switch-to-configuration
+  switch`): it inherits the test instrumentation and only units whose
+  definition changed restart; a foreign eval-config toplevel stops
+  `backdoor.service` and wedges the driver (2026-10-17).
+  `tests/stalwart-upgrade-e2e.nix` is the working shape (the in-place
+  1.x upgrade drill). Its first cut was refused by the plan validator
+  in 25 s without a VM: a Password credential's `secret` is a string,
+  never a list.
 - Reload-action egress: an Oidc Directory in a provision plan turns the
   trailing reload into a NETWORK fetch - no Oidc objects in nix-sandbox
   VM tests (stub pattern: CONTRIBUTING "VM debug loops").

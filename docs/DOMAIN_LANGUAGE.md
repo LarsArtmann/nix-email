@@ -252,6 +252,14 @@ runs the service on a host - never the service's code.
   upserts WITHOUT Account matchOn. A known, accepted divergence from
   the wrapper's `match = ["name"]` plans (both work; do not "fix"
   either toward the other - README ledger).
+- **In-place upgrade** - the next server train opening the previous
+  train's store directly, with no migration tool (a 1.x-to-1.x move;
+  0.15 -> 0.16 and 0.16 -> 1.x are migrations). Proven per server
+  advance by the **upgrade rehearsal**, `stalwart-upgrade-e2e`: one VM
+  boots the previous line, then switches to the next through a
+  specialisation of its own system, the way a host deploys. A store
+  created before 1.4.0 needs the one-shot restart afterwards (the
+  README ledger).
 
 ## Anti-Language (words this repo deliberately does NOT use)
 

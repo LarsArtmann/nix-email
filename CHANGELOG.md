@@ -9,6 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `stalwart-upgrade-e2e` check (2026-12-30): the in-place 1.x upgrade
+  rehearsal, one VM. It boots the previous server line (the pin's
+  `stalwart_1`, 1.2.4), stores a needle mail, then switches to the
+  vendored train with `switch-to-configuration switch` on a
+  specialisation of the booted system (the 2026-10-17 lesson: a
+  foreign toplevel stops `backdoor.service` and wedges the driver).
+  Proven on the first run: the 1.4.0 binary opens the store 1.2.4
+  wrote (the store directory keeps its inode); the password and the
+  stored mail survive over IMAP; the switch re-runs the changed plan
+  (12 updated, 1 created) and a further apply stays green; without the
+  role one-shot the roles keep their 1.2.4 permissions (`System
+  Administrator` 437, `Group` 241, `User` 263) and ONE restart with
+  `STALWART_UPDATE_ROLE_PERMISSIONS=true` brings them to 480 / 276 /
+  298, the counts a migrated store ends with. The test refuses to
+  evaluate once the pin's line is not the older one. The IMAP
+  wait-probe it needed is one canonical copy in tests/common.nix
+  since this change (`imapWait`); the migration rehearsal's
+  derivation is byte-identical before and after the move.
 - `services.mail-facts` gains two optional settings, and the receiver's
   invocation contract four optional names (2026-12-30). `apiKeyFile`
   loads the Query API's bearer token as the systemd credential `api-key`
