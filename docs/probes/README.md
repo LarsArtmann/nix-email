@@ -28,6 +28,9 @@ is a finding, not a convention.
 | `2026-12-14-demo-smoke-1.2.4/`           | 2026-12-14 | 1.2.4   | The human-facing contract re-taken on the advanced vendor train (CardDAV dialect unchanged, 41 series)                                                  |
 | `2026-12-14-migrate-1x-rehearsal-1.2.4/` | 2026-12-14 | 1.2.4   | The migration rehearsal with stalwart-migrate 1.1.0: tool and server pairing, role-permission one-shot on a migrated store                              |
 | `2026-12-21-mail-facts/`                 | 2026-12-21 | 1.2.4   | What a message reports about itself: four submission replies, signed webhook batches, the queue read, the sender check, one queue id in three spellings |
+| `2026-12-28-demo-smoke-1.4.0/`           | 2026-12-28 | 1.4.0   | The human-facing contract on the advanced vendor train: demo smoke, CardDAV suite, telemetry series, JMAP session shape                                 |
+| `2026-12-28-migrate-1x-rehearsal-1.4.0/` | 2026-12-28 | 1.4.0   | The migration rehearsal with stalwart-migrate 1.2.0 on a 1.4.0 server, role-permission one-shot included                                                |
+| `2026-12-30-ci-interrupted-apply/`       | 2026-12-30 | 1.4.0   | A provision apply killed mid-flight on CI: the next apply converged once and failed once (a race the test no longer has)                                |
 
 Adding a row here is cheap; a transcript whose verdict lives only in a
 status report is one archive move away from being unfindable.
