@@ -69,7 +69,8 @@ host: [SystemNix integration](#systemnix-integration).
 > (`switch-to-configuration switch` on a specialisation of the booted
 > system); the password, a stored mail, a fresh plan apply and the
 > role-permission one-shot are proven on the same store (ledger "Stalwart
-> 1.x", item f). Green locally on its first VM run.
+> 1.x", item f). Green on its first VM run, locally and on origin CI
+> (run `52771552709`).
 >
 > **Verified 2026-12-28** on the new train and the new pin
 > (`23bf3288`): by `nix eval` the pin ships `stalwart_1` **1.2.4** +
@@ -685,8 +686,9 @@ and nothing else:
   `STALWART_UPDATE_ROLE_PERMISSIONS=true` brings them to 480 / 276 /
   298, the counts a migrated store ends with. The test refuses to
   evaluate once the pin's line is not the older one (name the previous
-  train explicitly then). GREEN locally on its first VM run (148 s of
-  test time).
+  train explicitly then). GREEN on its first VM run, locally (148 s of
+  test time) and on origin CI (run `52771552709`, 187 s; transcript
+  `docs/probes/2026-12-30-inplace-upgrade-1.2.4-to-1.4.0/`).
 
 ## Module: `services.mail-server`
 
@@ -1690,7 +1692,8 @@ gate is missing - but treat aarch64 as untested until someone runs it.
   `User` 263, none of the calendar-link set - and ONE restart with the
   variable set brings them to 480 / 276 / 298, the counts the migrated
   store ends with; the password, a stored mail and a fresh plan apply
-  survive the switch. (g) **Since
+  survive the switch; transcript
+  `docs/probes/2026-12-30-inplace-upgrade-1.2.4-to-1.4.0/`). (g) **Since
   1.3.1 unauthenticated mail without a `From` header and without a
   DMARC author domain is refused at DATA**: `550 5.7.1 Missing author
   address in From header.` (`crates/smtp/src/inbound/data.rs` at

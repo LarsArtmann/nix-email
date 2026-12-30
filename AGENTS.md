@@ -259,7 +259,11 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   `0240496`: that run was cancelled (its one green check was
   Dependabot). And one unformatted file stops the run at the formatting
   step (run 51838741271, a status report): run `nix fmt -- .` before
-  the daemon can commit anything.
+  the daemon can commit anything. A NEW file as much as an edit: within
+  three minutes of its creation the daemon committed a new test file
+  on its own, twice (`aaed5b3`, `118551c`, 2026-12-30). Write the
+  commit message first, then create the file and commit it in the very
+  next call (or create it inside the same shell command).
 - Eval-check and VM-test traps met on 2026-12-23 (the receiver module):
   (a) `attrs ? name` with a VARIABLE tests the literal attribute called
   `name` - a dynamic key needs `builtins.hasAttr name attrs` (a whole
