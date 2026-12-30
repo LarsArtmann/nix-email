@@ -9,6 +9,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `services.mail-facts` gains two optional settings, and the receiver's
+  invocation contract four optional names (2026-12-30). `apiKeyFile`
+  loads the Query API's bearer token as the systemd credential `api-key`
+  and sets `MAIL_FACTS_API_KEY_FILE` (the service's ADR 0003: `/v1` then
+  requires that token; unset, the name is not set and `/v1` stays open,
+  safe only on the loopback). `stalwart.enable` lets the service's
+  self-checks (the counter check and the reconciler) read this server's
+  management API with the admin account's Basic credentials:
+  `MAIL_FACTS_STALWART_URL` (default `http://` plus
+  `services.mail-server.httpBind`), `MAIL_FACTS_STALWART_USER` (default
+  `services.mail-server.admin.username`) and
+  `MAIL_FACTS_STALWART_PASSWORD_FILE` (credential `stalwart-password`,
+  the unit's own copy of the admin password: the server's copy is
+  private to the stalwart unit). Enabling it switches
+  `services.mail-server.metrics.enable` on by default (the server serves
+  the counters only there); Stalwart access without a password file, or
+  with that option forced to `false`, is an eval error. The five
+  always-set names, the hardening set and the VM stub are unchanged.
+  Pinned by `tests/mail-facts-eval.nix` (the exact name count per
+  configuration, both new refusals). README: "Module:
+  `services.mail-facts`".
 - `services.mail-server.deliveryTracking.webhook` (2026-12-23, plan
   tasks T05 and T06 of the honest e-mail tracking plan): the wrapper
   always renders the server's `WebHook` tracer beside the Journal tracer,

@@ -589,15 +589,19 @@ and nothing else:
   (`services.mail-facts`): inert by default (no unit, no user, no
   tmpfiles rule, the tracer off); enabled with a consumer-supplied
   package, the unit runs `mail-facts serve` with the contract's five
-  environment names, loads the key as a systemd credential, runs as its
-  own system user over a tmpfiles state directory, under the
-  dmarc-monitor hardening set (a dropped attribute is named); the
-  server's webhook tracer follows (same port, same key, in the options
-  and in the rendered WebHook object); five refusals fire at eval (no
-  package, no key file, no mail server, a split port, a 0.16 server);
-  and nothing in
-  this flake fetches the private repository (no input, no URL, in the
-  files that wire one; nothing in `flake.lock`). Arch-independent.
+  always-set environment names and no optional one, loads the key as a
+  systemd credential, runs as its own system user over a tmpfiles state
+  directory, under the dmarc-monitor hardening set (a dropped attribute
+  is named); the optional names join only when configured (the API key
+  file adds a sixth name and its credential; Stalwart access adds the
+  last three, the password credential and the metrics listener, which
+  stays off without it); the server's webhook tracer follows (same port,
+  same key, in the options and in the rendered WebHook object); seven
+  refusals fire at eval (no package, no key file, no mail server, a
+  split port, a 0.16 server, Stalwart access without a password file or
+  with the metrics listener forced off); and nothing in this flake
+  fetches the private repository (no input, no URL, in the files that
+  wire one; nothing in `flake.lock`). Arch-independent.
 - `mail-facts-e2e`: VM - the receiver module against a STUB receiver on
   the wrapper default server (the real service is private; the stub
   mirrors the invocation contract and verifies the HMAC signature): the
@@ -1041,7 +1045,9 @@ Options: `enable` (default `false`), `package` (default `null`; enabling
 without it fails at eval and the message says why), `port` (default
 `8098`), `secretFile` (the HMAC key file, required when enabled - the
 same file the server signs with), `logLevel` (`debug`, `info`, `warn`,
-`error`; default `info`).
+`error`; default `info`), `apiKeyFile` (default `null`: the Query API's
+bearer-token file) and `stalwart` (default off: the self-checks' access
+to this server, with `url`, `user` and the required `passwordFile`).
 
 What enabling does:
 
@@ -1054,7 +1060,8 @@ What enabling does:
 - **One key file, two systemd credentials.** The stalwart unit loads it
   as `mail-server-webhook-signing-key`, the receiver as `signing-key`
   (`/run/credentials/mail-facts.service/signing-key`); the key is never
-  a store value.
+  a store value. Two more credentials join only when configured:
+  `api-key` and `stalwart-password`.
 - **A service user and one state directory.** `mail-facts.service` runs
   as the system user `mail-facts` over `/var/lib/mail-facts` - fixed,
   not an option (mount a volume there); tmpfiles creates it at boot with
@@ -1062,10 +1069,24 @@ What enabling does:
 - **An invocation contract, not flags.** The unit runs `mail-facts
   serve` and passes every setting through the environment. The names
   have one source, `modules/delivery-facts-contract.nix`, which the
-  server's tracer URL is built from as well: `MAIL_FACTS_ADDR`
+  server's tracer URL is built from as well. Always set: `MAIL_FACTS_ADDR`
   (`127.0.0.1:<port>`), `MAIL_FACTS_HOOK_PATH` (`/hooks/stalwart`),
   `MAIL_FACTS_SIGNING_KEY_FILE`, `MAIL_FACTS_STATE_DIR`,
-  `MAIL_FACTS_LOG_LEVEL`. Readiness is sd_notify (`Type = notify`).
+  `MAIL_FACTS_LOG_LEVEL`. Set only when configured:
+  `MAIL_FACTS_API_KEY_FILE` (when `apiKeyFile` is set), and
+  `MAIL_FACTS_STALWART_URL`, `MAIL_FACTS_STALWART_USER` and
+  `MAIL_FACTS_STALWART_PASSWORD_FILE` (when `stalwart.enable` is true).
+  Readiness is sd_notify (`Type = notify`).
+- **Two optional settings.** `apiKeyFile` loads the Query API's bearer
+  token as the credential `api-key`; `/v1` then requires that token,
+  while an unset file leaves `/v1` open (safe on the loopback only).
+  `stalwart.enable` lets the service's self-checks read this server's
+  management API with the admin account's Basic credentials (the counter
+  check and the reconciler); it switches
+  `services.mail-server.metrics.enable` on by default (the server serves
+  the counters only there) and needs `stalwart.passwordFile`, the
+  receiver's own copy of the admin password (the server's copy is private
+  to the stalwart unit).
 - **The dmarc-monitor hardening set.** No capabilities, private devices,
   mounts, users and tmp, `ProtectSystem = strict` with the state
   directory as the only write path, system-call and address-family

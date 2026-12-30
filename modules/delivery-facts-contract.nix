@@ -16,12 +16,21 @@
   # inbound route.
   hookPath = "/hooks/stalwart";
 
-  # The environment the receiver reads its settings from.
+  # The environment the receiver reads its settings from. The first five
+  # names are always set. The other four are set only when the module is
+  # configured for them: apiKeyFile when `services.mail-facts.apiKeyFile`
+  # points at a token file, the three stalwart names when
+  # `services.mail-facts.stalwart.enable` is true (an empty URL keeps the
+  # service's self-checks off).
   environment = {
     addr = "MAIL_FACTS_ADDR";
     hookPath = "MAIL_FACTS_HOOK_PATH";
     signingKeyFile = "MAIL_FACTS_SIGNING_KEY_FILE";
     stateDir = "MAIL_FACTS_STATE_DIR";
     logLevel = "MAIL_FACTS_LOG_LEVEL";
+    apiKeyFile = "MAIL_FACTS_API_KEY_FILE";
+    stalwartUrl = "MAIL_FACTS_STALWART_URL";
+    stalwartUser = "MAIL_FACTS_STALWART_USER";
+    stalwartPasswordFile = "MAIL_FACTS_STALWART_PASSWORD_FILE";
   };
 }
