@@ -87,8 +87,9 @@ host: [SystemNix integration](#systemnix-integration).
 > `demo-eval`, and `packages.aarch64-linux.stalwart_1` evaluates to
 > 1.4.0 (not in cache.nixos.org at the 2026-12-28 lookup, so an
 > aarch64 host builds it locally). `nix flake check` is green on the
-> train: the eleven eval-only checks, the VM battery 9/9
-> (`stalwart-e2e` and `stalwart-e2e-v1` 22 subtests each,
+> train: the eleven eval-only checks, the VM battery 9/9 (a tenth VM
+> test, `stalwart-upgrade-e2e`, joined on 2026-12-30;
+> `stalwart-e2e` and `stalwart-e2e-v1` 22 subtests each,
 > `stalwart-bind-e2e` 7, `stalwart-relay-e2e` 5, `stalwart-migrate-e2e`
 > 10, `stalwart-migrate-1x-e2e` 11, `parsedmarc-e2e` 9,
 > `deliverability-e2e` 7, `mail-facts-e2e` 6) and the text gates. The
