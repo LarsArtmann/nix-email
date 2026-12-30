@@ -55,7 +55,7 @@
     credentials = [
       {
         "@type" = "Password";
-        secret = [testPass];
+        secret = testPass;
       }
     ];
   };
