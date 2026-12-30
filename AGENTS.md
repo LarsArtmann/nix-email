@@ -243,9 +243,13 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   for three minutes and still reach the origin (2026-12-24, a README
   claim the text gates reject), so fix forward at once and never leave a
   known-red tree. A cancelled or failed step 15 is not always a test: the
-  runner has no binary cache for the vendored server and builds it from
-  source, which outruns the job's 45-minute budget (run 51632834816), and
-  one unformatted file stops the run at the formatting step (run
+  vendored server is in no public binary cache. Since 2026-12-29 it
+  travels in the package cache (ci.yml: a file binary cache in the GitHub
+  Actions cache); a cold cache compiles it ALONE before the checks (70
+  minutes, run 52601495085), while a compile INSIDE `nix flake check`
+  shut the 4-core runner down about ten minutes into the main crate
+  three times (runs 52066829996, 52601495085, 52618613233). And one
+  unformatted file stops the run at the formatting step (run
   51838741271, a status report): run `nix fmt -- .` before the daemon
   can commit anything.
 - Eval-check and VM-test traps met on 2026-12-23 (the receiver module):
