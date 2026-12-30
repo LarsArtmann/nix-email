@@ -539,6 +539,15 @@ in
       # RESTARTS stalwart after a successful apply (listener sockets do
       # not re-spawn on reload), so the mail ports flap here - re-wait
       # for them before any probe.
+      #
+      # Ports 25 and 8080 are BUILT-IN listeners: they answer while the
+      # boot-time apply is still running. Wait for that apply to finish
+      # BEFORE the restart - a restart TERMs an apply in flight, and on
+      # CI's loaded runner the second apply then died on "Account:
+      # create failed for `user1`: Primary key violation" (run
+      # 52644044904, 2026-12-30, transcript under
+      # docs/probes/2026-12-30-ci-interrupted-apply/).
+      machine.wait_for_unit("stalwart-provision.service", timeout=180)
       machine.succeed("systemctl restart stalwart-provision.service")
       machine.succeed(
           "journalctl -u stalwart-provision -b 0 -o cat > /tmp/provision.log"
