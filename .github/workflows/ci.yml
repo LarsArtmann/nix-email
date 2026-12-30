@@ -64,10 +64,12 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0 (tag -> SHA resolved 2026-12-29; latest release)
         with:
           path: /tmp/nix-email-package-cache
-          # The key follows everything that changes the packages: the lock,
-          # the flake wiring and the vendored package expressions. An older
-          # entry still restores through restore-keys; store paths are
-          # content addressed, so it only adds weight.
+          # The key follows what changes the heavy packages: the lock, the
+          # flake wiring and the vendored package expressions. The
+          # deliverability probe is a shell wrapper outside this list; when
+          # its script changes, step 2 below rebuilds it in under a second.
+          # Unchanged packages keep their store paths, so an older entry
+          # still serves them through restore-keys.
           key: packages-x86_64-linux-${{ hashFiles('flake.lock', 'flake.nix', 'default.nix', 'pkgs/**', 'flake-modules/**') }}
           restore-keys: |
             packages-x86_64-linux-
@@ -93,9 +95,18 @@ jobs:
           done
           mapfile -t paths < /tmp/top-level-paths
           if [ -d "$cache/nar" ]; then
-            if ! nix copy --from "file://$cache" --to auto "${paths[@]}"; then
-              echo "package cache incomplete; building the difference"
-            fi
+            for path in "${paths[@]}"; do
+              # root is a TRUSTED client of the daemon. `nix copy` checks
+              # signatures by default, --no-check-sigs turns that off, and
+              # the daemon drops that flag for an untrusted client: run
+              # 52664697200 restored this cache in 2 s and then rebuilt for
+              # 51 minutes on "lacks a signature by a trusted key". One
+              # package per call, so a closure this entry lacks costs its
+              # own build and not the whole import.
+              if ! sudo env PATH="$PATH" nix copy --no-check-sigs --from "file://$cache" --to auto "$path"; then
+                echo "package cache lacks a closure for $path; building it"
+              fi
+            done
           fi
           mkdir -p "$cache" /tmp/nix-email-packages
           for name in $(jq -r '.[]' /tmp/package-names.json); do
