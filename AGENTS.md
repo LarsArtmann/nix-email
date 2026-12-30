@@ -245,13 +245,21 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   known-red tree. A cancelled or failed step 15 is not always a test: the
   vendored server is in no public binary cache. Since 2026-12-29 it
   travels in the package cache (ci.yml: a file binary cache in the GitHub
-  Actions cache); a cold cache compiles it ALONE before the checks (70
-  minutes, run 52601495085), while a compile INSIDE `nix flake check`
+  Actions cache); a cold cache compiles it ALONE before the checks (64
+  minutes, run 52644044904), while a compile INSIDE `nix flake check`
   shut the 4-core runner down about ten minutes into the main crate
-  three times (runs 52066829996, 52601495085, 52618613233). And one
-  unformatted file stops the run at the formatting step (run
-  51838741271, a status report): run `nix fmt -- .` before the daemon
-  can commit anything.
+  three times (runs 52066829996, 52601495085, 52618613233). The import
+  runs as root with `--no-check-sigs`, one package per call: the
+  runner is an untrusted client, and the daemon refuses unsigned
+  input-addressed paths from one and drops that flag for it (Nix 2.35.6,
+  `src/libstore/daemon.cc`; run 52664697200 restored the cache in 2 s
+  and rebuilt for 51 minutes). A warm run is 15 min 35 s (run
+  52694993876: restore 9 s, import 24 s, flake check 14 min). The last
+  green run before 52664697200 was 47811508495 of 2026-12-07, not
+  `0240496`: that run was cancelled (its one green check was
+  Dependabot). And one unformatted file stops the run at the formatting
+  step (run 51838741271, a status report): run `nix fmt -- .` before
+  the daemon can commit anything.
 - Eval-check and VM-test traps met on 2026-12-23 (the receiver module):
   (a) `attrs ? name` with a VARIABLE tests the literal attribute called
   `name` - a dynamic key needs `builtins.hasAttr name attrs` (a whole

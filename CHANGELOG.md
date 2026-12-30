@@ -446,6 +446,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- CI runs as one job that carries its own package cache (2026-12-30,
+  `.github/workflows/ci.yml`). The four vendored packages (Stalwart
+  1.4.0, parsedmarc, stalwart-migrate, the deliverability probe) are in
+  no public binary cache, so the job builds them ALONE first, writes
+  their closures into a file binary cache inside the GitHub Actions
+  cache (key: the lock, the flake wiring and the package expressions)
+  and only then runs the fourteen fast steps and `nix flake check`
+  (a 240-minute budget, never cancelled for a newer push). The warm
+  path restores in 9 s and imports in 24 s. The import runs as root
+  with `--no-check-sigs`, one package per call: the daemon refuses
+  unsigned input-addressed paths from an untrusted client and drops
+  that flag for it, so run `52664697200` restored the cache and still
+  rebuilt for 51 minutes. Measured: a cold run compiles for 64 minutes
+  (`52644044904`), a warm run finishes the whole job in 15 min 35 s
+  (`52694993876`). The `warm-cache` job and the FlakeHub cache step
+  are gone.
+- The pre-push hook lints Python with CI's own command (2026-12-29,
+  `.githooks/pre-push`): the ruff floor (`--select E4,E7,E9,F`) over
+  the tracked Python files runs before a push once `core.hooksPath`
+  points at `.githooks` (one owner command; this clone is still
+  without it). `SECURITY.md` names the supported lines (`master` and
+  v0.5.0) and the C44 secret gap, and `.ignore` keeps the three
+  archived corridors out of every ripgrep-based tool.
 - Pin advance and vendor-train advance (2026-12-28): the nixpkgs input
   moves `c555305` -> `23bf3288` (NixOS `27.05.20261216.23bf3288`;
   SystemNix's lock has carried that rev since 2026-12-17, so the pairing
@@ -666,6 +689,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Origin CI is green again (2026-12-30): runs `52664697200` and
+  `52694993876` passed the `nix flake check` job. Twenty-five runs had
+  failed or been cancelled since `47811508495` (2026-12-07); the run
+  on `0240496` that earlier notes called the last success was
+  cancelled after 55 minutes (its one green check was Dependabot).
+- `tests/stalwart-e2e.nix` waits for the boot-time `stalwart-provision`
+  unit before it restarts it (2026-12-30, `e657e10`). Ports 25 and
+  8080 are built-in listeners and answered while the boot-time apply
+  was still running; the restart killed that apply, and the apply
+  after the kill converged on 2026-12-29 but failed on 2026-12-30 on
+  ``Account: create failed for `user1`: Primary key violation`` (run
+  `52644044904`). Transcripts and the open wrapper question:
+  `docs/probes/2026-12-30-ci-interrupted-apply/`, TODO_LIST
+  "Interrupted apply".
 - `scripts/demo-console.sh` ends with the VM runner instead of outliving
   it (2026-12-21): the runner now reads the console FIFO directly, where
   the former `cat fifo | runner` pipeline kept running while the holder

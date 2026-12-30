@@ -13,10 +13,13 @@ origin/master...HEAD` (`0 0` after the push of 20:56 CET, tip `0be7c57`);
 2026-12-21; `52601495085` is the first run on the new workflow); the
 logs of runs `52066829996`, `51838741271` and `52601495085` under
 `~/.cache/nix-email-top10/`; `git config --get core.hooksPath` (unset);
-the daemon sources named in F6. **NOT verified here:** the first green
-run (`52644044904`, in progress while this is written; section 8 carries
-the result),
-anything on aarch64, a 1.2.x store opened by 1.4.0 in place.
+the daemon sources named in F6. Added on 2026-12-30: the logs of runs
+`52644044904`, `52664697200` and `52694993876` under
+`~/.cache/nix-email-plan/`, and the Nix 2.35.6 source of the pin for the
+daemon's signature rule (section 7). **Verified on 2026-12-30:** origin
+CI is green (runs `52664697200` and `52694993876`; section 8). **NOT
+verified here:** anything on aarch64, a 1.2.x store opened by 1.4.0 in
+place, and the wrapper question of the TODO row "Interrupted apply".
 
 ## 0. State of the world (verified 2026-12-28 and 2026-12-29)
 
@@ -329,19 +332,45 @@ flowchart TD
   the push of 20:56 CET shipped them together with another session's
   status report (its own appendix records its gates). The fast gates ran
   on that exact tree first: all exit 0.
+- F1 and the "Read back CI" row counted from `0240496` (2026-12-21)
+  as the last success. `gh run view 50728753332` says that run was
+  cancelled, its `nix flake check` job too; its one green check was
+  Dependabot. The last success before `52664697200` was `47811508495`
+  on `5d6a911` (2026-12-07); twenty-five CI runs failed or were
+  cancelled in between.
+- T01's import command was wrong for the runner (found 2026-12-30).
+  `nix copy --from file://...` as the untrusted `runner` user is
+  refused by the daemon ("lacks a signature by a trusted key"), and
+  `--no-check-sigs` is dropped for untrusted clients (Nix 2.35.6,
+  `src/libstore/daemon.cc`, reproduced locally). Run `52664697200`
+  restored the cache in 2 s and rebuilt for 51 minutes. Fixed in
+  `2507bac` (root, `--no-check-sigs`, one package per call); run
+  `52694993876` imports in 24 s and builds nothing.
+- The first run of the one-job workflow (`52644044904`) failed on a
+  test race this plan did not know: `tests/stalwart-e2e.nix`
+  restarted the provision unit while the boot-time apply ran. Fixed
+  in `e657e10`; the transcript is `docs/probes/2026-12-30-ci-
+  interrupted-apply/`, the open wrapper question a TODO row.
+- The auto-commit daemon committed the docs of that transcript in
+  four heuristic commits (`421e7a5`, `21547a1`, `fe7abcc`,
+  `570b328`), and another session's feature commit (`a835c95`)
+  shipped them with the first green run.
 
 ## 8. Execution log (this session)
 
 Appended as tasks complete; the CI result is the last entry.
 
-| Task | State          | Evidence                                                                                                                                                                                                                                                                                                                                   |
-| ---- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| T01  | built, proving | commits `f04f7ba` and `0e2584d`; run `52601495085`: the warm-up job built the packages in 70 minutes and saved nothing, the check job compiled again until a runner shutdown at minute 31; run `52618613233`: the same at minute 39; run `52644044904`, the one-job workflow with the package cache, was in progress when this was written |
-| T02  | done           | the ruff leg in `.githooks/pre-push` (`0be7c57`); header and CONTRIBUTING corrected again in `b920974`; the devShell `shellHook` rejected with F6; shellcheck 0.11.0 exit 0                                                                                                                                                                |
-| T06  | done           | `8f14ba0` (the content, swept up by the daemon) and `4f21901` (the message and the table alignment)                                                                                                                                                                                                                                        |
-| T08  | done           | `bf20424`; a repo-wide search for "stalwart" lists 147 files by default and 298 with `--no-ignore`; an explicit corridor path still searches it                                                                                                                                                                                            |
-| T27  | done           | `d03056e`: six rows added, five rows corrected, one header paragraph; the three markdown gates exit 0                                                                                                                                                                                                                                      |
-| CI   | open           | run `52644044904` (the one-job workflow); its result is appended below when the run ends                                                                                                                                                                                                                                                   |
+| Task | State            | Evidence                                                                                                                                                                                                                                                                                                                |
+| ---- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| T01  | done             | commits `f04f7ba` and `0e2584d`; run `52644044904` (cold: the packages built alone in 64 min, the cache saved, 231 MB); run `52664697200` (green, but the import was refused and it rebuilt for 51 min); `2507bac` fixes the import; run `52694993876`: restore 9 s, import 24 s, nothing compiled, the job 15 min 35 s |
+| T02  | done             | the ruff leg in `.githooks/pre-push` (`0be7c57`); header and CONTRIBUTING corrected again in `b920974`; the devShell `shellHook` rejected with F6; shellcheck 0.11.0 exit 0                                                                                                                                             |
+| T06  | done             | `8f14ba0` (the content, swept up by the daemon) and `4f21901` (the message and the table alignment)                                                                                                                                                                                                                     |
+| T08  | done             | `bf20424`; a repo-wide search for "stalwart" lists 147 files by default and 298 with `--no-ignore`; an explicit corridor path still searches it                                                                                                                                                                         |
+| T27  | done             | `d03056e`: six rows added, five rows corrected, one header paragraph; the three markdown gates exit 0                                                                                                                                                                                                                   |
+| CI   | done             | green twice: `52664697200` on `a835c95` (62 min) and `52694993876` on `2507bac` (15 min 35 s); twenty-five runs failed or were cancelled since `47811508495` (2026-12-07)                                                                                                                                               |
+| T28  | done (unplanned) | `e657e10`: `tests/stalwart-e2e.nix` waits for the boot-time provision before it restarts it; green locally (473 s) and in both green runs. Found by run `52644044904`; transcript under `docs/probes/2026-12-30-ci-interrupted-apply/`                                                                                  |
+| T29  | done (unplanned) | `2507bac`: the cache import runs as root with `--no-check-sigs`, one package per call (the runner is an untrusted client of the daemon). Proven by run `52694993876`                                                                                                                                                    |
+| T30  | done (unplanned) | TODO rows: "Interrupted apply" and "Probe transcripts that two `.gitignore` rules keep out of the repository" added; the two CI rows deleted; the matrix-lanes row measured; README, CHANGELOG and AGENTS carry the facts                                                                                               |
 
 ## Appendix A: coverage proof (every open TODO row)
 
@@ -349,7 +378,7 @@ Rows are named by the leading words of their title.
 
 | Rows                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Covered by                       |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| CI binary cache; Read back CI after the next push; Fast gate before every push                                                                                                                                                                                                                                                                                                                                                                                                | T01, T02, T03                    |
+| CI binary cache; Read back CI after the next push; Fast gate before every push (the first two were deleted on 2026-12-30, done)                                                                                                                                                                                                                                                                                                                                               | T01, T02, T03                    |
 | Stale version-claim sweep; webui/server pairing (version half)                                                                                                                                                                                                                                                                                                                                                                                                                | T07                              |
 | docs-gates battery red                                                                                                                                                                                                                                                                                                                                                                                                                                                        | T16                              |
 | C54 docs-structure pack (the TODO header diary)                                                                                                                                                                                                                                                                                                                                                                                                                               | T12                              |
@@ -374,3 +403,8 @@ Rows are named by the leading words of their title.
 - T24 generated option reference.
 - T26 daemon commit subjects (repo: projects-management-automation).
 - T21 extends the E8.1 row instead of adding one.
+- Interrupted apply, and the apply right after it (added 2026-12-30
+  by the first run of the new workflow; not in this plan).
+- Probe transcripts that two `.gitignore` rules keep out of the
+  repository (found 2026-12-30 while filing the first one's
+  transcript; not in this plan).

@@ -45,6 +45,24 @@ host: [SystemNix integration](#systemnix-integration).
 > [TODO_LIST.md](TODO_LIST.md); the transcript-pinned fact set in the
 > [ledger](#verified-facts-ledger-do-not-re-derive-from-memory).
 >
+> **Verified 2026-12-30** on `a835c95` and `2507bac`: CI on the origin
+> is green again - run `52664697200` on `a835c95` (62 min: the one-job
+> workflow compiled the four vendored packages alone for 51 min, then
+> fourteen fast steps and `nix flake check` in 10 min 43 s) and run
+> `52694993876` on `2507bac` (15 min 35 s: the package cache restored
+> in 9 s and imported in 24 s, nothing compiled, `nix flake check` in
+> 14 min 18 s). The 2026-12-24 paragraph below is the record of the
+> runs that failed before; its count starts too late: the last success
+> before these two was `47811508495` on `5d6a911` (2026-12-07),
+> twenty-five runs failed or were cancelled in between, and the
+> `0240496` run was cancelled like the others (its one green check
+> was Dependabot). Two defects were found on the way and are fixed:
+> `tests/stalwart-e2e.nix` restarted the provision while the
+> boot-time apply was still running (`e657e10`,
+> `docs/probes/2026-12-30-ci-interrupted-apply/`), and the daemon
+> refused the restored package cache as unsigned (`2507bac`;
+> CHANGELOG "Changed").
+>
 > **Verified 2026-12-28** on the new train and the new pin
 > (`23bf3288`): by `nix eval` the pin ships `stalwart_1` **1.2.4** +
 > webui **2.2.0** + spam-filter **3.0.5** (no NixOS module),
@@ -84,7 +102,7 @@ host: [SystemNix integration](#systemnix-integration).
 > re-verified: a 1.2.x store opened by 1.4.0 in place (no such store
 > exists on this host; the demo disk was virgin), the migration-path
 > sweep of 2026-11-02, the Hetzner port-block policy (2026-09-14), and
-> the flake check in origin CI (the paragraph above: run `52408858921`
+> the flake check in origin CI (the paragraph below: run `52408858921`
 > on `5277613` did not finish it), and the origin's formatting step
 > (run `52515150406` on `2d556b5`, red on one unformatted TODO row; the
 > formatted tree is local).
@@ -98,15 +116,16 @@ host: [SystemNix integration](#systemnix-integration).
 > contracts pass against this tree (override input): SystemNix's
 > `nix-email-contract` and pbx-artmann's four `nix-email-contract*`
 > checks. CI on the origin is another matter: no run has succeeded since
-> `0240496` (2026-12-21) - six early failures on a probe helper (one of
+> `47811508495` (2026-12-07; the `0240496` run of 2026-12-21 was
+> cancelled too) - six early failures on a probe helper (one of
 > the six read: the ruff step; fixed 2026-12-24), one at the text gates
 > on a README claim of the same kind, one cancelled in the flake check
 > while the runner compiled the vendored server from source (it has no
 > binary cache for it), and one at the formatting step on a status
 > report. So the next push alone will not turn CI green: the cache or
-> the job budget comes first (TODO_LIST "CI binary cache for the
-> vendored server (the runner builds it from source)"; the run-by-run
-> record is the "Read back CI after the next push" row). It did not:
+> the job budget comes first (both landed; the paragraph of 2026-12-30
+> at the top of this block has the two green runs, and the two TODO
+> rows are gone). It did not:
 > the 1.4.0 train was pushed on 2026-12-29 (run `52408858921` on
 > `5277613`), fourteen steps green and the flake check cancelled at
 > its 55-minute job timeout while the runner compiled the server. An
