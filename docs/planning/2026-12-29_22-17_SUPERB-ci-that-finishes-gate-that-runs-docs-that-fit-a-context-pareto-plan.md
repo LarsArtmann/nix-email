@@ -194,7 +194,9 @@ Effort is active work; watching CI is listed apart.
 | T16.5  | Add docs-gates as a fail-open leg to the pre-push hook; commit                                                          | 10    |
 | T17.1  | One sheet with the eleven decisions of section 6                                                                        | 12    |
 | T17.2  | Each row: recommendation, cost of delay, the smallest yes                                                               | 12    |
-| T17.3  | Owner answers                                                                                                           | 30    |
+| T17.3  | Owner answers, first pass: D1 and D2, C42, C44                                                                          | 12    |
+| T17.4  | Owner answers, second pass: release, the one-shot, the all-latest cadence, branch protection                            | 12    |
+| T17.5  | Owner answers, third pass: repo settings, renovate.json, the blobs, the hook install                                    | 12    |
 | T18.1  | Design note: credential-file accounts; the webhook signing key is the pattern                                           | 12    |
 | T18.2  | Option `credentials.<name>.secretFile`: type, description, assertion                                                    | 12    |
 | T18.3  | The provision step reads the credential at apply time; the plan carries the path                                        | 12 x3 |
