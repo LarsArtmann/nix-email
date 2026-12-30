@@ -157,6 +157,11 @@
 > fast-gate row (the pusher is the auto-commit daemon, under a
 > 30-second budget), the binary-cache row (decided: the GitHub cache
 > half, no token) and the E8.1 row (the osv-scanner half).
+>
+> Last row changes 2026-12-30 (CI proof of the package cache): ADDED
+> one row (an interrupted apply and the apply right after it, seen on
+> CI runs `52601495085` and `52644044904`, transcript under
+> `docs/probes/2026-12-30-ci-interrupted-apply/`).
 
 ## Status legend
 
@@ -200,6 +205,7 @@
 | **Missing-From refusal as a VM assertion**: since Stalwart 1.3.1 unauthenticated mail without a `From` header (and without a DMARC author domain) is refused at DATA with `550 5.7.1 Missing author address in From header.` (v1.4.0 `crates/smtp/src/inbound/data.rs`); today only the demo smoke pins it (`scripts/demo-smoke.py` leg 6, transcript `docs/probes/2026-12-28-demo-smoke-1.4.0/`). Add a `must fail` subtest to `tests/stalwart-e2e.nix` and `tests/stalwart-e2e-v1.nix` (file-based transcript), and one leg proving authenticated submission is NOT refused | 🔴 `TODO` | Med | 45m | README ledger "1.2.4 -> 1.4.0 delta" (g); 2026-12-29 13-50 report e/3 |
 | **Negative proof for the one-shot assertions**: the five `grep` assertions of the post-upgrade one-shot subtest (`tests/stalwart-migrate-1x-e2e.nix`, rewritten 2026-12-28 for 1.4.0) ran green on the real transcript only; no planted mutation was run. Plant one in a scratch copy (`git archive HEAD`, swap the BEFORE and AFTER dumps of one permission) and read the red | 🔴 `TODO` | Low | 20m | tests/stalwart-migrate-1x-e2e.nix; docs/probes/2026-12-28-migrate-1x-rehearsal-1.4.0/; CONTRIBUTING mutation recipe |
 | **Signing-key edge cases as VM subtests (trailing newline, unreachable receiver, discardAfter)**: `mail-facts-e2e` proves a signed batch on loopback and a refusing receiver (401). Not pinned: (a) a key file WITH a trailing newline - the stub strips whitespace, the server's handling is unknown, and a sops-rendered file usually ends with one; (b) an unreachable receiver (connection refused) and its journal line; (c) the fate of refused events at `discardAfter` and whether the server retries (one refusal produced one `Webhook collector error` line in two minutes); (d) the `X-Signature` header's case on the wire (lowercase in the 2026-12-21 capture, not asserted). Pin before or with T09, so the service's verifier matches the server byte for byte | 🔴 `TODO` | High | S to M | `tests/mail-facts-e2e.nix`; README ledger "The receiver module"; TELEMETRY §9; 2026-12-25 status report (b) item 3 |
+| **Interrupted apply, and the apply right after it**: twice a CI run of `stalwart-e2e` restarted `stalwart-provision.service` while the boot-time apply was in flight (2026-12-29 run `52601495085`, 2026-12-30 run `52644044904`); the apply after the kill converged once (`Done: 3 destroyed, 11 updated, 11 created`, 0.7 s after the kill) and failed once (0.5 s after the kill: ``Account: create failed for `user1` (operation #8): Primary key violation (primaryKeyViolation)``, property `email`, unit exit 1). The TEST race is closed since `e657e10` (`tests/stalwart-e2e.nix` waits for the boot-time unit first). OPEN is the wrapper question, because a deploy or a reboot can land inside the same apply on a host: does a LATER apply always converge (a race between the dead client's last request and the next listing) or can the store stay half-written? Pin it with a VM subtest that kills the oneshot inside the apply and applies again twice, then decide: document it, add a retry or a short delay to the unit, or file upstream (source-verified first). One transcript each, same vendored 1.4.0 | 🔴 `TODO` | Med | 1h | `docs/probes/2026-12-30-ci-interrupted-apply/`; AGENTS.md working rules (d) |
 
 ## Low Impact (hygiene)
 

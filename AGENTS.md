@@ -261,7 +261,11 @@ parsedmarc config keys: several "obvious" keys are wrong, and ledger
   ruff-linted at build (an unused variable, F841, fails the derivation),
   so a stub-script edit must stay lint-clean; (d) wait for the boot-time
   `stalwart-provision.service` to FINISH (`wait_for_unit`), never
-  restart it - a restart TERMs the apply in flight; (e) on 1.2.4 and on
+  restart it - a restart TERMs the apply in flight, and ports 25/8080
+  answering prove nothing (built-in listeners, up before the apply
+  ends): CI hit it twice, the apply after the kill converged once and
+  failed once (`docs/probes/2026-12-30-ci-interrupted-apply/`, the
+  open TODO row "Interrupted apply"); (e) on 1.2.4 and on
   1.4.0 (VM battery 2026-12-28) the
   queued reply is `250 2.0.0 Message queued with id <hex>.` with NO
   brackets around the id (the ledger's `<hex>` is a placeholder), and
