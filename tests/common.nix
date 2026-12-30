@@ -79,6 +79,51 @@ in {
     virtualisation.qemu.options = ["-cpu" "max"];
   };
 
+  # IMAP wait-probe (login + INBOX scan for a body needle), the
+  # canonical copy (moved here 2026-12-30 from
+  # stalwart-migrate-1x-e2e when the second consumer arrived with
+  # stalwart-upgrade-e2e): a retry loop because delivery is
+  # asynchronous; TLS is self-signed by the wrapper. In the VM:
+  # `imap-wait <user> <password> <needle>` exits 0 once the needle is
+  # in a fetched INBOX message, 1 after 180 s. (stalwart-e2e keeps
+  # its own longer variant.)
+  imapWait = pkgs:
+    pkgs.writers.writePython3Bin "imap-wait" {} ''
+      import imaplib
+      import ssl
+      import sys
+      import time
+
+      user, password, needle = sys.argv[1], sys.argv[2], sys.argv[3]
+      deadline = time.time() + 180
+      ctx = ssl.create_default_context()
+      ctx.check_hostname = False
+      ctx.verify_mode = ssl.CERT_NONE
+      last_err = None
+      while time.time() < deadline:
+          try:
+              with imaplib.IMAP4_SSL("127.0.0.1", 993, ssl_context=ctx) as imap:
+                  imap.login(user, password)
+                  status, _ = imap.select("INBOX")
+                  assert status == "OK"
+                  status, data = imap.search(None, "ALL")
+                  assert status == "OK"
+                  for num in data[0].split():
+                      status, msg = imap.fetch(num, "(RFC822)")
+                      body = b"".join(
+                          p[1] for p in msg if isinstance(p, tuple)
+                      )
+                      if needle.encode() in body:
+                          print(f"needle present as {num.decode()}")
+                          sys.exit(0)
+                  last_err = "needle not in any fetched message"
+          except Exception as err:
+              last_err = repr(err)
+          time.sleep(3)
+      print(f"imap-wait failed: {last_err}", file=sys.stderr)
+      sys.exit(1)
+    '';
+
   # Real DMARC aggregate report sample (upstream parsedmarc, the same
   # artifact nixpkgs' own parsedmarc VM test uses - report_id 2940, org
   # infonacot.gob.mx, policy domain example.com). Shared by

@@ -73,44 +73,6 @@
     ];
   };
 
-  # IMAP wait-probe (login + INBOX scan for a body needle). Retry loop
-  # because delivery is asynchronous; TLS is self-signed by the wrapper.
-  imapWait = pkgs.writers.writePython3Bin "imap-wait" {} ''
-    import imaplib
-    import ssl
-    import sys
-    import time
-
-    user, password, needle = sys.argv[1], sys.argv[2], sys.argv[3]
-    deadline = time.time() + 180
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-    last_err = None
-    while time.time() < deadline:
-        try:
-            with imaplib.IMAP4_SSL("127.0.0.1", 993, ssl_context=ctx) as imap:
-                imap.login(user, password)
-                status, _ = imap.select("INBOX")
-                assert status == "OK"
-                status, data = imap.search(None, "ALL")
-                assert status == "OK"
-                for num in data[0].split():
-                    status, msg = imap.fetch(num, "(RFC822)")
-                    body = b"".join(
-                        p[1] for p in msg if isinstance(p, tuple)
-                    )
-                    if needle.encode() in body:
-                        print(f"needle present as {num.decode()}")
-                        sys.exit(0)
-                last_err = "needle not in any fetched message"
-        except Exception as err:
-            last_err = repr(err)
-        time.sleep(3)
-    print(f"imap-wait failed: {last_err}", file=sys.stderr)
-    sys.exit(1)
-  '';
-
   # The provision CLI - ABSOLUTE store path in the purge script, never
   # a bare `stalwart-cli` PATH lookup. Historically load-bearing: the
   # pin's 1.0.13 could not parse a 1.x schema (unknown variant `sieve`,
@@ -141,7 +103,7 @@
     environment.systemPackages = [
       pkgs.jq
       pkgs.swaks
-      imapWait
+      (common.imapWait pkgs)
     ];
     virtualisation.memorySize = 2048;
   };

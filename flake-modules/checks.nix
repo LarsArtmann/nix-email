@@ -350,6 +350,16 @@
         # both survive the id-space renumbering. prepare runs through a
         # pty answering every question with the recommended default.
         stalwart-migrate-1x-e2e = import ../tests/stalwart-migrate-1x-e2e.nix {inherit pkgs;};
+        # In-place 1.x UPGRADE rehearsal (2026-12-30): ONE VM boots the
+        # PREVIOUS server line (the pin's stalwart_1, 1.2.4), stores a
+        # needle mail, then switches to the vendored train through a
+        # SPECIALISATION of the booted system (switch-to-configuration
+        # switch, the 2026-10-17 foreign-toplevel wedge avoided) and the
+        # new binary opens the SAME store: account and mail survive,
+        # the release's role-permission one-shot applies, the plan still
+        # applies. Refuses to evaluate once the pin's line is not the
+        # older one.
+        stalwart-upgrade-e2e = import ../tests/stalwart-upgrade-e2e.nix {inherit pkgs;};
         stalwart-relay-e2e = import ../tests/stalwart-relay-e2e.nix {inherit pkgs;};
         parsedmarc-e2e = import ../tests/parsedmarc-e2e.nix {inherit pkgs;};
         # Continuous deliverability checks (services.mail-server.

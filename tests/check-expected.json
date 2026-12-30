@@ -33,6 +33,7 @@
     "stalwart-migrate-1x-e2e",
     "stalwart-migrate-e2e",
     "stalwart-relay-e2e",
+    "stalwart-upgrade-e2e",
     "statix-lint",
     "text-gates",
     "vm-test-lint"
