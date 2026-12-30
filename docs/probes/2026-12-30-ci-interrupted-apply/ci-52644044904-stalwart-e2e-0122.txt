@@ -1,0 +1,74 @@
+2026-12-30T01:22:16.2271775Z vm-test-run-stalwart-e2e> machine # [   36.792905] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[846]: stalwart-provision: management API answering at http://127.0.0.1:8080 (configured: http://127.0.0.1:8080)
+2026-12-30T01:22:16.3476277Z vm-test-run-stalwart-e2e> flood # [   36.803698] s1jiznlwa6wvzlyxq5qv86xg4gq50bv6-stalwart-provision-apply[762]: stalwart-provision: management API answering at http://127.0.0.1:8080 (configured: http://127.0.0.1:8080)
+2026-12-30T01:22:16.7705447Z vm-test-run-stalwart-e2e> machine # Connection to localhost (::1) 25 port [tcp/smtp] succeeded!
+2026-12-30T01:22:16.7916563Z vm-test-run-stalwart-e2e> [39.10s] machine: (finished: waiting for TCP port 25 on localhost, in 20.30 seconds)
+2026-12-30T01:22:16.7919011Z vm-test-run-stalwart-e2e> [39.11s] machine: waiting for TCP port 8080 on localhost
+2026-12-30T01:22:16.7935865Z vm-test-run-stalwart-e2e> flood # [   37.253824] s1jiznlwa6wvzlyxq5qv86xg4gq50bv6-stalwart-provision-apply[1101]: Plan: 4 updates, 1 create, 3 upserts, 3 reconciles (10 objects)
+2026-12-30T01:22:16.8127649Z vm-test-run-stalwart-e2e> machine # [   37.385559] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1257]: Plan: 6 updates, 1 create, 3 upserts, 4 reconciles (16 objects)
+2026-12-30T01:22:17.1731682Z vm-test-run-stalwart-e2e> flood # [   37.630383] s1jiznlwa6wvzlyxq5qv86xg4gq50bv6-stalwart-provision-apply[1101]: ✓ Updated DnsResolver (1 object)
+2026-12-30T01:22:17.2015632Z vm-test-run-stalwart-e2e> flood # [   37.660003] s1jiznlwa6wvzlyxq5qv86xg4gq50bv6-stalwart-provision-apply[1101]: ✓ Updated Metrics (1 object)
+2026-12-30T01:22:17.2679786Z vm-test-run-stalwart-e2e> machine # [   37.840746] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1257]: ✓ Updated Cache (1 object)
+2026-12-30T01:22:17.2682420Z vm-test-run-stalwart-e2e> flood # [   37.731796] s1jiznlwa6wvzlyxq5qv86xg4gq50bv6-stalwart-provision-apply[1101]: ✓ Updated SpamPyzor (1 object)
+2026-12-30T01:22:17.2977910Z vm-test-run-stalwart-e2e> machine # [   37.875292] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1257]: ✓ Updated DnsResolver (1 object)
+2026-12-30T01:22:17.3067140Z vm-test-run-stalwart-e2e> machine # [   37.884283] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1257]: ✓ Updated Metrics (1 object)
+2026-12-30T01:22:17.3269477Z vm-test-run-stalwart-e2e> machine # [   37.896929] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1257]: ✓ Updated ReportSettings (1 object)
+2026-12-30T01:22:17.3459658Z vm-test-run-stalwart-e2e> machine # [   37.918534] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1257]: ✓ Updated SpamPyzor (1 object)
+2026-12-30T01:22:17.4188262Z vm-test-run-stalwart-e2e> machine # Connection to localhost (::1) 8080 port [tcp/http-alt] succeeded!
+2026-12-30T01:22:17.5162943Z vm-test-run-stalwart-e2e> machine # [   38.090674] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1257]: ✓ Upserted Domain (1 object)
+2026-12-30T01:22:17.5223087Z vm-test-run-stalwart-e2e> [39.84s] machine: (finished: waiting for TCP port 8080 on localhost, in 0.73 seconds)
+2026-12-30T01:22:17.5224773Z vm-test-run-stalwart-e2e> [39.84s] machine: must succeed: systemctl restart stalwart-provision.service
+2026-12-30T01:22:17.5391947Z vm-test-run-stalwart-e2e> flood # [   37.998567] s1jiznlwa6wvzlyxq5qv86xg4gq50bv6-stalwart-provision-apply[1101]: ✓ Upserted Domain (1 object)
+2026-12-30T01:22:17.5409462Z vm-test-run-stalwart-e2e> machine # [   38.114196] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1257]: ✓ Updated SystemSettings (1 object)
+2026-12-30T01:22:17.5667302Z vm-test-run-stalwart-e2e> flood # [   38.026351] s1jiznlwa6wvzlyxq5qv86xg4gq50bv6-stalwart-provision-apply[1101]: ✓ Updated SystemSettings (1 object)
+2026-12-30T01:22:17.6007266Z vm-test-run-stalwart-e2e> flood # [   38.066368] s1jiznlwa6wvzlyxq5qv86xg4gq50bv6-stalwart-provision-apply[1101]: ✓ Upserted MtaInboundThrottle (1 object)
+2026-12-30T01:22:17.6347188Z vm-test-run-stalwart-e2e> flood # [   38.100611] s1jiznlwa6wvzlyxq5qv86xg4gq50bv6-stalwart-provision-apply[1101]: ✓ Reconciled NetworkListener (5 objects)
+2026-12-30T01:22:17.6442188Z vm-test-run-stalwart-e2e> flood # [   38.107670] s1jiznlwa6wvzlyxq5qv86xg4gq50bv6-stalwart-provision-apply[1101]: ✓ Reconciled SpamDnsblServer (0 objects)
+2026-12-30T01:22:17.6610857Z vm-test-run-stalwart-e2e> flood # [   38.123542] s1jiznlwa6wvzlyxq5qv86xg4gq50bv6-stalwart-provision-apply[1101]: ✓ Reconciled Tracer (1 object)
+2026-12-30T01:22:17.6809743Z vm-test-run-stalwart-e2e> flood # [   38.143693] s1jiznlwa6wvzlyxq5qv86xg4gq50bv6-stalwart-provision-apply[1101]: ✓ Upserted WebHook (1 object)
+2026-12-30T01:22:17.9758218Z vm-test-run-stalwart-e2e> machine # [   38.548414] systemd[1]: stalwart-provision.service: Main process exited, code=killed, status=15/TERM
+2026-12-30T01:22:17.9871303Z vm-test-run-stalwart-e2e> machine # [   38.561571] systemd[1]: stalwart-provision.service: Failed with result 'signal'.
+2026-12-30T01:22:17.9936219Z vm-test-run-stalwart-e2e> machine # [   38.572285] systemd[1]: Stopped Stalwart Configuration Provisioning.
+2026-12-30T01:22:17.9991592Z vm-test-run-stalwart-e2e> machine # [   38.575754] systemd[1]: stalwart-provision.service: Consumed 1.812s CPU time over 21.969s wall clock time, 14.8M memory peak, 217K incoming IP traffic, 11.2K outgoing IP traffic.
+2026-12-30T01:22:18.0256093Z vm-test-run-stalwart-e2e> machine # [   38.603569] systemd[1]: Starting Stalwart Configuration Provisioning...
+2026-12-30T01:22:18.3554604Z vm-test-run-stalwart-e2e> machine # [   38.923474] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1272]: stalwart-provision: management API answering at http://127.0.0.1:8080 (configured: http://127.0.0.1:8080)
+2026-12-30T01:22:18.4679968Z vm-test-run-stalwart-e2e> machine # [   39.045457] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1277]: Plan: 6 updates, 1 create, 3 upserts, 4 reconciles (16 objects)
+2026-12-30T01:22:18.4747125Z vm-test-run-stalwart-e2e> machine # [   39.052706] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1277]: ✓ Updated Cache (1 object)
+2026-12-30T01:22:18.4804234Z vm-test-run-stalwart-e2e> machine # [   39.057946] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1277]: ✓ Updated DnsResolver (1 object)
+2026-12-30T01:22:18.4876043Z vm-test-run-stalwart-e2e> machine # [   39.065709] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1277]: ✓ Updated Metrics (1 object)
+2026-12-30T01:22:18.4946200Z vm-test-run-stalwart-e2e> machine # [   39.072486] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1277]: ✓ Updated ReportSettings (1 object)
+2026-12-30T01:22:18.4996327Z vm-test-run-stalwart-e2e> machine # [   39.077311] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1277]: ✓ Updated SpamPyzor (1 object)
+2026-12-30T01:22:18.5134126Z vm-test-run-stalwart-e2e> machine # [   39.091615] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1277]: ✓ Upserted Domain (1 object)
+2026-12-30T01:22:18.5195337Z vm-test-run-stalwart-e2e> machine # [   39.097654] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1277]: ✓ Updated SystemSettings (1 object)
+2026-12-30T01:22:19.1267422Z vm-test-run-stalwart-e2e> machine # [   39.700923] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1277]: ✗ Reconcile Account failed: Account: create failed for `user1` (operation #8): Primary key violation (primaryKeyViolation)
+2026-12-30T01:22:19.1327902Z vm-test-run-stalwart-e2e> machine # [   39.710114] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1277]:     Property:   email
+2026-12-30T01:22:19.1381704Z vm-test-run-stalwart-e2e> machine # [   39.714820] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1277]:     Object:     Account c
+2026-12-30T01:22:19.1428070Z vm-test-run-stalwart-e2e> machine # [   39.719314] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1277]: Done: 7 updated, 1 failed
+2026-12-30T01:22:19.1624996Z vm-test-run-stalwart-e2e> machine # [   39.731819] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1277]: error: Account: create failed for `user1` (operation #8): Primary key violation (primaryKeyViolation)
+2026-12-30T01:22:19.1716813Z vm-test-run-stalwart-e2e> machine # [   39.745564] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1277]:     Property:   email
+2026-12-30T01:22:19.1779221Z vm-test-run-stalwart-e2e> machine # [   39.754363] c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-stalwart-provision-apply[1277]:     Object:     Account c
+2026-12-30T01:22:19.2009668Z vm-test-run-stalwart-e2e> machine # [   39.773512] systemd[1]: stalwart-provision.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-30T01:22:19.2194524Z vm-test-run-stalwart-e2e> machine # [   39.785453] systemd[1]: stalwart-provision.service: Failed with result 'exit-code'.
+2026-12-30T01:22:19.2294942Z vm-test-run-stalwart-e2e> machine # [   39.803377] systemd[1]: Failed to start Stalwart Configuration Provisioning.
+2026-12-30T01:22:19.2460057Z vm-test-run-stalwart-e2e> machine # [   39.815364] systemd[1]: stalwart-provision.service: Consumed 91ms CPU time over 1.191s wall clock time, 6.2M memory peak, 13.8K incoming IP traffic, 5.6K outgoing IP traffic.
+2026-12-30T01:22:19.2656080Z vm-test-run-stalwart-e2e> machine # Job for stalwart-provision.service failed because the control process exited with error code.
+2026-12-30T01:22:19.2729231Z vm-test-run-stalwart-e2e> machine # See "systemctl status stalwart-provision.service" and "journalctl -xeu stalwart-provision.service" for details.
+2026-12-30T01:22:19.2923135Z vm-test-run-stalwart-e2e> machine # [   39.869213] systemd[1]: Reached target Multi-User System.
+2026-12-30T01:22:19.3024525Z vm-test-run-stalwart-e2e> machine # [   39.876522] systemd[1]: Startup finished in 2.086s (kernel) + 5.263s (initrd) + 32.523s (userspace) = 39.874s.
+2026-12-30T01:22:19.3044113Z vm-test-run-stalwart-e2e> [41.62s] machine: output:
+2026-12-30T01:22:19.3087052Z vm-test-run-stalwart-e2e> [41.62s] !!! Traceback (most recent call last):
+2026-12-30T01:22:19.3095636Z vm-test-run-stalwart-e2e> [41.62s] !!!   File "<string>", line 33, in <module>
+2026-12-30T01:22:19.3096535Z vm-test-run-stalwart-e2e> [41.62s] !!!     machine.succeed("systemctl restart stalwart-provision.service")
+2026-12-30T01:22:19.3097395Z vm-test-run-stalwart-e2e> [41.62s] !!! 
+2026-12-30T01:22:19.3098612Z vm-test-run-stalwart-e2e> [41.62s] !!! RequestedAssertionFailed: command `systemctl restart stalwart-provision.service` failed (exit code 1)
+2026-12-30T01:22:19.3099660Z vm-test-run-stalwart-e2e> [41.62s] cleanup
+2026-12-30T01:22:19.3107381Z vm-test-run-stalwart-e2e> [41.62s] kill QemuMachine (pid 46)
+2026-12-30T01:22:19.3119219Z vm-test-run-stalwart-e2e> flood # qemu-system-x86_64: terminating on signal 15 from pid 46 (/nix/store/phzh0ymkfypfmmcgcdmj6rhd73iypiax-python3-3.14.10/bin/python3.14)
+2026-12-30T01:22:19.3326300Z vm-test-run-stalwart-e2e> flood # [2026-12-30T01:22:19Z INFO  virtiofsd] Client disconnected, shutting down
+2026-12-30T01:22:19.3327498Z vm-test-run-stalwart-e2e> flood # [2026-12-30T01:22:19Z INFO  virtiofsd] Client disconnected, shutting down
+2026-12-30T01:22:19.3333544Z vm-test-run-stalwart-e2e> flood # [2026-12-30T01:22:19Z INFO  virtiofsd] Client disconnected, shutting down
+2026-12-30T01:22:19.6116541Z vm-test-run-stalwart-e2e> [41.93s] kill QemuMachine (pid 48)
+2026-12-30T01:22:19.6129871Z vm-test-run-stalwart-e2e> machine # qemu-system-x86_64: terminating on signal 15 from pid 48 (/nix/store/phzh0ymkfypfmmcgcdmj6rhd73iypiax-python3-3.14.10/bin/python3.14)
+2026-12-30T01:22:19.6335869Z vm-test-run-stalwart-e2e> machine # [2026-12-30T01:22:19Z INFO  virtiofsd] Client disconnected, shutting down
+2026-12-30T01:22:19.6341436Z vm-test-run-stalwart-e2e> machine # [2026-12-30T01:22:19Z INFO  virtiofsd] Client disconnected, shutting down
+2026-12-30T01:22:19.6352569Z vm-test-run-stalwart-e2e> machine # [2026-12-30T01:22:19Z INFO  virtiofsd] Client disconnected, shutting down
+2026-12-30T01:22:20.0102878Z vm-test-run-stalwart-e2e> [42.32s] (finished: cleanup, in 0.70 seconds)

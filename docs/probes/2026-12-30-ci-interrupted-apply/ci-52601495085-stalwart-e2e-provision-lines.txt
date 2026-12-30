@@ -1,0 +1,15 @@
+2026-12-29T21:10:12.2210759Z vm-test-run-stalwart-e2e> machine # [   56.482461] nsln7dljdkvsa0f2jdrjw3swdyly7ifn-stalwart-provision-apply[1236]: Plan: 6 updates, 1 create, 3 upserts, 4 reconciles (16 objects)
+2026-12-29T21:10:12.6013860Z vm-test-run-stalwart-e2e> flood # [   56.854913] pmlkm5kwkickml6zf4n5iwgdw49wq1vw-stalwart-provision-apply[1070]: Plan: 4 updates, 1 create, 3 upserts, 3 reconciles (10 objects)
+2026-12-29T21:10:12.6896530Z vm-test-run-stalwart-e2e> [63.40s] machine: must succeed: systemctl restart stalwart-provision.service
+2026-12-29T21:10:13.0784965Z vm-test-run-stalwart-e2e> machine # [   57.347580] systemd[1]: stalwart-provision.service: Main process exited, code=killed, status=15/TERM
+2026-12-29T21:10:13.0936382Z vm-test-run-stalwart-e2e> machine # [   57.362529] systemd[1]: stalwart-provision.service: Failed with result 'signal'.
+2026-12-29T21:10:13.7784275Z vm-test-run-stalwart-e2e> machine # [   58.035237] nsln7dljdkvsa0f2jdrjw3swdyly7ifn-stalwart-provision-apply[1255]: Plan: 6 updates, 1 create, 3 upserts, 4 reconciles (16 objects)
+2026-12-29T21:10:28.1252573Z vm-test-run-stalwart-e2e> flood # [   72.386973] pmlkm5kwkickml6zf4n5iwgdw49wq1vw-stalwart-provision-apply[1070]: Done: 3 destroyed, 8 updated, 6 created
+2026-12-29T21:10:29.6558274Z vm-test-run-stalwart-e2e> machine # [   73.925311] nsln7dljdkvsa0f2jdrjw3swdyly7ifn-stalwart-provision-apply[1255]: Done: 3 destroyed, 11 updated, 11 created
+2026-12-29T21:10:47.6833313Z vm-test-run-stalwart-e2e> [98.40s] machine: (finished: must succeed: systemctl restart stalwart-provision.service, in 34.99 seconds)
+2026-12-29T21:10:47.7633443Z vm-test-run-stalwart-e2e> machine # stalwart-provision.service: Main process exited, code=killed, status=15/TERM
+2026-12-29T21:10:47.7668494Z vm-test-run-stalwart-e2e> machine # stalwart-provision.service: Failed with result 'signal'.
+2026-12-29T21:17:04.9470432Z vm-test-run-stalwart-e2e> [475.66s] machine: must succeed: systemctl restart stalwart-provision.service
+2026-12-29T21:17:05.4079381Z vm-test-run-stalwart-e2e> machine # [  469.672641] nsln7dljdkvsa0f2jdrjw3swdyly7ifn-stalwart-provision-apply[2822]: Plan: 6 updates, 1 create, 3 upserts, 4 reconciles (16 objects)
+2026-12-29T21:17:20.9041212Z vm-test-run-stalwart-e2e> machine # [  485.171168] nsln7dljdkvsa0f2jdrjw3swdyly7ifn-stalwart-provision-apply[2822]: Done: 1 destroyed, 21 updated, 1 created
+2026-12-29T21:17:38.3692973Z vm-test-run-stalwart-e2e> [509.08s] machine: (finished: must succeed: systemctl restart stalwart-provision.service, in 33.42 seconds)

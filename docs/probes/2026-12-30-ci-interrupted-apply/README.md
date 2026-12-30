@@ -7,12 +7,14 @@ ends). The apply that followed the kill converged once and failed
 once. Both ran the vendored Stalwart 1.4.0 with the same store path
 hash (`nsln7dljdkvsa0f2jdrjw3swdyly7ifn-...` on 2026-12-29 and on the
 local host, `c4p9c4gv2px6x3s80dwlj4d2cmynfzqq-...` on 2026-12-30,
-built on the runner).
+built on the runner). Both excerpts end in `.txt` because the
+`*.log` rule of this repository's `.gitignore` keeps a `.log` file
+out of it (`TODO_LIST.md`, the row about probe transcripts).
 
 ## Occurrence 1, 2026-12-29: the second apply converged
 
 CI run `52601495085` (commit `0be7c57`, the two-job workflow). The
-excerpt is `ci-52601495085-stalwart-e2e-provision-lines.log`: the
+excerpt is `ci-52601495085-stalwart-e2e-provision-lines.txt`: the
 run's `vm-test-run-stalwart-e2e>` lines that carry a `Plan:`, `Done:`,
 `error:` or `✗` line of the apply, a `Main process exited` or `Failed
 with result` line of the unit, or the test's restart command, ANSI
@@ -43,7 +45,7 @@ exited 1. Three other VM tests had started in the same window
 (`mail-facts-e2e` at 01:21:43 UTC, `stalwart-migrate` at 01:21:54,
 `stalwart-bind-e2e` at 01:21:55), so the guest ran under load.
 
-The excerpt is `ci-52644044904-stalwart-e2e-0122.log`: every
+The excerpt is `ci-52644044904-stalwart-e2e-0122.txt`: every
 `vm-test-run-stalwart-e2e>` line of the run's log whose CI timestamp
 lies between 01:22:16 and 01:22:20 UTC, ANSI escapes stripped,
 otherwise unedited.
